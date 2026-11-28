@@ -14,6 +14,7 @@ tests/        Backend tests (run against a local Supabase)
 
 - **Accounts:** email and password sign-up and sign-in.
 - **Friend links:** everyone has a personal link (`/f/CODE`). Opening it makes you friends.
+- **Friend suggestions and requests:** the Friends tab lists "People from your groups": members of groups you're in right now who aren't your friends, with the groups you share and puzzles you've solved together. Never friends of friends. "Add" sends a request, which the server only allows when you share a group. The other person can accept or decline; a decline is never shown to the sender and can't be resent. Two people asking each other become friends. Suggestions can be hidden.
 - **Groups:** create one from your friends, or share an invite link (`/join/CODE`).
 - **Group ownership:**
   - The creator owns the group.

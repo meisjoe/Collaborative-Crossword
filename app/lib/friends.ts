@@ -24,3 +24,23 @@ export function useFriends() {
   return { friends, reload: load };
 }
 
+
+export type Suggestion = { user_id: string; display_name: string; shared_groups: string[]; puzzles_together: number; requested: boolean };
+export type FriendRequest = { user_id: string; display_name: string; shared_groups: string[]; created_at: string };
+
+/** People from your current groups who aren't friends yet, and requests waiting for you. */
+export function useFriendSuggestions() {
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [requests, setRequests] = useState<FriendRequest[]>([]);
+  const load = useCallback(async () => {
+    const [s, r] = await Promise.all([supabase.rpc("friend_suggestions"), supabase.rpc("incoming_friend_requests")]);
+    setSuggestions((s.data as Suggestion[]) ?? []);
+    setRequests((r.data as FriendRequest[]) ?? []);
+  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
+  return { suggestions, requests, reload: load };
+}
