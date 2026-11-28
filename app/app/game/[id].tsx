@@ -17,6 +17,7 @@ import { Chat } from "../../components/Chat";
 import { Body, Button, ErrorText, Loading } from "../../components/ui";
 import { HelpMenu, type HelpAction } from "../../components/HelpMenu";
 import { penaltyNote, useGameHelp } from "../../lib/help";
+import { describeAllowance, useAllowance, useStartGame } from "../../lib/play";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,7 +37,7 @@ export default function GameScreen() {
 
   if (error) return <View style={{ padding: 16 }}><ErrorText>{error}</ErrorText></View>;
   if (!game || !puzzle) return <Loading />;
-  return <Board initialGame={game} puzzle={puzzle} />;
+  return <Board key={game.id} initialGame={game} puzzle={puzzle} />;
 }
 
 function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
@@ -65,6 +66,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const help = useGameHelp(initialGame.id);
   const [myPoints, setMyPoints] = useState<number | null>(null);
+  const next = useStartGame();
+  const { allowance } = useAllowance();
+  const [nextGame, setNextGame] = useState<{ id: string; started_by: string } | null>(null);
 
   // Solo: your letters use the normal text color, so revealed (blue) letters stand out.
   const colors = isGroup ? groupData.colors : {};
@@ -109,6 +113,21 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     if (!done) return;
     supabase.rpc("my_game_points", { gm: game.id }).then(({ data }) => setMyPoints((data as number) ?? 0));
   }, [done, game.id]);
+
+  // ---- group games: notice when someone starts the next puzzle
+  useEffect(() => {
+    if (!initialGame.group_id) return;
+    const ch = supabase
+      .channel(`next-${initialGame.id}-${Math.random().toString(36).slice(2)}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "games", filter: `group_id=eq.${initialGame.group_id}` }, (p) => {
+        const g = p.new as Game;
+        if (g.id !== initialGame.id && g.started_at > initialGame.started_at) setNextGame({ id: g.id, started_by: g.started_by });
+      })
+      .subscribe();
+    return () => {
+      supabase.removeChannel(ch);
+    };
+  }, [initialGame.id, initialGame.group_id, initialGame.started_at]);
 
   // ---- see where everyone else is (group games)
   const presence = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -399,7 +418,34 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           </Text>
         )}
       </View>
-      <Pressable onPress={() => router.back()}><Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text></Pressable>
+      <View style={{ gap: 6, alignItems: "flex-end" }}>
+        {nextGame ? (
+          <>
+            <Text style={{ color: "#fff", fontSize: 14 }}>
+              {nextGame.started_by === me ? "You" : groupData.names[nextGame.started_by] ?? "Someone"} started the next puzzle
+            </Text>
+            <Button small title="Join" onPress={() => router.replace(`/game/${nextGame.id}`)} testID="join-next" />
+          </>
+        ) : (
+          <>
+            <Button
+              small
+              title={isGroup ? "Start the next puzzle" : "Next puzzle"}
+              busy={next.busy}
+              onPress={() => next.start({ groupId: game.group_id, size: puzzle.size, difficulty: puzzle.difficulty })}
+              testID="start-next"
+            />
+            <Text style={{ color: "#fff", fontSize: 12 }}>
+              {isGroup ? "Uses one of your puzzles; others join free. " : ""}
+              {describeAllowance(allowance)}
+            </Text>
+            {next.error ? <Text style={{ color: "#fff", fontSize: 12 }}>{next.error}</Text> : null}
+          </>
+        )}
+        <Pressable onPress={() => router.back()}>
+          <Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text>
+        </Pressable>
+      </View>
     </View>
   ) : (
     helpButton
@@ -474,5 +520,5 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: 5 },
   clueBar: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: 8 },
   actions: { flexDirection: "row", gap: 8, flexWrap: "wrap", justifyContent: "center" },
-  banner: { flexDirection: "row", alignItems: "center", gap: 16, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10 },
+  banner: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, maxWidth: 560, alignSelf: "stretch" },
 });

@@ -24,7 +24,7 @@ tests/        Backend tests (run against a local Supabase)
   - Start a puzzle solo or with a group, choosing the size and difficulty. Full-size 15x15 is the default, so a group has plenty to work on together (a hard 15x15 typically takes 30–60 minutes); 9x9, 7x7 and 5x5 are there for quick games.
   - On phones, big grids zoom in to finger-sized squares and scroll to follow your cursor; a button shows the whole grid.
   - Everyone in the group sees letters appear live, colored by who typed them, and sees each other's cursors.
-  - The timer and the "solved" banner work.
+  - The timer and the "solved" banner work. From the banner, anyone in a group can **start the next puzzle** (same size and difficulty; it uses one of *their* puzzles), and everyone else sees "Alice started the next puzzle" with a Join button (free). Solo puzzles get a "Next puzzle" button.
   - **Help menu**, with what each option costs the words it touches (in group games, for everyone):
 
     | Help | Points |
