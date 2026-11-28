@@ -1,0 +1,17 @@
+{
+  "name": "crossword-generator",
+  "version": "1.0.0",
+  "description": "Generates original crossword puzzles with AI-drafted clues",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "generate": "node generate.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

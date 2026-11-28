@@ -1,0 +1,86 @@
+// Loads generated .ipuz puzzles into the database's puzzle pool.
+//
+//   node scripts/load-puzzles.mjs generator/puzzles
+//
+// Uses the local Supabase stack by default. For a hosted project set
+// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (keep that key secret: it
+// bypasses all security rules).
+
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
+import { createClient } from "@supabase/supabase-js";
+
+const dir = process.argv[2];
+if (!dir) {
+  console.error("Usage: node scripts/load-puzzles.mjs <folder with puzzle.ipuz files>");
+  process.exit(1);
+}
+
+let url = process.env.SUPABASE_URL;
+let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !key) {
+  const s = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+  url = s.API_URL;
+  key = s.SERVICE_ROLE_KEY;
+}
+const db = createClient(url, key, { auth: { persistSession: false } });
+
+function findIpuz(d) {
+  return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(d, e.name);
+    return e.isDirectory() ? findIpuz(p) : e.name.endsWith(".ipuz") ? [p] : [];
+  });
+}
+
+function convert(ipuz) {
+  const n = ipuz.dimensions.width;
+  const clueList = (list) =>
+    list.map((c) => ({
+      number: c.number,
+      clue: c.clue,
+      cells: c.cells.map(([col, row]) => [row - 1, col - 1]), // ipuz is [col,row] 1-based
+    }));
+  // What makes each word hard, for leaderboard points.
+  const editor = ipuz["org.crossword-generator:editor"] ?? {};
+  const vocab = editor.vocabulary?.words ?? {};
+  const levels = { easy: 1, medium: 2, hard: 3 };
+  const words = ["Across", "Down"].flatMap((dir) =>
+    ipuz.clues[dir].map((c) => {
+      const v = vocab[c.answer] ?? {};
+      return {
+        dir: dir.toLowerCase(),
+        number: c.number,
+        cells: c.cells.map(([col, row]) => (row - 1) * n + (col - 1)),
+        zipf: v.zipf ?? 3,
+        abbreviation: !!v.abbreviation,
+        clue_difficulty: editor.clueDifficulty?.[`${c.number}${dir[0]}`] ?? levels[ipuz.difficulty] ?? 2,
+      };
+    }),
+  );
+  return {
+    words,
+    puzzle: {
+      title: ipuz.title,
+      author: ipuz.author ?? "",
+      size: n,
+      difficulty: ipuz.difficulty || "medium",
+      grid: ipuz.puzzle,
+      clues: { across: clueList(ipuz.clues.Across), down: clueList(ipuz.clues.Down) },
+    },
+    solution: ipuz.solution.map((row) => row.join("")).join(""),
+  };
+}
+
+let loaded = 0;
+for (const file of findIpuz(dir)) {
+  const { puzzle, solution, words } = convert(JSON.parse(fs.readFileSync(file, "utf8")));
+  const { data, error } = await db.from("puzzles").insert(puzzle).select("id").single();
+  if (error) throw new Error(`${file}: ${error.message}`);
+  const { error: e2 } = await db.from("puzzle_solutions").insert({ puzzle_id: data.id, solution });
+  if (e2) throw new Error(`${file}: ${e2.message}`);
+  const { error: e3 } = await db.from("puzzle_words").insert(words.map((w) => ({ ...w, puzzle_id: data.id })));
+  if (e3) throw new Error(`${file}: ${e3.message}`);
+  loaded++;
+}
+console.log(`Loaded ${loaded} puzzles`);

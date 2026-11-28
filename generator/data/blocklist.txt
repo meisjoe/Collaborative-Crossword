@@ -1,0 +1,64 @@
+# Words that should never appear in a grid. One per line, any case.
+# Add to this whenever you spot something you don't want; then rebuild with
+#   node scripts/build-wordlist.mjs <scowl-dir>
+# or just add the word to data/exclude.txt (read at generation time, no rebuild).
+# The AI clue step also flags offensive or obscure answers and the generator
+# re-fills the grid without them, so this list is a first line of defense.
+# Word fragments that book counts inflate ("non-profit" counts as NON):
+NON
+PRE
+MULTI
+ARD
+# Offensive words:
+DAMN
+DAMNED
+HELL
+CRAP
+PISS
+SHIT
+FUCK
+CUNT
+COCK
+DICK
+PRICK
+TWAT
+BITCH
+BASTARD
+WHORE
+SLUT
+FAG
+FAGS
+FAGGOT
+NIGGER
+NIGGERS
+NIGGA
+SPIC
+SPICS
+KIKE
+KIKES
+CHINK
+CHINKS
+GOOK
+GOOKS
+WETBACK
+RETARD
+RETARDS
+TRANNY
+DYKE
+DYKES
+RAPE
+RAPED
+RAPES
+RAPIST
+NAZI
+NAZIS
+ANUS
+ANAL
+PENIS
+VAGINA
+SEMEN
+ORGASM
+PORN
+PORNO
+NUDE
+NUDES

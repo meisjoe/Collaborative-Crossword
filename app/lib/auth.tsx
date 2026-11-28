@@ -1,0 +1,58 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { getCalendars } from "expo-localization";
+import { supabase } from "./supabase";
+import type { Profile } from "./types";
+
+type AuthState = {
+  session: Session | null;
+  profile: Profile | null;
+  loading: boolean;
+  refreshProfile: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthState>({ session: null, profile: null, loading: true, refreshProfile: async () => {} });
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  async function loadProfile(s: Session | null) {
+    if (!s) return setProfile(null);
+    const { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).single();
+    // Keep the server's copy of this device's time zone current. It decides the
+    // player's region (leaderboard and prize), when their week ends, and when
+    // their daily free puzzles reset.
+    const tz = getCalendars()[0]?.timeZone;
+    if (data && tz && data.time_zone !== tz) {
+      const { data: updated } = await supabase.from("profiles").update({ time_zone: tz }).eq("id", s.user.id).select().single();
+      setProfile(updated ?? data);
+      return;
+    }
+    setProfile(data);
+  }
+
+  useEffect(() => {
+    supabase.auth.getSession().then(async ({ data }) => {
+      setSession(data.session);
+      await loadProfile(data.session);
+      setLoading(false);
+
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+      setSession(s);
+      // Don't await inside this callback (the auth client can deadlock); load after.
+      setTimeout(() => loadProfile(s), 0);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  return (
+    <AuthContext.Provider value={{ session, profile, loading, refreshProfile: () => loadProfile(session) }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export const useAuth = () => useContext(AuthContext);

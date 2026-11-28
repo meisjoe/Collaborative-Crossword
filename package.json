@@ -1,0 +1,16 @@
+{
+  "name": "crossword",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-reporter=spec tests/backend.test.mjs tests/leaderboard.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "supabase": "^2.62.10"
+  }
+}

@@ -1,0 +1,266 @@
+// Backend tests: run against the local Supabase stack through the real API,
+// as real signed-in users, so row-level security is exercised.
+//
+//   npx supabase start        (once)
+//   npm test
+
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { createClient } from "@supabase/supabase-js";
+import { execSync } from "node:child_process";
+
+const status = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+const URL = status.API_URL;
+const ANON = status.ANON_KEY;
+const SERVICE = status.SERVICE_ROLE_KEY;
+const admin = createClient(URL, SERVICE, { auth: { persistSession: false } });
+
+const run = Date.now().toString(36);
+const users = {};
+
+async function signUp(name) {
+  const client = createClient(URL, ANON, { auth: { persistSession: false } });
+  const { data, error } = await client.auth.signUp({
+    email: `${name}-${run}@example.com`,
+    password: "correct-horse-battery",
+    options: { data: { display_name: name } },
+  });
+  if (error) throw error;
+  const { data: profile } = await client.from("profiles").select("*").eq("id", data.user.id).single();
+  return { client, id: data.user.id, profile };
+}
+
+/** Call an RPC and return data, or throw with the database error message. */
+async function rpc(user, fn, args) {
+  const { data, error } = await user.client.rpc(fn, args);
+  if (error) throw new Error(error.message);
+  return data;
+}
+async function rpcFails(user, fn, args, message) {
+  const { error } = await user.client.rpc(fn, args);
+  assert.ok(error, `${fn} should have failed`);
+  assert.match(error.message, new RegExp(message));
+}
+
+// A 3x3 puzzle with the centre square black:  CAT / A#E / BEE ... keep it tiny.
+const SOLUTION = "CAT" + "A#E" + "BEE";
+let puzzleId;
+
+before(async () => {
+  for (const n of ["alice", "bob", "carol", "dave"]) users[n] = await signUp(n);
+  const { data: pz, error } = await admin
+    .from("puzzles")
+    .insert({
+      title: `Test ${run}`,
+      size: 3,
+      difficulty: "easy",
+      grid: [[1, 0, 2], [0, "#", 0], [3, 0, 0]],
+      clues: { across: [], down: [] },
+    })
+    .select()
+    .single();
+  if (error) throw error;
+  puzzleId = pz.id;
+  await admin.from("puzzle_solutions").insert({ puzzle_id: pz.id, solution: SOLUTION });
+  // Only this puzzle should be picked in these tests.
+  await admin.from("puzzles").update({ published: false }).neq("id", pz.id).eq("size", 3);
+});
+
+test("sign-up creates a profile with a friend code", () => {
+  const p = users.alice.profile;
+  assert.equal(p.display_name, "alice");
+  assert.match(p.friend_code, /^[A-Z2-9]{8}$/);
+});
+
+test("friend links", async () => {
+  const { alice, bob, carol } = users;
+  const added = await rpc(bob, "add_friend_by_code", { code: alice.profile.friend_code.toLowerCase() });
+  assert.equal(added.id, alice.id);
+  await rpcFails(bob, "add_friend_by_code", { code: bob.profile.friend_code }, "cannot_friend_self");
+  await rpcFails(bob, "add_friend_by_code", { code: "NOPE1234" }, "friend_code_not_found");
+  const { data: mine } = await alice.client.from("friendships").select("*");
+  assert.equal(mine.length, 1);
+  const { data: carols } = await carol.client.from("friendships").select("*");
+  assert.equal(carols.length, 0, "others' friendships are private");
+});
+
+let group;
+test("groups: create from friends, invite link, privacy", async () => {
+  const { alice, bob, carol, dave } = users;
+  await rpcFails(alice, "create_group", { group_name: "Nope", member_ids: [carol.id] }, "not_friends");
+  group = await rpc(alice, "create_group", { group_name: "Sunday Solvers", member_ids: [bob.id] });
+  assert.equal(group.owner_id, alice.id);
+
+  const { data: seen } = await carol.client.from("groups").select("*").eq("id", group.id);
+  assert.equal(seen.length, 0, "non-members can't see the group");
+
+  await rpcFails(bob, "create_group_invite", { g: group.id }, "not_group_owner");
+  const code = await rpc(alice, "create_group_invite", { g: group.id });
+  await rpc(carol, "join_group", { code });
+  const { data: members } = await carol.client.from("group_members").select("user_id").eq("group_id", group.id);
+  assert.equal(members.length, 3);
+
+  const { data: daveSees } = await dave.client.from("group_members").select("*").eq("group_id", group.id);
+  assert.equal(daveSees.length, 0);
+});
+
+test("answers are never readable by players", async () => {
+  const { data, error } = await users.alice.client.from("puzzle_solutions").select("*");
+  assert.ok(error || data.length === 0);
+  const { data: pz } = await users.alice.client.from("puzzles").select("*").eq("id", puzzleId).single();
+  assert.ok(pz === null || !JSON.stringify(pz).includes("CAT"));
+});
+
+let game;
+test("group game: everyone in the group plays, outsiders can't", async () => {
+  const { alice, bob, carol, dave } = users;
+  await admin.from("puzzles").update({ published: true }).eq("id", puzzleId);
+  game = await rpc(alice, "start_game", { g: group.id, want_size: 3 });
+  assert.equal(game.puzzle_id, puzzleId);
+  assert.equal(game.paid_with, "free");
+
+  for (const u of [alice, bob, carol]) {
+    const { data } = await u.client.from("games").select("id").eq("id", game.id);
+    assert.equal(data.length, 1);
+  }
+  const { data: daveGames } = await dave.client.from("games").select("id").eq("id", game.id);
+  assert.equal(daveGames.length, 0);
+
+  const ok = await bob.client.from("game_cells").insert({ game_id: game.id, idx: 0, letter: "C" }).select().single();
+  assert.ifError(ok.error);
+  assert.equal(ok.data.filled_by, bob.id, "server records who typed it");
+
+  const bad = await dave.client.from("game_cells").insert({ game_id: game.id, idx: 1, letter: "A" });
+  assert.ok(bad.error, "outsider can't type");
+  const black = await bob.client.from("game_cells").insert({ game_id: game.id, idx: 4, letter: "X" });
+  assert.match(black.error.message, /not_a_square/);
+});
+
+test("check, finish, and no edits after finishing", async () => {
+  const { alice, bob } = users;
+  // Fill the rest, with one mistake at idx 8 (should be E).
+  const letters = { 1: "A", 2: "T", 3: "A", 5: "E", 6: "B", 7: "E", 8: "X" };
+  for (const [idx, letter] of Object.entries(letters)) {
+    const { error } = await alice.client.from("game_cells").upsert({ game_id: game.id, idx: Number(idx), letter });
+    assert.ifError(error);
+  }
+  assert.deepEqual(await rpc(bob, "check_game", { gm: game.id }), [8]);
+  let { data: g } = await alice.client.from("games").select("completed_at").eq("id", game.id).single();
+  assert.equal(g.completed_at, null);
+
+  await alice.client.from("game_cells").upsert({ game_id: game.id, idx: 8, letter: "E" });
+  ({ data: g } = await alice.client.from("games").select("completed_at").eq("id", game.id).single());
+  assert.ok(g.completed_at, "game marked complete when every square is right");
+
+  const late = await bob.client.from("game_cells").upsert({ game_id: game.id, idx: 0, letter: "Z" });
+  assert.match(late.error.message, /game_finished/);
+});
+
+test("reveal fills squares and locks them", async () => {
+  const { bob } = users;
+  const solo = await rpc(bob, "start_game", { want_size: 3 });
+  assert.equal(solo.group_id, null);
+  await rpc(bob, "reveal_cells", { gm: solo.id, cells: [0, 1] });
+  const { data: cells } = await bob.client.from("game_cells").select("*").eq("game_id", solo.id).order("idx");
+  assert.deepEqual(cells.map((c) => [c.idx, c.letter, c.revealed]), [[0, "C", true], [1, "A", true]]);
+  const edit = await bob.client.from("game_cells").upsert({ game_id: solo.id, idx: 0, letter: "Q" });
+  assert.ok(edit.error, "revealed squares can't be changed");
+  // Solo games are private.
+  const { data } = await users.alice.client.from("games").select("id").eq("id", solo.id);
+  assert.equal(data.length, 0);
+});
+
+test("group chat: members only, tagged with the game", async () => {
+  const { alice, bob, dave } = users;
+  const sent = await bob.client.from("messages").insert({ group_id: group.id, game_id: game.id, user_id: bob.id, body: "Got 1-Across!" }).select().single();
+  assert.ifError(sent.error);
+  const { data: read } = await alice.client.from("messages").select("*").eq("group_id", group.id);
+  assert.equal(read.length, 1);
+  assert.equal(read[0].game_id, game.id);
+
+  const spoof = await alice.client.from("messages").insert({ group_id: group.id, user_id: bob.id, body: "I'm Bob" });
+  assert.ok(spoof.error, "can't post as someone else");
+  const outsider = await dave.client.from("messages").insert({ group_id: group.id, user_id: dave.id, body: "hi" });
+  assert.ok(outsider.error);
+  const { data: daveReads } = await dave.client.from("messages").select("*").eq("group_id", group.id);
+  assert.equal(daveReads.length, 0);
+});
+
+test("free daily limit, then credits, then subscription", async () => {
+  const { carol } = users;
+  let a = await rpc(carol, "my_allowance");
+  assert.equal(a.free_used_today, 0, "joining alice's game didn't use carol's free starts");
+  assert.equal(a.free_per_day, 3);
+
+  for (let i = 0; i < 3; i++) await rpc(carol, "start_game", { want_size: 3 });
+  await rpcFails(carol, "start_game", { want_size: 3 }, "daily_limit_reached");
+
+  await admin.from("puzzle_credits").insert({ user_id: carol.id, balance: 1 });
+  const paid = await rpc(carol, "start_game", { want_size: 3 });
+  assert.equal(paid.paid_with, "credit");
+  assert.equal((await rpc(carol, "my_allowance")).credits, 0);
+  await rpcFails(carol, "start_game", { want_size: 3 }, "daily_limit_reached");
+
+  const own = await carol.client.from("puzzle_credits").update({ balance: 99 }).eq("user_id", carol.id).select();
+  assert.equal(own.data?.length ?? 0, 0, "players can't give themselves credits");
+
+  await admin.from("subscriptions").insert({ user_id: carol.id, active_until: new Date(Date.now() + 86400e3).toISOString(), source: "web" });
+  const sub = await rpc(carol, "start_game", { want_size: 3 });
+  assert.equal(sub.paid_with, "subscription");
+});
+
+test("ownership: hand over, owner-only actions, owner leaves -> most active member", async () => {
+  const { alice, bob, carol } = users;
+  await rpcFails(bob, "transfer_group_ownership", { g: group.id, new_owner: bob.id }, "not_group_owner");
+  await rpc(alice, "transfer_group_ownership", { g: group.id, new_owner: bob.id });
+  await rpcFails(alice, "rename_group", { g: group.id, new_name: "Mine" }, "not_group_owner");
+  await rpc(bob, "rename_group", { g: group.id, new_name: "Bob's Solvers" });
+
+  // Carol becomes the most active by chatting a lot; alice filled 8 squares earlier.
+  for (let i = 0; i < 12; i++) {
+    await carol.client.from("messages").insert({ group_id: group.id, user_id: carol.id, body: `msg ${i}` });
+  }
+  await rpc(bob, "leave_group", { g: group.id });
+  const { data: g } = await carol.client.from("groups").select("owner_id").eq("id", group.id).single();
+  assert.equal(g.owner_id, carol.id, "most active remaining member becomes owner");
+  const { data: bobSees } = await bob.client.from("groups").select("*").eq("id", group.id);
+  assert.equal(bobSees.length, 0, "bob is out");
+
+  await rpcFails(alice, "remove_group_member", { g: group.id, member: carol.id }, "not_group_owner");
+  await rpc(carol, "remove_group_member", { g: group.id, member: alice.id });
+  await rpc(carol, "leave_group", { g: group.id });
+  const { count } = await admin.from("groups").select("*", { count: "exact", head: true }).eq("id", group.id);
+  assert.equal(count, 0, "last one out deletes the group and its chat");
+  const { count: msgs } = await admin.from("messages").select("*", { count: "exact", head: true }).eq("group_id", group.id);
+  assert.equal(msgs, 0);
+});
+
+test("live updates reach other players", async () => {
+  const { alice, bob } = users;
+  await rpc(alice, "add_friend_by_code", { code: users.dave.profile.friend_code });
+  const g2 = await rpc(alice, "create_group", { group_name: "Live", member_ids: [bob.id] });
+  await admin.from("subscriptions").insert({ user_id: alice.id, active_until: new Date(Date.now() + 86400e3).toISOString(), source: "web" });
+  const gm = await rpc(alice, "start_game", { g: g2.id, want_size: 3 });
+
+  const got = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("no realtime event within 10s")), 10000);
+    const ch = bob.client
+      .channel(`game-${gm.id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${gm.id}` }, (p) => {
+        clearTimeout(timer);
+        resolve(p);
+        bob.client.removeChannel(ch);
+      })
+      .subscribe(async (s) => {
+        if (s === "SUBSCRIBED") {
+          await new Promise((r) => setTimeout(r, 500));
+          await alice.client.from("game_cells").insert({ game_id: gm.id, idx: 0, letter: "C" });
+        }
+      });
+  });
+  const event = await got;
+  assert.equal(event.new.letter, "C");
+  assert.equal(event.new.filled_by, alice.id);
+  await alice.client.realtime.disconnect();
+  await bob.client.realtime.disconnect();
+});

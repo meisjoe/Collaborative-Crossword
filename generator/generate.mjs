@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+// Generate original crossword puzzles.
+//
+//   node generate.mjs --size 7 --difficulty easy
+//   node generate.mjs --size 5 --count 5 --no-clues
+//   node generate.mjs --size 9 --theme "pizza night" --include PIZZA --include OVEN
+//   node generate.mjs --layout layouts/mini.txt
+//
+// Run with --help for every option.
+
+import fs from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { WordList } from "./src/wordlist.js";
+import { randomLayout, parseLayout, defaultBlackRatio } from "./src/grid.js";
+import { fillGrid } from "./src/fill.js";
+import { writeClues, slotId } from "./src/clues.js";
+import { toIpuz } from "./src/ipuz.js";
+import { previewHtml } from "./src/preview.js";
+import { toPuz } from "./src/puz.js";
+import { Lexicon } from "./src/lexicon.js";
+import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS } from "./src/difficulty.js";
+
+const HELP = `Usage: node generate.mjs [options]
+
+  --size N            grid size, 3-15 (default 5)
+  --difficulty D      easy | medium | hard (default medium). Sets both how familiar
+                      the words must be (US usage frequency) and how tricky the clues are
+  --theme TEXT        a theme for the clue writer to nod to
+  --include WORD      a word that must be in the grid (repeatable)
+  --layout FILE       use your own layout: one row per line, "#" black, "." white,
+                      letters to pre-fill
+  --count N           how many puzzles to make (default 1)
+  --min-score N       override the word-familiarity floor, 0-60 (default depends on
+                      difficulty and size; see README). Higher = more familiar
+                      words but slower fill. Score 40 = Zipf 3.7, 30 = Zipf 3
+  --max-word N        longest word allowed (default: grid size, 10 for 13+)
+  --black-ratio R     share of black squares, e.g. 0.16
+  --max-abbrevs N     most abbreviations (NASA, ETC) allowed in one puzzle
+                      (default: about 1 per 10 answers)
+  --no-abbreviations  don't use abbreviations at all
+  --no-clues          skip the AI clue step (no API key needed)
+  --draft-clues       with --no-clues: fill in rough clues from dictionary
+                      definitions, for testing the app (not for publishing)
+  --title TEXT        puzzle title
+  --author TEXT       byline
+  --seed N            random seed, to reproduce a puzzle
+  --out DIR           where to write puzzles (default ./puzzles)
+`;
+
+const { values: opt } = parseArgs({
+  options: {
+    size: { type: "string", default: "5" },
+    difficulty: { type: "string", default: "medium" },
+    theme: { type: "string" },
+    include: { type: "string", multiple: true, default: [] },
+    layout: { type: "string" },
+    count: { type: "string", default: "1" },
+    "min-score": { type: "string" },
+    "max-word": { type: "string" },
+    "black-ratio": { type: "string" },
+    "no-clues": { type: "boolean", default: false },
+    "draft-clues": { type: "boolean", default: false },
+    "max-abbrevs": { type: "string" },
+    "no-abbreviations": { type: "boolean", default: false },
+    title: { type: "string" },
+    author: { type: "string", default: "" },
+    seed: { type: "string" },
+    out: { type: "string", default: "puzzles" },
+    help: { type: "boolean", default: false },
+  },
+});
+if (opt.help) {
+  console.log(HELP);
+  process.exit(0);
+}
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const EXCLUDE_FILE = path.join(here, "data", "exclude.txt");
+const readList = (f) =>
+  fs.existsSync(f)
+    ? fs.readFileSync(f, "utf8").split("\n").map((l) => l.trim().toUpperCase()).filter((l) => l && !l.startsWith("#"))
+    : [];
+
+const layoutFromFile = opt.layout ? parseLayout(fs.readFileSync(opt.layout, "utf8")) : null;
+const size = layoutFromFile ? layoutFromFile.length : Number(opt.size);
+if (!(size >= 3 && size <= 15)) fail("--size must be between 3 and 15");
+const difficulty = opt.difficulty;
+if (!["easy", "medium", "hard"].includes(difficulty)) fail("--difficulty must be easy, medium or hard");
+const maxWord = Number(opt["max-word"] ?? (size >= 13 ? 10 : size));
+const blackRatio = opt["black-ratio"] ? Number(opt["black-ratio"]) : defaultBlackRatio(size);
+const wantClues = !opt["no-clues"];
+const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : 6000;
+const MAX_ATTEMPTS = 60;
+const MAX_REVIEW_ROUNDS = 3;
+
+const lex = new Lexicon();
+const words = new WordList(path.join(here, "data", "wordlist.txt"), {
+  minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
+  exclude: [...readList(EXCLUDE_FILE), ...(opt["no-abbreviations"] ? lex.abbreviations : [])],
+});
+
+let seed = opt.seed ? Number(opt.seed) : Math.floor(Math.random() * 2 ** 31);
+
+for (let i = 0; i < Number(opt.count); i++) {
+  const puzzleSeed = seed + i;
+  await makePuzzle(puzzleSeed);
+}
+
+async function makePuzzle(puzzleSeed) {
+  const rng = mulberry32(puzzleSeed);
+  const banned = new Set(); // answers rejected in review, this puzzle only
+  let result = null;
+  let clues = new Map();
+
+  for (let round = 1; round <= MAX_REVIEW_ROUNDS; round++) {
+    result = fill(rng, banned);
+    if (!result) fail(`Couldn't fill a ${size}x${size} grid after ${MAX_ATTEMPTS} tries. Try --min-score lower, --max-word lower, or fewer --include words.`);
+    const answers = result.slots.map((s) => s.answer);
+    log(`Filled ${size}x${size} grid (seed ${puzzleSeed}): ${answers.join(" ")}`);
+    log(describeRating(rateVocabulary(answers, lex)));
+    if (!wantClues) {
+      if (opt["draft-clues"]) clues = draftClues(result.slots);
+      break;
+    }
+
+    log(`Writing clues with Claude (round ${round})...`);
+    let out;
+    try {
+      out = await writeClues(result.slots, { difficulty, theme: opt.theme, lexicon: lex });
+    } catch (e) {
+      fail(`Clue step failed: ${e.message}\n(Set ANTHROPIC_API_KEY, or run with --no-clues.)`);
+    }
+    clues = out.clues;
+    const flagged = result.slots.filter((s) => {
+      const c = clues.get(slotId(s));
+      return c.problem !== "none" && !opt.include.some((w) => w.toUpperCase() === s.answer);
+    });
+    if (!flagged.length) break;
+    log(`Flagged: ${flagged.map((s) => `${s.answer} (${clues.get(slotId(s)).problem})`).join(", ")}`);
+    // Offensive or non-words never come back; "obscure" depends on difficulty, so only for this puzzle.
+    const permanent = flagged.filter((s) => clues.get(slotId(s)).problem !== "obscure").map((s) => s.answer);
+    if (permanent.length) fs.appendFileSync(EXCLUDE_FILE, permanent.join("\n") + "\n");
+    for (const s of flagged) banned.add(s.answer);
+    if (round === MAX_REVIEW_ROUNDS) log("Keeping this fill; flagged answers are marked in the preview for you to fix.");
+    else log("Re-filling without them...");
+  }
+
+  const title = opt.title ?? (opt.theme ? titleCase(opt.theme) : `${size}x${size} ${titleCase(difficulty)} #${puzzleSeed}`);
+  const vocab = rateVocabulary(result.slots.map((s) => s.answer), lex);
+  const ipuz = toIpuz(result.grid, clues, {
+    vocabulary: vocab,
+    title,
+    author: opt.author,
+    copyright: opt.author ? `© ${new Date().getFullYear()} ${opt.author}` : "",
+    difficulty,
+    theme: opt.theme,
+    seed: puzzleSeed,
+  });
+  const dir = path.resolve(opt.out, `${new Date().toISOString().slice(0, 10)}-${size}x${size}-${difficulty}-${puzzleSeed}`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "puzzle.ipuz"), JSON.stringify(ipuz, null, 2));
+  fs.writeFileSync(
+    path.join(dir, "puzzle.puz"),
+    toPuz(result.grid, (s) => clues.get(slotId(s))?.clue ?? "", { title, author: opt.author, copyright: ipuz.copyright }),
+  );
+  fs.writeFileSync(path.join(dir, "preview.html"), previewHtml(ipuz));
+  log(`Saved ${path.relative(process.cwd(), dir)}/ puzzle.ipuz, puzzle.puz, preview.html\n`);
+}
+
+// Fill the grid, aiming for the requested vocabulary difficulty: small grids
+// are cheap, so try a few fills and keep the one whose rating is closest.
+function fill(rng, banned) {
+  const tries = size <= 9 ? 6 : 1;
+  const want = LEVELS.indexOf(difficulty);
+  let best = null;
+  let bestGap = Infinity;
+  for (let t = 0; t < tries; t++) {
+    const res = fillOnce(rng, banned);
+    if (!res) break;
+    const gap = Math.abs(LEVELS.indexOf(rateVocabulary(res.slots.map((s) => s.answer), lex).rating) - want);
+    if (gap < bestGap) [best, bestGap] = [res, gap];
+    if (gap === 0) break;
+  }
+  return best;
+}
+
+function fillOnce(rng, banned) {
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const layout = layoutFromFile ?? randomLayout(size, rng, { blackRatio, maxWordLength: maxWord });
+    const res = fillGrid(layout, words, {
+      rng,
+      include: opt.include,
+      banned,
+      timeLimitMs: fillTime,
+      jitter: JITTER[difficulty],
+    });
+    if (!res) continue;
+    // Too many abbreviations makes a puzzle feel cheap; try again.
+    const abbrevs = res.slots.filter((s) => lex.isAbbreviation(s.answer)).length;
+    const cap = opt["max-abbrevs"] !== undefined ? Number(opt["max-abbrevs"]) : Math.max(1, Math.round(res.slots.length / 10));
+    if (abbrevs <= cap) return res;
+  }
+  return null;
+}
+
+// Rough clues from dictionary definitions, so the app has something to show
+// during development. Marked "draft" so they're never mistaken for real clues.
+function draftClues(slots) {
+  const out = new Map();
+  for (const s of slots) {
+    const e = lex.lookup(s.answer);
+    let clue = "(clue needed)";
+    if (lex.isAbbreviation(s.answer)) clue = `Abbr. (${s.answer.length})`;
+    if (e?.definitions?.length) {
+      const base = e.inflectionOf ?? s.answer;
+      const def = e.definitions.find((d) => !new RegExp(base, "i").test(d)) ?? e.definitions[0];
+      clue = def.replace(new RegExp(`\\b${base}\\w*`, "gi"), "___").replace(/;.*/, "");
+      clue = clue.charAt(0).toUpperCase() + clue.slice(1);
+      if (e.inflectionOf) clue += ` (form of ${"_".repeat(e.inflectionOf.length)})`;
+    }
+    // Draft clues get the puzzle's level as their difficulty.
+    const clueDifficulty = { easy: 1, medium: 2, hard: 3 }[difficulty];
+    out.set(slotId(s), { clue, alternates: [], problem: "none", draft: true, clueDifficulty });
+  }
+  return out;
+}
+
+function mulberry32(a) {
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function titleCase(s) {
+  return s.replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function log(msg) {
+  console.log(msg);
+}
+
+function fail(msg) {
+  console.error(msg);
+  process.exit(1);
+}

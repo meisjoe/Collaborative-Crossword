@@ -1,0 +1,100 @@
+# Crossword
+
+Solve crosswords together or alone, on iPhone, Android and the web.
+
+```
+app/          Expo (React Native) app: one codebase for iOS, Android and web
+supabase/     Backend: database, security rules, live updates (Supabase)
+generator/    Puzzle generator (grids, word list, AI clues; writes .puz and .ipuz)
+scripts/      load-puzzles.mjs: puts generated puzzles into the database
+tests/        Backend tests (run against a local Supabase)
+```
+
+## What works today
+
+- **Accounts:** email and password sign-up and sign-in.
+- **Friend links:** everyone has a personal link (`/f/CODE`). Opening it makes you friends.
+- **Groups:** create one from your friends, or share an invite link (`/join/CODE`).
+- **Group ownership:**
+  - The creator owns the group.
+  - The owner can hand the group to any member, add or remove members, rename the group, and turn the invite link on or off.
+  - If the owner leaves, the most active member becomes owner: points for letters entered and messages sent in that group over the last 30 days, with ties going to whoever joined first.
+  - When the last member leaves, the group and its chat are deleted.
+- **Solving:**
+  - Start a puzzle solo or with a group, choosing the size (5x5, 7x7, 9x9) and difficulty.
+  - Everyone in the group sees letters appear live, colored by who typed them, and sees each other's cursors.
+  - The timer, Check, Reveal square/word/all, and the "solved" banner all work.
+  - The answers stay on the server, so players can't peek.
+- **Group chat:** one ongoing chat per group that lasts as long as the group exists. Each message records which puzzle was going on. On wide screens the chat sits beside the puzzle; on phones it opens from the chat icon.
+- **Free limit:**
+  - 3 puzzle starts per person per day, resetting at their local midnight.
+  - Joining someone else's group puzzle is free.
+  - After the free 3, puzzle credits are used, then the paywall appears.
+  - Subscribers are unlimited.
+  - The limit lives in `app_config` (`free_daily_starts`).
+
+- **Leaderboards:** weekly Global, Region and Friends boards. Each region's week ends Saturday at midnight on that region's clock.
+  - **Points:** each solved word scores its letters × a rarity bonus (×1 for very common up to ×2 for rare, using US usage frequency) × a clue bonus (×1 for a direct clue up to ×2 for a tricky one, as rated when the clue is written).
+  - **Who scores:** a word's points go to whoever typed most of its letters; ties go to whoever finished it.
+  - **No shortcuts:** revealed words don't score, and replaying a puzzle earns nothing.
+  - **In the puzzle:** you see "+9 pts" the moment you solve a word.
+- **Weekly prize:** the top player in each region gets 7 days of unlimited puzzles, starting as soon as that region's Saturday midnight passes.
+  - It's awarded by an hourly scheduled job (`award_weekly_prizes`) that only pays out finished weeks, once each.
+  - **Region comes from the device's time zone.** No location permission is needed. Time zones that keep the same clock all year share a region: New York, Detroit and Toronto are all "Eastern Time (US & Canada)", while Arizona (no daylight saving) is its own. Common clocks have friendly names (`time_zone_names`); any other zone gets one like "UTC+5:45", created the first time someone uses it. The region follows the phone when it changes time zones.
+  - **Home region per week:** all of a player's points for the week count in the region where they scored most of them (an even split goes to the region they scored in most recently). Each player appears on one regional board with their full total, and travelers aren't split. A player's week follows their home region's clock: when that region's week ends and its prizes go out, their score resets, and anything they score afterwards starts their new week (even if their phone is in a time zone where it's still Saturday). Until then, their points keep counting in the current week, even if their phone's clock has passed midnight.
+  - **Tied first place:** everyone tied wins, and tied players share a rank on the board (1, 1, 3).
+  - **One prize per account per calendar month.** Players who already won this month are skipped. The prize goes to the top score among everyone else, ties included.
+  - The app sends the device's time zone to the server, so the 3 free puzzles a day also reset at each person's own midnight.
+  - Each region's time zone is in the `regions` table, the prize length is a setting in `app_config`, and the point formula is `word_points()`.
+- **Appearance:** System, Light or Dark, under Me. Saved on each device.
+- **Puzzle files:** the generator writes `.puz` (Across Lite, the format almost every crossword app opens) and `.ipuz` (the open JSON standard).
+
+## Not done yet
+
+- **Payments:** the paywall screen is a placeholder. The plan is to use RevenueCat for the App Store and Google Play (both require their own in-app purchases for digital goods) and Stripe for the web. Webhooks would write to the `subscriptions` and `puzzle_credits` tables, which players can't change.
+- **Sign in with Apple and Google.** If the iPhone app offers Google sign-in, Apple requires Sign in with Apple as well.
+- **Push notifications:** for example, "Bob started a puzzle in Sunday Solvers".
+- **https links that open the app** ("universal links"). For now, the phone apps share `crossword://` links.
+- **Real clues:** the loaded puzzles use rough draft clues taken from dictionary definitions. Real clues need an Anthropic API key; see `generator/README.md`.
+- **An app name, icon and store listings.**
+
+## Running it locally
+
+Needs Node 20+ and Docker.
+
+```bash
+npm install
+npx supabase start                      # local backend (database, auth, live updates)
+npm test                                # backend tests
+
+# Puzzles
+cd generator && npm install
+node generate.mjs --size 5 --difficulty easy --count 10 --no-clues --draft-clues --out puzzles/batch
+cd .. && node scripts/load-puzzles.mjs generator/puzzles/batch
+
+# App
+cd app && npm install
+cp .env.example .env.local              # put in the URL and publishable key from `npx supabase status`
+npx expo start                          # press w for web, or scan the QR code with Expo Go on a phone
+```
+
+## Going live (what you'll need)
+
+| What | Why | Cost |
+|---|---|---|
+| Supabase project | Hosted database, accounts, live updates | Free to start, $25/mo Pro |
+| Apple Developer account | iPhone app | $99/yr |
+| Google Play developer account | Android app | $25 once |
+| Expo (EAS) account | Builds the phone apps in the cloud | Free tier to start |
+| RevenueCat | Subscriptions and purchases across stores | Free until $2.5k/mo revenue |
+| A domain | Website, and links that open the app | ~$12/yr |
+| Anthropic API key | Writing clues | Cents per puzzle |
+
+To deploy the backend: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
+
+## Local development note
+
+In this development container, Supabase's images were pulled from Docker Hub
+(`SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`), and the realtime image was
+rebuilt locally to listen on IPv4 because the container has no IPv6. Neither
+is needed on a normal machine.

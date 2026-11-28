@@ -1,0 +1,29 @@
+// Turn database error codes into words people understand.
+const MESSAGES: Record<string, string> = {
+  not_signed_in: "Please sign in first.",
+  friend_code_not_found: "That friend link isn't valid anymore.",
+  cannot_friend_self: "That's your own friend link. Share it with someone else!",
+  not_friends: "You can only add people you're friends with.",
+  not_group_owner: "Only the group's owner can do that.",
+  not_a_member: "You're not in that group.",
+  invite_not_found: "That invite link isn't valid anymore. Ask for a new one.",
+  use_leave_group: "To remove yourself, leave the group instead.",
+  daily_limit_reached: "You've used today's free puzzles.",
+  no_puzzle_available: "No puzzles of that kind are ready right now. Try another size or difficulty.",
+  not_a_square: "That's a black square.",
+  game_finished: "This puzzle is already solved.",
+  square_revealed: "That square was revealed and can't be changed.",
+  not_a_player: "You're not part of this puzzle.",
+  "Invalid login credentials": "Wrong email or password.",
+  "User already registered": "There's already an account with that email. Try signing in.",
+};
+
+export function friendlyError(e: unknown): string {
+  const raw = e instanceof Error ? e.message : typeof e === "object" && e && "message" in e ? String((e as any).message) : String(e);
+  for (const [code, text] of Object.entries(MESSAGES)) if (raw.includes(code)) return text;
+  return raw || "Something went wrong. Please try again.";
+}
+
+export function isLimitError(e: unknown) {
+  return String((e as any)?.message ?? e).includes("daily_limit_reached");
+}

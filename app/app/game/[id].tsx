@@ -1,0 +1,427 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { supabase } from "../../lib/supabase";
+import { useAuth } from "../../lib/auth";
+import { PLAYER_COLORS, useTheme } from "../../lib/theme";
+import { friendlyError } from "../../lib/errors";
+import { confirm } from "../../lib/confirm";
+import { useGroup } from "../../lib/group";
+import { analyze, formatTime, stepClue, type Dir } from "../../lib/puzzle";
+import type { Cell, Clue, Game, Puzzle } from "../../lib/types";
+import { Grid, type Cursor } from "../../components/Grid";
+import { Keyboard } from "../../components/Keyboard";
+import { Chat } from "../../components/Chat";
+import { Body, Button, ErrorText, Loading } from "../../components/ui";
+
+export default function GameScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const [game, setGame] = useState<Game | null>(null);
+  const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const { data: g, error } = await supabase.from("games").select("*").eq("id", id).maybeSingle();
+      if (error || !g) return setError(error ? friendlyError(error) : "This puzzle isn't available to you.");
+      const { data: p } = await supabase.from("puzzles").select("*").eq("id", g.puzzle_id).single();
+      setGame(g);
+      setPuzzle(p);
+    })();
+  }, [id]);
+
+  if (error) return <View style={{ padding: 16 }}><ErrorText>{error}</ErrorText></View>;
+  if (!game || !puzzle) return <Loading />;
+  return <Board initialGame={game} puzzle={puzzle} />;
+}
+
+function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
+  const t = useTheme();
+  const router = useRouter();
+  const { session, profile } = useAuth();
+  const me = session!.user.id;
+  const { width, height } = useWindowDimensions();
+  const a = useMemo(() => analyze(puzzle), [puzzle]);
+  const groupData = useGroup(initialGame.group_id);
+  const isGroup = !!initialGame.group_id;
+  const wide = width >= 900;
+  const showKeyboard = Platform.OS !== "web" || width < 700;
+
+  const [game, setGame] = useState(initialGame);
+  const [cells, setCells] = useState<Record<number, Cell>>({});
+  const [sel, setSel] = useState<{ idx: number; dir: Dir }>(() => {
+    const first = puzzle.clues.across[0] ?? puzzle.clues.down[0];
+    return { idx: first.cells[0][0] * a.n + first.cells[0][1], dir: puzzle.clues.across.length ? "across" : "down" };
+  });
+  const [wrong, setWrong] = useState<Set<number>>(new Set());
+  const [others, setOthers] = useState<Record<string, { idx: number; name: string }>>({});
+  const [chatOpen, setChatOpen] = useState(false);
+  const [error, setError] = useState("");
+  const [now, setNow] = useState(Date.now());
+  const [myPoints, setMyPoints] = useState(0);
+  const [flash, setFlash] = useState<string | null>(null);
+
+  const colors = isGroup ? groupData.colors : { [me]: PLAYER_COLORS[0] };
+  const done = !!game.completed_at;
+
+  // ---- load + live updates for squares and game status
+  useEffect(() => {
+    supabase
+      .from("game_cells")
+      .select("*")
+      .eq("game_id", game.id)
+      .then(({ data }) => {
+        const map: Record<number, Cell> = {};
+        for (const c of data ?? []) map[c.idx] = c;
+        setCells(map);
+      });
+    const ch = supabase
+      .channel(`game-${game.id}-${Math.random().toString(36).slice(2)}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${game.id}` }, (p) => {
+        if (p.eventType === "DELETE") {
+          const idx = (p.old as Cell).idx;
+          setCells((prev) => {
+            const next = { ...prev };
+            delete next[idx];
+            return next;
+          });
+        } else {
+          const c = p.new as Cell;
+          setCells((prev) => ({ ...prev, [c.idx]: c }));
+        }
+      })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${game.id}` }, (p) => setGame(p.new as Game))
+      .subscribe();
+    return () => {
+      supabase.removeChannel(ch);
+    };
+  }, [game.id]);
+
+  // ---- points: total so far in this game, and "+9" when you solve a word
+  useEffect(() => {
+    supabase
+      .from("score_events")
+      .select("points")
+      .eq("game_id", game.id)
+      .eq("user_id", me)
+      .then(({ data }) => setMyPoints((data ?? []).reduce((s, e) => s + e.points, 0)));
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ch = supabase
+      .channel(`points-${game.id}-${Math.random().toString(36).slice(2)}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "score_events", filter: `game_id=eq.${game.id}` }, (p) => {
+        const e = p.new as { user_id: string; points: number };
+        if (e.user_id !== me) return;
+        setMyPoints((x) => x + e.points);
+        setFlash(`+${e.points}`);
+        clearTimeout(timer);
+        timer = setTimeout(() => setFlash(null), 1800);
+      })
+      .subscribe();
+    return () => {
+      clearTimeout(timer);
+      supabase.removeChannel(ch);
+    };
+  }, [game.id, me]);
+
+  // ---- see where everyone else is (group games)
+  const presence = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  useEffect(() => {
+    if (!isGroup) return;
+    const ch = supabase.channel(`presence-${game.id}`, { config: { presence: { key: me } } });
+    ch.on("presence", { event: "sync" }, () => {
+      const state = ch.presenceState<{ idx: number; name: string }>();
+      const next: Record<string, { idx: number; name: string }> = {};
+      for (const [uid, metas] of Object.entries(state)) if (uid !== me && metas[0]) next[uid] = metas[0];
+      setOthers(next);
+    }).subscribe((s) => {
+      if (s === "SUBSCRIBED") ch.track({ idx: sel.idx, name: profile?.display_name ?? "" });
+    });
+    presence.current = ch;
+    return () => {
+      presence.current = null;
+      supabase.removeChannel(ch);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.id, isGroup, me]);
+  useEffect(() => {
+    presence.current?.track({ idx: sel.idx, name: profile?.display_name ?? "" });
+  }, [sel.idx, profile]);
+
+  // ---- timer
+  useEffect(() => {
+    if (done) return;
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [done]);
+  const elapsed = ((done ? new Date(game.completed_at!).getTime() : now) - new Date(game.started_at).getTime()) / 1000;
+
+  // ---- selection helpers
+  const clue: Clue | undefined = a.clueAt[sel.dir][sel.idx] ?? a.clueAt[sel.dir === "across" ? "down" : "across"][sel.idx];
+  const dir: Dir = a.clueAt[sel.dir][sel.idx] ? sel.dir : sel.dir === "across" ? "down" : "across";
+  const word = useMemo(() => new Set(clue ? a.cellsOf(clue) : []), [clue, a]);
+
+  const select = useCallback(
+    (idx: number) => {
+      if (a.black.has(idx)) return;
+      setSel((s) => {
+        if (s.idx === idx) {
+          const flip: Dir = s.dir === "across" ? "down" : "across";
+          return { idx, dir: a.clueAt[flip][idx] ? flip : s.dir };
+        }
+        return { idx, dir: a.clueAt[s.dir][idx] ? s.dir : s.dir === "across" ? "down" : "across" };
+      });
+    },
+    [a],
+  );
+
+  const goToClue = useCallback(
+    (d: Dir, c: Clue) => {
+      const idxs = a.cellsOf(c);
+      const empty = idxs.find((i) => !cells[i]);
+      setSel({ idx: empty ?? idxs[0], dir: d });
+    },
+    [a, cells],
+  );
+
+  // ---- typing
+  const setLetter = useCallback(
+    async (idx: number, letter: string | null) => {
+      const current = cells[idx];
+      if (done || current?.revealed) return;
+      setWrong((w) => (w.has(idx) ? new Set([...w].filter((x) => x !== idx)) : w));
+      setCells((prev) => {
+        const next = { ...prev };
+        if (letter) next[idx] = { game_id: game.id, idx, letter, filled_by: me, revealed: false };
+        else delete next[idx];
+        return next;
+      });
+      const { error } = letter
+        ? await supabase.from("game_cells").upsert({ game_id: game.id, idx, letter })
+        : await supabase.from("game_cells").delete().eq("game_id", game.id).eq("idx", idx);
+      if (error) setError(friendlyError(error));
+    },
+    [cells, done, game.id, me],
+  );
+
+  const typeLetter = useCallback(
+    (letter: string) => {
+      if (!clue) return;
+      setLetter(sel.idx, letter);
+      const idxs = a.cellsOf(clue);
+      const pos = idxs.indexOf(sel.idx);
+      // Next empty square in this word, else the next square, else the next clue.
+      const after = idxs.slice(pos + 1).find((i) => !cells[i]);
+      if (after !== undefined) setSel({ idx: after, dir });
+      else if (pos < idxs.length - 1) setSel({ idx: idxs[pos + 1], dir });
+      else {
+        const next = stepClue(puzzle, dir, clue.number, 1);
+        goToClue(next.dir, next.clue);
+      }
+    },
+    [a, cells, clue, dir, goToClue, puzzle, sel.idx, setLetter],
+  );
+
+  const backspace = useCallback(() => {
+    if (!clue) return;
+    if (cells[sel.idx] && !cells[sel.idx].revealed) return setLetter(sel.idx, null);
+    const idxs = a.cellsOf(clue);
+    const pos = idxs.indexOf(sel.idx);
+    if (pos > 0) {
+      setSel({ idx: idxs[pos - 1], dir });
+      setLetter(idxs[pos - 1], null);
+    }
+  }, [a, cells, clue, dir, sel.idx, setLetter]);
+
+  const move = useCallback(
+    (dr: number, dc: number) => {
+      let r = Math.floor(sel.idx / a.n) + dr;
+      let c = (sel.idx % a.n) + dc;
+      while (r >= 0 && c >= 0 && r < a.n && c < a.n) {
+        const idx = r * a.n + c;
+        if (!a.black.has(idx)) return setSel({ idx, dir: dr ? "down" : "across" });
+        r += dr;
+        c += dc;
+      }
+    },
+    [a, sel.idx],
+  );
+
+  // Physical keyboard on the web.
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/^[a-zA-Z]$/.test(e.key)) typeLetter(e.key.toUpperCase());
+      else if (e.key === "Backspace" || e.key === "Delete") backspace();
+      else if (e.key === "ArrowLeft") move(0, -1);
+      else if (e.key === "ArrowRight") move(0, 1);
+      else if (e.key === "ArrowUp") move(-1, 0);
+      else if (e.key === "ArrowDown") move(1, 0);
+      else if (e.key === " ") select(sel.idx);
+      else if (e.key === "Tab" || e.key === "Enter") {
+        if (!clue) return;
+        const next = stepClue(puzzle, dir, clue.number, e.shiftKey ? -1 : 1);
+        goToClue(next.dir, next.clue);
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [backspace, clue, dir, goToClue, move, puzzle, select, sel.idx, typeLetter]);
+
+  // ---- check / reveal
+  async function check() {
+    const { data, error } = await supabase.rpc("check_game", { gm: game.id });
+    if (error) return setError(friendlyError(error));
+    const bad = new Set<number>(data as number[]);
+    setWrong(bad);
+    setError(bad.size ? "" : "Everything filled in so far is correct.");
+  }
+  async function reveal(which: "square" | "word" | "puzzle") {
+    if (!(await confirm("Reveal?", `Reveal the ${which}${isGroup ? " for everyone" : ""}?`, "Reveal"))) return;
+    const target = which === "square" ? [sel.idx] : which === "word" ? [...word] : null;
+    const { error } = await supabase.rpc("reveal_cells", { gm: game.id, cells: target });
+    if (error) setError(friendlyError(error));
+  }
+
+  // ---- layout
+  const sidePanel = wide && isGroup ? 380 : 0;
+  const clueColumns = wide ? 300 : 0;
+  const availW = Math.min(width - 32 - sidePanel - clueColumns, 560);
+  const availH = height - (showKeyboard ? 300 : 160);
+  const cellSize = Math.max(24, Math.min(72, Math.floor(Math.min(availW, availH) / a.n)));
+  const gridWidth = cellSize * a.n + 2;
+  const filled = Object.keys(cells).length;
+  const cursors: Cursor[] = Object.entries(others).map(([uid, o]) => ({ idx: o.idx, name: o.name, color: colors[uid] ?? t.muted }));
+
+  const header = (
+    <Stack.Screen
+      options={{
+        title: puzzle.title,
+        headerRight: () =>
+          isGroup && !wide ? (
+            <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 12 }} accessibilityLabel="Chat" testID="toggle-chat">
+              <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
+            </Pressable>
+          ) : null,
+      }}
+    />
+  );
+
+  if (chatOpen && isGroup && !wide) {
+    return (
+      <>
+        {header}
+        <Chat groupId={game.group_id!} gameId={game.id} names={groupData.names} colors={groupData.colors} />
+      </>
+    );
+  }
+
+  const status = (
+    <View style={styles.status}>
+      <Text style={{ color: t.muted, fontVariant: ["tabular-nums"] }} testID="timer">
+        {formatTime(elapsed)}
+      </Text>
+      <Text style={{ color: t.muted }}>
+        {filled}/{a.squares}
+      </Text>
+      <Text style={{ color: flash ? t.success : t.muted, fontWeight: flash ? "700" : "400" }} testID="points">
+        {flash ? `${flash} pts` : `${myPoints} pts`}
+      </Text>
+      {isGroup && (
+        <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
+          {groupData.members.map((m) => (
+            <View key={m.id} style={[styles.dot, { backgroundColor: colors[m.id], opacity: m.id === me || others[m.id] ? 1 : 0.25 }]} />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+
+  const clueBar = clue && (
+    <View style={[styles.clueBar, { backgroundColor: t.selectedWord }]}>
+      <Pressable onPress={() => { const p = stepClue(puzzle, dir, clue.number, -1); goToClue(p.dir, p.clue); }} hitSlop={10} accessibilityLabel="Previous clue">
+        <Ionicons name="chevron-back" size={22} color={t.text} />
+      </Pressable>
+      <Pressable style={{ flex: 1 }} onPress={() => select(sel.idx)}>
+        <Text style={{ color: t.text, fontSize: 16 }} testID="clue-bar">
+          <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
+          {clue.clue || "(clue coming soon)"}
+        </Text>
+      </Pressable>
+      <Pressable onPress={() => { const n = stepClue(puzzle, dir, clue.number, 1); goToClue(n.dir, n.clue); }} hitSlop={10} accessibilityLabel="Next clue">
+        <Ionicons name="chevron-forward" size={22} color={t.text} />
+      </Pressable>
+    </View>
+  );
+
+  const actions = done ? (
+    <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
+      <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
+      <Pressable onPress={() => router.back()}><Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text></Pressable>
+    </View>
+  ) : (
+    <View style={styles.actions}>
+      <Button small kind="secondary" title="Check" onPress={check} testID="check" />
+      <Button small kind="secondary" title="Reveal square" onPress={() => reveal("square")} />
+      <Button small kind="secondary" title="Reveal word" onPress={() => reveal("word")} />
+      <Button small kind="secondary" title="Reveal all" onPress={() => reveal("puzzle")} />
+    </View>
+  );
+
+  const clueLists = wide && (
+    <ScrollView style={{ width: clueColumns, maxHeight: cellSize * a.n + 120 }} contentContainerStyle={{ gap: 12 }}>
+      {(["across", "down"] as Dir[]).map((d) => (
+        <View key={d} style={{ gap: 2 }}>
+          <Text style={{ color: t.muted, fontWeight: "700", letterSpacing: 0.8 }}>{d.toUpperCase()}</Text>
+          {puzzle.clues[d].map((c) => {
+            const active = clue?.number === c.number && dir === d;
+            return (
+              <Pressable key={c.number} onPress={() => goToClue(d, c)} style={{ flexDirection: "row", gap: 6, padding: 4, borderRadius: 4, backgroundColor: active ? t.selectedWord : "transparent" }}>
+                <Text style={{ color: t.text, fontWeight: "700", width: 22, textAlign: "right" }}>{c.number}</Text>
+                <Text style={{ color: t.text, flex: 1 }}>{c.clue || "(clue coming soon)"}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ))}
+    </ScrollView>
+  );
+
+  return (
+    <>
+      {header}
+      <View style={{ flex: 1, flexDirection: "row", backgroundColor: t.bg }}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 10, alignItems: "center" }}>
+          {status}
+          <View style={{ flexDirection: "row", gap: 20, alignItems: "flex-start" }}>
+            <View style={{ gap: 10, width: gridWidth }}>
+              <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
+              {clueBar}
+            </View>
+            {clueLists}
+          </View>
+          {actions}
+          {error ? <Body muted>{error}</Body> : null}
+        </ScrollView>
+        {wide && isGroup && (
+          <View style={{ width: sidePanel, borderLeftWidth: 1, borderColor: t.line }}>
+            <Chat groupId={game.group_id!} gameId={game.id} names={groupData.names} colors={groupData.colors} />
+          </View>
+        )}
+      </View>
+      {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  status: { flexDirection: "row", gap: 16, alignItems: "center", justifyContent: "center" },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  clueBar: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: 8 },
+  actions: { flexDirection: "row", gap: 8, flexWrap: "wrap", justifyContent: "center" },
+  banner: { flexDirection: "row", alignItems: "center", gap: 16, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10 },
+});
