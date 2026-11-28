@@ -64,10 +64,10 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [now, setNow] = useState(Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
   const help = useGameHelp(initialGame.id);
-  const [myPoints, setMyPoints] = useState(0);
-  const [flash, setFlash] = useState<string | null>(null);
+  const [myPoints, setMyPoints] = useState<number | null>(null);
 
-  const colors = isGroup ? groupData.colors : { [me]: PLAYER_COLORS[0] };
+  // Solo: your letters use the normal text color, so revealed (blue) letters stand out.
+  const colors = isGroup ? groupData.colors : {};
   const done = !!game.completed_at;
 
   // ---- load + live updates for squares and game status
@@ -103,31 +103,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     };
   }, [game.id]);
 
-  // ---- points: total so far in this game, and "+9" when you solve a word
+  // ---- points are hidden while solving (so they can't be used to check
+  // answers) and shown once the puzzle is finished.
   useEffect(() => {
-    supabase
-      .from("score_events")
-      .select("points")
-      .eq("game_id", game.id)
-      .eq("user_id", me)
-      .then(({ data }) => setMyPoints((data ?? []).reduce((s, e) => s + e.points, 0)));
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const ch = supabase
-      .channel(`points-${game.id}-${Math.random().toString(36).slice(2)}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "score_events", filter: `game_id=eq.${game.id}` }, (p) => {
-        const e = p.new as { user_id: string; points: number };
-        if (e.user_id !== me) return;
-        setMyPoints((x) => x + e.points);
-        setFlash(`+${e.points}`);
-        clearTimeout(timer);
-        timer = setTimeout(() => setFlash(null), 1800);
-      })
-      .subscribe();
-    return () => {
-      clearTimeout(timer);
-      supabase.removeChannel(ch);
-    };
-  }, [game.id, me]);
+    if (!done) return;
+    supabase.rpc("my_game_points", { gm: game.id }).then(({ data }) => setMyPoints((data as number) ?? 0));
+  }, [done, game.id]);
 
   // ---- see where everyone else is (group games)
   const presence = useRef<ReturnType<typeof supabase.channel> | null>(null);
@@ -351,9 +332,6 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Text style={{ color: t.muted }}>
         {filled}/{a.squares}
       </Text>
-      <Text style={{ color: flash ? t.success : t.muted, fontWeight: flash ? "700" : "400" }} testID="points">
-        {flash ? `${flash} pts` : `${myPoints} pts`}
-      </Text>
       {isGroup && (
         <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
           {groupData.members.map((m) => (
@@ -375,7 +353,6 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         onClose={() => setHelpOpen(false)}
         onAction={runHelp}
         hintsLeft={wordValue?.hints_left ?? 0}
-        wordScored={!!wordValue?.scored}
         isGroup={isGroup}
       />
     </>
@@ -398,9 +375,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         ))}
         {wordValue && (
           <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12 }} testID="word-value">
-            {wordValue.scored
-              ? "Solved"
-              : wordValue.multiplier === 0
+            {wordValue.multiplier === 0
                 ? "Revealed: no points"
                 : `Worth ${wordValue.points} pts${wordValue.multiplier < 1 ? ` (was ${wordValue.base_points}: ${penaltyNote(wordValue, help.hintsFor(dir, clue.number).length)})` : ""}`}
           </Text>
@@ -416,7 +391,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
 
   const actions = done ? (
     <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
-      <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
+      <View style={{ flexShrink: 1 }}>
+        <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
+        {myPoints !== null && (
+          <Text style={{ color: "#fff", fontSize: 15 }} testID="game-points">
+            You earned {myPoints} point{myPoints === 1 ? "" : "s"}
+          </Text>
+        )}
+      </View>
       <Pressable onPress={() => router.back()}><Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text></Pressable>
     </View>
   ) : (

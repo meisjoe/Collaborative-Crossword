@@ -34,7 +34,8 @@ tests/        Backend tests (run against a local Supabase)
     | Clear mistakes (word, puzzle) | ½ for words that had a mistake |
     | Reveal (square, word, puzzle) | none for revealed words |
 
-    Penalties stack (a hint and a mistake = 37.5%). The clue bar shows what the current word is worth and any hints shown. The amounts are `hint_penalty` and `check_multiplier` in `app_config`.
+    Penalties stack (a hint and a mistake = 37.5%). Help is charged whether or not the word was already right, and reveal only counts for squares it actually changes, so using help never gives away which answers are correct.
+  - **Points stay hidden while solving,** so they can't be used to check answers: no running total, no "+N" when a word is right, and leaderboards don't move mid-puzzle. Points settle (help penalties applied) when the puzzle is finished, shown as "You earned N points", or when the player's week ends if it isn't finished. The clue bar shows what the current word is worth and any hints shown. The amounts are `hint_penalty` and `check_multiplier` in `app_config`.
   - The answers stay on the server, so players can't peek.
 - **Group chat:** one ongoing chat per group that lasts as long as the group exists. Each message records which puzzle was going on. On wide screens the chat sits beside the puzzle; on phones it opens from the chat icon.
 - **Free limit:**

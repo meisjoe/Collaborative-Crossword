@@ -9,7 +9,6 @@ export type WordValue = {
   multiplier: number;
   points: number;
   hints_left: number;
-  scored: boolean;
 };
 export type Hint = { id: number; dir: Dir; number: number; clue: string; used_by: string | null };
 
@@ -40,7 +39,6 @@ export function useGameHelp(gameId: string) {
       .channel(`help-${gameId}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_word_help", filter: `game_id=eq.${gameId}` }, load)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "game_hints", filter: `game_id=eq.${gameId}` }, load)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "score_events", filter: `game_id=eq.${gameId}` }, load)
       .subscribe();
     return () => {
       supabase.removeChannel(ch);

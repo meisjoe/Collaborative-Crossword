@@ -17,14 +17,12 @@ export function HelpMenu({
   onClose,
   onAction,
   hintsLeft,
-  wordScored,
   isGroup,
 }: {
   visible: boolean;
   onClose: () => void;
   onAction: (a: HelpAction) => void;
   hintsLeft: number;
-  wordScored: boolean;
   isGroup: boolean;
 }) {
   const t = useTheme();
@@ -55,8 +53,8 @@ export function HelpMenu({
             <Button
               small
               kind="secondary"
-              title={wordScored ? "Already solved" : hintsLeft > 0 ? `Show a hint (${hintsLeft} left)` : "No hints left"}
-              disabled={hintsLeft <= 0 || wordScored}
+              title={hintsLeft > 0 ? `Show a hint (${hintsLeft} left)` : "No hints left"}
+              disabled={hintsLeft <= 0}
               onPress={() => act({ kind: "hint" })}
               testID="help-hint"
             />

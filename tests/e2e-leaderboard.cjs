@@ -62,8 +62,15 @@ const vis = (loc) => loc.filter({ visible: true }).first();
     await alice.getByTestId(`cell-${cells[0]}`).click(); // tapping again switches across/down
   }
   await alice.keyboard.type(word, { delay: 80 });
-  await alice.getByTestId('points').filter({ hasText: `+${expected} pts` }).waitFor({ timeout: 10000 });
-  step(`Alice typed ${word} and saw +${expected} pts`);
+  await alice.waitForTimeout(1500);
+  const leaked = await alice.evaluate(() => /\+\d+ pts|Solved/.test(document.body.innerText));
+  if (leaked) throw new Error('points or "Solved" shown before the puzzle was finished');
+  step(`Alice typed ${word}: no points shown while solving`);
+  // Finish by revealing the rest: her word keeps its points, revealed ones score nothing.
+  await alice.getByTestId('help').click();
+  await alice.getByTestId('help-reveal-puzzle').click();
+  await alice.getByTestId('game-points').filter({ hasText: `You earned ${expected} point` }).waitFor({ timeout: 15000 });
+  step(`Finished: "${await alice.getByTestId('game-points').textContent()}"`);
   await alice.screenshot({ path: `${OUT}/b1-points.png` });
 
   // Leaderboard: Alice appears on Global and Eastern, not Pacific

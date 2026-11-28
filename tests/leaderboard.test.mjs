@@ -37,13 +37,21 @@ const setTz = async (user, tz) => {
 };
 const EAST = sql("select region_for_tz('America/New_York')");
 const PACIFIC = sql("select region_for_tz('America/Los_Angeles')");
+// What's been recorded for a player in a game (base points, before help penalties), read as the server.
 const myEvents = async (user, game) =>
-  (await user.client.from("score_events").select("dir, number, points").eq("game_id", game.id).order("dir").order("number")).data;
+  (await admin.from("score_events").select("dir, number, base_points").eq("game_id", game.id).eq("user_id", user.id).order("dir").order("number"))
+    .data.map((e) => ({ dir: e.dir, number: e.number, points: e.base_points }));
+const settleAll = () => sql("select settle_events(null, null)");
 
 // 3x3 with a black centre:  C A T / A # E / B E E
 let puzzleId;
 let game;
 before(async () => {
+  // Test-only: scores these tests insert by hand (without base_points) count as already settled.
+  sql(`create or replace function test_only_settled_rows() returns trigger language plpgsql as $f$
+       begin if new.base_points is null then new.base_points := new.points; new.settled := true; end if; return new; end $f$;
+       drop trigger if exists test_only_settled_rows on score_events;
+       create trigger test_only_settled_rows before insert on score_events for each row execute function test_only_settled_rows();`);
   for (const n of ["ann", "ben", "cat"]) u[n] = await signUp(n);
   // Ann and Ben's phones are on Eastern time; Cat's is on Pacific.
   await setTz(u.ann, "America/New_York");
@@ -136,11 +144,12 @@ test("region comes from the device's time zone", async () => {
 });
 
 test("points count toward the region you scored them in", async () => {
-  const { data } = await u.ben.client.from("score_events").select("region").eq("user_id", u.ben.id);
+  const { data } = await admin.from("score_events").select("region").eq("user_id", u.ben.id);
   assert.ok(data.length && data.every((e) => e.region === EAST));
 });
 
 test("leaderboards: global, region, friends", async () => {
+  settleAll();
   const global = await rpc(u.cat, "leaderboard", { scope: "global" });
   const ids = global.map((r) => r.user_id);
   assert.ok(ids.includes(u.ann.id) && ids.includes(u.ben.id), "scorers are on the global board");
@@ -390,14 +399,13 @@ test("help options cost points: hints -25%, check/clear x0.5, reveal = none", as
   const { data: seen } = await hal.client.from("game_hints").select("clue").eq("game_id", g.id);
   assert.deepEqual(seen.map((h) => h.clue), ["Hint one"]);
   for (const [i, l] of [[6, "B"], [7, "E"], [8, "E"]]) await put(gus, i, l);
-  assert.deepEqual(await pointsOf(gus), [{ dir: "across", number: 3, points: 6 }]);
+  assert.deepEqual(await pointsOf(gus), [], "solved words don't show points until the puzzle is finished");
 
   // Check: a mistake in CAT (3 points) halves it -> 1.
   await put(hal, 1, "X");
   assert.deepEqual(await rpc(hal, "check_cells", { gm: g.id, cells: [0, 1, 2] }), [1]);
   assert.equal((await value("across", 1)).multiplier, 0.5);
   for (const [i, l] of [[0, "C"], [1, "A"], [2, "T"]]) await put(hal, i, l);
-  assert.ok((await pointsOf(hal)).some((e) => e.dir === "across" && e.number === 1 && e.points === 1));
 
   // Checking a correct word costs nothing.
   assert.equal((await value("down", 2)).multiplier, 1);
@@ -410,7 +418,6 @@ test("help options cost points: hints -25%, check/clear x0.5, reveal = none", as
   await rpc(hal, "get_hint", { gm: g.id, d: "down", num: 1 });
   assert.equal((await value("down", 1)).points, 3);
   await put(hal, 3, "A");
-  assert.ok((await pointsOf(hal)).some((e) => e.dir === "down" && e.number === 1 && e.points === 3));
 
   // Hints run out.
   await rpc(gus, "get_hint", { gm: g.id, d: "down", num: 2 });
@@ -420,6 +427,10 @@ test("help options cost points: hints -25%, check/clear x0.5, reveal = none", as
   // Reveal: TEE scores nothing. Revealing its middle square finishes the puzzle.
   await rpc(gus, "reveal_cells", { gm: g.id, cells: [5] });
   assert.equal((await value("down", 2)).multiplier, 0);
+  // Finished: points settle with each word's help applied.
+  assert.deepEqual(await pointsOf(gus), [{ dir: "across", number: 3, points: 6 }]);
+  assert.deepEqual(await pointsOf(hal), [{ dir: "across", number: 1, points: 1 }, { dir: "down", number: 1, points: 3 }]);
+  assert.equal(await rpc(hal, "my_game_points", { gm: g.id }), 4);
   const all = [...(await pointsOf(gus)), ...(await pointsOf(hal))];
   assert.ok(!all.some((e) => e.dir === "down" && e.number === 2), "revealed word scored nothing");
   const { data: done } = await gus.client.from("games").select("completed_at").eq("id", g.id).single();
@@ -430,6 +441,53 @@ test("help options cost points: hints -25%, check/clear x0.5, reveal = none", as
   const { data: peek } = await u.cat.client.from("game_hints").select("*").eq("game_id", g.id);
   assert.equal(peek.length, 0);
   await assert.rejects(rpc(u.cat, "get_hint", { gm: g.id, d: "across", num: 1 }), /not_a_player/);
+});
+
+test("points stay hidden until the puzzle is finished, so they can't check answers", async () => {
+  const ivy = await signUp("ivy");
+  await admin.from("subscriptions").insert({ user_id: ivy.id, active_until: new Date(Date.now() + 864e5).toISOString(), source: "web" });
+  const g = await rpc(ivy, "start_game", { want_size: 3 });
+  const put = (idx, letter) => ivy.client.from("game_cells").upsert({ game_id: g.id, idx, letter });
+  const value = async (dir, number) => (await rpc(ivy, "word_values", { gm: g.id })).find((w) => w.dir === dir && w.number === number);
+
+  // Solve CAT correctly: nothing visible changes.
+  const before = await value("across", 1);
+  for (const [i, l] of [[0, "C"], [1, "A"], [2, "T"]]) await put(i, l);
+  const { data: seen } = await ivy.client.from("score_events").select("*").eq("game_id", g.id);
+  assert.equal(seen.length, 0, "no points visible yet");
+  assert.equal(await rpc(ivy, "my_game_points", { gm: g.id }), 0);
+  assert.equal(await rpc(ivy, "my_week_points"), 0, "weekly total doesn't move mid-puzzle");
+  assert.ok(!(await rpc(ivy, "leaderboard", { scope: "global" })).some((r) => r.user_id === ivy.id && r.points > 0));
+  assert.deepEqual(await value("across", 1), before, "a word's value looks the same solved or not");
+  assert.ok(!("scored" in before));
+
+  // A hint costs the same whether the word was right or not (no free check).
+  await rpc(ivy, "get_hint", { gm: g.id, d: "across", num: 1 });
+  assert.equal((await value("across", 1)).multiplier, 0.75);
+
+  // Revealing squares she already had right changes nothing and costs nothing.
+  await rpc(ivy, "reveal_cells", { gm: g.id, cells: [0, 1, 2] });
+  const { data: mine } = await ivy.client.from("game_cells").select("revealed").eq("game_id", g.id).in("idx", [0, 1, 2]);
+  assert.ok(mine.every((c) => !c.revealed));
+  assert.equal((await value("across", 1)).multiplier, 0.75);
+
+  // Finish by revealing the rest: CAT (3 base, one hint) settles at 2; the
+  // revealed words score nothing.
+  await rpc(ivy, "reveal_cells", { gm: g.id });
+  assert.equal(await rpc(ivy, "my_game_points", { gm: g.id }), 2);
+  const { data: after } = await ivy.client.from("score_events").select("dir, number, points").eq("game_id", g.id);
+  assert.deepEqual(after, [{ dir: "across", number: 1, points: 2 }]);
+});
+
+test("unfinished puzzles settle when the player's week ends", () => {
+  resetPrizeData();
+  // An unsettled solve from two weeks ago (player never finished the puzzle).
+  sql(`insert into score_events (user_id, game_id, puzzle_id, dir, number, base_points, points, settled, week, region)
+       values ('${u.cat.id}', '${game.id}', '${puzzleId}', 'w', 1, 12, 0, false, week_of(now(), 'America/Los_Angeles') - 14, '${PACIFIC}')`);
+  sql("select award_weekly_prizes()");
+  assert.equal(sql("select settled::text || ':' || points from score_events where dir = 'w' and number = 1"), "true:12");
+  sql("delete from score_events where dir = 'w'");
+  resetPrizeData();
 });
 
 test("the prize job is scheduled", () => {

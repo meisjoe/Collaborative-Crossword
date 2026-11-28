@@ -131,6 +131,10 @@ export default function Leaders() {
             Clue: direct ×1 · takes some thought ×1.5 · tricky ×2
           </Body>
           <Body>In group puzzles, a word's points go to whoever typed most of its letters (ties go to whoever finished it). Revealed words don't score, and you can't score the same puzzle twice.</Body>
+          <Body>
+            Points stay hidden while you solve, so they can't give answers away. They're added when the puzzle is finished, or when your
+            week ends if it isn't.
+          </Body>
         </Card>
       )}
     </Screen>

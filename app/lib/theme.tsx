@@ -77,4 +77,5 @@ export function useTheme(): Theme {
 }
 
 // Each player in a game gets a color for their cursor and letters.
-export const PLAYER_COLORS = ["#3a6fd9", "#2f9e6b", "#c2410c", "#9333ea", "#db2777", "#0891b2", "#ca8a04", "#4b5563"];
+// No blue here: blue marks revealed letters.
+export const PLAYER_COLORS = ["#2f9e6b", "#c2410c", "#9333ea", "#db2777", "#ca8a04", "#0d9488", "#be123c", "#4b5563"];
