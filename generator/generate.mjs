@@ -115,7 +115,15 @@ async function makePuzzle(puzzleSeed) {
 
   for (let round = 1; round <= MAX_REVIEW_ROUNDS; round++) {
     result = fill(rng, banned);
-    if (!result) fail(`Couldn't fill a ${size}x${size} grid after ${MAX_ATTEMPTS} tries. Try --min-score lower, --max-word lower, or fewer --include words.`);
+    if (!result) {
+      // In a batch, skip this one and keep going; a single puzzle is an error.
+      const msg = `Couldn't fill a ${size}x${size} grid after ${MAX_ATTEMPTS} tries (seed ${puzzleSeed}). Try --min-score lower, --max-word lower, or fewer --include words.`;
+      if (Number(opt.count) > 1) {
+        log(msg + " Skipping.");
+        return;
+      }
+      fail(msg);
+    }
     const answers = result.slots.map((s) => s.answer);
     log(`Filled ${size}x${size} grid (seed ${puzzleSeed}): ${answers.join(" ")}`);
     log(describeRating(rateVocabulary(answers, lex)));

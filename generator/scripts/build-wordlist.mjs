@@ -89,6 +89,8 @@ for (const [w, e] of lex.dict) {
   if (e.base) continue;
   if (e.phrase) {
     if (candidates.has(w) || blocklist.has(w) || w.length < 4 || w.length > 15) continue;
+    // A phrase containing any blocked word is blocked too ("anal sex").
+    if (e.phrase.split(" ").some((t) => blocklist.has(t.toUpperCase()))) continue;
     phrases.add(w);
     candidates.set(w, e.proper);
     continue;
@@ -138,6 +140,8 @@ for (const [w, scowlProper] of candidates) {
   if (wordnetOnly.has(w) && z < 3.5) continue;
   let score = Math.max(0, Math.min(60, (z - 1) * 15));
   const entry = lex.lookup(w);
+  // Forms of blocked words are blocked too (SEXED, SEXES).
+  if (entry?.inflectionOf && blocklist.has(entry.inflectionOf)) continue;
   if (abbrevSet.has(w)) score -= 10;
   else if (!entry && z < KNOWN_WITHOUT_DICTIONARY) score -= 25;
   const proper = entry ? entry.proper : scowlProper;
