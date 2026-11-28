@@ -235,6 +235,32 @@ test("ownership: hand over, owner-only actions, owner leaves -> most active memb
   assert.equal(msgs, 0);
 });
 
+test("each member picks their own color; no two in a group share one", async () => {
+  const { alice, bob, dave } = users;
+  const g = await rpc(alice, "create_group", { group_name: "Colors", member_ids: [bob.id] });
+  const colorsOf = async () =>
+    Object.fromEntries((await alice.client.from("group_members").select("user_id, color").eq("group_id", g.id)).data.map((m) => [m.user_id, m.color]));
+  let c = await colorsOf();
+  assert.ok(c[alice.id] && c[bob.id] && c[alice.id] !== c[bob.id], "everyone starts with a different color");
+
+  const palette = await rpc(bob, "player_colors");
+  const pick = palette.find((x) => x !== c[alice.id] && x !== c[bob.id]);
+  await rpc(bob, "set_my_color", { g: g.id, new_color: pick });
+  assert.equal((await colorsOf())[bob.id], pick);
+
+  await assert.rejects(rpc(alice, "set_my_color", { g: g.id, new_color: pick }), /color_taken/);
+  await assert.rejects(rpc(alice, "set_my_color", { g: g.id, new_color: "#3a6fd9" }), /not_a_color/, "blue is reserved for revealed letters");
+  await assert.rejects(rpc(dave, "set_my_color", { g: g.id, new_color: palette[5] }), /not_a_member/);
+  const direct = await bob.client.from("group_members").update({ color: palette[6] }).eq("group_id", g.id).eq("user_id", bob.id).select();
+  assert.equal(direct.data?.length ?? 0, 0, "colors only change through set_my_color");
+
+  // A new member gets a color nobody is using.
+  await rpc(alice, "add_friend_by_code", { code: dave.profile.friend_code });
+  await rpc(alice, "add_group_member", { g: g.id, member: dave.id });
+  c = await colorsOf();
+  assert.equal(new Set(Object.values(c)).size, 3);
+});
+
 test("live updates reach other players", async () => {
   const { alice, bob } = users;
   await rpc(alice, "add_friend_by_code", { code: users.dave.profile.friend_code });

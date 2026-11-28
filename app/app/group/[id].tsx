@@ -12,6 +12,7 @@ import { useFriends } from "../../lib/friends";
 import { DEFAULT_SIZE, DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
 import type { Difficulty } from "../../lib/types";
 import { Chat } from "../../components/Chat";
+import { ColorPicker } from "../../components/ColorPicker";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string } | null };
@@ -186,6 +187,9 @@ function MembersPanel({ data, isOwner, me }: { data: ReturnType<typeof useGroup>
 
   return (
     <View style={{ gap: 12 }}>
+      <Card>
+        <ColorPicker groupId={group.id} me={me} members={data.members} onChanged={data.reload} />
+      </Card>
       <Heading>Members ({data.members.length})</Heading>
       {data.members.map((m) => (
         <Card key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
