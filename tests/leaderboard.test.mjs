@@ -126,7 +126,8 @@ test("region comes from the device's time zone", async () => {
   assert.equal((await region(u.cat)).regions.name, "Pacific Time (US & Canada)");
 
   const name = (tz) => sql(`select name from regions where code = region_for_tz('${tz}')`);
-  sql("select region_for_tz('America/Phoenix'), region_for_tz('America/Denver'), region_for_tz('Asia/Kathmandu')");
+  // Create these regions first: a query can't see regions it creates itself.
+  sql("select region_for_tz('America/Phoenix'), region_for_tz('America/Denver'), region_for_tz('Asia/Kathmandu'), region_for_tz('Europe/Dublin')");
   assert.equal(name("America/Phoenix"), "Arizona", "no daylight saving: its own region");
   assert.equal(name("America/Denver"), "Mountain Time (US & Canada)");
   assert.equal(name("Europe/Dublin"), "UK, Ireland & Portugal");

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../lib/supabase";
 import { friendlyError } from "../lib/errors";
+import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { useTheme } from "../lib/theme";
 import type { Group } from "../lib/types";
 import { useFriends } from "../lib/friends";
@@ -25,6 +26,7 @@ export default function NewGroup() {
   }
 
   async function create() {
+    if (containsLink(name)) return setError(NO_LINKS_IN_NAMES);
     setBusy(true);
     const { data, error } = await supabase.rpc("create_group", { group_name: name, member_ids: [...picked] });
     setBusy(false);

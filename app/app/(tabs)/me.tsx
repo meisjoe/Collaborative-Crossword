@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { friendlyError } from "../../lib/errors";
+import { NO_LINKS_IN_NAMES, containsLink } from "../../lib/safety";
 import { describeAllowance, useAllowance } from "../../lib/play";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Screen } from "../../components/ui";
 
@@ -23,6 +24,7 @@ export default function Me() {
 
   async function save() {
     setError("");
+    if (containsLink(name)) return setError(NO_LINKS_IN_NAMES);
     const { error } = await supabase.from("profiles").update({ display_name: name.trim() }).eq("id", profile!.id);
     if (error) return setError(friendlyError(error));
     setSaved(true);

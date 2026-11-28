@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { supabase } from "../lib/supabase";
 import { friendlyError } from "../lib/errors";
+import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { Body, Button, ErrorText, Field, Screen, Title } from "../components/ui";
 
 export default function SignIn() {
@@ -20,6 +21,7 @@ export default function SignIn() {
     try {
       if (mode === "sign-up") {
         if (!name.trim()) throw new Error("Pick a display name your friends will see.");
+        if (containsLink(name)) throw new Error(NO_LINKS_IN_NAMES);
         if (password.length < 8) throw new Error("Use at least 8 characters for your password.");
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),

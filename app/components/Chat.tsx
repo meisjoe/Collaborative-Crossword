@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { useTheme } from "../lib/theme";
 import { friendlyError } from "../lib/errors";
 import type { Message } from "../lib/types";
+import { NO_LINKS_MESSAGE, containsLink } from "../lib/safety";
 import { Button, ErrorText } from "./ui";
 
 /**
@@ -61,6 +62,7 @@ export function Chat({
   async function send() {
     const body = text.trim();
     if (!body || !me) return;
+    if (containsLink(body)) return setError(NO_LINKS_MESSAGE); // keep their text so they can edit it
     setText("");
     setError("");
     const { data, error } = await supabase

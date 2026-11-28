@@ -261,6 +261,33 @@ test("each member picks their own color; no two in a group share one", async () 
   assert.equal(new Set(Object.values(c)).size, 3);
 });
 
+test("no links in chat, display names or group names; emojis are fine", async () => {
+  const { alice, bob } = users;
+  const g = await rpc(alice, "create_group", { group_name: "Safe Chat", member_ids: [bob.id] });
+  const say = (body) => bob.client.from("messages").insert({ group_id: g.id, user_id: bob.id, body });
+  for (const body of [
+    "https://example.com",
+    "look at www.foo.net",
+    "check bit.ly/abc123",
+    "go to example.com now",
+    "example dot com",
+    "data:image/png;base64,AAAA",
+    "javascript:alert(1)",
+    "email me: joe@gmail.com",
+  ]) {
+    const { error } = await say(body);
+    assert.match(error?.message ?? "", /links_not_allowed/, `should block: ${body}`);
+  }
+  for (const body of ["I love crosswords 🎉👍", "e.g. 17-Across", "Mr. Smith, U.S.A., 3.14", "Thanks.So fun", "Data: 3 left"]) {
+    const { error } = await say(body);
+    assert.ifError(error, `should allow: ${body}`);
+  }
+  const name = await bob.client.from("profiles").update({ display_name: "Bob (bob.io)" }).eq("id", bob.id);
+  assert.match(name.error?.message ?? "", /links_not_allowed_in_name/);
+  await assert.rejects(rpc(alice, "rename_group", { g: g.id, new_name: "join at example.com" }), /links_not_allowed_in_name/);
+  await assert.rejects(rpc(alice, "create_group", { group_name: "www.spam.net", member_ids: [] }), /links_not_allowed_in_name/);
+});
+
 test("live updates reach other players", async () => {
   const { alice, bob } = users;
   await rpc(alice, "add_friend_by_code", { code: users.dave.profile.friend_code });
