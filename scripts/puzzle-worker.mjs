@@ -1,0 +1,90 @@
+// Makes new puzzles on request. When a group (or solo player) has seen every
+// puzzle at a size and level, the app queues a request (request_puzzle); this
+// worker picks requests up, runs the generator, and adds the result to the
+// library, where it's unseen by everyone.
+//
+//   node scripts/puzzle-worker.mjs           (keeps running; Ctrl-C to stop)
+//   node scripts/puzzle-worker.mjs --once    (handle what's waiting, then exit)
+//
+// Same connection settings as load-puzzles.mjs (SUPABASE_URL and
+// SUPABASE_SERVICE_ROLE_KEY, or the local stack). With ANTHROPIC_API_KEY set the
+// generator writes real clues with Claude; without it, draft clues.
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { serviceClient, findIpuz, loadIpuzFile } from "./load-puzzles.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const generator = path.join(root, "generator", "generate.mjs");
+const POLL_MS = Number(process.env.PUZZLE_WORKER_POLL_MS ?? 3000);
+const TRIES = 4; // a fresh grid can score a level off; try again a few times
+const once = process.argv.includes("--once");
+const db = serviceClient();
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+function generate(size, level) {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "puzzle-"));
+  const args = [generator, "--size", String(size), "--difficulty", level, "--count", "1", "--seed", String(Math.floor(Math.random() * 1e9)), "--out", out];
+  if (!process.env.ANTHROPIC_API_KEY) args.push("--no-clues", "--draft-clues");
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, args, { cwd: path.dirname(generator), stdio: ["ignore", "ignore", "pipe"] });
+    let err = "";
+    child.stderr.on("data", (d) => (err += d));
+    const timer = setTimeout(() => child.kill(), 10 * 60 * 1000);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      const file = code === 0 ? findIpuz(out)[0] : null;
+      file ? resolve({ file, out }) : reject(new Error(err.trim().split("\n").pop() || `generator exited ${code}`));
+    });
+  });
+}
+
+async function handle(req) {
+  log(`request ${req.id}: ${req.size}x${req.size} ${req.level}`);
+  let made = null;
+  for (let i = 1; i <= TRIES && !made; i++) {
+    const { file, out } = await generate(req.size, req.level);
+    try {
+      const id = await loadIpuzFile(db, file);
+      const { data } = await db.from("puzzles").select("difficulty_score").eq("id", id).single();
+      const score = data?.difficulty_score ?? 5;
+      const level = score <= 3 ? "easy" : score <= 6 ? "medium" : "hard";
+      // A near miss still goes in the library for that other level.
+      if (level === req.level) made = id;
+      else log(`  try ${i}: scored ${score}/10 (${level}); trying again`);
+    } finally {
+      fs.rmSync(out, { recursive: true, force: true });
+    }
+  }
+  if (!made) throw new Error(`couldn't make a ${req.level} puzzle`);
+  const { error } = await db.rpc("finish_puzzle_request", { req: req.id, made, err: null });
+  if (error) throw error;
+  log(`  done: puzzle ${made}`);
+}
+
+let stopping = false;
+process.on("SIGINT", () => (stopping = true));
+process.on("SIGTERM", () => (stopping = true));
+
+log("puzzle worker ready");
+while (!stopping) {
+  const { data: req, error } = await db.rpc("claim_puzzle_request");
+  if (error) {
+    log("claim failed:", error.message);
+  } else if (req?.id) {
+    try {
+      await handle(req);
+    } catch (e) {
+      log(`  failed: ${e.message}`);
+      await db.rpc("finish_puzzle_request", { req: req.id, made: null, err: e.message.slice(0, 500) });
+    }
+    continue; // check for more straight away
+  } else if (once) {
+    break;
+  }
+  await new Promise((r) => setTimeout(r, POLL_MS));
+}
+log("puzzle worker stopped");

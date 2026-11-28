@@ -7,6 +7,7 @@ app/          Expo (React Native) app: one codebase for iOS, Android and web
 supabase/     Backend: database, security rules, live updates (Supabase)
 generator/    Puzzle generator (grids, word list, AI clues; writes .puz and .ipuz)
 scripts/      load-puzzles.mjs: puts generated puzzles into the database
+              puzzle-worker.mjs: makes new puzzles when players run out
 tests/        Backend tests (run against a local Supabase)
 ```
 
@@ -22,7 +23,7 @@ tests/        Backend tests (run against a local Supabase)
   - If the owner leaves, the most active member becomes owner: points for letters entered and messages sent in that group over the last 30 days, with ties going to whoever joined first.
   - When the last member leaves, the group and its chat are deleted.
 - **Solving:**
-  - **Picking a puzzle:** choose a size, then one of three cards: an Easy (1–3), a Medium (4–6) and a Hard (7–10) puzzle, each with its 1–10 difficulty and estimated time; "Show others" swaps them. The score comes from each puzzle's words (US-usage familiarity) and clues (how tricky), and also shows on the puzzle screen and in puzzle lists. **Nobody is ever offered a puzzle they've seen:** for a group, no current member may have started it, worked on it (in any group, even one they left) or had it played in a group they're in. If a level runs out at a size, its card says so instead of offering a repeat. Deleting a group deletes its chat but keeps its game history, so seen puzzles stay seen.
+  - **Picking a puzzle:** choose a size, then one of three cards: an Easy (1–3), a Medium (4–6) and a Hard (7–10) puzzle, each with its 1–10 difficulty and estimated time; "Show others" swaps them. The score comes from each puzzle's words (US-usage familiarity) and clues (how tricky), and also shows on the puzzle screen and in puzzle lists. **Nobody is ever offered a puzzle they've seen:** for a group, no current member may have started it, worked on it (in any group, even one they left) or had it played in a group they're in. If a level runs out at a size, its card offers **"Make a new one"** instead of a repeat: the request goes in a queue, everyone in the group sees "Making your puzzle…", and the puzzle worker generates a fresh one (about 10 seconds for a 9×9, 1–2 minutes for a 15×15) that appears on the card for everyone. Making one is free; starting it uses the starter's puzzle as usual. Duplicate asks (same group, size and level) are merged, and each person can ask for 10 a day (`puzzle_requests_per_day` in `app_config`). If a fresh grid scores outside the level asked for, the worker tries again, and keeps the near miss in the library for its own level. Deleting a group deletes its chat but keeps its game history, so seen puzzles stay seen.
   - Start a puzzle solo or with a group. Full-size 15x15 is the default, so a group has plenty to work on together (a hard 15x15 typically takes 30–60 minutes); 9x9, 7x7 and 5x5 are there for quick games.
   - On phones, big grids zoom in to finger-sized squares and scroll to follow your cursor; a button shows the whole grid.
   - Everyone in the group sees letters appear live, colored by who typed them, and sees each other's cursors.
@@ -87,6 +88,7 @@ npm test                                # backend tests
 cd generator && npm install
 node generate.mjs --size 5 --difficulty easy --count 10 --no-clues --draft-clues --out puzzles/batch
 cd .. && node scripts/load-puzzles.mjs generator/puzzles/batch
+node scripts/puzzle-worker.mjs          # keeps running: makes new puzzles on request
 
 # App
 cd app && npm install
@@ -105,6 +107,7 @@ npx expo start                          # press w for web, or scan the QR code w
 | RevenueCat | Subscriptions and purchases across stores | Free until $2.5k/mo revenue |
 | A domain | Website, and links that open the app | ~$12/yr |
 | Anthropic API key | Writing clues | Cents per puzzle |
+| Small always-on server (e.g. Fly.io, Railway, a $5 VPS) | Runs the puzzle worker, with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY` set | ~$5/mo |
 
 To deploy the backend: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 

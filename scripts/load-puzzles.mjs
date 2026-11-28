@@ -4,29 +4,27 @@
 //
 // Uses the local Supabase stack by default. For a hosted project set
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (keep that key secret: it
-// bypasses all security rules).
+// bypasses all security rules). The puzzle worker reuses loadIpuzFile().
 
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
 
-const dir = process.argv[2];
-if (!dir) {
-  console.error("Usage: node scripts/load-puzzles.mjs <folder with puzzle.ipuz files>");
-  process.exit(1);
+// Service-role client: from the environment, or the local stack.
+export function serviceClient() {
+  let url = process.env.SUPABASE_URL;
+  let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    const s = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+    url = s.API_URL;
+    key = s.SERVICE_ROLE_KEY;
+  }
+  return createClient(url, key, { auth: { persistSession: false } });
 }
 
-let url = process.env.SUPABASE_URL;
-let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!url || !key) {
-  const s = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
-  url = s.API_URL;
-  key = s.SERVICE_ROLE_KEY;
-}
-const db = createClient(url, key, { auth: { persistSession: false } });
-
-function findIpuz(d) {
+export function findIpuz(d) {
   return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(d, e.name);
     return e.isDirectory() ? findIpuz(p) : e.name.endsWith(".ipuz") ? [p] : [];
@@ -74,8 +72,8 @@ function convert(ipuz) {
   };
 }
 
-let loaded = 0;
-for (const file of findIpuz(dir)) {
+// Adds one puzzle to the library; returns its id.
+export async function loadIpuzFile(db, file) {
   const { puzzle, solution, words } = convert(JSON.parse(fs.readFileSync(file, "utf8")));
   const { data, error } = await db.from("puzzles").insert(puzzle).select("id").single();
   if (error) throw new Error(`${file}: ${error.message}`);
@@ -83,6 +81,20 @@ for (const file of findIpuz(dir)) {
   if (e2) throw new Error(`${file}: ${e2.message}`);
   const { error: e3 } = await db.from("puzzle_words").insert(words.map((w) => ({ ...w, puzzle_id: data.id })));
   if (e3) throw new Error(`${file}: ${e3.message}`);
-  loaded++;
+  return data.id;
 }
-console.log(`Loaded ${loaded} puzzles`);
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const dir = process.argv[2];
+  if (!dir) {
+    console.error("Usage: node scripts/load-puzzles.mjs <folder with puzzle.ipuz files>");
+    process.exit(1);
+  }
+  const db = serviceClient();
+  let loaded = 0;
+  for (const file of findIpuz(dir)) {
+    await loadIpuzFile(db, file);
+    loaded++;
+  }
+  console.log(`Loaded ${loaded} puzzles`);
+}

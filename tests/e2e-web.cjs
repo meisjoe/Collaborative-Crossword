@@ -6,9 +6,14 @@ const errs = [];
 async function newUser(browser, name, viewport) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
-  p.on('response', r => { if (r.status() >= 400 && r.status() !== 401) errs.push(`${name} HTTP ${r.status()} ${r.url().replace(/\?.*/, '')}`); });
+  // The server refusing a start past the free limit is expected (it opens the paywall).
+  p.on('response', async r => {
+    if (r.status() < 400 || r.status() === 401) return;
+    if (r.url().includes('/rpc/start_game') && /daily_limit_reached/.test(await r.text().catch(() => ''))) return;
+    errs.push(`${name} HTTP ${r.status()} ${r.url().replace(/\?.*/, '')}`);
+  });
   p.on('pageerror', e => errs.push(`${name} PAGEERROR ${e.message}`));
-  p.on('console', m => { if (m.type() === 'error' && !/401|Unauthorized/.test(m.text())) errs.push(`${name}: ${m.text()}`); });
+  p.on('console', m => { if (m.type() === 'error' && !/401|Unauthorized|status of 400/.test(m.text())) errs.push(`${name}: ${m.text()}`); });
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p.getByTestId('name').fill(name);
   await p.getByTestId('email').fill(`${name.toLowerCase()}-${run}@example.com`);

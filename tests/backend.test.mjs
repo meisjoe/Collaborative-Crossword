@@ -329,6 +329,58 @@ test("a puzzle is never offered to a group if any current member has seen it", a
   assert.ok(alice);
 });
 
+test("new puzzles on request: merged duplicates, a daily cap, worker-only claiming", async () => {
+  const { carol, dave } = users;
+  // Solo: asking twice for the same size and level is one request.
+  const r1 = await rpc(carol, "request_puzzle", { want_size: 5, want_level: "easy" });
+  const r2 = await rpc(carol, "request_puzzle", { want_size: 5, want_level: "easy" });
+  assert.equal(r1.id, r2.id);
+  assert.equal(r1.status, "pending");
+  // Groups: members only; everyone in the group sees the request.
+  const g = await rpc(carol, "create_group", { group_name: `Makers ${run}`, member_ids: [] });
+  await rpcFails(dave, "request_puzzle", { g: g.id, want_size: 5, want_level: "hard" }, "not_a_member");
+  const rg = await rpc(carol, "request_puzzle", { g: g.id, want_size: 5, want_level: "hard" });
+  const open = await rpc(carol, "my_open_puzzle_requests", { g: g.id, want_size: 5 });
+  assert.deepEqual(open.map((r) => r.id), [rg.id]);
+  assert.deepEqual(await rpc(dave, "my_open_puzzle_requests", { g: g.id, want_size: 5 }), []);
+  const { data: daveSees } = await dave.client.from("puzzle_requests").select("id");
+  assert.ok(!daveSees.some((r) => r.id === rg.id), "outsiders can't see a group's requests");
+
+  // Daily cap per person.
+  await admin.from("app_config").update({ value: "3" }).eq("key", "puzzle_requests_per_day");
+  try {
+    await rpc(carol, "request_puzzle", { want_size: 7, want_level: "medium" });
+    await rpcFails(carol, "request_puzzle", { want_size: 9, want_level: "medium" }, "too_many_puzzle_requests");
+    // Joining an open request doesn't count against the cap.
+    assert.equal((await rpc(carol, "request_puzzle", { want_size: 5, want_level: "easy" })).id, r1.id);
+  } finally {
+    await admin.from("app_config").update({ value: "10" }).eq("key", "puzzle_requests_per_day");
+  }
+
+  // Only the worker (service role) can claim and finish requests.
+  await rpcFails(carol, "claim_puzzle_request", {}, "permission denied");
+  await rpcFails(carol, "finish_puzzle_request", { req: r1.id, made: puzzleId, err: null }, "permission denied");
+  const others = [];
+  let claimed;
+  for (;;) {
+    const { data, error } = await admin.rpc("claim_puzzle_request");
+    if (error) throw error;
+    if (!data?.id || data.id === r1.id) { claimed = data; break; }
+    others.push(data.id);
+  }
+  if (others.length) await admin.from("puzzle_requests").update({ status: "pending" }).in("id", others);
+  assert.equal(claimed?.id, r1.id, "oldest waiting request is claimed");
+  assert.equal(claimed.status, "working");
+  const { error: fe } = await admin.rpc("finish_puzzle_request", { req: r1.id, made: spares[9], err: null });
+  if (fe) throw fe;
+  const { data: done } = await carol.client.from("puzzle_requests").select("status, puzzle_id").eq("id", r1.id).single();
+  assert.deepEqual(done, { status: "done", puzzle_id: spares[9] });
+  // Once it's done, asking again starts a new request.
+  const r3 = await rpc(carol, "request_puzzle", { want_size: 5, want_level: "easy" });
+  assert.notEqual(r3.id, r1.id);
+  await admin.from("puzzle_requests").delete().eq("requested_by", carol.id);
+});
+
 test("live updates reach other players", async () => {
   const { alice, bob } = users;
   await rpc(alice, "add_friend_by_code", { code: users.dave.profile.friend_code });
