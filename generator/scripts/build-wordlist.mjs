@@ -112,14 +112,23 @@ const abbrevSet = new Set(abbrevs);
 const MIN_SCORE = 5;
 const PHRASE_MIN_ZIPF = 2.0;
 const PHRASE_BONUS = 0.5; // in Zipf units
+// Phrases with a little word (MOON ON, CLOSE TO) often show up side by side in
+// sentences without being a phrase at all, which inflates their counts. They
+// must be clearly common to make the list; all-little-word ones (AND SO) never do.
+const LITTLE_WORDS = new Set("a an the of on in up out off to at by for with as it down over away back about into onto from is be so and or".split(" "));
+const LITTLE_WORD_PENALTY = 1.0; // in Zipf units
 const rows = [];
 for (const [w, scowlProper] of candidates) {
   const z = lex.zipf(w);
   if (phrases.has(w)) {
     // Phrases need US usage data, and get a small bonus: familiar phrases
     // (ICE CREAM, ON TIME) make livelier long answers than rare single words.
-    if (z < PHRASE_MIN_ZIPF) continue;
-    let ps = Math.max(0, Math.min(60, (z - 1 + PHRASE_BONUS) * 15));
+    const tokens = lex.dict.get(w).phrase.split(" ");
+    const little = tokens.filter((t) => LITTLE_WORDS.has(t)).length;
+    if (little === tokens.length) continue;
+    const pz = little ? z - LITTLE_WORD_PENALTY : z;
+    if (pz < PHRASE_MIN_ZIPF) continue;
+    let ps = Math.max(0, Math.min(60, (pz - 1 + PHRASE_BONUS) * 15));
     if (lex.dict.get(w)?.proper) ps -= 5;
     ps = Math.round(ps);
     if (ps >= MIN_SCORE) rows.push([w, ps]);
