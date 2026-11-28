@@ -42,7 +42,7 @@ const letterColor = (page, idx) =>
   await bob.getByTestId('group-name').fill('Color Testers');
   await bob.getByText(`Alice ${run}`, { exact: true }).click();
   await bob.getByTestId('create-group').click();
-  await vis(bob.getByTestId('start-group')).waitFor();
+  await vis(bob.getByTestId('choice-easy')).waitFor();
   const groupUrl = bob.url();
 
   // Bob picks purple on the Members tab.
@@ -59,7 +59,7 @@ const letterColor = (page, idx) =>
 
   // Group puzzle: Bob types; Alice sees his letter in purple, then pink after he switches.
   await vis(bob.getByText('Puzzles', { exact: true })).click();
-  await vis(bob.getByTestId('start-group')).click();
+  await vis(bob.getByTestId('choice-easy')).click();
   await bob.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   const gameUrl = bob.url();
   await alice.goto(gameUrl, { waitUntil: 'networkidle' });

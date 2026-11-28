@@ -32,7 +32,7 @@ async function newUser(browser, name, viewport) {
   await vis(alice.getByTestId('share-invite')).click();
   const invite = await vis(alice.getByText(/\/join\/[A-Z0-9]{10}/)).textContent();
   await bob.goto(invite, { waitUntil: 'networkidle' });
-  await vis(bob.getByTestId('start-group')).waitFor({ timeout: 15000 });
+  await vis(bob.getByTestId('choice-easy')).waitFor({ timeout: 15000 });
   step('Bob joined Alice\'s group by invite link');
 
   // Bob sees Alice as a suggestion from the group and sends a request.

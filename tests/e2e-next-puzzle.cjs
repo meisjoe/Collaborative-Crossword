@@ -41,7 +41,7 @@ const freeUsed = (name) =>
   await bob.getByTestId('group-name').fill('Next Testers');
   await bob.getByText(`Alice ${run.slice(-4)}`, { exact: true }).click();
   await bob.getByTestId('create-group').click();
-  await vis(bob.getByTestId('start-group')).click();
+  await vis(bob.getByTestId('choice-easy')).click();
   await bob.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   const firstGame = bob.url();
   await alice.goto(firstGame, { waitUntil: 'networkidle' });
@@ -59,6 +59,8 @@ const freeUsed = (name) =>
 
   // Alice starts the next one; Bob sees it and joins.
   await alice.getByTestId('start-next').click();
+  // The picker opens with puzzles nobody in the group has seen; pick the medium one.
+  await vis(alice.getByTestId('choice-medium')).click();
   await alice.waitForURL((u) => u.toString() !== firstGame && /\/game\//.test(u.toString()), { timeout: 15000 });
   const nextGame = alice.url();
   await alice.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });

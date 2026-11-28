@@ -45,6 +45,7 @@ const settleAll = () => sql("select settle_events(null, null)");
 
 // 3x3 with a black centre:  C A T / A # E / B E E
 let puzzleId;
+const lbIds = [];
 let game;
 before(async () => {
   // Test-only: scores these tests insert by hand (without base_points) count as already settled.
@@ -64,17 +65,29 @@ before(async () => {
     .select()
     .single();
   puzzleId = pz.id;
-  await admin.from("puzzle_solutions").insert({ puzzle_id: pz.id, solution: "CATA#EBEE" });
-  await admin.from("puzzle_words").insert([
-    { puzzle_id: pz.id, dir: "across", number: 1, cells: [0, 1, 2], zipf: 5.0, clue_difficulty: 1 }, // CAT: 3 x 1 x 1 = 3
-    { puzzle_id: pz.id, dir: "across", number: 3, cells: [6, 7, 8], zipf: 3.0, clue_difficulty: 3 }, // BEE: 3 x 1.5 x 2 = 9
-    { puzzle_id: pz.id, dir: "down", number: 1, cells: [0, 3, 6], zipf: 2.0, clue_difficulty: 2 },   // CAB: 3 x 2 x 1.5 = 9
-    { puzzle_id: pz.id, dir: "down", number: 2, cells: [2, 5, 8], zipf: 4.0, clue_difficulty: 2 },   // TEE: 3 x 1.25 x 1.5 = 6
-  ]);
+  // Identical copies for later tests, since nobody is offered a puzzle they've seen.
+  for (let i = 0; i < 6; i++) {
+    const { data: copy } = await admin
+      .from("puzzles")
+      .insert({ title: `LB ${run} copy ${i}`, size: 3, difficulty: "easy", published: false, grid: [[1, 0, 2], [0, "#", 0], [3, 0, 0]], clues: { across: [], down: [] } })
+      .select()
+      .single();
+    lbIds.push(copy.id);
+  }
+  for (const id of [puzzleId, ...lbIds]) {
+    await admin.from("puzzle_solutions").insert({ puzzle_id: id, solution: "CATA#EBEE" });
+    await admin.from("puzzle_words").insert([
+      { puzzle_id: id, dir: "across", number: 1, cells: [0, 1, 2], zipf: 5.0, clue_difficulty: 1 }, // CAT: 3 x 1 x 1 = 3
+      { puzzle_id: id, dir: "across", number: 3, cells: [6, 7, 8], zipf: 3.0, clue_difficulty: 3 }, // BEE: 3 x 1.5 x 2 = 9
+      { puzzle_id: id, dir: "down", number: 1, cells: [0, 3, 6], zipf: 2.0, clue_difficulty: 2 },   // CAB: 3 x 2 x 1.5 = 9
+      { puzzle_id: id, dir: "down", number: 2, cells: [2, 5, 8], zipf: 4.0, clue_difficulty: 2 },   // TEE: 3 x 1.25 x 1.5 = 6
+    ]);
+  }
   await rpc(u.ben, "add_friend_by_code", { code: u.ann.profile.friend_code });
   const g = await rpc(u.ann, "create_group", { group_name: "LB", member_ids: [u.ben.id] });
   game = await rpc(u.ann, "start_game", { g: g.id, want_size: 3 });
   assert.equal(game.puzzle_id, puzzleId);
+  await admin.from("puzzles").update({ published: true }).in("id", lbIds);
 });
 
 test("points formula: letters x rarity x clue difficulty", () => {
@@ -113,8 +126,10 @@ test("revealed words score nothing", async () => {
 
 test("no points for replaying a puzzle you've scored", async () => {
   await admin.from("subscriptions").insert({ user_id: u.ann.id, active_until: new Date(Date.now() + 864e5).toISOString(), source: "web" });
-  const again = await rpc(u.ann, "start_game", { want_size: 3 });
-  assert.equal(again.puzzle_id, puzzleId);
+  // She can't be offered it again...
+  await assert.rejects(rpc(u.ann, "start_game", { want_puzzle: puzzleId }), /puzzle_already_seen/);
+  // ...and even if a replay existed (e.g. from before this rule), it scores nothing.
+  const { data: again } = await admin.from("games").insert({ puzzle_id: puzzleId, started_by: u.ann.id, paid_with: "subscription" }).select().single();
   for (const [i, l] of [[0, "C"], [1, "A"], [2, "T"]]) await type(u.ann, again, i, l);
   assert.deepEqual(await myEvents(u.ann, again), []);
 });
@@ -386,9 +401,9 @@ test("help options cost points: hints -25%, check/clear x0.5, reveal = none", as
   const hal = await signUp("hal");
   await rpc(hal, "add_friend_by_code", { code: gus.profile.friend_code });
   const grp = await rpc(gus, "create_group", { group_name: "Help", member_ids: [hal.id] });
-  await admin.from("puzzle_words").update({ alt_clues: ["Hint one", "Hint two"] }).eq("puzzle_id", puzzleId);
+  await admin.from("puzzle_words").update({ alt_clues: ["Hint one", "Hint two"] }).in("puzzle_id", [puzzleId, ...lbIds]);
   const g = await rpc(gus, "start_game", { g: grp.id, want_size: 3 });
-  assert.equal(g.puzzle_id, puzzleId);
+  assert.ok([puzzleId, ...lbIds].includes(g.puzzle_id));
   const value = async (dir, number) => (await rpc(hal, "word_values", { gm: g.id })).find((w) => w.dir === dir && w.number === number);
   const pointsOf = async (who) =>
     (await who.client.from("score_events").select("dir, number, points").eq("game_id", g.id).order("dir").order("number")).data;

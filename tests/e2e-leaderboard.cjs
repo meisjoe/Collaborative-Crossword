@@ -46,7 +46,7 @@ const vis = (loc) => loc.filter({ visible: true }).first();
 
   // Alice solves a puzzle word correctly: read the answer for 1-Across from the database
   await alice.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await alice.getByTestId('start-solo').click();
+  await alice.getByTestId('choice-easy').click();
   await alice.getByTestId('grid').waitFor({ timeout: 20000 });
   const gameId = alice.url().split('/game/')[1];
   const row = sql(`select s.solution, p.size, (select string_agg(i::text, ',' order by i) from unnest(w.cells) i)

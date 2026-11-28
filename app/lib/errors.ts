@@ -18,6 +18,7 @@ const MESSAGES: Record<string, string> = {
   color_taken: "Someone in this group already has that color.",
   links_not_allowed_in_name: "Names can't contain links or web addresses.",
   links_not_allowed: "Links aren't allowed in chat. Emojis are fine!",
+  puzzle_already_seen: "Someone playing has already seen that puzzle. Pick another.",
   no_shared_group: "You can only send requests to people in one of your groups.",
   no_such_request: "That request isn't there anymore.",
   not_a_color: "Pick one of the colors shown.",

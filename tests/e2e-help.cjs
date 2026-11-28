@@ -14,7 +14,7 @@ const step = (s) => console.log('✓', s);
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p.getByTestId('name').fill('Helper'); await p.getByTestId('email').fill(`helper-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
-  await p.getByTestId('start-solo').click();
+  await p.getByTestId('choice-easy').click();
   await p.getByTestId('grid').waitFor({ timeout: 20000 });
   const value = () => p.getByTestId('word-value').textContent();
   const full = await value();

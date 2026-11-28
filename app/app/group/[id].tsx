@@ -9,13 +9,14 @@ import { confirm } from "../../lib/confirm";
 import { shareLink, shareableLink } from "../../lib/links";
 import { useGroup } from "../../lib/group";
 import { useFriends } from "../../lib/friends";
-import { DEFAULT_SIZE, DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
+import { DEFAULT_SIZE, SIZES, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
+import { PuzzlePicker } from "../../components/PuzzlePicker";
 import type { Difficulty } from "../../lib/types";
 import { Chat } from "../../components/Chat";
 import { ColorPicker } from "../../components/ColorPicker";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
 
-type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string } | null };
+type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
 export default function GroupScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -73,9 +74,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
   const t = useTheme();
   const router = useRouter();
   const { allowance } = useAllowance();
-  const { start, busy, error } = useStartGame();
   const [size, setSize] = useState(DEFAULT_SIZE);
-  const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [games, setGames] = useState<GameRow[]>([]);
 
   useFocusEffect(
@@ -83,7 +82,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
       const load = () =>
         supabase
           .from("games")
-          .select("id, started_at, completed_at, started_by, puzzles(title, size, difficulty)")
+          .select("id, started_at, completed_at, started_by, puzzles(title, size, difficulty, difficulty_score)")
           .eq("group_id", groupId)
           .order("started_at", { ascending: false })
           .limit(30)
@@ -104,9 +103,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
       <Card>
         <Heading>Start a group puzzle</Heading>
         <Chips options={SIZES} value={size} onChange={setSize} />
-        <Chips options={DIFFICULTIES} value={difficulty} onChange={setDifficulty} />
-        <Button title="Start puzzle" onPress={() => start({ groupId, size, difficulty })} busy={busy} testID="start-group" />
-        <ErrorText>{error}</ErrorText>
+        <PuzzlePicker groupId={groupId} size={size} />
         <Body muted style={{ fontSize: 14 }}>
           Starting uses one of your puzzles; everyone else joins free. {describeAllowance(allowance)}
         </Body>
@@ -119,7 +116,8 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
             <View style={{ flex: 1 }}>
               <Body style={{ fontWeight: "600" }}>{g.puzzles?.title}</Body>
               <Body muted style={{ fontSize: 14 }}>
-                Started by {names[g.started_by] ?? "a former member"} · {timeAgo(g.started_at)}
+                Started by {names[g.started_by] ?? "a former member"}
+                {g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""} · {timeAgo(g.started_at)}
               </Body>
             </View>
             <Body style={{ color: g.completed_at ? t.success : t.accent, fontWeight: "600" }}>{g.completed_at ? "Solved" : "Join in"}</Body>

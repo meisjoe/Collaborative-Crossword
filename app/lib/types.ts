@@ -9,6 +9,7 @@ export type Puzzle = {
   author: string;
   size: number;
   difficulty: Difficulty;
+  difficulty_score: number | null;
   grid: (number | "#")[][];
   clues: { across: Clue[]; down: Clue[] };
 };

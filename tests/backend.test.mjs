@@ -45,6 +45,8 @@ async function rpcFails(user, fn, args, message) {
 // A 3x3 puzzle with the centre square black:  CAT / A#E / BEE ... keep it tiny.
 const SOLUTION = "CAT" + "A#E" + "BEE";
 let puzzleId;
+const spares = [];
+let bobSoloPuzzle;
 
 before(async () => {
   for (const n of ["alice", "bob", "carol", "dave"]) users[n] = await signUp(n);
@@ -64,6 +66,16 @@ before(async () => {
   await admin.from("puzzle_solutions").insert({ puzzle_id: pz.id, solution: SOLUTION });
   // Only this puzzle should be picked in these tests.
   await admin.from("puzzles").update({ published: false }).neq("id", pz.id).eq("size", 3);
+  // Spare copies for later tests: a puzzle is never offered to someone who's seen it.
+  for (let i = 0; i < 10; i++) {
+    const { data: copy } = await admin
+      .from("puzzles")
+      .insert({ title: `Test ${run} copy ${i}`, size: 3, difficulty: "easy", published: false, grid: [[1, 0, 2], [0, "#", 0], [3, 0, 0]], clues: { across: [], down: [] } })
+      .select()
+      .single();
+    await admin.from("puzzle_solutions").insert({ puzzle_id: copy.id, solution: SOLUTION });
+    spares.push(copy.id);
+  }
 });
 
 test("sign-up creates a profile with a friend code", () => {
@@ -117,6 +129,7 @@ test("group game: everyone in the group plays, outsiders can't", async () => {
   await admin.from("puzzles").update({ published: true }).eq("id", puzzleId);
   game = await rpc(alice, "start_game", { g: group.id, want_size: 3 });
   assert.equal(game.puzzle_id, puzzleId);
+  await admin.from("puzzles").update({ published: true }).in("id", spares);
   assert.equal(game.paid_with, "free");
 
   for (const u of [alice, bob, carol]) {
@@ -159,6 +172,7 @@ test("check, finish, and no edits after finishing", async () => {
 test("reveal fills squares and locks them", async () => {
   const { bob } = users;
   const solo = await rpc(bob, "start_game", { want_size: 3 });
+  bobSoloPuzzle = solo.puzzle_id;
   assert.equal(solo.group_id, null);
   await rpc(bob, "reveal_cells", { gm: solo.id, cells: [0, 1] });
   const { data: cells } = await bob.client.from("game_cells").select("*").eq("game_id", solo.id).order("idx");
@@ -286,6 +300,33 @@ test("no links in chat, display names or group names; emojis are fine", async ()
   assert.match(name.error?.message ?? "", /links_not_allowed_in_name/);
   await assert.rejects(rpc(alice, "rename_group", { g: g.id, new_name: "join at example.com" }), /links_not_allowed_in_name/);
   await assert.rejects(rpc(alice, "create_group", { group_name: "www.spam.net", member_ids: [] }), /links_not_allowed_in_name/);
+});
+
+test("a puzzle is never offered to a group if any current member has seen it", async () => {
+  const { alice, bob, dave } = users;
+  // Dave has played the original test puzzle? No: give him a fresh group and check the rule directly.
+  const g = await rpc(dave, "create_group", { group_name: "Seen check", member_ids: [] });
+  const code = await rpc(dave, "create_group_invite", { g: g.id });
+  await rpc(bob, "join_group", { code });
+  // Bob has seen this one (he played it solo), so the group can't have it.
+  await assert.rejects(rpc(dave, "start_game", { g: g.id, want_puzzle: bobSoloPuzzle }), /puzzle_already_seen/);
+  // Alice's old group was deleted, but she still counts as having seen its puzzle.
+  await assert.rejects(rpc(alice, "start_game", { want_puzzle: puzzleId }), /puzzle_already_seen/);
+  // Dave alone (solo) hasn't seen it, so he could.
+  const choices = await rpc(dave, "puzzle_choices", { g: g.id, want_size: 3 });
+  assert.ok(!choices.some((c) => c.puzzle_id === bobSoloPuzzle), "not offered to the group");
+  for (const c of choices) assert.ok(["easy", "medium", "hard"].includes(c.level) && c.difficulty_score >= 1 && c.minutes > 0);
+  const started = await rpc(dave, "start_game", { g: g.id, want_puzzle: choices[0].puzzle_id });
+  assert.equal(started.puzzle_id, choices[0].puzzle_id);
+  // Once played, it's seen by everyone in the group: not offered again.
+  const again = await rpc(dave, "puzzle_choices", { g: g.id, want_size: 3 });
+  assert.ok(!again.some((c) => c.puzzle_id === started.puzzle_id));
+  await assert.rejects(rpc(bob, "start_game", { want_puzzle: started.puzzle_id }), /puzzle_already_seen/, "Bob saw it in the group");
+  // Someone who worked on a puzzle in a group they later left has still seen it.
+  await bob.client.from("game_cells").upsert({ game_id: started.id, idx: 0, letter: "C" });
+  await rpc(bob, "leave_group", { g: g.id });
+  await assert.rejects(rpc(bob, "start_game", { want_puzzle: started.puzzle_id }), /puzzle_already_seen/);
+  assert.ok(alice);
 });
 
 test("live updates reach other players", async () => {

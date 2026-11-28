@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "./supabase";
+import { useAuth } from "./auth";
 import { friendlyError, isLimitError } from "./errors";
 import type { Allowance, Difficulty, Game } from "./types";
 
 export function useAllowance() {
   const [allowance, setAllowance] = useState<Allowance | null>(null);
+  const { session } = useAuth();
   const refresh = useCallback(async () => {
+    if (!session) return; // wait until signed in
     const { data } = await supabase.rpc("my_allowance");
     if (data) setAllowance(data as Allowance);
-  }, []);
+  }, [session]);
   useFocusEffect(
     useCallback(() => {
       refresh();
@@ -33,13 +36,14 @@ export function useStartGame() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const start = useCallback(
-    async (opts: { groupId?: string | null; size?: number; difficulty?: Difficulty }) => {
+    async (opts: { groupId?: string | null; size?: number; difficulty?: Difficulty; puzzleId?: string }) => {
       setBusy(true);
       setError("");
       const { data, error } = await supabase.rpc("start_game", {
         g: opts.groupId ?? null,
         want_size: opts.size ?? null,
         want_difficulty: opts.difficulty ?? null,
+        want_puzzle: opts.puzzleId ?? null,
       });
       setBusy(false);
       if (error) {

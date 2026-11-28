@@ -18,6 +18,7 @@ async function newUser(browser, name, viewport) {
   return p;
 }
 const step = (s) => console.log('✓', s);
+const vis = (loc) => loc.filter({ visible: true }).first();
 (async () => {
   const browser = await chromium.launch();
   const alice = await newUser(browser, 'Alice', { width: 1280, height: 860 });
@@ -46,7 +47,7 @@ const step = (s) => console.log('✓', s);
   step('Group created: ' + groupUrl);
 
   // Alice starts a 5x5 easy group puzzle
-  await alice.getByTestId('start-group').click();
+  await vis(alice.getByTestId('choice-easy')).click();
   await alice.getByTestId('grid').waitFor({ timeout: 20000 });
   const gameUrl = alice.url();
   step('Alice started group puzzle: ' + gameUrl);
@@ -90,7 +91,7 @@ const step = (s) => console.log('✓', s);
   // Bob uses free puzzles: 3 solo starts, then the paywall
   for (let i = 0; i < 4; i++) {
     await bob.goto(BASE + '/', { waitUntil: 'networkidle' });
-    await bob.getByTestId('start-solo').click();
+    await vis(bob.getByTestId('choice-hard')).click();
     await bob.waitForURL(/\/(game|paywall)/, { timeout: 15000 });
     if (bob.url().includes('paywall')) { step(`Paywall after ${i} solo starts (joining Alice's game was free)`); break; }
   }

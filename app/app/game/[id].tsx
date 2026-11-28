@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
@@ -17,7 +17,8 @@ import { Chat } from "../../components/Chat";
 import { Body, Button, ErrorText, Loading } from "../../components/ui";
 import { HelpMenu, type HelpAction } from "../../components/HelpMenu";
 import { penaltyNote, useGameHelp } from "../../lib/help";
-import { describeAllowance, useAllowance, useStartGame } from "../../lib/play";
+import { describeAllowance, useAllowance } from "../../lib/play";
+import { PuzzlePicker } from "../../components/PuzzlePicker";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -66,7 +67,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [helpOpen, setHelpOpen] = useState(false);
   const help = useGameHelp(initialGame.id);
   const [myPoints, setMyPoints] = useState<number | null>(null);
-  const next = useStartGame();
+  const [pickNext, setPickNext] = useState(false);
   const { allowance } = useAllowance();
   const [nextGame, setNextGame] = useState<{ id: string; started_by: string } | null>(null);
 
@@ -351,6 +352,11 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Text style={{ color: t.muted }}>
         {filled}/{a.squares}
       </Text>
+      {puzzle.difficulty_score ? (
+        <Text style={{ color: t.muted }} testID="difficulty">
+          Difficulty {puzzle.difficulty_score}/10
+        </Text>
+      ) : null}
       {isGroup && (
         <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
           {groupData.members.map((m) => (
@@ -428,23 +434,26 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           </>
         ) : (
           <>
-            <Button
-              small
-              title={isGroup ? "Start the next puzzle" : "Next puzzle"}
-              busy={next.busy}
-              onPress={() => next.start({ groupId: game.group_id, size: puzzle.size, difficulty: puzzle.difficulty })}
-              testID="start-next"
-            />
+            <Button small title={isGroup ? "Start the next puzzle" : "Next puzzle"} onPress={() => setPickNext(true)} testID="start-next" />
             <Text style={{ color: "#fff", fontSize: 12 }}>
               {isGroup ? "Uses one of your puzzles; others join free. " : ""}
               {describeAllowance(allowance)}
             </Text>
-            {next.error ? <Text style={{ color: "#fff", fontSize: 12 }}>{next.error}</Text> : null}
           </>
         )}
         <Pressable onPress={() => router.back()}>
           <Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text>
         </Pressable>
+        <Modal visible={pickNext} transparent animationType={Platform.OS === "web" ? "none" : "slide"} onRequestClose={() => setPickNext(false)}>
+          <Pressable style={styles.backdrop} onPress={() => setPickNext(false)} accessibilityLabel="Close" />
+          <View style={[styles.sheet, { backgroundColor: t.card, borderColor: t.line }]}>
+            <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
+              <Text style={{ color: t.text, fontSize: 18, fontWeight: "700" }}>Pick the next puzzle</Text>
+              <PuzzlePicker groupId={game.group_id} size={puzzle.size} onStarted={() => setPickNext(false)} />
+              <Button kind="secondary" title="Close" onPress={() => setPickNext(false)} />
+            </ScrollView>
+          </View>
+        </Modal>
       </View>
     </View>
   ) : (
@@ -516,6 +525,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
 }
 
 const styles = StyleSheet.create({
+  backdrop: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "#0006" },
+  sheet: { position: "absolute", left: 12, right: 12, bottom: 12, maxWidth: 520, alignSelf: "center", maxHeight: "85%", borderRadius: 14, borderWidth: 1 },
   status: { flexDirection: "row", gap: 16, alignItems: "center", justifyContent: "center" },
   dot: { width: 10, height: 10, borderRadius: 5 },
   clueBar: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: 8 },
