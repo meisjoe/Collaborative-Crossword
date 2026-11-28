@@ -24,7 +24,17 @@ tests/        Backend tests (run against a local Supabase)
   - Start a puzzle solo or with a group, choosing the size and difficulty. Full-size 15x15 is the default, so a group has plenty to work on together (a hard 15x15 typically takes 30–60 minutes); 9x9, 7x7 and 5x5 are there for quick games.
   - On phones, big grids zoom in to finger-sized squares and scroll to follow your cursor; a button shows the whole grid.
   - Everyone in the group sees letters appear live, colored by who typed them, and sees each other's cursors.
-  - The timer, Check, Reveal square/word/all, and the "solved" banner all work.
+  - The timer and the "solved" banner work.
+  - **Help menu**, with what each option costs the words it touches (in group games, for everyone):
+
+    | Help | Points |
+    |---|---|
+    | Hint: another clue for the word | −25% each |
+    | Check for mistakes (square, word, puzzle) | ½ for words that had a mistake |
+    | Clear mistakes (word, puzzle) | ½ for words that had a mistake |
+    | Reveal (square, word, puzzle) | none for revealed words |
+
+    Penalties stack (a hint and a mistake = 37.5%). The clue bar shows what the current word is worth and any hints shown. The amounts are `hint_penalty` and `check_multiplier` in `app_config`.
   - The answers stay on the server, so players can't peek.
 - **Group chat:** one ongoing chat per group that lasts as long as the group exists. Each message records which puzzle was going on. On wide screens the chat sits beside the puzzle; on phones it opens from the chat icon.
 - **Free limit:**

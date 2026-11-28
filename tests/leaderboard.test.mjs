@@ -370,6 +370,68 @@ test("your week follows your home region: points after its reset start your new 
   resetPrizeData();
 });
 
+test("help options cost points: hints -25%, check/clear x0.5, reveal = none", async () => {
+  // Two new players share a group game on the 3x3 test puzzle:  C A T / A # E / B E E
+  const gus = await signUp("gus");
+  const hal = await signUp("hal");
+  await rpc(hal, "add_friend_by_code", { code: gus.profile.friend_code });
+  const grp = await rpc(gus, "create_group", { group_name: "Help", member_ids: [hal.id] });
+  await admin.from("puzzle_words").update({ alt_clues: ["Hint one", "Hint two"] }).eq("puzzle_id", puzzleId);
+  const g = await rpc(gus, "start_game", { g: grp.id, want_size: 3 });
+  assert.equal(g.puzzle_id, puzzleId);
+  const value = async (dir, number) => (await rpc(hal, "word_values", { gm: g.id })).find((w) => w.dir === dir && w.number === number);
+  const pointsOf = async (who) =>
+    (await who.client.from("score_events").select("dir, number, points").eq("game_id", g.id).order("dir").order("number")).data;
+  const put = (who, idx, letter) => who.client.from("game_cells").upsert({ game_id: g.id, idx, letter });
+
+  // Hint: BEE (9 points) -> 75% = 6. Everyone in the group sees the hint.
+  assert.equal(await rpc(gus, "get_hint", { gm: g.id, d: "across", num: 3 }), "Hint one");
+  assert.equal((await value("across", 3)).points, 6);
+  const { data: seen } = await hal.client.from("game_hints").select("clue").eq("game_id", g.id);
+  assert.deepEqual(seen.map((h) => h.clue), ["Hint one"]);
+  for (const [i, l] of [[6, "B"], [7, "E"], [8, "E"]]) await put(gus, i, l);
+  assert.deepEqual(await pointsOf(gus), [{ dir: "across", number: 3, points: 6 }]);
+
+  // Check: a mistake in CAT (3 points) halves it -> 1.
+  await put(hal, 1, "X");
+  assert.deepEqual(await rpc(hal, "check_cells", { gm: g.id, cells: [0, 1, 2] }), [1]);
+  assert.equal((await value("across", 1)).multiplier, 0.5);
+  for (const [i, l] of [[0, "C"], [1, "A"], [2, "T"]]) await put(hal, i, l);
+  assert.ok((await pointsOf(hal)).some((e) => e.dir === "across" && e.number === 1 && e.points === 1));
+
+  // Checking a correct word costs nothing.
+  assert.equal((await value("down", 2)).multiplier, 1);
+
+  // Clear mistakes removes the wrong letter; with a hint too: 9 x 0.75 x 0.5 = 3.
+  await put(hal, 3, "Z");
+  assert.deepEqual(await rpc(hal, "check_cells", { gm: g.id, cells: [3], clear: true }), [3]);
+  const { data: cleared } = await hal.client.from("game_cells").select("idx").eq("game_id", g.id).eq("idx", 3);
+  assert.equal(cleared.length, 0, "the wrong letter was erased");
+  await rpc(hal, "get_hint", { gm: g.id, d: "down", num: 1 });
+  assert.equal((await value("down", 1)).points, 3);
+  await put(hal, 3, "A");
+  assert.ok((await pointsOf(hal)).some((e) => e.dir === "down" && e.number === 1 && e.points === 3));
+
+  // Hints run out.
+  await rpc(gus, "get_hint", { gm: g.id, d: "down", num: 2 });
+  await rpc(gus, "get_hint", { gm: g.id, d: "down", num: 2 });
+  await assert.rejects(rpc(gus, "get_hint", { gm: g.id, d: "down", num: 2 }), /no_more_hints/);
+
+  // Reveal: TEE scores nothing. Revealing its middle square finishes the puzzle.
+  await rpc(gus, "reveal_cells", { gm: g.id, cells: [5] });
+  assert.equal((await value("down", 2)).multiplier, 0);
+  const all = [...(await pointsOf(gus)), ...(await pointsOf(hal))];
+  assert.ok(!all.some((e) => e.dir === "down" && e.number === 2), "revealed word scored nothing");
+  const { data: done } = await gus.client.from("games").select("completed_at").eq("id", g.id).single();
+  assert.ok(done.completed_at);
+  await assert.rejects(rpc(gus, "get_hint", { gm: g.id, d: "across", num: 1 }), /game_finished/);
+
+  // Outsiders can't see a game's help or hints.
+  const { data: peek } = await u.cat.client.from("game_hints").select("*").eq("game_id", g.id);
+  assert.equal(peek.length, 0);
+  await assert.rejects(rpc(u.cat, "get_hint", { gm: g.id, d: "across", num: 1 }), /not_a_player/);
+});
+
 test("the prize job is scheduled", () => {
   assert.equal(sql("select schedule from cron.job where jobname = 'weekly-prizes'"), "7 * * * *");
 });

@@ -15,6 +15,8 @@ import { ZoomGrid } from "../../components/ZoomGrid";
 import { Keyboard } from "../../components/Keyboard";
 import { Chat } from "../../components/Chat";
 import { Body, Button, ErrorText, Loading } from "../../components/ui";
+import { HelpMenu, type HelpAction } from "../../components/HelpMenu";
+import { penaltyNote, useGameHelp } from "../../lib/help";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -60,7 +62,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
   const [now, setNow] = useState(Date.now());
-  const [revealMenu, setRevealMenu] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const help = useGameHelp(initialGame.id);
   const [myPoints, setMyPoints] = useState(0);
   const [flash, setFlash] = useState<string | null>(null);
 
@@ -274,19 +277,37 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [backspace, clue, dir, goToClue, move, puzzle, select, sel.idx, typeLetter]);
 
-  // ---- check / reveal
-  async function check() {
-    const { data, error } = await supabase.rpc("check_game", { gm: game.id });
+  // ---- help: hints, checking, clearing mistakes, revealing (each costs points)
+  async function runHelp(action: HelpAction) {
+    setError("");
+    if (!clue) return;
+    const wordCells = a.cellsOf(clue);
+    const scopeCells = (scope: "square" | "word" | "puzzle") => (scope === "square" ? [sel.idx] : scope === "word" ? wordCells : null);
+    if (action.kind === "hint") {
+      const { error } = await supabase.rpc("get_hint", { gm: game.id, d: dir, num: clue.number });
+      if (error) setError(friendlyError(error));
+      return;
+    }
+    if (action.kind === "reveal") {
+      const what = action.scope === "puzzle" ? "the whole puzzle" : `this ${action.scope}`;
+      if (!(await confirm("Reveal?", `Reveal ${what}${isGroup ? " for everyone" : ""}? Revealed words score no points.`, "Reveal"))) return;
+      const { error } = await supabase.rpc("reveal_cells", { gm: game.id, cells: scopeCells(action.scope) });
+      if (error) setError(friendlyError(error));
+      return;
+    }
+    if (action.scope === "puzzle" && action.kind === "clear") {
+      if (!(await confirm("Clear mistakes?", "Erase every wrong letter in the puzzle? Words that had a mistake score half points.", "Clear"))) return;
+    }
+    const { data, error } = await supabase.rpc("check_cells", {
+      gm: game.id,
+      cells: scopeCells(action.scope),
+      clear: action.kind === "clear",
+    });
     if (error) return setError(friendlyError(error));
-    const bad = new Set<number>(data as number[]);
-    setWrong(bad);
-    setError(bad.size ? "" : "Everything filled in so far is correct.");
-  }
-  async function reveal(which: "square" | "word" | "puzzle") {
-    if (!(await confirm("Reveal?", `Reveal the ${which}${isGroup ? " for everyone" : ""}?`, "Reveal"))) return;
-    const target = which === "square" ? [sel.idx] : which === "word" ? [...word] : null;
-    const { error } = await supabase.rpc("reveal_cells", { gm: game.id, cells: target });
-    if (error) setError(friendlyError(error));
+    const bad = data as number[];
+    if (action.kind === "check") setWrong(new Set(bad));
+    if (!bad.length) setError(action.scope === "puzzle" ? "Everything filled in so far is correct." : "No mistakes there.");
+    else if (action.kind === "clear") setError(`Cleared ${bad.length} wrong letter${bad.length > 1 ? "s" : ""}.`);
   }
 
   // ---- layout
@@ -343,16 +364,47 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </View>
   );
 
+  const wordValue = clue ? help.valueOf(dir, clue.number) : undefined;
+  const helpButton = (
+    <>
+      <View style={styles.actions}>
+        <Button small kind="secondary" title="Help…" onPress={() => setHelpOpen(true)} testID="help" />
+      </View>
+      <HelpMenu
+        visible={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        onAction={runHelp}
+        hintsLeft={wordValue?.hints_left ?? 0}
+        wordScored={!!wordValue?.scored}
+        isGroup={isGroup}
+      />
+    </>
+  );
+
   const clueBar = clue && (
     <View style={[styles.clueBar, { backgroundColor: t.selectedWord }]}>
       <Pressable onPress={() => { const p = stepClue(puzzle, dir, clue.number, -1); goToClue(p.dir, p.clue); }} hitSlop={10} accessibilityLabel="Previous clue">
         <Ionicons name="chevron-back" size={22} color={t.text} />
       </Pressable>
-      <Pressable style={{ flex: 1 }} onPress={() => select(sel.idx)}>
+      <Pressable style={{ flex: 1, gap: 2 }} onPress={() => select(sel.idx)}>
         <Text style={{ color: t.text, fontSize: 16 }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
           {clue.clue || "(clue coming soon)"}
         </Text>
+        {help.hintsFor(dir, clue.number).map((h) => (
+          <Text key={h.id} style={{ color: t.muted, fontSize: 14 }} testID="hint-text">
+            Hint: {h.clue}
+          </Text>
+        ))}
+        {wordValue && (
+          <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12 }} testID="word-value">
+            {wordValue.scored
+              ? "Solved"
+              : wordValue.multiplier === 0
+                ? "Revealed: no points"
+                : `Worth ${wordValue.points} pts${wordValue.multiplier < 1 ? ` (was ${wordValue.base_points}: ${penaltyNote(wordValue, help.hintsFor(dir, clue.number).length)})` : ""}`}
+          </Text>
+        )}
       </Pressable>
       <Pressable onPress={() => { const n = stepClue(puzzle, dir, clue.number, 1); goToClue(n.dir, n.clue); }} hitSlop={10} accessibilityLabel="Next clue">
         <Ionicons name="chevron-forward" size={22} color={t.text} />
@@ -360,20 +412,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </View>
   );
 
-  // Phones get one compact row; reveal options open from a single button.
-  const compactActions = done ? null : revealMenu ? (
-    <View style={styles.actions}>
-      <Button small kind="secondary" title="Square" onPress={() => (setRevealMenu(false), reveal("square"))} />
-      <Button small kind="secondary" title="Word" onPress={() => (setRevealMenu(false), reveal("word"))} />
-      <Button small kind="secondary" title="All" onPress={() => (setRevealMenu(false), reveal("puzzle"))} />
-      <Button small kind="secondary" title="Cancel" onPress={() => setRevealMenu(false)} />
-    </View>
-  ) : (
-    <View style={styles.actions}>
-      <Button small kind="secondary" title="Check" onPress={check} testID="check" />
-      <Button small kind="secondary" title="Reveal…" onPress={() => setRevealMenu(true)} />
-    </View>
-  );
+  const compactActions = done ? null : helpButton;
 
   const actions = done ? (
     <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
@@ -381,12 +420,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Pressable onPress={() => router.back()}><Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text></Pressable>
     </View>
   ) : (
-    <View style={styles.actions}>
-      <Button small kind="secondary" title="Check" onPress={check} testID="check" />
-      <Button small kind="secondary" title="Reveal square" onPress={() => reveal("square")} />
-      <Button small kind="secondary" title="Reveal word" onPress={() => reveal("word")} />
-      <Button small kind="secondary" title="Reveal all" onPress={() => reveal("puzzle")} />
-    </View>
+    helpButton
   );
 
   const clueLists = wide && (

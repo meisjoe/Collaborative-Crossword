@@ -55,6 +55,8 @@ function convert(ipuz) {
         zipf: v.zipf ?? 3,
         abbreviation: !!v.abbreviation,
         clue_difficulty: editor.clueDifficulty?.[`${c.number}${dir[0]}`] ?? levels[ipuz.difficulty] ?? 2,
+        // Extra clues, handed out one at a time as hints (each costs points).
+        alt_clues: (editor.notes?.[`${c.number}${dir[0]}`]?.alternates ?? []).filter((alt) => alt && alt !== c.clue),
       };
     }),
   );

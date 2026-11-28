@@ -219,17 +219,24 @@ function draftClues(slots) {
   for (const s of slots) {
     const e = lex.lookup(s.answer);
     let clue = "(clue needed)";
+    const alternates = [];
     if (lex.isAbbreviation(s.answer)) clue = `Abbr. (${s.answer.length})`;
     if (e?.definitions?.length) {
       const base = e.inflectionOf ?? s.answer;
-      const def = e.definitions.find((d) => !new RegExp(base, "i").test(d)) ?? e.definitions[0];
-      clue = def.replace(new RegExp(`\\b${base}\\w*`, "gi"), "___").replace(/;.*/, "");
-      clue = clue.charAt(0).toUpperCase() + clue.slice(1);
-      if (e.inflectionOf) clue += ` (form of ${"_".repeat(e.inflectionOf.length)})`;
+      const tidy = (def) => {
+        let c = def.replace(new RegExp(`\\b${base}\\w*`, "gi"), "___").replace(/;.*/, "");
+        c = c.charAt(0).toUpperCase() + c.slice(1);
+        return e.inflectionOf ? `${c} (form of ${"_".repeat(e.inflectionOf.length)})` : c;
+      };
+      const defs = [...e.definitions].sort((a, b) => new RegExp(base, "i").test(a) - new RegExp(base, "i").test(b));
+      clue = tidy(defs[0]);
+      alternates.push(...defs.slice(1, 3).map(tidy));
     }
+    // A last-resort hint: the first letter.
+    alternates.push(`Starts with ${s.answer[0]}`);
     // Draft clues get the puzzle's level as their difficulty.
     const clueDifficulty = { easy: 1, medium: 2, hard: 3 }[difficulty];
-    out.set(slotId(s), { clue, alternates: [], problem: "none", draft: true, clueDifficulty });
+    out.set(slotId(s), { clue, alternates, problem: "none", draft: true, clueDifficulty });
   }
   return out;
 }

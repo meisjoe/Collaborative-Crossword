@@ -14,6 +14,8 @@ const MESSAGES: Record<string, string> = {
   game_finished: "This puzzle is already solved.",
   square_revealed: "That square was revealed and can't be changed.",
   not_a_player: "You're not part of this puzzle.",
+  no_more_hints: "No more hints for this word.",
+  no_such_word: "Pick a word first.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
 };
