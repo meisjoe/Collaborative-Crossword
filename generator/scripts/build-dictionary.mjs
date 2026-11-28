@@ -31,13 +31,21 @@ for await (const line of rl) {
   let m;
   if ((m = line.match(/<Lemma writtenForm="([^"]+)" partOfSpeech="(\w)"/))) {
     const written = unescape(m[1]);
-    // Single words only (no phrases), and no all-caps abbreviations (LDL, GPA).
-    if (!/^[A-Za-z]{3,15}$/.test(written) || /^[A-Z]{2,}$/.test(written)) {
+    // Single words, or two-word phrases ("ice cream" -> ICECREAM in the grid).
+    // No all-caps abbreviations (LDL, GPA).
+    const isWord = /^[A-Za-z]{3,15}$/.test(written);
+    const isPhrase = /^[A-Za-z]+ [A-Za-z]+$/.test(written) && written.length - 1 >= 4 && written.length - 1 <= 15;
+    if ((!isWord && !isPhrase) || written.split(" ").some((t) => /^[A-Z]{2,}$/.test(t))) {
       current = null;
       continue;
     }
-    const word = written.toUpperCase();
-    if (!entries.has(word)) entries.set(word, { pos: new Set(), proper: true, synsets: [], base: null });
+    const word = written.replace(" ", "").toUpperCase();
+    // A phrase never replaces a single word with the same letters.
+    if (isPhrase && entries.has(word) && !entries.get(word).phrase) {
+      current = null;
+      continue;
+    }
+    if (!entries.has(word)) entries.set(word, { pos: new Set(), proper: true, synsets: [], base: null, phrase: isPhrase ? written.toLowerCase() : null });
     current = entries.get(word);
     current.pos.add(POS[m[2]]);
     if (/^[a-z]/.test(written)) current.proper = false; // a lowercase sense exists, so not only a name
@@ -61,15 +69,18 @@ for await (const line of rl) {
 const rows = [];
 for (const [word, e] of entries) {
   const defs = [...new Set(e.synsets.map((s) => definitions.get(s)).filter(Boolean))].slice(0, 3);
-  rows.push([word, [...e.pos].join(","), "", e.proper ? "1" : "0", defs.join(" | ")]);
+  rows.push([word, [...e.pos].join(","), "", e.proper ? "1" : "0", defs.join(" | "), e.phrase ?? ""]);
 }
 for (const [form, { base, pos }] of forms) {
-  if (!entries.has(form)) rows.push([form, pos, base, "0", ""]);
+  if (!entries.has(form)) rows.push([form, pos, base, "0", "", ""]);
 }
 rows.sort((a, b) => a[0].localeCompare(b[0]));
 fs.writeFileSync(
   new URL("../data/dictionary.tsv", import.meta.url),
-  "# From Open English WordNet 2024 (CC BY 4.0). word\tpos\tbase\tproper\tdefinitions\n" +
+  "# From Open English WordNet 2024 (CC BY 4.0). word\tpos\tbase\tproper\tdefinitions\tphrase\n" +
     rows.map((r) => r.map((x) => x.replace(/[\t\n]/g, " ")).join("\t")).join("\n") + "\n",
 );
-console.log(`Wrote ${rows.length} entries (${forms.size} irregular forms)`);
+// Phrases to look up in the US phrase-frequency data (scripts/build-phrase-frequencies.sh).
+const phrases = [...entries.values()].filter((e) => e.phrase).map((e) => e.phrase);
+fs.writeFileSync(new URL("../data/phrase-candidates.txt", import.meta.url), [...new Set(phrases)].sort().join("\n") + "\n");
+console.log(`Wrote ${rows.length} entries (${forms.size} irregular forms, ${phrases.length} phrases)`);

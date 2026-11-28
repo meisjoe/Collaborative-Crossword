@@ -11,6 +11,7 @@ import { useGroup } from "../../lib/group";
 import { analyze, formatTime, stepClue, type Dir } from "../../lib/puzzle";
 import type { Cell, Clue, Game, Puzzle } from "../../lib/types";
 import { Grid, type Cursor } from "../../components/Grid";
+import { ZoomGrid } from "../../components/ZoomGrid";
 import { Keyboard } from "../../components/Keyboard";
 import { Chat } from "../../components/Chat";
 import { Body, Button, ErrorText, Loading } from "../../components/ui";
@@ -59,6 +60,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
   const [now, setNow] = useState(Date.now());
+  const [revealMenu, setRevealMenu] = useState(false);
   const [myPoints, setMyPoints] = useState(0);
   const [flash, setFlash] = useState<string | null>(null);
 
@@ -358,6 +360,21 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </View>
   );
 
+  // Phones get one compact row; reveal options open from a single button.
+  const compactActions = done ? null : revealMenu ? (
+    <View style={styles.actions}>
+      <Button small kind="secondary" title="Square" onPress={() => (setRevealMenu(false), reveal("square"))} />
+      <Button small kind="secondary" title="Word" onPress={() => (setRevealMenu(false), reveal("word"))} />
+      <Button small kind="secondary" title="All" onPress={() => (setRevealMenu(false), reveal("puzzle"))} />
+      <Button small kind="secondary" title="Cancel" onPress={() => setRevealMenu(false)} />
+    </View>
+  ) : (
+    <View style={styles.actions}>
+      <Button small kind="secondary" title="Check" onPress={check} testID="check" />
+      <Button small kind="secondary" title="Reveal…" onPress={() => setRevealMenu(true)} />
+    </View>
+  );
+
   const actions = done ? (
     <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
       <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
@@ -390,6 +407,24 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       ))}
     </ScrollView>
   );
+
+  if (!wide) {
+    // Phones and narrow windows: the grid fills the space between the status
+    // line and the clue bar, zoomed in for big puzzles.
+    return (
+      <>
+        {header}
+        <View style={{ flex: 1, backgroundColor: t.bg, paddingHorizontal: 8, paddingTop: 6, gap: 6 }}>
+          {status}
+          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} />
+          {clueBar}
+          {done ? actions : compactActions}
+          {error ? <Body muted>{error}</Body> : null}
+        </View>
+        {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+      </>
+    );
+  }
 
   return (
     <>

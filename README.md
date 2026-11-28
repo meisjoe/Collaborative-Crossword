@@ -21,7 +21,8 @@ tests/        Backend tests (run against a local Supabase)
   - If the owner leaves, the most active member becomes owner: points for letters entered and messages sent in that group over the last 30 days, with ties going to whoever joined first.
   - When the last member leaves, the group and its chat are deleted.
 - **Solving:**
-  - Start a puzzle solo or with a group, choosing the size (5x5, 7x7, 9x9) and difficulty.
+  - Start a puzzle solo or with a group, choosing the size and difficulty. Full-size 15x15 is the default, so a group has plenty to work on together (a hard 15x15 typically takes 30–60 minutes); 9x9, 7x7 and 5x5 are there for quick games.
+  - On phones, big grids zoom in to finger-sized squares and scroll to follow your cursor; a button shows the whole grid.
   - Everyone in the group sees letters appear live, colored by who typed them, and sees each other's cursors.
   - The timer, Check, Reveal square/word/all, and the "solved" banner all work.
   - The answers stay on the server, so players can't peek.

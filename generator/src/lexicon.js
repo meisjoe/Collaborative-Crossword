@@ -41,6 +41,17 @@ export class Lexicon {
         this.freq.set(w, Number(zipf));
       }
     }
+    // Two-word phrases ("ice cream"), keyed by how they're written in the grid (ICECREAM).
+    this.phraseFreq = new Map();
+    const phraseFile = new URL("us-phrase-frequency.tsv", dataDir);
+    if (fs.existsSync(phraseFile)) {
+      for (const line of fs.readFileSync(phraseFile, "utf8").split("\n")) {
+        if (!line || line.startsWith("#")) continue;
+        const [phrase, , , zipf] = line.split("\t");
+        const key = phrase.replace(/ /g, "").toUpperCase();
+        this.phraseFreq.set(key, Math.max(Number(zipf), this.phraseFreq.get(key) ?? -Infinity));
+      }
+    }
     this.abbreviations = new Set();
     const abbrFile = new URL("abbreviations.txt", dataDir);
     if (fs.existsSync(abbrFile)) {
@@ -53,8 +64,14 @@ export class Lexicon {
     if (fs.existsSync(dictFile)) {
       for (const line of fs.readFileSync(dictFile, "utf8").split("\n")) {
         if (!line || line.startsWith("#")) continue;
-        const [w, pos, base, proper, defs] = line.split("\t");
-        this.dict.set(w, { pos: pos ? pos.split(",") : [], base: base || null, proper: proper === "1", definitions: defs ? defs.split(" | ") : [] });
+        const [w, pos, base, proper, defs, phrase] = line.split("\t");
+        this.dict.set(w, {
+          pos: pos ? pos.split(",") : [],
+          base: base || null,
+          proper: proper === "1",
+          definitions: defs ? defs.split(" | ") : [],
+          phrase: phrase || null,
+        });
       }
     }
   }
@@ -66,7 +83,20 @@ export class Lexicon {
 
   /** Zipf frequency in US English (0 if never seen). */
   zipf(word) {
-    return this.freq.get(word.toUpperCase()) ?? 0;
+    const w = word.toUpperCase();
+    const single = this.freq.get(w);
+    const phrase = this.isPhrase(w) ? this.phraseFreq.get(w) : undefined;
+    return Math.max(single ?? 0, phrase ?? 0);
+  }
+
+  /** Is this answer a dictionary phrase written without its space (ICECREAM)? */
+  isPhrase(word) {
+    return !!this.dict.get(word.toUpperCase())?.phrase;
+  }
+
+  /** "ice cream" for ICECREAM, or null. */
+  phraseOf(word) {
+    return this.dict.get(word.toUpperCase())?.phrase ?? null;
   }
 
   /**

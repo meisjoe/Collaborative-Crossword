@@ -84,8 +84,15 @@ for (const file of fs.readdirSync(finalDir)) {
   for (const line of text.split("\n")) add(line.trim(), m[2] !== "words");
 }
 const inScowlWords = new Set(candidates.keys());
+const phrases = new Set(); // two-word phrases (ICECREAM = "ice cream")
 for (const [w, e] of lex.dict) {
   if (e.base) continue;
+  if (e.phrase) {
+    if (candidates.has(w) || blocklist.has(w) || w.length < 4 || w.length > 15) continue;
+    phrases.add(w);
+    candidates.set(w, e.proper);
+    continue;
+  }
   if (!candidates.has(w)) wordnetOnly.add(w);
   add(e.proper ? w[0] + w.slice(1).toLowerCase() : w.toLowerCase(), e.proper);
 }
@@ -103,9 +110,21 @@ for (const a of commonAbbrevs) {
 const abbrevSet = new Set(abbrevs);
 
 const MIN_SCORE = 5;
+const PHRASE_MIN_ZIPF = 2.0;
+const PHRASE_BONUS = 0.5; // in Zipf units
 const rows = [];
 for (const [w, scowlProper] of candidates) {
   const z = lex.zipf(w);
+  if (phrases.has(w)) {
+    // Phrases need US usage data, and get a small bonus: familiar phrases
+    // (ICE CREAM, ON TIME) make livelier long answers than rare single words.
+    if (z < PHRASE_MIN_ZIPF) continue;
+    let ps = Math.max(0, Math.min(60, (z - 1 + PHRASE_BONUS) * 15));
+    if (lex.dict.get(w)?.proper) ps -= 5;
+    ps = Math.round(ps);
+    if (ps >= MIN_SCORE) rows.push([w, ps]);
+    continue;
+  }
   // Dictionary-only words are often technical (RNASE); require them to be fairly common.
   if (wordnetOnly.has(w) && z < 3.5) continue;
   let score = Math.max(0, Math.min(60, (z - 1) * 15));
@@ -126,4 +145,6 @@ fs.writeFileSync(
     abbrevs.filter((a) => kept.has(a)).sort().join("\n") + "\n",
 );
 fs.copyFileSync(path.join(scowlDir, "Copyright"), new URL("../data/SCOWL-LICENSE.txt", import.meta.url));
-console.log(`Wrote ${rows.length} words to data/wordlist.txt (${abbrevs.filter((a) => kept.has(a)).length} abbreviations)`);
+console.log(
+  `Wrote ${rows.length} entries to data/wordlist.txt (${abbrevs.filter((a) => kept.has(a)).length} abbreviations, ${rows.filter(([w]) => phrases.has(w)).length} phrases)`,
+);

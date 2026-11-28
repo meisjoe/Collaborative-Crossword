@@ -123,8 +123,9 @@ Claude's review weighs both.
 ## Expected fill quality
 
 The word list is built from general English sources, not a curated crossword
-list, so it has no multi-word phrases (ICE CREAM, ON TIME) and lets in some
-dull words. The Claude review catches the worst; a human edit pass
+list. It includes two-word phrases from the dictionary (ICE CREAM, ON TIME),
+scored by how often they appear in US books (`scripts/build-phrase-frequencies.sh`),
+but it still lets in some dull words. The Claude review catches the worst; a human edit pass
 is still recommended before publishing. With the default settings, grids up
 to 9x9 fill in a few seconds, 11x11 in about 10s, and 13x13/15x15 in under
 about a minute (words capped at 10 letters by default).

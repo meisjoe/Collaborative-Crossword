@@ -9,7 +9,7 @@ import { confirm } from "../../lib/confirm";
 import { shareLink, shareableLink } from "../../lib/links";
 import { useGroup } from "../../lib/group";
 import { useFriends } from "../../lib/friends";
-import { DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
+import { DEFAULT_SIZE, DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
 import type { Difficulty } from "../../lib/types";
 import { Chat } from "../../components/Chat";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
@@ -73,7 +73,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
   const router = useRouter();
   const { allowance } = useAllowance();
   const { start, busy, error } = useStartGame();
-  const [size, setSize] = useState(5);
+  const [size, setSize] = useState(DEFAULT_SIZE);
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [games, setGames] = useState<GameRow[]>([]);
 

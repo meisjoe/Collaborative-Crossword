@@ -56,10 +56,13 @@ export function useStartGame() {
   return { start, busy, error };
 }
 
+// Full-size 15x15 is the default: room for a group to solve together for a while.
+export const DEFAULT_SIZE = 15;
 export const SIZES = [
-  { value: 5, label: "Mini 5×5" },
-  { value: 7, label: "7×7" },
+  { value: 15, label: "Full 15×15" },
   { value: 9, label: "9×9" },
+  { value: 7, label: "7×7" },
+  { value: 5, label: "Mini 5×5" },
 ];
 export const DIFFICULTIES: { value: Difficulty; label: string }[] = [
   { value: "easy", label: "Easy" },

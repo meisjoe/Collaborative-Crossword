@@ -20,6 +20,7 @@ Rules for clues:
 - Write original clues in your own words. Do not reproduce memorable or distinctive clues from published puzzles; common definitional phrasings are fine.
 - A clue must match its answer's part of speech, tense and number (plural answer -> plural clue).
 - Never use the answer, or a form of it, in its own clue.
+- Some answers are two-word phrases written without the space (ICECREAM = "ice cream"). Clue the whole phrase, as crosswords do; don't mention the word count.
 - Abbreviated answers need a signal in the clue: an abbreviation in the clue itself ("Govt. agency"), "for short", or "Abbr." at the end. Clue what it stands for or where solvers see it (e.g. NASA: "Moon-landing org."). Never mark an abbreviation "obscure" just for being an abbreviation.
 - Fill-in-the-blank clues use ___ for the missing word.
 - Keep clues short: usually under 10 words.
@@ -76,6 +77,8 @@ export async function writeClues(slots, { difficulty = "medium", theme, lexicon 
   const list = slots
     .map((s) => {
       let line = `${slotId(s)}: ${s.answer} (${s.answer.length})`;
+      const phrase = lexicon?.phraseOf(s.answer);
+      if (phrase) line += ` = the phrase "${phrase}"`;
       if (!lexicon) return line;
       const e = lexicon.lookup(s.answer);
       const z = lexicon.zipf(s.answer);

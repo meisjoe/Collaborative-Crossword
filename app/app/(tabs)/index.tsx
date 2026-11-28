@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
-import { DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
+import { DEFAULT_SIZE, DIFFICULTIES, SIZES, describeAllowance, timeAgo, useAllowance, useStartGame } from "../../lib/play";
 import type { Difficulty } from "../../lib/types";
 import { Body, Button, Card, Chips, ErrorText, Heading, Screen } from "../../components/ui";
 
@@ -21,7 +21,7 @@ export default function Play() {
   const router = useRouter();
   const { allowance } = useAllowance();
   const { start, busy, error } = useStartGame();
-  const [size, setSize] = useState(5);
+  const [size, setSize] = useState(DEFAULT_SIZE);
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
   const [games, setGames] = useState<GameRow[]>([]);
 
