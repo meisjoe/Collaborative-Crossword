@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { useRouter } from "expo-router";
 import { supabase } from "../lib/supabase";
 import { friendlyError } from "../lib/errors";
 import { suspended } from "../lib/auth";
@@ -7,6 +8,7 @@ import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { Body, Button, ErrorText, Field, Screen, Title } from "../components/ui";
 
 export default function SignIn() {
+  const router = useRouter();
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-up");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -72,6 +74,7 @@ export default function SignIn() {
       <ErrorText>{error}</ErrorText>
       {notice ? <Body>{notice}</Body> : null}
       <Button title={mode === "sign-up" ? "Create account" : "Sign in"} onPress={submit} busy={busy} testID="submit" />
+      {mode === "sign-in" && <Button kind="secondary" title="Forgot password?" onPress={() => router.push("/forgot-password")} testID="forgot-password" />}
       <Button
         kind="secondary"
         title={mode === "sign-up" ? "I already have an account" : "Create a new account"}

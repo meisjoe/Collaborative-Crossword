@@ -20,7 +20,8 @@ function Gate() {
   useEffect(() => {
     if (loading) return;
     const onSignIn = segments[0] === "sign-in";
-    if (!session && !onSignIn) {
+    const onReset = segments[0] === "forgot-password"; // works signed out; the code then signs you in
+    if (!session && !onSignIn && !onReset) {
       if (pathname && pathname !== "/") pendingPath = pathname;
       router.replace("/sign-in");
     } else if (session && onSignIn) {
@@ -45,6 +46,8 @@ function Gate() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Home" }} />
         <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+        <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
+        <Stack.Screen name="account" options={{ title: "Account" }} />
         <Stack.Screen name="game/[id]" options={{ title: "" }} />
         <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
         <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />

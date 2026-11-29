@@ -66,6 +66,12 @@ tests/        Backend tests (run against a local Supabase)
   - Each region's time zone is in the `regions` table, the prize length is a setting in `app_config`, and the point formula is `word_points()`.
 - **Appearance:** System, Light or Dark, under Me. Saved on each device.
 - **Puzzle files:** the generator writes `.puz` (Across Lite, the format almost every crossword app opens) and `.ipuz` (the open JSON standard).
+- **Your account** (Me → Account). People sign in with their email; display names don't have to be unique.
+  - **Change name, email or password:** each one is confirmed with a 6-digit code emailed to your current address. The database itself refuses a change without a code confirmed in the last 10 minutes, so a stolen sign-in can't change them. A new email gets its own code too, and you sign in with it from then on.
+  - **Display names** can change once every 30 days (`name_change_days` in `app_config`).
+  - **Forgot password?** on the sign-in screen: a code to your email, then a new password. Passwords need 8+ characters.
+  - Emails use the templates in `supabase/templates/`. "Your password/email was changed" heads-up emails are set up in `config.toml` for the hosted service (the local one is too old to send them). Locally, all emails land in the test mailbox at http://127.0.0.1:54324.
+  - To change someone's email or password by hand for support, run SQL with `set local app.trusted_account_change = 'on'` first.
 - **Support:** Me → Contact support. Players write in (no links, like chat) and see replies in the app; writing again reopens a closed conversation.
 - **Admin** (Me → Admin, only for admin accounts). Admins are added only from the command line: `node scripts/make-admin.mjs you@example.com` (`--remove` to take it away). Every admin action is checked on the server and logged on the account.
   - **Dashboard:** accounts, subscribers, free access given, bans, open support conversations; and for today / this week / month / year: puzzles started and solved, active players, new accounts, starts that didn't use a free puzzle, and new puzzles made.
@@ -114,6 +120,7 @@ npx expo start                          # press w for web, or scan the QR code w
 | Expo (EAS) account | Builds the phone apps in the cloud | Free tier to start |
 | RevenueCat | Subscriptions and purchases across stores | Free until $2.5k/mo revenue |
 | A domain | Website, and links that open the app | ~$12/yr |
+| Email sending (e.g. Resend) | Sign-in codes; Supabase's built-in sender only allows a few emails an hour | Free for 3,000/mo |
 | Anthropic API key | Writing clues | Cents per puzzle |
 | Small always-on server (e.g. Fly.io, Railway, a $5 VPS) | Runs the puzzle worker, with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY` set | ~$5/mo |
 

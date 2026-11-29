@@ -296,8 +296,9 @@ test("no links in chat, display names or group names; emojis are fine", async ()
     const { error } = await say(body);
     assert.ifError(error, `should allow: ${body}`);
   }
+  // (Names with links are covered in account.test.mjs; names only change through change_display_name.)
   const name = await bob.client.from("profiles").update({ display_name: "Bob (bob.io)" }).eq("id", bob.id);
-  assert.match(name.error?.message ?? "", /links_not_allowed_in_name/);
+  assert.match(name.error?.message ?? "", /use_change_display_name/);
   await assert.rejects(rpc(alice, "rename_group", { g: g.id, new_name: "join at example.com" }), /links_not_allowed_in_name/);
   await assert.rejects(rpc(alice, "create_group", { group_name: "www.spam.net", member_ids: [] }), /links_not_allowed_in_name/);
 });

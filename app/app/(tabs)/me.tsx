@@ -1,46 +1,34 @@
-import { useEffect, useState } from "react";
+import { View } from "react-native";
 import { useAppearance, type Appearance } from "../../lib/theme";
 import { useRegions } from "../../lib/leaderboard";
 import { useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
-import { friendlyError } from "../../lib/errors";
-import { NO_LINKS_IN_NAMES, containsLink } from "../../lib/safety";
 import { describeAllowance, useAllowance } from "../../lib/play";
 import { useIsAdmin } from "../../lib/admin";
-import { Body, Button, Card, Chips, ErrorText, Field, Heading, Screen } from "../../components/ui";
+import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 
 export default function Me() {
-  const { profile, session, refreshProfile } = useAuth();
+  const { profile, session } = useAuth();
   const { allowance } = useAllowance();
   const isAdmin = useIsAdmin();
   const router = useRouter();
-  const [name, setName] = useState(profile?.display_name ?? "");
-  const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
   const { preference, setPreference } = useAppearance();
   const regions = useRegions();
   const regionName = regions.find((r) => r.code === profile?.region)?.name;
 
-  useEffect(() => setName(profile?.display_name ?? ""), [profile]);
-
-  async function save() {
-    setError("");
-    if (containsLink(name)) return setError(NO_LINKS_IN_NAMES);
-    const { error } = await supabase.from("profiles").update({ display_name: name.trim() }).eq("id", profile!.id);
-    if (error) return setError(friendlyError(error));
-    setSaved(true);
-    refreshProfile();
-  }
-
   return (
     <Screen>
       <Card>
-        <Heading>Profile</Heading>
-        <Field label="Display name" value={name} onChangeText={(v) => (setName(v), setSaved(false))} />
-        <Button kind="secondary" title={saved ? "Saved" : "Save"} onPress={save} disabled={!name.trim() || name === profile?.display_name} />
-        <ErrorText>{error}</ErrorText>
-        <Body muted style={{ fontSize: 14 }}>{session?.user.email}</Body>
+        <Heading>Account</Heading>
+        <Body testID="me-name">{profile?.display_name}</Body>
+        <Body muted style={{ fontSize: 14 }} testID="me-email">{session?.user.email}</Body>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <Button small kind="secondary" title="Change name" onPress={() => router.push("/account?change=name")} testID="change-name" />
+          <Button small kind="secondary" title="Change email" onPress={() => router.push("/account?change=email")} testID="change-email" />
+          <Button small kind="secondary" title="Change password" onPress={() => router.push("/account?change=password")} testID="change-password" />
+        </View>
+        <Body muted style={{ fontSize: 13 }}>Each change is confirmed with a code sent to your email.</Body>
       </Card>
       <Card>
         <Heading>Region</Heading>
