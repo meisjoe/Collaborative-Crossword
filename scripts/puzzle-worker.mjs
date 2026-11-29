@@ -6,6 +6,10 @@
 //   node scripts/puzzle-worker.mjs           (keeps running; Ctrl-C to stop)
 //   node scripts/puzzle-worker.mjs --once    (handle what's waiting, then exit)
 //
+// It also keeps stock: every few minutes it checks that each level has at least
+// 20 puzzles the busiest player hasn't seen (app_config pool_min_unseen) and
+// queues more if not. Players' own requests are always made first.
+//
 // Same connection settings as load-puzzles.mjs (SUPABASE_URL and
 // SUPABASE_SERVICE_ROLE_KEY, or the local stack). With ANTHROPIC_API_KEY set the
 // generator writes clues with Claude; without it, clues come from the clue bank.
@@ -20,6 +24,9 @@ import { serviceClient, findIpuz, loadIpuzFile } from "./load-puzzles.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const generator = path.join(root, "generator", "generate.mjs");
 const POLL_MS = Number(process.env.PUZZLE_WORKER_POLL_MS ?? 3000);
+// How often to check that every level has enough puzzles the busiest player
+// hasn't seen (puzzle_stock in the database), and queue more if not.
+const STOCK_EVERY_MS = Number(process.env.PUZZLE_STOCK_EVERY_MS ?? 5 * 60 * 1000);
 const TRIES = 4; // a fresh grid can score a level off; try again a few times
 const once = process.argv.includes("--once");
 const db = serviceClient();
@@ -43,7 +50,7 @@ function generate(size, level) {
 }
 
 async function handle(req) {
-  log(`request ${req.id}: ${req.size}x${req.size} ${req.level}`);
+  log(`request ${req.id}: ${req.size}x${req.size} ${req.level}${req.reason === "stock" ? " (stock)" : ""}`);
   let made = null;
   for (let i = 1; i <= TRIES && !made; i++) {
     const { file, out } = await generate(req.size, req.level);
@@ -69,8 +76,20 @@ let stopping = false;
 process.on("SIGINT", () => (stopping = true));
 process.on("SIGTERM", () => (stopping = true));
 
+async function topUp() {
+  const { data, error } = await db.rpc("stock_puzzle_requests");
+  if (error) return log("stock check failed:", error.message);
+  const { data: stock } = await db.rpc("puzzle_stock");
+  log(`stock: ${(stock ?? []).map((s) => `${s.level} ${s.unseen_for_busiest} unseen (${s.queued} queued)`).join(", ")}${data ? `; queued ${data} more` : ""}`);
+}
+
 log("puzzle worker ready");
+let lastTopUp = 0;
 while (!stopping) {
+  if (!once && Date.now() - lastTopUp > STOCK_EVERY_MS) {
+    lastTopUp = Date.now();
+    await topUp();
+  }
   const { data: req, error } = await db.rpc("claim_puzzle_request");
   if (error) {
     log("claim failed:", error.message);

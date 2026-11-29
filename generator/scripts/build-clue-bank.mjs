@@ -262,17 +262,31 @@ for (const answer of answers) {
       }
     });
   }
-  // Fill in the blank, from example sentences of the word or its base form.
-  for (const e of [...own, ...(byKey.get(base) ?? [])]) {
-    for (const [i, sid] of e.synsets.slice(0, 3).entries()) {
-      if (unsafe(synsets.get(sid)?.definition ?? "")) continue;
-      for (const ex of synsets.get(sid)?.examples ?? []) {
-        const b = blank(ex, answer);
-        if (b && !givesAway(b, answer, base)) add(answer, b, i === 0 ? 1 : 2, "wordnet-blank", 45 - i * 10);
-      }
-    }
+}
+
+// Fill in the blank, only from common two-word phrases (WordNet entries that are
+// frequent in US books): ICE CREAM gives ICE "___ cream" and CREAM "Ice ___".
+// No example sentences: players found them clunky.
+const answerSet = new Set(answers);
+let phraseBlanks = 0;
+for (const e of entries.values()) {
+  const parts = (e.lemma ?? "").split(" ");
+  if (parts.length !== 2 || !parts.every((p) => /^[a-z]{2,}$/i.test(p))) continue;
+  const pz = lex.phraseFreq.get(letters(e.lemma)) ?? 0;
+  if (pz < 2.2) continue;
+  if (unsafe(e.lemma) || unsafe(synsets.get(e.synsets[0])?.definition ?? "")) continue;
+  const difficulty = pz >= 3.5 ? 1 : pz >= 2.7 ? 2 : 3;
+  for (const [k, part] of parts.entries()) {
+    const answer = part.toUpperCase();
+    if (answer.length < 3 || !answerSet.has(answer) || blocked.has(answer) || adultAnswers.includes(answer)) continue;
+    const other = parts[1 - k];
+    if (givesAway(other, answer, null)) continue;
+    const clue = k === 0 ? `___ ${other.toLowerCase()}` : `${cap(other.toLowerCase())} ___`;
+    add(answer, clue, difficulty, "phrase-blank", 48 + pz);
+    phraseBlanks++;
   }
 }
+console.log(`${phraseBlanks} fill-in-the-blanks from common phrases.`);
 
 // Word forms with no proper clue borrow their base word's: MEAL "Supper" ->
 // MEALS "Suppers", "Kind of tree" -> "Kinds of trees" (only real, common forms).

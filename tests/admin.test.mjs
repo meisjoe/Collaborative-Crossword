@@ -1,5 +1,5 @@
 // Admin accounts: free access, bans, usage stats and the support inbox.
-import { test, before } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 import { execSync } from "node:child_process";
@@ -11,6 +11,9 @@ const run = Date.now().toString(36);
 const PASSWORD = "correct-horse-battery";
 const u = {};
 const TZ = "America/Chicago";
+// These tests start their own puzzles, in a size the app never offers, so they
+// don't depend on (or use up) the real library.
+const TEST_SIZE = 11;
 
 const emailOf = (name) => `adm-${name}-${run}@example.com`;
 async function signUp(name) {
@@ -32,6 +35,20 @@ before(async () => {
   if (error) throw error;
   // Admin tools need two-factor (tested in two-factor.test.mjs).
   await enableTwoFactor(u.boss.client);
+  const grid = Array.from({ length: TEST_SIZE }, (_, r) => Array.from({ length: TEST_SIZE }, (_, c) => (r === 0 && c === 0 ? 1 : 0)));
+  for (let i = 0; i < 12; i++) {
+    const { data: pz, error: e } = await admin
+      .from("puzzles")
+      .insert({ title: `Admin test ${run} ${i}`, size: TEST_SIZE, difficulty: "easy", grid, clues: { across: [], down: [] } })
+      .select("id")
+      .single();
+    if (e) throw e;
+    await admin.from("puzzle_solutions").insert({ puzzle_id: pz.id, solution: "A".repeat(TEST_SIZE * TEST_SIZE) });
+  }
+});
+
+after(async () => {
+  await admin.from("puzzles").update({ published: false }).like("title", `Admin test ${run}%`);
 });
 
 test("only admins can use admin tools", async () => {
@@ -49,8 +66,8 @@ test("only admins can use admin tools", async () => {
 
 test("free access for some days, extended, ended, and with no end", async () => {
   const { pat, boss } = u;
-  for (let i = 0; i < 3; i++) await rpc(pat, "start_game", { want_size: 15 });
-  await fails(rpc(pat, "start_game", { want_size: 15 }), /daily_limit_reached/);
+  for (let i = 0; i < 3; i++) await rpc(pat, "start_game", { want_size: TEST_SIZE });
+  await fails(rpc(pat, "start_game", { want_size: TEST_SIZE }), /daily_limit_reached/);
 
   const g1 = await rpc(boss, "admin_give_access", { u: pat.id, days: 7, note: "Sorry about the bug" });
   const g2 = await rpc(boss, "admin_give_access", { u: pat.id, days: 3 });
@@ -59,17 +76,17 @@ test("free access for some days, extended, ended, and with no end", async () => 
   assert.ok(days > 9.9 && days < 10.1, `about 10 days in total, got ${days}`);
   const allowance = await rpc(pat, "my_allowance");
   assert.equal(new Date(allowance.gift_until).getTime(), new Date(g2.ends_at).getTime());
-  const gm = await rpc(pat, "start_game", { want_size: 15 });
+  const gm = await rpc(pat, "start_game", { want_size: TEST_SIZE });
   assert.equal(gm.paid_with, "gift");
 
   await rpc(boss, "admin_end_access", { u: pat.id });
   assert.equal((await rpc(pat, "my_allowance")).gift_until, null);
-  await fails(rpc(pat, "start_game", { want_size: 15 }), /daily_limit_reached/);
+  await fails(rpc(pat, "start_game", { want_size: TEST_SIZE }), /daily_limit_reached/);
 
   await rpc(boss, "admin_give_access", { u: pat.id, days: null });
   assert.equal((await rpc(pat, "my_allowance")).gift_until, "forever");
   await fails(rpc(boss, "admin_give_access", { u: pat.id, days: 5 }), /already_unlimited/);
-  assert.equal((await rpc(pat, "start_game", { want_size: 15 })).paid_with, "gift");
+  assert.equal((await rpc(pat, "start_game", { want_size: TEST_SIZE })).paid_with, "gift");
 
   assert.equal(await rpc(boss, "admin_give_credits", { u: pat.id, n: 5 }), 5);
   const detail = await rpc(boss, "admin_user_detail", { u: pat.id });
@@ -95,7 +112,7 @@ test("usage per day, week, month and year, and the busiest accounts", async () =
   // Joining someone else's puzzle counts as joined, not started.
   const g = await rpc(pat, "create_group", { group_name: `Pat ${run}`, member_ids: [] });
   await rpc(u.nina, "join_group", { code: await rpc(pat, "create_group_invite", { g: g.id }) });
-  const gm = await rpc(pat, "start_game", { g: g.id, want_size: 15 });
+  const gm = await rpc(pat, "start_game", { g: g.id, want_size: TEST_SIZE });
   const { data: pz } = await u.nina.client.from("puzzles").select("grid").eq("id", gm.puzzle_id).single();
   const white = pz.grid.flat().findIndex((c) => c !== "#");
   const { error } = await u.nina.client.from("game_cells").insert({ game_id: gm.id, idx: white, letter: "A" });

@@ -29,11 +29,13 @@ export default function AdminHome() {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<AdminUserRow[] | null>(null);
   const [error, setError] = useState("");
+  const [stock, setStock] = useState<{ level: string; published: number; unseen_for_busiest: number; queued: number; target: number }[]>([]);
 
   useFocusEffect(
     useCallback(() => {
       if (!isAdmin) return;
       supabase.rpc("admin_overview", { tz: adminTz() }).then(({ data, error }) => (error ? setError(friendlyError(error)) : setOverview(data as Overview)));
+      supabase.rpc("admin_puzzle_stock").then(({ data }) => setStock((data as any[]) ?? []));
     }, [isAdmin]),
   );
 
@@ -59,6 +61,21 @@ export default function AdminHome() {
           {overview ? `${overview.open_tickets} open conversation${overview.open_tickets === 1 ? "" : "s"}` : "…"}
         </Body>
         <Button title="Open support inbox" onPress={() => router.push("/admin/support")} testID="admin-inbox" />
+      </Card>
+
+      <Card>
+        <Heading>Puzzles ready</Heading>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          {stock.map((s) => (
+            <Stat
+              key={s.level}
+              label={`${s.level[0].toUpperCase()}${s.level.slice(1)}: unplayed by the busiest player${s.queued ? ` (${s.queued} being made)` : ""}`}
+              value={`${s.unseen_for_busiest} / ${s.target}`}
+              testID={`stock-${s.level}`}
+            />
+          ))}
+        </View>
+        <Body muted style={{ fontSize: 13 }}>The puzzle worker makes more whenever a level drops below {stock[0]?.target ?? 20}.</Body>
       </Card>
 
       <Card>

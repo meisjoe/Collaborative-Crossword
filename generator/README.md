@@ -60,7 +60,9 @@ word list), each rated 1 easy, 2 medium or 3 hard. `scripts/build-clue-bank.mjs`
   Add to this file freely, then rebuild.
 - **Open English WordNet** (CC BY 4.0): synonyms (GLEAM: "Glow"; a common
   synonym for the main meaning is an easy clue, rarer meanings hard),
-  fill-in-the-blanks from example sentences ("___ eclipse"), categories
+  fill-in-the-blanks only from common two-word phrases (SCHOOL: "High ___",
+  SOLAR: "___ energy"; the phrase must be a WordNet entry that's frequent in
+  US books, never an example sentence), categories
   ("Kind of tree"), and full names for abbreviations ("Ribonucleic acid, for
   short"). Word forms get matching synonyms (CARRIED: "Transported") or borrow
   their base word's (MEALS: "Suppers").
