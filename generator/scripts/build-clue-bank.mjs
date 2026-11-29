@@ -118,6 +118,7 @@ function tidyDefinition(def, part = 0) {
     if (cut < 0) return null;
     c = c.slice(0, cut);
   }
+  c = c.replace(/[\s,;:]+$/, "");
   return c.length >= 4 ? cap(c) : null;
 }
 
