@@ -11671,6 +11671,9 @@ AUDITORYCANAL	2	wordnet-synonym	Ear canal
 AUDITORYMEATUS	2	wordnet-synonym	Ear canal
 AUDITORYSYSTEM	1	wordnet-definition	Sensory system for hearing
 AUDITPROGRAM	2	wordnet-category	Kind of plan
+AUDITS	1	claude	IRS reviews
+AUDITS	2	claude	Sits in on, as classes
+AUDITS	3	claude	Financial checkups
 AUDITS	2	wordnet-category	Kinds of accountings
 AUDREYHEPBURN	2	wordnet-synonym	Hepburn
 AUDREYHEPBURN	2	wordnet-category	Kind of actress
@@ -13390,13 +13393,14 @@ BALLOON	2	wordnet-definition	Small thin inflatable rubber bag with narrow neck
 BALLOONED	3	wordnet-synonym	Inflated
 BALLOONING	2	wordnet-category	Kind of flight
 BALLOONS	3	derived	Inflates
+BALLOT	1	claude	Voting form
+BALLOT	2	claude	Election paper
+BALLOT	3	claude	Absentee ___
 BALLOT	2	wordnet-synonym	Vote
 BALLOT	3	wordnet-synonym	Voting
 BALLOT	3	phrase-blank	Secret ___
 BALLOT	3	phrase-blank	___ box
-BALLOT	3	phrase-blank	Absentee ___
 BALLOT	1	wordnet-definition	Document listing the alternatives that is used in voting
-BALLOT	2	wordnet-category	Kind of document
 BALLOTBOX	2	wordnet-category	Kind of box
 BALLOTED	2	derived	Voted
 BALLOTING	1	wordnet-synonym	Vote
@@ -14074,6 +14078,9 @@ BARMAN	2	wordnet-category	Kind of man
 BARMITZVAH	1	wordnet-definition	Initiation ceremony marking the 13th birthday of a Jewish boy
 BARMITZVAH	2	wordnet-category	Kind of initiation
 BARMY	1	wordnet-definition	Marked by spirited enjoyment
+BARN	1	claude	Farm building
+BARN	2	claude	Horse shelter
+BARN	3	claude	___ owl
 BARN	3	phrase-blank	___ door
 BARN	1	wordnet-definition	Outlying farm building for storing grain or animal feed
 BARN	2	wordnet-definition	Unit of nuclear cross section
@@ -14135,6 +14142,9 @@ BARRANQUILLA	2	wordnet-category	Kind of city
 BARRATRY	1	wordnet-definition	Traffic in ecclesiastical offices or preferments
 BARRATRY	2	wordnet-category	Kind of traffic
 BARRATRY	2	wordnet-definition	Crime of a judge whose judgment is influenced by bribery
+BARRED	1	claude	Not allowed in
+BARRED	2	claude	Like jail windows
+BARRED	3	claude	No holds ___
 BARRED	1	wordnet-definition	Preventing entry or exit or a course of action
 BARRED	2	wordnet-definition	Marked with stripes or bands
 BARREL	1	claude	Wine cask
@@ -14912,6 +14922,9 @@ BEAMS	3	wordnet-synonym	Rays
 BEAMS	2	wordnet-category	Kinds of signals
 BEAMS	3	wordnet-synonym	Sends
 BEAMS	3	wordnet-synonym	Broadcasts
+BEAN	1	claude	Lima or pinto
+BEAN	2	claude	Coffee ___
+BEAN	3	claude	Mr. ___ of comedy
 BEAN	3	phrase-blank	Black ___
 BEAN	1	wordnet-definition	Hit on the head, especially with a pitched baseball
 BEAN	3	wordnet-synonym	Dome
@@ -15893,6 +15906,9 @@ BELLS	3	wordnet-synonym	Tolls
 BELLTOWER	2	wordnet-category	Kind of tower
 BELLWETHER	1	wordnet-definition	Someone who assumes leadership of a movement or activity
 BELLWETHER	2	wordnet-category	Kind of leader
+BELLY	1	claude	Tummy area
+BELLY	2	claude	___ flop
+BELLY	3	claude	Pot ___ pig
 BELLY	1	wordnet-synonym	Stomach
 BELLY	2	wordnet-synonym	Abdomen
 BELLY	3	phrase-blank	___ button
@@ -17532,6 +17548,9 @@ BIRTHRATES	2	wordnet-category	Kinds of rates
 BIRTHRIGHT	3	wordnet-synonym	Patrimony
 BIRTHRIGHT	2	wordnet-category	Kind of inheritance
 BIRTHRIGHTS	2	wordnet-category	Kinds of inheritances
+BIRTHS	1	claude	Delivery room events
+BIRTHS	2	claude	Newborn arrivals
+BIRTHS	3	claude	Beginnings of things
 BIRTHS	1	wordnet-synonym	Bears
 BIRTHS	2	wordnet-synonym	Delivers
 BIRTHS	2	wordnet-category	Kinds of beginnings
@@ -18069,14 +18088,14 @@ BLASPHEMOUS	2	wordnet-definition	Characterized by profanity or cursing
 BLASPHEMY	3	wordnet-synonym	Desecration
 BLASPHEMY	3	wordnet-synonym	Sacrilege
 BLASPHEMY	2	wordnet-definition	Act of depriving something of its sacred character
+BLAST	1	claude	Loud explosion
+BLAST	2	claude	Great time
+BLAST	3	claude	Full ___ (maximum)
 BLAST	3	wordnet-synonym	Boom
 BLAST	3	wordnet-synonym	Nail
 BLAST	3	wordnet-synonym	Bang
-BLAST	3	wordnet-synonym	Eruption
-BLAST	2	phrase-blank	___ furnace
 BLAST	1	wordnet-definition	Very long fly ball
 BLAST	1	wordnet-definition	Make a strident sound
-BLAST	3	wordnet-synonym	Shell
 BLASTED	1	wordnet-synonym	Blame
 BLASTED	1	wordnet-definition	Expletives used informally as intensifiers
 BLASTEMA	1	wordnet-definition	Mass of undifferentiated cells from which an organ
@@ -18556,12 +18575,14 @@ BLOODY	1	wordnet-definition	Extremely
 BLOODY	2	wordnet-definition	Informal intensifiers
 BLOODYMARY	1	wordnet-definition	Daughter of Henry VIII
 BLOODYMARY	2	wordnet-definition	Cocktail made with vodka and spicy tomato juice
+BLOOM	1	claude	Garden flower
+BLOOM	2	claude	Come into flower
+BLOOM	3	claude	Late ___er
 BLOOM	1	wordnet-synonym	Flower
 BLOOM	2	wordnet-synonym	Blossom
 BLOOM	1	wordnet-definition	Organic process of bearing flowers
 BLOOM	1	wordnet-definition	Produce or yield flowers
 BLOOM	3	wordnet-synonym	Flush
-BLOOM	3	wordnet-synonym	Blush
 BLOOMED	2	wordnet-synonym	Flowered
 BLOOMED	2	wordnet-synonym	Blossomed
 BLOOMER	3	wordnet-synonym	Blunder
@@ -19045,6 +19066,9 @@ BOBBLED	2	wordnet-synonym	Spoiled
 BOBBLED	2	wordnet-synonym	Fumbled
 BOBBLES	2	wordnet-synonym	Blows
 BOBBLES	2	wordnet-synonym	Spoils
+BOBBY	1	claude	British police officer
+BOBBY	2	claude	___ pin
+BOBBY	3	claude	Fischer of chess
 BOBBY	1	wordnet-definition	Informal term for a British policeman
 BOBBY	2	wordnet-category	Kind of police officer
 BOBCAT	1	claude	Wild cat with a short tail
@@ -19992,6 +20016,9 @@ BOROSILICATE	1	wordnet-definition	Salt of boric and silicic acids
 BOROSILICATE	2	wordnet-category	Kind of salt
 BOROUGH	1	wordnet-definition	One of the administrative divisions of a large city
 BOROUGH	2	wordnet-definition	English town that forms the constituency of a member of parliament
+BORROW	1	claude	Take on loan
+BORROW	2	claude	Opposite of lend
+BORROW	3	claude	Carry over, in subtraction
 BORROW	3	wordnet-synonym	Adopt
 BORROW	3	wordnet-synonym	Take over
 BORROW	1	wordnet-definition	Get temporarily
@@ -20088,12 +20115,12 @@ BOTH	1	claude	The pair
 BOTH	2	claude	This and that
 BOTH	3	claude	Not just one
 BOTH	1	wordnet-definition	Two considered together
+BOTHER	1	claude	Get on one's nerves
+BOTHER	2	claude	Trouble oneself
+BOTHER	3	claude	"Don't ___"
 BOTHER	1	wordnet-synonym	Trouble
 BOTHER	2	wordnet-synonym	Fuss
 BOTHER	2	wordnet-synonym	Pain
-BOTHER	3	wordnet-synonym	Devil
-BOTHER	3	wordnet-synonym	Gravel
-BOTHER	3	wordnet-synonym	Nuisance
 BOTHER	1	wordnet-definition	Angry disturbance
 BOTHER	1	wordnet-definition	Take the trouble to do something
 BOTHERED	1	wordnet-definition	Caused to show discomposure
@@ -20702,12 +20729,14 @@ BRAISE	1	wordnet-definition	Cook in liquid
 BRAISED	1	wordnet-definition	Cooked by browning in fat and then simmering in a closed container
 BRAISING	1	wordnet-definition	Cooking slowly in fat in a closed pot with little moisture
 BRAISING	2	wordnet-category	Kind of cooking
+BRAKE	1	claude	Stop pedal
+BRAKE	2	claude	Slow down
+BRAKE	3	claude	Hit the ___s
 BRAKE	3	phrase-blank	___ system
 BRAKE	3	phrase-blank	Parking ___
 BRAKE	3	phrase-blank	___ pedal
 BRAKE	1	wordnet-definition	Restraint used to slow or stop a vehicle
 BRAKE	3	wordnet-synonym	Bracken
-BRAKE	2	wordnet-category	Kind of restraint
 BRAKEPEDAL	2	wordnet-category	Kind of pedal
 BRAKESYSTEM	1	wordnet-definition	Braking device consisting of a combination of interacting parts
 BRAMANTE	1	wordnet-definition	Great Italian architect of the High Renaissance in Italy
@@ -20776,6 +20805,9 @@ BRANDISHING	2	wordnet-synonym	Waving
 BRANDISHING	2	wordnet-synonym	Flourishing
 BRANDNAME	1	wordnet-definition	Name given to a product or service
 BRANDNAME	2	wordnet-category	Kind of name
+BRANDS	1	claude	Product labels
+BRANDS	2	claude	Cattle marks
+BRANDS	3	claude	Names, as a product
 BRANDS	2	wordnet-synonym	Makes
 BRANDS	3	wordnet-synonym	Marks
 BRANDS	3	wordnet-synonym	Trademarks
@@ -21313,6 +21345,9 @@ BRIDAL	2	wordnet-synonym	Nuptial
 BRIDAL	1	wordnet-definition	Of or relating to a wedding
 BRIDAL	1	wordnet-definition	Archaic terms for a wedding or wedding feast
 BRIDAL	2	wordnet-category	Kind of marriage
+BRIDE	1	claude	Woman at the altar
+BRIDE	2	claude	"Father of the ___"
+BRIDE	3	claude	Veil wearer
 BRIDE	1	wordnet-abbreviation	Brigit of Kildare, for short
 BRIDE	1	wordnet-definition	Woman who has recently been married
 BRIDE	2	wordnet-definition	Irish abbess (Abbr.)
@@ -22047,6 +22082,9 @@ BROWSES	2	wordnet-category	Kinds of vegetations
 BROWSING	1	wordnet-definition	Reading superficially or at random
 BROWSING	2	wordnet-category	Kind of reading
 BROWSING	2	wordnet-definition	Act of feeding by continual nibbling
+BRUCE	1	claude	Springsteen, familiarly
+BRUCE	2	claude	Wayne of Gotham
+BRUCE	3	claude	Lee of martial arts films
 BRUCE	3	wordnet-synonym	Robert I
 BRUCE	1	wordnet-definition	Australian physician and bacteriologist who described the bacterium
 BRUCE	2	wordnet-category	Kind of doctor
@@ -22199,6 +22237,9 @@ BRYOZOAN	2	wordnet-category	Kind of invertebrate
 BRYOZOANS	2	wordnet-category	Kinds of invertebrates
 BTU	1	wordnet-abbreviation	Board of Trade unit, for short
 BTU	1	wordnet-abbreviation	British thermal unit, for short
+BUBBLE	1	claude	Soap sphere
+BUBBLE	2	claude	Market overvaluation
+BUBBLE	3	claude	Speech ___ in comics
 BUBBLE	3	wordnet-synonym	Ripple
 BUBBLE	3	wordnet-synonym	Babble
 BUBBLE	3	phrase-blank	___ gum
@@ -22249,14 +22290,14 @@ BUCHAREST	3	claude	City with a massive Palace of Parliament
 BUCHAREST	1	wordnet-definition	National capital and largest city of Romania in southeastern Romania
 BUCHNER	1	wordnet-definition	German organic chemist who studied alcoholic fermentation
 BUCHNER	2	wordnet-category	Kind of chemist
+BUCK	1	claude	Male deer
+BUCK	2	claude	One dollar, slangily
+BUCK	3	claude	Resist, as a trend
 BUCK	2	wordnet-synonym	Dollar
 BUCK	3	wordnet-synonym	Clam
 BUCK	3	wordnet-synonym	Go against
 BUCK	1	wordnet-definition	Gymnastic horse without pommels and with one end elongated
 BUCK	1	wordnet-definition	To strive with determination
-BUCK	3	wordnet-synonym	Charge
-BUCK	3	wordnet-synonym	Horse
-BUCK	3	wordnet-synonym	Shoot
 BUCKAROO	1	wordnet-definition	Local names for a cowboy
 BUCKBOARD	1	wordnet-definition	Open horse-drawn carriage with four wheels
 BUCKBOARD	2	wordnet-category	Kind of carriage
@@ -22821,13 +22862,13 @@ BUNCO	1	wordnet-definition	Swindle in which you cheat at gambling
 BUNCO	1	wordnet-definition	Deprive of by deceit
 BUNDESBANK	1	wordnet-definition	Central bank of Germany
 BUNDESBANK	2	wordnet-category	Kind of central bank
+BUNDLE	1	claude	Bunch tied together
+BUNDLE	2	claude	Package deal
+BUNDLE	3	claude	___ of joy (baby)
 BUNDLE	1	wordnet-synonym	Package
 BUNDLE	1	wordnet-synonym	Packet
 BUNDLE	3	wordnet-synonym	Cluster
-BUNDLE	3	wordnet-synonym	Bunch
-BUNDLE	3	wordnet-synonym	Sheaf
 BUNDLE	1	wordnet-definition	Collection of things wrapped or boxed together
-BUNDLE	2	wordnet-category	Kind of collection
 BUNDLE	2	wordnet-definition	Package of several things tied together for carrying or storing
 BUNDLED	3	wordnet-synonym	Clustered
 BUNDLED	3	wordnet-synonym	Bunched
@@ -23052,6 +23093,9 @@ BURIES	3	wordnet-synonym	Swallows
 BURIN	1	wordnet-definition	Chisel of tempered steel with a sharp point
 BURKA	1	wordnet-definition	Loose garment worn by Muslim women especially in India and Pakistan
 BURKA	2	wordnet-category	Kind of garment
+BURKE	1	claude	Statesman Edmund
+BURKE	2	claude	Delta ___ (actress)
+BURKE	3	claude	Conservative thinker Edmund
 BURKE	3	phrase-blank	Edmund ___
 BURKE	1	wordnet-definition	British statesman famous for his oratory
 BURKE	1	wordnet-definition	Murder without leaving a trace on the body
@@ -23261,6 +23305,9 @@ BUSDRIVER	1	wordnet-definition	Someone who drives a bus
 BUSDRIVER	2	wordnet-category	Kind of driver
 BUSED	1	derived	Coached
 BUSED	3	derived	Heaped
+BUSES	1	claude	School transportation
+BUSES	2	claude	Clears tables
+BUSES	3	claude	Long-distance coaches
 BUSFARE	1	wordnet-definition	Fare charged for riding a bus or streetcar
 BUSFARE	2	wordnet-category	Kind of fare
 BUSH	1	claude	Garden shrub
@@ -23703,14 +23750,14 @@ BYLAW	2	wordnet-category	Kind of rule
 BYLAWS	2	wordnet-category	Kinds of rules
 BYNATURE	1	wordnet-synonym	Naturally
 BYNATURE	1	wordnet-definition	Through inherent nature
-BYPASS	2	wordnet-synonym	Go around
+BYPASS	1	claude	Detour road
+BYPASS	2	claude	Heart surgery type
+BYPASS	3	claude	Go around
 BYPASS	2	wordnet-synonym	Get around
 BYPASS	2	wordnet-synonym	Beltway
 BYPASS	3	phrase-blank	Coronary ___
 BYPASS	1	wordnet-definition	Highway that encircles an urban area so
 BYPASS	1	wordnet-definition	Avoid something unpleasant or laborious
-BYPASS	3	wordnet-synonym	Shunt
-BYPASS	2	wordnet-category	Kind of highway
 BYPASSED	3	derived	Shunted
 BYPASSING	3	derived	Shunting
 BYPLAY	1	wordnet-synonym	Business
@@ -24011,13 +24058,14 @@ CAFFEINE	1	wordnet-definition	Bitter alkaloid found in coffee and tea
 CAFTAN	2	wordnet-category	Kind of dress
 CAFTAN	2	wordnet-definition	Cloak with full sleeves and sash reaching down to the ankles
 CAFTANS	2	wordnet-category	Kinds of dresses
+CAGE	1	claude	Bird enclosure
+CAGE	2	claude	Batting ___
+CAGE	3	claude	Nicolas of film
 CAGE	2	wordnet-synonym	Coop
 CAGE	2	phrase-blank	Rib ___
 CAGE	3	phrase-blank	John ___
 CAGE	1	wordnet-definition	United States composer of avant-garde music
 CAGE	1	wordnet-definition	Enclosure made or wire or metal bars in which birds
-CAGE	2	wordnet-category	Kind of composer
-CAGE	2	wordnet-category	Kind of enclosure
 CAGED	2	derived	Cooped
 CAGES	2	wordnet-category	Kinds of composers
 CAGES	2	wordnet-category	Kinds of enclosures
@@ -24778,13 +24826,14 @@ CANDOR	3	wordnet-synonym	Frankness
 CANDOR	1	wordnet-definition	Ability to make judgments free from discrimination or dishonesty
 CANDOR	2	wordnet-category	Kind of impartiality
 CANDOR	2	wordnet-definition	Quality of being honest and straightforward in attitude and speech
+CANDY	1	claude	Trick-or-treat sweets
+CANDY	2	claude	Halloween haul
+CANDY	3	claude	___ cane
 CANDY	2	wordnet-synonym	Glaze
 CANDY	3	phrase-blank	___ bar
 CANDY	3	phrase-blank	___ store
-CANDY	3	phrase-blank	Cotton ___
 CANDY	1	wordnet-definition	Rich sweet made of flavored sugar and often combined with fruit
 CANDY	1	wordnet-definition	Coat with something sweet, such as a hard sugar glaze
-CANDY	2	wordnet-category	Kind of sweet
 CANDYSTORE	2	wordnet-synonym	Confectionery
 CANDYSTORE	1	wordnet-definition	Confectioner's shop
 CANDYSTORE	2	wordnet-category	Kind of shop
@@ -25006,6 +25055,9 @@ CANTS	2	wordnet-synonym	Pitches
 CANTS	2	wordnet-synonym	Banks
 CANTS	2	wordnet-category	Kinds of nonsenses
 CANTY	1	wordnet-definition	Lively and brisk
+CANVAS	1	claude	Painter's surface
+CANVAS	2	claude	Tent fabric
+CANVAS	3	claude	Survey voters
 CANVAS	1	wordnet-definition	Heavy, closely woven fabric
 CANVAS	2	wordnet-category	Kind of fabric
 CANVASBACK	1	wordnet-definition	North American wild duck valued for sport and food
@@ -26125,6 +26177,9 @@ CARVE	2	claude	Sculpt in wood
 CARVE	3	claude	Make, as a pumpkin face
 CARVE	3	phrase-blank	___ out
 CARVE	2	wordnet-definition	Engrave or cut by chipping away at a surface
+CARVED	1	claude	Sliced, as turkey
+CARVED	2	claude	Sculpted from wood
+CARVED	3	claude	Etched in stone
 CARVER	3	wordnet-synonym	Sculptor
 CARVER	1	wordnet-definition	United States botanist
 CARVER	1	wordnet-definition	Makes decorative wooden panels
@@ -28739,12 +28794,13 @@ CHEROOT	1	wordnet-definition	Cigar with both ends cut flat
 CHEROOT	2	wordnet-category	Kind of cigar
 CHEROOTS	2	wordnet-category	Kinds of cigars
 CHERRIES	2	wordnet-category	Kinds of woods
+CHERRY	1	claude	Sundae topper
+CHERRY	2	claude	Washington's tree, in legend
+CHERRY	3	claude	___ pick
 CHERRY	1	wordnet-synonym	Red
 CHERRY	2	wordnet-synonym	Ruby
 CHERRY	3	phrase-blank	Black ___
-CHERRY	3	phrase-blank	___ tree
 CHERRY	1	wordnet-definition	Of a color at the end of the color spectrum
-CHERRY	2	wordnet-category	Kind of wood
 CHERRY	2	wordnet-definition	Any of numerous trees
 CHERRYRED	1	wordnet-synonym	Red
 CHERRYRED	2	wordnet-synonym	Ruby
@@ -32692,6 +32748,9 @@ COLOMBIA	1	wordnet-definition	Spanish is the official language
 COLOMBIAN	2	wordnet-category	Kind of South American
 COLOMBIANS	2	wordnet-category	Kinds of South American
 COLOMBO	1	wordnet-definition	Capital and largest city of Sri Lanka
+COLON	1	claude	Punctuation before a list
+COLON	2	claude	Large intestine
+COLON	3	claude	Two dots
 COLON	2	phrase-blank	___ cancer
 COLON	3	phrase-blank	Transverse ___
 COLON	1	wordnet-definition	Port city at the Caribbean entrance to the Panama Canal
@@ -32814,14 +32873,14 @@ COLOSSUS	2	wordnet-category	Kind of anomaly
 COLOSSUS	2	wordnet-definition	Person of exceptional importance and reputation
 COLOSTRUM	1	wordnet-definition	Milky fluid secreted for the first day or two after parturition
 COLOSTRUM	2	wordnet-category	Kind of milk
+COLOUR	1	claude	British hue
+COLOUR	2	claude	Shade, in London
+COLOUR	3	claude	Paint, in Britain
 COLOUR	3	phrase-blank	___ in
 COLOUR	1	wordnet-definition	Modify or bias
 COLOUR	3	wordnet-synonym	Gloss
 COLOUR	3	wordnet-synonym	Vividness
-COLOUR	2	wordnet-category	Kind of material
 COLOUR	2	wordnet-definition	Characteristic of quarks
-COLOUR	3	wordnet-synonym	Distort
-COLOUR	3	wordnet-synonym	Tinge
 COLOURED	1	wordnet-synonym	Colored
 COLOURED	2	wordnet-synonym	Colorful
 COLOURED	3	wordnet-synonym	Biased
@@ -38156,13 +38215,14 @@ COTTONWOOD	2	wordnet-category	Kind of poplar
 COTTONWOOD	2	wordnet-definition	American basswood of the Allegheny region
 COTTONWOODS	2	wordnet-category	Kinds of poplars
 COTYLEDON	1	wordnet-definition	Embryonic leaf in seed-bearing plants
+COUCH	1	claude	Living room sofa
+COUCH	2	claude	___ potato
+COUCH	3	claude	Phrase carefully
 COUCH	1	wordnet-synonym	Put
 COUCH	1	wordnet-synonym	Frame
 COUCH	2	wordnet-synonym	Sofa
-COUCH	2	wordnet-synonym	Lounge
 COUCH	1	wordnet-definition	Upholstered seat for more than one person
 COUCH	1	wordnet-definition	Formulate in a particular style or language
-COUCH	2	wordnet-category	Kind of seat
 COUCHED	2	wordnet-synonym	Framed
 COUCHES	1	wordnet-synonym	Puts
 COUCHES	1	wordnet-synonym	Frames
@@ -38786,6 +38846,9 @@ COWPOKE	1	wordnet-definition	Hired hand who tends cattle and performs other duti
 COWPOX	2	wordnet-synonym	Vaccinia
 COWPOX	1	wordnet-definition	Formerly used to inoculate humans against smallpox
 COWPUNCHER	1	wordnet-definition	Hired hand who tends cattle and performs other duties on horseback
+COWS	1	claude	Dairy animals
+COWS	2	claude	Intimidates into silence
+COWS	3	claude	Holy ___!
 COWSHED	2	wordnet-category	Kind of barn
 COWSLIP	1	wordnet-definition	Early spring flower common in British isles having fragrant yellow
 COWSLIP	2	wordnet-definition	Swamp plant of Europe
