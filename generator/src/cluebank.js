@@ -4,6 +4,14 @@
 import fs from "node:fs";
 
 const LEVEL = { easy: 1, medium: 2, hard: 3 };
+// Which kinds of clue can be the clue itself, best first. Hand-written and
+// Claude-written descriptions lead; synonyms only when nothing else exists;
+// dictionary definitions are only ever hints.
+const MAIN = ["curated", "claude", "phrase-blank", "wordnet-abbreviation", "wordnet-category", "derived", "wordnet-synonym"];
+const rank = (c) => {
+  const i = MAIN.indexOf(c.source);
+  return i < 0 ? 99 : i;
+};
 // Which clue difficulty to try first, then next, for each puzzle level.
 const PREFERENCE = { easy: [1, 2, 3], medium: [2, 1, 3], hard: [3, 2, 1] };
 
@@ -29,9 +37,9 @@ export class ClueBank {
     return this.clues.has(answer);
   }
 
-  /** Can this answer get a proper clue (not just a dictionary definition)? */
+  /** Can this answer get a descriptive clue (hand-written, Claude's, or a common phrase)? */
   canClue(answer) {
-    return (this.clues.get(answer) ?? []).some((c) => c.source !== "wordnet-definition");
+    return (this.clues.get(answer) ?? []).some((c) => rank(c) <= MAIN.indexOf("wordnet-abbreviation"));
   }
 
   /**
@@ -50,9 +58,10 @@ export class ClueBank {
       if (!list.length) continue;
       // The clue itself is never a dictionary definition (unless that's all there is).
       // Hand-written clues first within each difficulty; the file keeps the rest best-first.
-      const main = list.filter((c) => c.source !== "wordnet-definition");
-      const from = main.length ? main : list;
-      const pick = order.map((d) => from.find((c) => c.difficulty === d && c.source === "curated") ?? from.find((c) => c.difficulty === d)).find(Boolean);
+      // The best kind available, then the difficulty that suits the level.
+      const best = Math.min(...list.map(rank));
+      const from = list.filter((c) => rank(c) === best);
+      const pick = order.map((d) => from.find((c) => c.difficulty === d)).find(Boolean) ?? from[0];
       used.add(pick.clue.toLowerCase());
       // Hints should help: a definition first (it explains), then the easiest other clues.
       const hints = list

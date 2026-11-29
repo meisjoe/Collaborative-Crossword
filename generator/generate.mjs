@@ -87,6 +87,10 @@ if (opt.help) {
 const here = path.dirname(new URL(import.meta.url).pathname);
 const EXCLUDE_FILE = path.join(here, "data", "exclude.txt");
 const ADULT_FILE = path.join(here, "data", "adult-words.txt"); // family-friendly: never in grids
+// Answers Claude found offensive or not real words when writing clues: never in grids.
+const FLAGGED_FILE = path.join(here, "data", "claude-flagged.tsv");
+const flaggedOut = () =>
+  readList(FLAGGED_FILE).map((l) => l.split("\t")).filter(([, p]) => p === "OFFENSIVE" || p === "NOT_A_WORD").map(([w]) => w);
 const readList = (f) =>
   fs.existsSync(f)
     ? fs.readFileSync(f, "utf8").split("\n").map((l) => l.trim().toUpperCase()).filter((l) => l && !l.startsWith("#"))
@@ -113,6 +117,7 @@ const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   exclude: [
     ...readList(EXCLUDE_FILE),
     ...readList(ADULT_FILE),
+    ...flaggedOut(),
     ...(opt["no-abbreviations"] ? lex.abbreviations : []),
   ],
   // With bank clues, words the bank can only define (no synonym, blank, etc.)

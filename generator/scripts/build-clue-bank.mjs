@@ -174,7 +174,7 @@ function add(answer, clue, difficulty, source, score) {
   bank.set(answer, list);
 }
 
-// Hand-written clues come first.
+// Hand-written clues come first, then Claude's (scripts/write-clues.mjs).
 let curated = 0;
 if (fs.existsSync(data("curated-clues.tsv"))) {
   for (const line of fs.readFileSync(data("curated-clues.tsv"), "utf8").split("\n")) {
@@ -183,6 +183,17 @@ if (fs.existsSync(data("curated-clues.tsv"))) {
     if (!answer || !clue) continue;
     add(answer.trim().toUpperCase(), clue.trim(), Number(difficulty), "curated", 100);
     curated++;
+  }
+}
+
+let byClaude = 0;
+if (fs.existsSync(data("claude-clues.tsv"))) {
+  for (const line of fs.readFileSync(data("claude-clues.tsv"), "utf8").split("\n")) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const [answer, difficulty, clue] = line.split("\t");
+    if (!answer || !clue) continue;
+    add(answer.trim().toUpperCase(), clue.trim(), Number(difficulty), "claude", 95);
+    byClaude++;
   }
 }
 
@@ -347,4 +358,4 @@ fs.writeFileSync(
 );
 console.log(`${adultAnswers.length} answers marked adult (left out of grids).`);
 const covered = bank.size;
-console.log(`Wrote ${total} clues for ${covered} of ${answers.length} answers (${Math.round((100 * covered) / answers.length)}%), ${curated} hand-written.`);
+console.log(`Wrote ${total} clues for ${covered} of ${answers.length} answers (${Math.round((100 * covered) / answers.length)}%), ${curated} hand-written, ${byClaude} by Claude.`);
