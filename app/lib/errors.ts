@@ -38,7 +38,7 @@ const MESSAGES: Record<string, string> = {
   confirm_email_first: "Please confirm with the code we emailed you first.",
   "Database error updating user": "Please confirm with the code we emailed you first.",
   use_change_display_name: "Change your name from Me → Change name.",
-  name_change_too_soon: "You can only change your name once every 30 days.",
+  name_change_too_soon: "You changed your name recently. Try again later.",
   bad_name_length: "Names can be 1 to 40 characters.",
   same_name: "That's your name already.",
   "Token has expired or is invalid": "That code is wrong or has expired. Send a new one.",

@@ -93,7 +93,7 @@ test("changing email: a code to the current address, then one to the new address
   assert.ok(e4, "the old email no longer signs in");
 });
 
-test("display names: not unique, need a code, once every 30 days", async () => {
+test("display names: not unique, need a code, no waiting period (unless one is set)", async () => {
   const a = await signUp("namea");
   const b = await signUp("nameb");
   const direct = await a.c.from("profiles").update({ display_name: "Sneaky" }).eq("id", a.id);
@@ -107,15 +107,18 @@ test("display names: not unique, need a code, once every 30 days", async () => {
   // Another person can use the same name.
   await confirmByEmail(b);
   assert.equal((await rpc(b, "change_display_name", { new_name: "Jordan" })).display_name, "Jordan");
-  // Not again for 30 days.
-  await assert.rejects(rpc(a, "change_display_name", { new_name: "Jordan B" }), /name_change_too_soon/);
-  const info = await rpc(a, "my_name_change_info");
-  const days = (new Date(info.next_change_at) - Date.now()) / 86400e3;
-  assert.ok(days > 29.9 && days <= 30, `next change in 30 days, got ${days}`);
-  // After 30 days it's allowed again.
-  sql(`update profiles set name_changed_at = now() - interval '31 days' where id = '${a.id}'`);
+  // No waiting period by default: change again straight away.
   assert.equal((await rpc(a, "my_name_change_info")).next_change_at, null);
   assert.equal((await rpc(a, "change_display_name", { new_name: "Jordan B" })).display_name, "Jordan B");
+  // The setting can bring one back.
+  sql(`update app_config set value = '30' where key = 'name_change_days'`);
+  try {
+    await assert.rejects(rpc(a, "change_display_name", { new_name: "Jordan C" }), /name_change_too_soon/);
+    const days = (new Date((await rpc(a, "my_name_change_info")).next_change_at) - Date.now()) / 86400e3;
+    assert.ok(days > 29.9 && days <= 30, `next change in 30 days, got ${days}`);
+  } finally {
+    sql(`update app_config set value = '0' where key = 'name_change_days'`);
+  }
 });
 
 test("a code is only good for 10 minutes of changes", async () => {

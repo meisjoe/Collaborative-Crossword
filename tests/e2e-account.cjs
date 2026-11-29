@@ -1,4 +1,4 @@
-// Browser test: change display name (then the 30-day wait), password and
+// Browser test: change display name (twice in a row), password and
 // email, and reset a forgotten password. Every step uses a code read from the
 // local test mailbox.
 //   node tests/e2e-account.cjs <screenshot folder>     (app on http://localhost:8081)
@@ -58,9 +58,11 @@ const newEmail = `acct-new-${run}@example.com`;
   await vis(p.getByTestId('me-name').getByText('Sam Rivera')).waitFor({ timeout: 10000 });
   step('Name changed after confirming an emailed code');
   await vis(p.getByTestId('change-name')).click();
-  await vis(p.getByTestId('name-too-soon')).waitFor({ timeout: 10000 });
-  step('A second name change is refused for 30 days');
-  await p.screenshot({ path: `${OUT}/account-name-wait.png` });
+  await vis(p.getByTestId('new-name')).fill('Sam R.');
+  await vis(p.getByTestId('account-continue')).click();
+  await enterCode('confirm-code', email);
+  await vis(p.getByTestId('account-done')).waitFor({ timeout: 10000 });
+  step('Changed the name again straight away (no waiting period)');
 
   // Password.
   await p.goto(BASE + '/account?change=password', { waitUntil: 'networkidle' });

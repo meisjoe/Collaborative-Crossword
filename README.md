@@ -68,7 +68,7 @@ tests/        Backend tests (run against a local Supabase)
 - **Puzzle files:** the generator writes `.puz` (Across Lite, the format almost every crossword app opens) and `.ipuz` (the open JSON standard).
 - **Your account** (Me → Account). People sign in with their email; display names don't have to be unique.
   - **Change name, email or password:** each one is confirmed with a 6-digit code emailed to your current address. The database itself refuses a change without a code confirmed in the last 10 minutes, so a stolen sign-in can't change them. A new email gets its own code too, and you sign in with it from then on.
-  - **Display names** can change once every 30 days (`name_change_days` in `app_config`).
+  - **Display names** can change any time (each change still needs a code). To add a waiting period, set `name_change_days` in `app_config`.
   - **Forgot password?** on the sign-in screen: a code to your email, then a new password. Passwords need 8+ characters.
   - Emails use the templates in `supabase/templates/`. "Your password/email was changed" heads-up emails are set up in `config.toml` for the hosted service (the local one is too old to send them). Locally, all emails land in the test mailbox at http://127.0.0.1:54324.
   - To change someone's email or password by hand for support, run SQL with `set local app.trusted_account_change = 'on'` first.

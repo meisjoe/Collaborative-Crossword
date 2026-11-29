@@ -30,13 +30,13 @@ export default function Account() {
   const [again, setAgain] = useState("");
   const [error, setError] = useState("");
   const [nextNameChange, setNextNameChange] = useState<string | null | undefined>(undefined);
-  const [everyDays, setEveryDays] = useState(30);
+  const [everyDays, setEveryDays] = useState(0); // 0 = no waiting period between name changes
 
   useEffect(() => {
     if (change !== "name") return setNextNameChange(null);
     supabase.rpc("my_name_change_info").then(({ data }) => {
       setNextNameChange(data?.next_change_at ?? null);
-      if (data?.every_days) setEveryDays(data.every_days);
+      setEveryDays(data?.every_days ?? 0);
     });
   }, [change]);
 
@@ -80,7 +80,7 @@ export default function Account() {
 
   const done =
     change === "name"
-      ? `Your name is now ${profile.display_name}. You can change it again in ${everyDays} days.`
+      ? `Your name is now ${profile.display_name}.${everyDays ? ` You can change it again in ${everyDays} days.` : ""}`
       : change === "email"
         ? `Your email is now ${email}. Use it to sign in from now on.`
         : "Your password is changed. Use the new one next time you sign in.";
@@ -145,7 +145,7 @@ export default function Account() {
                 <>
                   <Field label="New display name" value={value} onChangeText={setValue} maxLength={40} autoComplete="nickname" testID="new-name" />
                   <Body muted style={{ fontSize: 14 }}>
-                    This is what friends see. It doesn't have to be unique: you sign in with your email. You can change it once every {everyDays} days.
+                    This is what friends see. It doesn't have to be unique: you sign in with your email.{everyDays ? ` You can change it once every ${everyDays} days.` : ""}
                   </Body>
                 </>
               )}
