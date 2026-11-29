@@ -4825,6 +4825,9 @@ ALITTLE	1	claude	Not very much
 ALITTLE	2	claude	To a small degree
 ALITTLE	3	claude	Just a bit
 ALITTLE	2	wordnet-synonym	A trifle
+ALIVE	1	claude	Still living
+ALIVE	2	claude	Breathing and well
+ALIVE	3	claude	"Staying ___" (Bee Gees)
 ALIVE	1	wordnet-synonym	Live
 ALIVE	2	phrase-blank	Come ___
 ALIVE	1	wordnet-definition	Possessing life
@@ -7615,6 +7618,9 @@ ANYPLACE	1	wordnet-synonym	Anywhere
 ANYTHING	1	curated	Whatever
 ANYTHING	2	curated	"___ goes!"
 ANYTHING	1	phrase-blank	For ___
+ANYWAY	1	claude	Regardless of that
+ANYWAY	2	claude	Be that as it may
+ANYWAY	3	claude	In any case
 ANYWAY	2	wordnet-synonym	Anyhow
 ANYWAY	1	wordnet-definition	Used to indicate that a statement explains
 ANYWAYS	2	wordnet-synonym	Anyhow
@@ -8958,6 +8964,9 @@ ARGUED	3	wordnet-synonym	Contended
 ARGUED	3	wordnet-synonym	Debated
 ARGUED	3	wordnet-synonym	Indicated
 ARGUER	1	wordnet-definition	Someone who engages in debate
+ARGUES	1	claude	Makes a case
+ARGUES	2	claude	Bickers with siblings
+ARGUES	3	claude	Contends in court
 ARGUES	1	wordnet-synonym	Reasons
 ARGUES	3	wordnet-synonym	Debates
 ARGUES	3	wordnet-synonym	Contends
@@ -11517,13 +11526,14 @@ AUDIOTAPE	2	wordnet-definition	Magnetic tape for use in recording sound
 AUDIOTAPES	2	wordnet-category	Kinds of tapes
 AUDIOVISUAL	1	wordnet-definition	Involving both hearing and seeing
 AUDIOVISUAL	1	wordnet-definition	Materials using sight or sound to present information
+AUDIT	1	claude	IRS review
+AUDIT	2	claude	Sit in on a class
+AUDIT	3	claude	Financial inspection
 AUDIT	2	wordnet-synonym	Inspect
 AUDIT	2	wordnet-synonym	Scrutinize
 AUDIT	3	phrase-blank	___ program
-AUDIT	3	phrase-blank	Financial ___
 AUDIT	1	wordnet-definition	Inspection of the accounting procedures
 AUDIT	1	wordnet-definition	Examine carefully for accuracy with the intent of verification
-AUDIT	2	wordnet-category	Kind of accounting
 AUDITED	2	wordnet-synonym	Inspected
 AUDITED	2	wordnet-synonym	Scrutinized
 AUDITING	2	wordnet-synonym	Inspecting
@@ -12286,12 +12296,14 @@ AWARDED	1	wordnet-synonym	Presented
 AWARDED	2	wordnet-synonym	Granted
 AWARDING	1	wordnet-definition	Grant made by a law court
 AWARDING	2	wordnet-category	Kind of grant
+AWARDS	1	claude	Trophies and prizes
+AWARDS	2	claude	Grants, as damages
+AWARDS	3	claude	Oscars and Emmys
 AWARDS	1	wordnet-synonym	Presents
 AWARDS	2	wordnet-synonym	Grants
 AWARDS	3	wordnet-synonym	Honors
 AWARDS	3	wordnet-synonym	Honours
 AWARDS	3	wordnet-synonym	Prizes
-AWARDS	2	wordnet-category	Kinds of grants
 AWARE	1	claude	In the know
 AWARE	2	claude	Fully conscious
 AWARE	3	claude	Mindful of the risks
@@ -16967,6 +16979,9 @@ BILLOWS	2	wordnet-category	Kinds of waves
 BILLOWS	3	wordnet-synonym	Balloons
 BILLOWY	2	wordnet-synonym	Surging
 BILLOWY	1	wordnet-definition	Characterized by great swelling waves or surges
+BILLS	1	claude	Monthly invoices
+BILLS	2	claude	Buffalo team
+BILLS	3	claude	Duck beaks
 BILLS	1	wordnet-synonym	Measures
 BILLS	1	wordnet-synonym	Charges
 BILLS	2	wordnet-synonym	Accounts
@@ -18244,12 +18259,14 @@ BLOCKING	1	wordnet-definition	Act of obstructing or deflecting someone's movemen
 BLOCKING	2	wordnet-category	Kind of obstruction
 BLOCKINGAGENT	1	wordnet-definition	Class of drugs that inhibit some biological process
 BLOCKINGAGENT	2	wordnet-category	Kind of medicine
+BLOCKS	1	claude	City units
+BLOCKS	2	claude	Toy cubes
+BLOCKS	3	claude	Gets in the way of
 BLOCKS	1	wordnet-synonym	Bars
 BLOCKS	1	wordnet-synonym	Stops
 BLOCKS	3	wordnet-synonym	Hinders
 BLOCKS	3	wordnet-synonym	Cubes
 BLOCKS	2	wordnet-category	Kinds of artifacts
-BLOCKS	3	wordnet-synonym	Jams
 BLOCS	2	wordnet-category	Kinds of alliances
 BLOEMFONTEIN	1	wordnet-definition	Seat of the supreme court
 BLOEMFONTEIN	2	wordnet-category	Kind of city
@@ -19807,6 +19824,9 @@ BOSSISM	2	wordnet-category	Kind of domination
 BOSSY	2	wordnet-synonym	Dominating
 BOSSY	2	wordnet-synonym	Peremptory
 BOSSY	1	wordnet-definition	Offensively self-assured
+BOSTON	1	claude	Bean Town
+BOSTON	2	claude	Red Sox city
+BOSTON	3	claude	___ Tea Party
 BOSTON	3	phrase-blank	___ harbor
 BOSTON	1	wordnet-definition	State capital and largest city of Massachusetts
 BOSTONIAN	2	wordnet-category	Kind of American
@@ -19925,6 +19945,9 @@ BOUGAINVILLEA	2	wordnet-category	Kind of vine
 BOUGH	1	wordnet-definition	Any of the larger branches of a tree
 BOUGH	2	wordnet-category	Kind of limb
 BOUGHS	2	wordnet-category	Kinds of limbs
+BOUGHT	1	claude	Paid for
+BOUGHT	2	claude	Believed, slangily
+BOUGHT	3	claude	Store-___ (not homemade)
 BOUILLABAISSE	1	wordnet-definition	Highly seasoned Mediterranean soup
 BOUILLON	1	wordnet-definition	Clear seasoned broth
 BOUILLON	2	wordnet-category	Kind of broth
@@ -21513,6 +21536,9 @@ BROILING	2	wordnet-synonym	Grilling
 BROILING	1	wordnet-definition	Cooking by direct exposure to radiant heat
 BROILING	2	wordnet-category	Kind of cooking
 BROILS	2	wordnet-category	Kinds of cookings
+BROKE	1	claude	Without a penny
+BROKE	2	claude	Shattered into pieces
+BROKE	3	claude	Out of cash
 BROKE	2	wordnet-synonym	Bust
 BROKE	1	wordnet-definition	Lacking funds
 BROKEN	1	claude	In pieces
@@ -167060,12 +167086,12 @@ TANGUY	1	wordnet-definition	United States surrealist painter
 TANGUY	2	wordnet-category	Kind of painter
 TANGY	2	wordnet-synonym	Tart
 TANGY	1	wordnet-definition	Tasting sour like a lemon
+TANK	1	claude	Fish ___
+TANK	2	claude	Armored vehicle
+TANK	3	claude	Fail badly, as a movie
 TANK	2	phrase-blank	Storage ___
 TANK	2	phrase-blank	Septic ___
 TANK	3	phrase-blank	Think ___
-TANK	3	phrase-blank	Water ___
-TANK	3	phrase-blank	___ car
-TANK	3	phrase-blank	___ top
 TANK	1	wordnet-definition	Enclosed armored military vehicle
 TANK	2	wordnet-definition	Large vessel for holding gases or liquids
 TANKA	1	wordnet-definition	Form of Japanese poetry
@@ -167152,13 +167178,13 @@ TAP	2	wordnet-synonym	Strike
 TAP	1	wordnet-definition	Sound made by a gentle blow
 TAP	2	wordnet-definition	Gentle blow
 TAPAS	2	wordnet-category	Kinds of barks
+TAPE	1	claude	Duct ___
+TAPE	2	claude	Record on video
+TAPE	3	claude	Finish line ribbon
 TAPE	3	wordnet-synonym	Taping
 TAPE	2	phrase-blank	Magnetic ___
 TAPE	2	phrase-blank	___ recorder
 TAPE	2	phrase-blank	Red ___
-TAPE	2	phrase-blank	___ recording
-TAPE	3	phrase-blank	Duct ___
-TAPE	3	phrase-blank	Masking ___
 TAPE	1	wordnet-definition	Long thin piece of cloth or paper as used for binding or fastening
 TAPED	1	claude	Recorded on video
 TAPED	2	claude	Sealed with Scotch
@@ -167744,12 +167770,14 @@ TEABAG	2	wordnet-definition	Small paper bag holding a measure of tea
 TEABAGS	2	wordnet-category	Kinds of teas
 TEACEREMONY	1	wordnet-definition	Ancient ritual for preparing and serving and drinking tea
 TEACEREMONY	2	wordnet-category	Kind of ceremony
+TEACH	1	claude	Give lessons
+TEACH	2	claude	Instruct a class
+TEACH	3	claude	"That'll ___ you!"
 TEACH	1	wordnet-synonym	Learn
 TEACH	2	wordnet-synonym	Instruct
 TEACH	2	wordnet-synonym	Thatch
 TEACH	1	wordnet-definition	English pirate who operated in the Caribbean
 TEACH	1	wordnet-definition	Impart skills or knowledge to
-TEACH	2	wordnet-category	Kind of pirate
 TEACHABLE	2	wordnet-synonym	Docile
 TEACHABLE	1	wordnet-definition	Ready and willing to be taught
 TEACHER	1	wordnet-synonym	Instructor
@@ -172026,6 +172054,9 @@ TOPICALITY	1	wordnet-definition	Attribute of being of interest at the present ti
 TOPICALITY	2	wordnet-category	Kind of interest
 TOPICALLY	1	wordnet-synonym	Locally
 TOPICALLY	1	wordnet-definition	To a restricted area of the body
+TOPICS	1	claude	Subjects for discussion
+TOPICS	2	claude	Hot-button issues
+TOPICS	3	claude	Essay prompts
 TOPICS	1	wordnet-synonym	Subjects
 TOPICS	1	wordnet-synonym	Themes
 TOPICS	2	wordnet-synonym	Issues
@@ -174608,6 +174639,9 @@ TROOPERS	2	wordnet-category	Kinds of soldiers
 TROOPING	2	derived	Parading
 TROOPING	2	derived	Promenading
 TROOPING	3	derived	Flocking
+TROOPS	1	claude	Soldiers in a unit
+TROOPS	2	claude	Scout groups
+TROOPS	3	claude	Marches along
 TROOPS	1	wordnet-definition	Soldiers collectively
 TROOPS	2	wordnet-category	Kind of force
 TROOPSHIP	2	wordnet-category	Kind of ship
@@ -174772,12 +174806,12 @@ TRUCE	2	wordnet-synonym	Armistice
 TRUCE	2	wordnet-synonym	Cease-fire
 TRUCE	2	wordnet-category	Kind of peace
 TRUCES	2	wordnet-category	Kinds of peaces
+TRUCK	1	claude	Pickup or semi
+TRUCK	2	claude	Big rig
+TRUCK	3	claude	Food ___
 TRUCK	2	phrase-blank	___ driver
 TRUCK	2	phrase-blank	Pickup ___
 TRUCK	3	phrase-blank	___ traffic
-TRUCK	3	phrase-blank	Tow ___
-TRUCK	3	phrase-blank	Fire ___
-TRUCK	3	phrase-blank	___ stop
 TRUCK	1	wordnet-definition	Automotive vehicle suitable for hauling
 TRUCK	2	wordnet-definition	Handcart that has a frame with two low wheels
 TRUCKBED	2	wordnet-category	Kind of floor
@@ -175536,12 +175570,14 @@ TURNPIKE	1	wordnet-definition	Gates set across a road to prevent passage until a
 TURNPIKE	2	wordnet-category	Kind of gate
 TURNPIKE	2	wordnet-definition	Expressway on which tolls are collected
 TURNPIKES	2	wordnet-category	Kinds of gates
+TURNS	1	claude	Spins around
+TURNS	2	claude	Chances to play
+TURNS	3	claude	Takes ___ (alternates)
 TURNS	2	wordnet-synonym	Bends
 TURNS	2	wordnet-synonym	Twists
 TURNS	2	phrase-blank	Take ___
 TURNS	3	wordnet-synonym	Becomes
 TURNS	3	wordnet-synonym	Plays
-TURNS	2	wordnet-category	Kinds of curves
 TURNSIGNAL	1	wordnet-definition	Blinking light on a motor vehicle that indicates the direction in
 TURNSTILE	1	wordnet-definition	Gate consisting of a post that acts as a pivot for rotating arms
 TURNSTILE	2	wordnet-category	Kind of gate
@@ -175749,6 +175785,9 @@ TWELFTH	1	wordnet-definition	Position 12 in a countable series of things
 TWELFTH	2	wordnet-category	Kind of rank
 TWELFTHNIGHT	1	wordnet-definition	Evening of January 5
 TWELFTHS	2	wordnet-category	Kinds of ranks
+TWELVE	1	claude	A dozen
+TWELVE	2	claude	Jury size
+TWELVE	3	claude	Number on top of a clock
 TWELVE	1	wordnet-synonym	Dozen
 TWELVE	2	wordnet-synonym	Xii
 TWELVE	1	wordnet-definition	Being one more than eleven
@@ -182063,6 +182102,9 @@ VIEW	1	wordnet-definition	Deem to be
 VIEWABLE	1	wordnet-definition	Capable of being viewed
 VIEWAS	1	wordnet-synonym	Hold
 VIEWAS	2	wordnet-synonym	Deem
+VIEWED	1	claude	Watched on TV
+VIEWED	2	claude	Considered, as an idea
+VIEWED	3	claude	Looked at
 VIEWED	1	wordnet-synonym	Considered
 VIEWED	1	wordnet-synonym	Regarded
 VIEWED	3	wordnet-synonym	Watched
@@ -184549,6 +184591,9 @@ WAVERING	3	wordnet-synonym	Fluctuation
 WAVERING	1	wordnet-definition	Uncertain in purpose or action
 WAVERING	1	wordnet-definition	Indecision in speech or action
 WAVERS	2	wordnet-category	Kinds of communicators
+WAVES	1	claude	Surfers' rides
+WAVES	2	claude	Says hi from afar
+WAVES	3	claude	Radio ___
 WAVES	3	wordnet-synonym	Flourishes
 WAVES	3	wordnet-synonym	Rolls
 WAVES	3	wordnet-synonym	Flaps
@@ -184685,6 +184730,9 @@ WEALD	1	wordnet-definition	Area of open or forested country
 WEALD	2	wordnet-category	Kind of country
 WEALS	2	wordnet-synonym	Wales
 WEALS	2	wordnet-category	Kinds of injuries
+WEALTH	1	claude	Great riches
+WEALTH	2	claude	Abundance of resources
+WEALTH	3	claude	Net worth
 WEALTH	1	wordnet-definition	State of being rich and affluent
 WEALTH	3	wordnet-synonym	Riches
 WEALTH	2	wordnet-definition	Quality of profuse abundance
@@ -184720,12 +184768,12 @@ WEAPONSSYSTEM	2	wordnet-category	Kind of instrumentality
 WEAPONSYSTEM	1	wordnet-synonym	Arm
 WEAPONSYSTEM	1	wordnet-definition	Any instrument or instrumentality used in fighting or hunting
 WEAPONSYSTEM	2	wordnet-category	Kind of instrument
-WEAR	2	wordnet-synonym	Have on
+WEAR	1	claude	Have on
+WEAR	2	claude	Erode over time
+WEAR	3	claude	___ and tear
 WEAR	2	wordnet-synonym	Bear
 WEAR	3	wordnet-synonym	Clothing
 WEAR	3	phrase-blank	___ out
-WEAR	3	phrase-blank	___ on
-WEAR	3	phrase-blank	___ off
 WEAR	1	wordnet-definition	Impairment resulting from long use
 WEAR	1	wordnet-definition	Be dressed in
 WEARABLE	1	wordnet-synonym	Clothing
@@ -184969,6 +185017,9 @@ WEEKEND	1	wordnet-definition	Time period usually extending from Friday night thr
 WEEKEND	2	wordnet-category	Kind of time period
 WEEKENDS	2	wordnet-category	Kinds of time period
 WEEKLIES	2	wordnet-category	Kinds of serieses
+WEEKLY	1	claude	Every seven days
+WEEKLY	2	claude	Magazine type
+WEEKLY	3	claude	Like some allowances
 WEEKLY	1	wordnet-definition	Of or occurring every seven days
 WEEKLY	2	wordnet-category	Kind of series
 WEEKNIGHT	2	wordnet-category	Kind of night
@@ -186718,14 +186769,14 @@ WIPER	2	wordnet-definition	Contact consisting of a conducting arm
 WIPERS	2	wordnet-category	Kinds of workers
 WIPES	2	wordnet-synonym	Rubs
 WIPES	2	wordnet-category	Kinds of contacts
+WIRE	1	claude	Electrical cable
+WIRE	2	claude	Send a telegram
+WIRE	3	claude	Down to the ___
 WIRE	2	wordnet-synonym	Cable
 WIRE	3	wordnet-synonym	Telegraph
 WIRE	2	phrase-blank	Barbed ___
-WIRE	3	phrase-blank	___ service
 WIRE	1	wordnet-definition	Ligament made of metal and used to fasten things or make cages
 WIRE	1	wordnet-definition	Provide with electrical circuits
-WIRE	2	wordnet-category	Kind of ligament
-WIRE	3	wordnet-synonym	Telegram
 WIRECLOTH	2	wordnet-category	Kind of fabric
 WIRED	1	claude	Hooked up to power
 WIRED	2	claude	Jittery from caffeine
@@ -187147,14 +187198,14 @@ WON	2	claude	Korean money
 WON	3	claude	Took the prize
 WON	1	wordnet-definition	Not subject to defeat
 WON	1	wordnet-definition	Basic unit of money in South Korea
+WONDER	1	claude	Natural marvel
+WONDER	2	claude	Ponder aloud
+WONDER	3	claude	___ Woman
 WONDER	2	wordnet-synonym	Admiration
 WONDER	2	wordnet-synonym	Inquire
 WONDER	2	wordnet-synonym	Enquire
-WONDER	2	wordnet-synonym	Question
-WONDER	3	wordnet-synonym	Marvel
 WONDER	1	wordnet-definition	Feeling aroused by something strange and surprising
 WONDER	1	wordnet-definition	Have a wish or desire to know something
-WONDER	3	wordnet-synonym	Curiosity
 WONDERED	2	wordnet-synonym	Inquired
 WONDERED	3	wordnet-synonym	Questioned
 WONDERED	3	wordnet-synonym	Marveled
@@ -187652,6 +187703,9 @@ WORRYING	1	wordnet-definition	Act of harassing someone
 WORRYING	2	wordnet-category	Kind of harassment
 WORRYING	2	wordnet-definition	Act of moving something by repeated tugs or pushes
 WORRYWART	1	wordnet-definition	Thinks about unfortunate things that might happen
+WORSE	1	claude	Less good
+WORSE	2	claude	For better or ___
+WORSE	3	claude	Gone downhill
 WORSE	2	phrase-blank	Get ___
 WORSE	1	wordnet-definition	Inferior to another in quality or condition or desirability
 WORSE	1	wordnet-definition	Something inferior in quality or condition or effect
