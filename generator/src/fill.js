@@ -94,7 +94,7 @@ export function fillGrid(layout, words, { rng, include = [], banned = new Set(),
     const candidates = words
       .matches(pattern(best))
       .filter((m) => !used.has(m.word))
-      .map((m) => ({ word: m.word, key: (target == null ? m.score : -Math.abs(m.score - target)) + rng() * jitter }))
+      .map((m) => ({ word: m.word, key: (target == null ? m.score : -Math.abs(m.score - target)) - m.penalty + rng() * jitter }))
       .sort((a, b) => b.key - a.key)
       .slice(0, maxCandidates);
 

@@ -123,9 +123,10 @@ const words = new WordList(path.join(here, "data", "wordlist.txt"), {
     ...flaggedOut(),
     ...(opt["no-abbreviations"] ? lex.abbreviations : []),
   ],
-  // With bank clues, words the bank can only define (no synonym, blank, etc.)
-  // are used only when the grid needs them.
-  avoid: useBank ? unclueable() : [],
+  // With bank clues, the filler prefers words with a hand-written clue, then
+  // words with a common-phrase or abbreviation clue, and uses the rest only
+  // when the grid needs them.
+  penalties: useBank ? cluePenalties() : new Map(),
 });
 
 let seed = opt.seed ? Number(opt.seed) : Math.floor(Math.random() * 2 ** 31);
@@ -245,10 +246,15 @@ function fillOnce(rng, banned) {
   return null;
 }
 
-function unclueable() {
+function cluePenalties() {
   bank ??= new ClueBank();
   const all = fs.readFileSync(path.join(here, "data", "wordlist.txt"), "utf8").split("\n").map((l) => l.split(";")[0]).filter(Boolean);
-  return all.filter((w) => !bank.canClue(w));
+  const out = new Map();
+  for (const w of all) {
+    if (!bank.canClue(w)) out.set(w, 20);
+    else if (!bank.hasWritten(w)) out.set(w, 8);
+  }
+  return out;
 }
 
 // Clues from the clue bank, suited to the puzzle's level; dictionary drafts

@@ -10,12 +10,15 @@ const A = 65;
 export class WordList {
   /**
    * @param {string} file path to a WORD;SCORE list
-   * @param {{minScore?: number, exclude?: Iterable<string>, avoid?: Iterable<string>, avoidPenalty?: number}} opts
-   *   avoid: words still allowed but scored lower, so the filler uses them only when needed
+   * @param {{minScore?: number, exclude?: Iterable<string>, avoid?: Iterable<string>, avoidPenalty?: number, penalties?: Map<string, number>}} opts
+   *   avoid / penalties: words still allowed but ranked lower, so the filler uses
+   *   them only when needed. The penalty is kept apart from the word's score, so
+   *   it never moves a word toward a level's target familiarity.
    */
-  constructor(file, { minScore = 0, exclude = [], avoid = [], avoidPenalty = 20 } = {}) {
+  constructor(file, { minScore = 0, exclude = [], avoid = [], avoidPenalty = 20, penalties = new Map() } = {}) {
     const excluded = new Set([...exclude].map((w) => w.toUpperCase()));
-    const avoided = new Set([...avoid].map((w) => w.toUpperCase()));
+    const penalty = new Map([...penalties].map(([w, n]) => [w.toUpperCase(), n]));
+    for (const w of avoid) penalty.set(w.toUpperCase(), Math.max(penalty.get(w.toUpperCase()) ?? 0, avoidPenalty));
     this.byLength = new Map(); // length -> { words, scores, bits, all }
     const buckets = new Map();
     for (const line of fs.readFileSync(file, "utf8").split("\n")) {
@@ -24,14 +27,14 @@ export class WordList {
       const word = raw.trim().toUpperCase();
       const score = s === undefined ? 50 : Number(s);
       if (!/^[A-Z]+$/.test(word) || score < minScore || excluded.has(word)) continue;
-      const kept = avoided.has(word) ? score - avoidPenalty : score;
       if (!buckets.has(word.length)) buckets.set(word.length, new Map());
       const b = buckets.get(word.length);
-      if (!b.has(word) || b.get(word) < kept) b.set(word, kept);
+      if (!b.has(word) || b.get(word) < score) b.set(word, score);
     }
     for (const [len, map] of buckets) {
       const words = [...map.keys()];
       const scores = Float64Array.from(words.map((w) => map.get(w)));
+      const pens = Float64Array.from(words.map((w) => penalty.get(w) ?? 0));
       const n = words.length;
       const blocks = Math.ceil(n / 32);
       const bits = Array.from({ length: len }, () =>
@@ -44,7 +47,7 @@ export class WordList {
       });
       const all = new Uint32Array(blocks).fill(0xffffffff);
       if (n % 32) all[blocks - 1] = (1 << (n % 32)) - 1 >>> 0;
-      this.byLength.set(len, { words, scores, bits, all, index: new Map(words.map((w, i) => [w, i])) });
+      this.byLength.set(len, { words, scores, pens, bits, all, index: new Map(words.map((w, i) => [w, i])) });
     }
   }
 
@@ -82,7 +85,7 @@ export class WordList {
     return c;
   }
 
-  /** Words matching the pattern as [{word, score}]. */
+  /** Words matching the pattern as [{word, score, penalty}]. */
   matches(pattern) {
     const b = this.byLength.get(pattern.length);
     const bits = this.matchBits(pattern);
@@ -93,7 +96,7 @@ export class WordList {
       while (v) {
         const low = v & -v;
         const i = (k << 5) + (31 - Math.clz32(low));
-        out.push({ word: b.words[i], score: b.scores[i] });
+        out.push({ word: b.words[i], score: b.scores[i], penalty: b.pens[i] });
         v ^= low;
       }
     }

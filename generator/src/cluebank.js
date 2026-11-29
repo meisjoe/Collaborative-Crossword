@@ -42,6 +42,11 @@ export class ClueBank {
     return (this.clues.get(answer) ?? []).some((c) => rank(c) <= MAIN.indexOf("wordnet-abbreviation"));
   }
 
+  /** Does this answer have a hand-written (curated or Claude) clue? */
+  hasWritten(answer) {
+    return (this.clues.get(answer) ?? []).some((c) => c.source === "curated" || c.source === "claude");
+  }
+
   /**
    * A clue for each answer, suited to the puzzle's level, plus hints (other
    * clues for the same answer, easiest first). No clue is used twice in a
