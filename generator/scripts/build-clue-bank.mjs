@@ -325,6 +325,25 @@ for (const answer of answers) {
 }
 console.log(`${borrowed} clues borrowed from base words for word forms.`);
 
+// What players and admins taught us (scripts/export-clue-feedback.mjs): new
+// ratings, and rewritten clues replacing the old wording.
+let fed = 0;
+if (fs.existsSync(data("clue-feedback.tsv"))) {
+  for (const line of fs.readFileSync(data("clue-feedback.tsv"), "utf8").split("\n")) {
+    if (!line.trim() || line.startsWith("#")) continue;
+    const [answer, oldClue, difficulty, newClue] = line.split("\t");
+    const list = bank.get(answer);
+    if (!list) continue;
+    const i = list.findIndex((c) => c.clue === oldClue);
+    if (newClue) {
+      if (i >= 0) list.splice(i, 1);
+      add(answer, newClue, Number(difficulty) || 2, "curated", 100);
+    } else if (i >= 0 && difficulty) list[i].difficulty = Number(difficulty);
+    fed++;
+  }
+}
+if (fed) console.log(`${fed} clue updates from players and admins applied.`);
+
 // Keep the best few per answer, with a spread of difficulties where possible.
 let total = 0;
 const lines = [

@@ -78,6 +78,7 @@ function Gate() {
         <Stack.Screen name="support/[id]" options={{ title: "Support" }} />
         <Stack.Screen name="admin/index" options={{ title: "Admin" }} />
         <Stack.Screen name="admin/support" options={{ title: "Support inbox" }} />
+        <Stack.Screen name="admin/clues" options={{ title: "Clues" }} />
         <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />
       </Stack>
     </>

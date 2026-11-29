@@ -61,6 +61,7 @@ export default function AdminHome() {
           {overview ? `${overview.open_tickets} open conversation${overview.open_tickets === 1 ? "" : "s"}` : "…"}
         </Body>
         <Button title="Open support inbox" onPress={() => router.push("/admin/support")} testID="admin-inbox" />
+        <Button kind="secondary" title="Clues to review" onPress={() => router.push("/admin/clues")} testID="admin-clues" />
       </Card>
 
       <Card>

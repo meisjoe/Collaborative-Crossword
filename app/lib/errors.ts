@@ -51,6 +51,8 @@ const MESSAGES: Record<string, string> = {
   too_many_attempts: "Too many tries. Please wait an hour and try again.",
   no_two_factor: "Two-factor isn't on for that account.",
   "Invalid TOTP code": "That code didn't work. Codes change every 30 seconds; check the time on your phone is right.",
+  clue_contains_answer: "The clue can't contain the answer.",
+  bad_clue: "Clues can be 1 to 80 characters.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
 };
