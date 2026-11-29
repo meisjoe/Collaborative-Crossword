@@ -48351,12 +48351,12 @@ DISJUNCTURE	2	wordnet-synonym	Disconnection
 DISJUNCTURE	1	wordnet-definition	State of being disconnected
 DISJUNCTURE	2	wordnet-category	Kind of separation
 DISJUNCTURES	2	wordnet-category	Kinds of separations
+DISK	1	claude	Hockey puck shape
+DISK	2	claude	Floppy ___
+DISK	3	claude	Spinal cushion
 DISK	1	wordnet-synonym	Disc
 DISK	2	wordnet-synonym	Saucer
 DISK	2	wordnet-synonym	Harrow
-DISK	2	phrase-blank	Hard ___
-DISK	2	phrase-blank	___ drive
-DISK	3	phrase-blank	Optical ___
 DISK	1	wordnet-definition	Something with a round shape resembling a flat circular plate
 DISK	1	wordnet-definition	Draw a harrow over
 DISKCONTROLLER	1	wordnet-definition	Circuit or chip that translates commands into a form
@@ -49580,12 +49580,12 @@ DIVINATORY	2	wordnet-synonym	Supposed
 DIVINATORY	3	wordnet-synonym	Hypothetical
 DIVINATORY	1	wordnet-definition	Resembling or characteristic of a prophet or prophecy
 DIVINATORY	2	wordnet-definition	Based primarily on surmise rather than adequate evidence
+DIVINE	1	claude	Simply heavenly
+DIVINE	2	claude	Like a god
+DIVINE	3	claude	Guess by intuition
 DIVINE	1	wordnet-synonym	Lord
 DIVINE	1	wordnet-synonym	Maker
 DIVINE	2	wordnet-synonym	Godly
-DIVINE	2	wordnet-synonym	Cleric
-DIVINE	3	wordnet-synonym	Providential
-DIVINE	3	phrase-blank	___ law
 DIVINE	1	wordnet-definition	Terms referring to the Judeo-Christian God
 DIVINE	1	wordnet-definition	Emanating from God
 DIVINECOMEDY	1	wordnet-definition	Narrative epic poem written by Dante
@@ -51421,14 +51421,14 @@ DRILLPRESS	1	wordnet-definition	Machine tool with a separate, upright stand
 DRILLS	3	wordnet-synonym	Practices
 DRILLS	3	wordnet-synonym	Exercises
 DRILLS	2	wordnet-category	Kinds of tools
+DRINK	1	claude	Something to sip
+DRINK	2	claude	Sip or gulp
+DRINK	3	claude	The ___ (the sea, slangily)
 DRINK	2	phrase-blank	Soft ___
 DRINK	2	phrase-blank	___ in
 DRINK	1	wordnet-definition	Single serving of a beverage
 DRINK	1	wordnet-definition	Take in liquids
 DRINK	3	wordnet-synonym	Pledge
-DRINK	3	wordnet-synonym	Beverage
-DRINK	3	wordnet-synonym	Toast
-DRINK	3	wordnet-synonym	Potable
 DRINKABLE	2	wordnet-synonym	Beverage
 DRINKABLE	2	wordnet-synonym	Potable
 DRINKABLE	2	wordnet-category	Kind of food
@@ -51485,6 +51485,9 @@ DRIVEL	1	wordnet-definition	Worthless message
 DRIVEL	2	wordnet-category	Kind of message
 DRIVEL	2	wordnet-definition	Saliva spilling from the mouth
 DRIVELINE	2	wordnet-category	Kind of mechanism
+DRIVEN	1	claude	Highly motivated
+DRIVEN	2	claude	Taken by chauffeur
+DRIVEN	3	claude	Pure as the ___ snow
 DRIVEN	3	wordnet-synonym	Impelled
 DRIVEN	1	wordnet-definition	Compelled forcibly by an outside agency
 DRIVEN	3	wordnet-synonym	Determined
@@ -52864,6 +52867,9 @@ EASES	3	wordnet-synonym	Facilitates
 EASES	3	wordnet-synonym	Reliefs
 EASES	2	wordnet-category	Kinds of qualities
 EASES	3	wordnet-synonym	Relieves
+EASIER	1	claude	Less hard
+EASIER	2	claude	"___ said than done"
+EASIER	3	claude	Not as tough
 EASILY	1	claude	Without effort
 EASILY	2	claude	Hands down
 EASILY	3	claude	By a mile
@@ -56175,6 +56181,9 @@ ENJOINING	1	wordnet-definition	Judicial remedy issued in order to prohibit a par
 ENJOINING	2	wordnet-category	Kind of prohibition
 ENJOINS	2	wordnet-synonym	Says
 ENJOINS	2	wordnet-synonym	Orders
+ENJOY	1	claude	Take pleasure in
+ENJOY	2	claude	Have a good time
+ENJOY	3	claude	"___ your meal!"
 ENJOY	2	wordnet-synonym	Relish
 ENJOY	2	wordnet-synonym	Savor
 ENJOY	1	wordnet-definition	Derive or receive pleasure from
@@ -57721,13 +57730,13 @@ ESCAPADE	2	wordnet-category	Kind of undertaking
 ESCAPADE	2	wordnet-definition	Any carefree episode
 ESCAPADES	2	wordnet-synonym	Adventures
 ESCAPADES	2	wordnet-category	Kinds of undertakings
+ESCAPE	1	claude	Break out
+ESCAPE	2	claude	Keyboard key
+ESCAPE	3	claude	___ room
 ESCAPE	1	wordnet-synonym	Flight
 ESCAPE	2	wordnet-synonym	Get away
 ESCAPE	2	wordnet-synonym	Miss
-ESCAPE	1	phrase-blank	___ from
-ESCAPE	3	phrase-blank	Fire ___
 ESCAPE	1	wordnet-definition	Run away from confinement
-ESCAPE	3	wordnet-synonym	Get off
 ESCAPE	2	wordnet-definition	Inclination to retreat from unpleasant realities through diversion
 ESCAPED	1	wordnet-synonym	Loose
 ESCAPEE	2	wordnet-category	Kind of fugitive
@@ -58212,12 +58221,13 @@ ETHICAL	2	wordnet-definition	Conforming to accepted standards of social or profe
 ETHICALCODE	1	wordnet-definition	System of principles governing morality and acceptable conduct
 ETHICALCODE	2	wordnet-category	Kind of system
 ETHICIST	2	wordnet-category	Kind of philosopher
+ETHICS	1	claude	Moral principles
+ETHICS	2	claude	Philosophy branch
+ETHICS	3	claude	___ committee
 ETHICS	1	wordnet-synonym	Morality
 ETHICS	2	wordnet-synonym	Morals
 ETHICS	3	wordnet-synonym	Moral philosophy
-ETHICS	2	phrase-blank	___ committee
 ETHICS	1	wordnet-definition	Motivation based on ideas of right and wrong
-ETHICS	2	wordnet-category	Kind of motivation
 ETHICS	2	wordnet-definition	Philosophical study of moral values and rules
 ETHICSCOMMITTEE	2	wordnet-category	Kind of committee
 ETHIOPIA	1	wordnet-definition	Formerly called Abyssinia
@@ -60962,6 +60972,9 @@ FACE	2	wordnet-synonym	Look
 FACE	2	wordnet-synonym	Expression
 FACE	1	wordnet-definition	Front of the human head from the forehead to the chin and ear to ear
 FACE	1	wordnet-definition	Deal with head on
+FACED	1	claude	Met head-on
+FACED	2	claude	Stood up to
+FACED	3	claude	Two-___ (hypocritical)
 FACED	1	wordnet-definition	Often used in combination
 FACELIFT	1	wordnet-synonym	Lift
 FACELIFT	2	wordnet-synonym	Cosmetic surgery
@@ -61173,13 +61186,14 @@ FAHD	1	wordnet-definition	King of Saudi Arabia from 1982 to 2005
 FAHD	2	wordnet-category	Kind of king
 FAHRENHEIT	1	wordnet-definition	German physicist who invented the mercury thermometer
 FAHRENHEIT	2	wordnet-category	Kind of physicist
+FAIL	1	claude	Flunk a test
+FAIL	2	claude	Epic ___
+FAIL	3	claude	Without ___
 FAIL	1	wordnet-synonym	Neglect
 FAIL	3	wordnet-synonym	Go wrong
 FAIL	1	wordnet-definition	Leave something undone
 FAIL	3	wordnet-synonym	Betray
 FAIL	2	wordnet-definition	Be unsuccessful
-FAIL	3	wordnet-synonym	Die
-FAIL	3	wordnet-synonym	Break
 FAILED	1	claude	Flunked a test
 FAILED	2	claude	Broke down
 FAILED	3	claude	Didn't succeed
@@ -61257,6 +61271,9 @@ FAIRIES	2	derived	Fays
 FAIRIES	2	derived	Sprites
 FAIRING	1	derived	Cleaning
 FAIRLEAD	2	wordnet-category	Kind of pulley
+FAIRLY	1	claude	In a just way
+FAIRLY	2	claude	To some extent
+FAIRLY	3	claude	Pretty, as in "___ good"
 FAIRLY	1	wordnet-synonym	Somewhat
 FAIRLY	1	wordnet-synonym	Pretty
 FAIRLY	1	wordnet-definition	To certain extent or degree
@@ -62181,12 +62198,12 @@ FAUCET	2	wordnet-category	Kind of regulator
 FAUCETS	2	wordnet-category	Kinds of regulators
 FAULKNER	3	phrase-blank	William ___
 FAULKNER	2	wordnet-category	Kind of novelist
+FAULT	1	claude	Who's to blame
+FAULT	2	claude	San Andreas ___
+FAULT	3	claude	Double ___ in tennis
 FAULT	1	wordnet-synonym	Error
 FAULT	1	wordnet-synonym	Mistake
 FAULT	1	wordnet-synonym	Blame
-FAULT	3	wordnet-synonym	Defect
-FAULT	3	wordnet-synonym	Flaw
-FAULT	2	phrase-blank	At ___
 FAULT	1	wordnet-definition	Wrong action attributable to bad judgment or ignorance or inattention
 FAULT	1	wordnet-definition	Put or pin the blame on
 FAULTED	2	wordnet-synonym	Blamed
@@ -62689,13 +62706,13 @@ FELLERS	2	wordnet-category	Kinds of laborers
 FELLING	3	wordnet-synonym	Flying
 FELLING	3	wordnet-synonym	Vanishing
 FELLINI	2	wordnet-definition	Italian filmmaker (Abbr.)
+FELLOW	1	claude	Regular guy
+FELLOW	2	claude	Research grant recipient
+FELLOW	3	claude	___ traveler
 FELLOW	2	wordnet-synonym	Chap
 FELLOW	2	wordnet-synonym	Lad
 FELLOW	2	wordnet-synonym	Familiar
-FELLOW	2	wordnet-synonym	Associate
 FELLOW	1	wordnet-definition	Boy or man
-FELLOW	3	wordnet-synonym	Colleague
-FELLOW	2	wordnet-category	Kind of male
 FELLOW	2	wordnet-definition	Friend who is frequently in the company of another
 FELLOWS	2	wordnet-synonym	Chaps
 FELLOWS	2	wordnet-synonym	Lads
@@ -63328,6 +63345,9 @@ FIELDLINE	1	wordnet-definition	Direction of the line at any point is the directi
 FIELDLINE	2	wordnet-category	Kind of line
 FIELDMARSHAL	1	wordnet-definition	Officer holding the highest rank in the army
 FIELDMARSHAL	2	wordnet-category	Kind of marshal
+FIELDS	1	claude	Farm plots
+FIELDS	2	claude	Areas of study
+FIELDS	3	claude	Catches and throws, in baseball
 FIELDS	1	wordnet-definition	United States comedian and film actor
 FIELDS	2	wordnet-category	Kind of comedian
 FIELDSTONE	1	wordnet-definition	Often used as building material
@@ -63417,6 +63437,9 @@ FIFTIES	2	wordnet-definition	Time of life between 50 and 60
 FIFTIETH	1	wordnet-definition	Ordinal number of fifty in counting order
 FIFTIETH	1	wordnet-definition	Position 50 in a countable series of things
 FIFTIETH	2	wordnet-category	Kind of rank
+FIFTY	1	claude	Half a hundred
+FIFTY	2	claude	Number of states
+FIFTY	3	claude	Hawaii ___-O
 FIFTY	2	phrase-blank	___ percent
 FIFTY	1	wordnet-definition	Being ten more than forty
 FIFTY	1	wordnet-definition	Cardinal number that is the product of ten and five
@@ -63867,14 +63890,14 @@ FINDOUT	2	wordnet-synonym	See
 FINDOUT	2	wordnet-synonym	Hear
 FINDOUT	1	wordnet-definition	Establish after a calculation, investigation, experiment, survey
 FINDOUT	2	wordnet-definition	Get to know or become aware of, usually accidentally
+FINDS	1	claude	Comes across
+FINDS	2	claude	Lucky discoveries
+FINDS	3	claude	Rules, as a jury
 FINDS	1	wordnet-synonym	Happens
 FINDS	1	wordnet-synonym	Chances
 FINDS	2	wordnet-synonym	Discoveries
 FINDS	2	wordnet-synonym	Breakthroughs
 FINDS	3	wordnet-synonym	Notices
-FINDS	3	wordnet-synonym	Observes
-FINDS	2	wordnet-category	Kinds of insights
-FINDS	3	wordnet-synonym	Determines
 FINE	1	claude	Penalty fee
 FINE	2	claude	Doing okay
 FINE	3	claude	Very thin
@@ -65649,6 +65672,9 @@ FLOWN	2	claude	Like a flag on a pole
 FLOWN	3	claude	Gone, as time
 FLOWRATE	1	wordnet-definition	Amount of fluid that flows in a given time
 FLOWRATE	2	wordnet-category	Kind of rate
+FLOWS	1	claude	Runs, as a river
+FLOWS	2	claude	Ebbs and ___
+FLOWS	3	claude	Streams along
 FLOWS	2	wordnet-synonym	Fluxes
 FLOWS	2	wordnet-synonym	Courses
 FLOWS	3	wordnet-synonym	Runs
@@ -66291,6 +66317,9 @@ FOODMARKET	1	wordnet-definition	Marketplace where groceries are sold
 FOODMARKET	2	wordnet-category	Kind of marketplace
 FOODPOISONING	2	wordnet-category	Kind of illness
 FOODPROCESSOR	1	wordnet-definition	Kitchen appliance with interchangeable blades
+FOODS	1	claude	Grocery items
+FOODS	2	claude	Whole ___ (store)
+FOODS	3	claude	Comfort ___
 FOODS	2	wordnet-synonym	Nutrients
 FOODS	2	phrase-blank	Frozen ___
 FOODS	3	phrase-blank	Canned ___
@@ -67354,6 +67383,9 @@ FORTWAYNE	1	wordnet-definition	City in northeastern Indiana
 FORTWAYNE	2	wordnet-category	Kind of city
 FORTWORTH	1	wordnet-definition	City in northeastern Texas
 FORTWORTH	2	wordnet-category	Kind of city
+FORTY	1	claude	Life begins at ___
+FORTY	2	claude	Ali Baba's thieves
+FORTY	3	claude	Two score
 FORTY	1	wordnet-definition	Being ten more than thirty
 FORTY	1	wordnet-definition	Cardinal number that is the product of ten and four
 FORUM	2	wordnet-synonym	Assembly
@@ -67802,6 +67834,9 @@ FRAMINGS	3	wordnet-synonym	Frames
 FRANC	3	phrase-blank	French ___
 FRANC	3	phrase-blank	Swiss ___
 FRANC	1	wordnet-definition	Basic monetary unit in many countries
+FRANCE	1	claude	Paris's country
+FRANCE	2	claude	Land of the Louvre
+FRANCE	3	claude	Tour de ___
 FRANCE	3	phrase-blank	Southern ___
 FRANCE	1	wordnet-definition	Republic in western Europe
 FRANCE	2	wordnet-definition	French writer of sophisticated novels and short stories
@@ -68752,12 +68787,12 @@ FRUGAL	2	wordnet-synonym	Scotch
 FRUGAL	1	wordnet-definition	Avoiding waste
 FRUGALITY	1	wordnet-definition	Prudence in avoiding waste
 FRUGALITY	2	wordnet-category	Kind of prudence
+FRUIT	1	claude	Apple or pear
+FRUIT	2	claude	Results of one's labor
+FRUIT	3	claude	Forbidden ___
 FRUIT	2	wordnet-synonym	Yield
 FRUIT	2	phrase-blank	___ juice
 FRUIT	3	phrase-blank	___ fly
-FRUIT	3	phrase-blank	Dried ___
-FRUIT	3	phrase-blank	Citrus ___
-FRUIT	3	phrase-blank	Forbidden ___
 FRUIT	1	wordnet-definition	Ripened reproductive body of a seed plant
 FRUIT	2	wordnet-definition	Amount of a product
 FRUITAGE	2	wordnet-category	Kind of crop
@@ -72962,13 +72997,13 @@ GOLDCOAST	2	wordnet-synonym	Ghana
 GOLDCOAST	1	wordnet-definition	Republic in West Africa on the Gulf of Guinea
 GOLDCOAST	1	wordnet-definition	Rich neighborhood noted for expensive homes and luxurious living
 GOLDCOAST	2	wordnet-category	Kind of vicinity
+GOLDEN	1	claude	Like a first-place medal
+GOLDEN	2	claude	___ Gate Bridge
+GOLDEN	3	claude	___ retriever
 GOLDEN	2	wordnet-synonym	Gilded
 GOLDEN	2	wordnet-synonym	Gilt
 GOLDEN	3	wordnet-synonym	Prosperous
 GOLDEN	2	phrase-blank	___ age
-GOLDEN	2	phrase-blank	___ gate
-GOLDEN	2	phrase-blank	___ rule
-GOLDEN	3	phrase-blank	___ eagle
 GOLDEN	2	wordnet-definition	Marked by peace and prosperity
 GOLDENAGE	1	wordnet-definition	First and best age of the world, a time of ideal happiness, prosperity
 GOLDENAGE	1	wordnet-definition	Time period when some activity or skill was at its peak
@@ -73597,14 +73632,14 @@ GRABBY	2	wordnet-synonym	Greedy
 GRABBY	1	wordnet-definition	Immoderately desirous of acquiring e.g. wealth
 GRABS	3	wordnet-synonym	Catches
 GRABS	3	wordnet-synonym	Snaps
+GRACE	1	claude	Dancer's elegance
+GRACE	2	claude	Table prayer
+GRACE	3	claude	Kelly of Monaco
 GRACE	2	wordnet-synonym	Ornament
 GRACE	2	wordnet-synonym	Decorate
 GRACE	3	wordnet-synonym	Deck
-GRACE	2	phrase-blank	___ period
-GRACE	3	phrase-blank	Saving ___
 GRACE	1	wordnet-definition	One of three sisters who were the givers of beauty and charm
 GRACE	1	wordnet-definition	State of sanctification by God
-GRACE	2	wordnet-category	Kind of state
 GRACED	2	wordnet-synonym	Decorated
 GRACED	2	wordnet-synonym	Adorned
 GRACEFUL	3	wordnet-synonym	Refined
@@ -75425,12 +75460,12 @@ GUERRILLA	1	wordnet-definition	Member of an irregular armed force
 GUERRILLA	2	wordnet-category	Kind of warrior
 GUERRILLAS	2	wordnet-synonym	Insurgents
 GUERRILLAS	2	wordnet-category	Kinds of warriors
+GUESS	1	claude	Stab in the dark
+GUESS	2	claude	"___ what?"
+GUESS	3	claude	Rough estimate
 GUESS	1	wordnet-synonym	Think
 GUESS	1	wordnet-synonym	Suppose
 GUESS	1	wordnet-synonym	Hypothesis
-GUESS	2	wordnet-synonym	Speculation
-GUESS	2	wordnet-synonym	Shot
-GUESS	3	wordnet-synonym	Venture
 GUESS	1	wordnet-definition	Message expressing an opinion based on incomplete evidence
 GUESS	1	wordnet-definition	Expect, believe, or suppose
 GUESSED	1	wordnet-synonym	Supposed
@@ -77084,6 +77119,9 @@ HARDLIQUOR	1	wordnet-synonym	Spirits
 HARDLIQUOR	2	wordnet-synonym	Liquor
 HARDLIQUOR	1	wordnet-definition	Alcoholic beverage that is distilled rather than fermented
 HARDLIQUOR	2	wordnet-category	Kind of alcohol
+HARDLY	1	claude	Only just
+HARDLY	2	claude	Almost not at all
+HARDLY	3	claude	"___ ever"
 HARDLY	1	wordnet-synonym	Just
 HARDLY	1	wordnet-synonym	Barely
 HARDLY	3	wordnet-synonym	Scarcely
@@ -77943,6 +77981,9 @@ HEADROOM	2	wordnet-synonym	Headway
 HEADROOM	1	wordnet-definition	Vertical space available to allow easy passage under something
 HEADROOM	2	wordnet-category	Kind of room
 HEADROOM	2	wordnet-definition	Capacity of a system to reproduce loud sounds without distortion
+HEADS	1	claude	Coin side
+HEADS	2	claude	Department leaders
+HEADS	3	claude	Goes toward
 HEADS	2	wordnet-synonym	Leads
 HEADS	3	wordnet-synonym	Minds
 HEADS	3	wordnet-synonym	Brains
@@ -81833,6 +81874,9 @@ HUMANRACE	1	wordnet-synonym	World
 HUMANRACE	1	wordnet-synonym	Man
 HUMANRACE	2	wordnet-category	Kind of homo
 HUMANRIGHT	2	wordnet-category	Kind of right
+HUMANS	1	claude	People, as a species
+HUMANS	2	claude	Homo sapiens
+HUMANS	3	claude	Mere mortals
 HUMANS	1	wordnet-synonym	World
 HUMANS	1	wordnet-synonym	Man
 HUMANS	2	wordnet-category	Kind of homo
@@ -82163,12 +82207,12 @@ HURRYING	2	wordnet-synonym	Scurrying
 HURRYING	1	wordnet-definition	Moving with great haste
 HURRYING	1	wordnet-definition	Changing location rapidly
 HURRYING	2	wordnet-category	Kind of motion
+HURT	1	claude	Got injured
+HURT	2	claude	Feeling offended
+HURT	3	claude	Feel pain
 HURT	1	wordnet-synonym	Injury
 HURT	1	wordnet-synonym	Harm
 HURT	1	wordnet-synonym	Smart
-HURT	1	wordnet-synonym	Wounded
-HURT	2	wordnet-synonym	Ache
-HURT	3	wordnet-synonym	Suffering
 HURT	1	wordnet-definition	Suffering from physical injury especially that suffered in battle
 HURT	1	wordnet-definition	Any physical damage to the body caused by violence or accident
 HURTFUL	3	wordnet-synonym	Deleterious
@@ -86010,6 +86054,9 @@ INEXPRESSIBLE	1	wordnet-definition	Defying expression
 INEXPRESSIVE	1	wordnet-definition	Not expressive
 INEXTENSIBLE	1	wordnet-definition	Not extensile
 INEXTRICABLE	1	wordnet-definition	Not permitting extrication
+INFACT	1	claude	As it happens
+INFACT	2	claude	Truth be told
+INFACT	3	claude	As a matter of truth
 INFACT	1	wordnet-definition	In reality or actuality
 INFALLIBILITY	1	wordnet-definition	Quality of never making an error
 INFALLIBLE	1	wordnet-definition	Incapable of failure or error
@@ -92811,8 +92858,10 @@ KINDLY	1	wordnet-definition	Showing or motivated by sympathy and understanding a
 KINDLY	2	wordnet-definition	Pleasant and agreeable
 KINDNESS	1	wordnet-definition	Quality of being warmhearted and considerate and humane
 KINDNESS	2	wordnet-category	Kind of good
+KINDOF	1	claude	Sort of
+KINDOF	2	claude	Somewhat, informally
+KINDOF	3	claude	More or less
 KINDOF	1	wordnet-synonym	Rather
-KINDOF	1	wordnet-synonym	Sort of
 KINDOF	1	wordnet-definition	To some extent
 KINDRED	1	wordnet-synonym	Tribe
 KINDRED	2	wordnet-synonym	Kin
@@ -93992,6 +94041,9 @@ LAHORE	2	wordnet-category	Kind of city
 LAIC	1	wordnet-synonym	Lay
 LAIC	1	wordnet-synonym	Secular
 LAIC	1	wordnet-definition	Characteristic of those who are not members of the clergy
+LAID	1	claude	Put down
+LAID	2	claude	___-back (relaxed)
+LAID	3	claude	Produced, as an egg
 LAID	1	wordnet-synonym	Set
 LAID	3	phrase-blank	___ up
 LAID	1	wordnet-definition	Set down according to a plan
@@ -95196,6 +95248,9 @@ LAWSUITS	1	wordnet-synonym	Causes
 LAWSUITS	2	wordnet-category	Kinds of proceedings
 LAWTON	1	wordnet-definition	Town in southwest Oklahoma
 LAWTON	2	wordnet-category	Kind of town
+LAWYER	1	claude	Practicing attorney
+LAWYER	2	claude	Courtroom pro
+LAWYER	3	claude	Legal counsel
 LAWYER	1	wordnet-synonym	Attorney
 LAWYER	3	phrase-blank	Trial ___
 LAWYER	3	phrase-blank	Defense ___
