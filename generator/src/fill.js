@@ -18,10 +18,11 @@ class Timeout extends Error {}
  * @param {string[]} [opts.include] words that must appear in the grid
  * @param {number} [opts.timeLimitMs]
  * @param {number} [opts.jitter] how much randomness to add to word scores
+ * @param {number|null} [opts.target] word score to aim for (null: the most familiar words)
  * @param {number} [opts.maxCandidates] how many words to try per slot
  * @returns {{grid: string[][], slots: object[]} | null}
  */
-export function fillGrid(layout, words, { rng, include = [], banned = new Set(), timeLimitMs = 5000, jitter = 20, maxCandidates = 60 } = {}) {
+export function fillGrid(layout, words, { rng, include = [], banned = new Set(), timeLimitMs = 5000, jitter = 20, target = null, maxCandidates = 60 } = {}) {
   const grid = layout.map((row) => row.slice());
   const { slots } = findSlots(grid);
   const deadline = Date.now() + timeLimitMs;
@@ -93,7 +94,7 @@ export function fillGrid(layout, words, { rng, include = [], banned = new Set(),
     const candidates = words
       .matches(pattern(best))
       .filter((m) => !used.has(m.word))
-      .map((m) => ({ word: m.word, key: m.score + rng() * jitter }))
+      .map((m) => ({ word: m.word, key: (target == null ? m.score : -Math.abs(m.score - target)) + rng() * jitter }))
       .sort((a, b) => b.key - a.key)
       .slice(0, maxCandidates);
 

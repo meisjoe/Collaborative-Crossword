@@ -3,10 +3,10 @@ import { Pressable, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
-import { DEFAULT_SIZE, SIZES, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
+import { PUZZLE_SIZE, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import type { Difficulty } from "../../lib/types";
-import { Body, Button, Card, Chips, ErrorText, Heading, Screen } from "../../components/ui";
+import { Body, Button, Card, ErrorText, Heading, Screen } from "../../components/ui";
 
 type GameRow = {
   id: string;
@@ -21,7 +21,6 @@ export default function Play() {
   const t = useTheme();
   const router = useRouter();
   const { allowance } = useAllowance();
-  const [size, setSize] = useState(DEFAULT_SIZE);
   const [games, setGames] = useState<GameRow[]>([]);
 
   useFocusEffect(
@@ -42,8 +41,7 @@ export default function Play() {
     <Screen>
       <Card>
         <Heading>New puzzle</Heading>
-        <Chips options={SIZES} value={size} onChange={setSize} />
-        <PuzzlePicker size={size} />
+        <PuzzlePicker size={PUZZLE_SIZE} />
         <Body muted>Solo puzzles. To solve with friends, open a group and pick a puzzle there.</Body>
         <Body muted style={{ fontSize: 14 }}>{describeAllowance(allowance)}</Body>
       </Card>

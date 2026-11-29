@@ -9,7 +9,7 @@ import { confirm } from "../../lib/confirm";
 import { shareLink, shareableLink } from "../../lib/links";
 import { useGroup } from "../../lib/group";
 import { useFriends } from "../../lib/friends";
-import { DEFAULT_SIZE, SIZES, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
+import { PUZZLE_SIZE, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import type { Difficulty } from "../../lib/types";
 import { Chat } from "../../components/Chat";
@@ -74,7 +74,6 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
   const t = useTheme();
   const router = useRouter();
   const { allowance } = useAllowance();
-  const [size, setSize] = useState(DEFAULT_SIZE);
   const [games, setGames] = useState<GameRow[]>([]);
 
   useFocusEffect(
@@ -102,8 +101,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
     <View style={{ gap: 12 }}>
       <Card>
         <Heading>Start a group puzzle</Heading>
-        <Chips options={SIZES} value={size} onChange={setSize} />
-        <PuzzlePicker groupId={groupId} size={size} />
+        <PuzzlePicker groupId={groupId} size={PUZZLE_SIZE} />
         <Body muted style={{ fontSize: 14 }}>
           Starting uses one of your puzzles; everyone else joins free. {describeAllowance(allowance)}
         </Body>

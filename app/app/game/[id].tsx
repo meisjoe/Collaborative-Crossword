@@ -18,6 +18,7 @@ import { Body, Button, ErrorText, Loading } from "../../components/ui";
 import { HelpMenu, type HelpAction } from "../../components/HelpMenu";
 import { penaltyNote, useGameHelp } from "../../lib/help";
 import { describeAllowance, useAllowance } from "../../lib/play";
+import { PUZZLE_SIZE } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 
 export default function GameScreen() {
@@ -449,7 +450,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           <View style={[styles.sheet, { backgroundColor: t.card, borderColor: t.line }]}>
             <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
               <Text style={{ color: t.text, fontSize: 18, fontWeight: "700" }}>Pick the next puzzle</Text>
-              <PuzzlePicker groupId={game.group_id} size={puzzle.size} onStarted={() => setPickNext(false)} />
+              <PuzzlePicker groupId={game.group_id} size={PUZZLE_SIZE} onStarted={() => setPickNext(false)} />
               <Button kind="secondary" title="Close" onPress={() => setPickNext(false)} />
             </ScrollView>
           </View>

@@ -162,7 +162,7 @@ export function PuzzlePicker({ groupId, size, onStarted }: { groupId?: string | 
                   {label} <Text style={{ color: t.muted, fontWeight: "500", fontSize: 14 }}>({range})</Text>
                 </Text>
                 <Text style={{ color: t.muted, fontSize: 14 }} testID={making[key] ? `making-${key}` : undefined}>
-                  {making[key] ? `Making your puzzle… (usually ${size >= 13 ? "1–2 minutes" : "under a minute"})` : groupId ? "Everyone's seen these. Make a fresh one?" : "You've seen these. Make a fresh one?"}
+                  {making[key] ? `Making your puzzle… (usually ${key === "hard" ? "2–3 minutes" : size >= 13 ? "1–2 minutes" : "under a minute"})` : groupId ? "Everyone's seen these. Make a fresh one?" : "You've seen these. Make a fresh one?"}
                 </Text>
               </View>
               {making[key] ? (

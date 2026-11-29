@@ -20,13 +20,14 @@ import { previewHtml } from "./src/preview.js";
 import { toPuz } from "./src/puz.js";
 import { Lexicon } from "./src/lexicon.js";
 import { ClueBank } from "./src/cluebank.js";
-import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS } from "./src/difficulty.js";
+import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS, TARGET_SCORE } from "./src/difficulty.js";
 
 const HELP = `Usage: node generate.mjs [options]
 
-  --size N            grid size, 3-15 (default 5)
-  --difficulty D      easy | medium | hard (default medium). Sets both how familiar
-                      the words must be (US usage frequency) and how tricky the clues are
+  --size N            grid size, 3-15 (default 15, the size the app uses)
+  --difficulty D      easy | medium | hard (default medium). Mainly sets how familiar
+                      the words are (US usage frequency): easy takes the most familiar
+                      words that fit; also how tricky the clues are
   --theme TEXT        a theme for the clue writer to nod to
   --include WORD      a word that must be in the grid (repeatable)
   --layout FILE       use your own layout: one row per line, "#" black, "." white,
@@ -35,6 +36,8 @@ const HELP = `Usage: node generate.mjs [options]
   --min-score N       override the word-familiarity floor, 0-60 (default depends on
                       difficulty and size; see README). Higher = more familiar
                       words but slower fill. Score 40 = Zipf 3.7, 30 = Zipf 3
+  --target-score N    word familiarity to aim for, 0-60 (default: easy takes the
+                      most familiar words; medium 40, hard 28)
   --max-word N        longest word allowed (default: grid size, 10 for 13+)
   --black-ratio R     share of black squares, e.g. 0.16
   --max-abbrevs N     most abbreviations (NASA, ETC) allowed in one puzzle
@@ -54,13 +57,14 @@ const HELP = `Usage: node generate.mjs [options]
 
 const { values: opt } = parseArgs({
   options: {
-    size: { type: "string", default: "5" },
+    size: { type: "string", default: "15" },
     difficulty: { type: "string", default: "medium" },
     theme: { type: "string" },
     include: { type: "string", multiple: true, default: [] },
     layout: { type: "string" },
     count: { type: "string", default: "1" },
     "min-score": { type: "string" },
+    "target-score": { type: "string" },
     "max-word": { type: "string" },
     "black-ratio": { type: "string" },
     "no-clues": { type: "boolean", default: false },
@@ -215,6 +219,7 @@ function fillOnce(rng, banned) {
       banned,
       timeLimitMs: fillTime,
       jitter: JITTER[difficulty],
+      target: opt["target-score"] !== undefined ? Number(opt["target-score"]) : TARGET_SCORE[difficulty],
     });
     if (!res) continue;
     // Too many abbreviations makes a puzzle feel cheap; try again.

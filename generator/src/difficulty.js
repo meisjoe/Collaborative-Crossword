@@ -25,7 +25,14 @@ export function defaultMinScore(difficulty, size) {
 }
 
 /** How much randomness the filler adds to word preference: more = rarer words slip in. */
-export const JITTER = { easy: 10, medium: 20, hard: 40 };
+export const JITTER = { easy: 10, medium: 15, hard: 15 };
+
+/**
+ * Word familiarity each level aims for (score = (Zipf - 1) * 15). Easy takes the
+ * most familiar words that fit; medium and hard aim lower, so the levels differ
+ * mainly in their words. Override with --target-score.
+ */
+export const TARGET_SCORE = { easy: null, medium: 40, hard: 28 };
 
 /**
  * @param {string[]} answers

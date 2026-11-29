@@ -25,9 +25,9 @@ async function newUser(browser, name, viewport) {
   return p;
 }
 
-// Pretend the library has no 9x9 Easy puzzles left (put back afterwards).
+// Pretend the library has no Easy puzzles left (put back afterwards).
 const hidden = sql(
-  `update puzzles set published = false where published and size = 9 and difficulty_level(coalesce(difficulty_score, 5)) = 'easy' returning id`,
+  `update puzzles set published = false where published and size = 15 and difficulty_level(coalesce(difficulty_score, 5)) = 'easy' returning id`,
 ).split('\n').filter(Boolean);
 const restore = () => hidden.length && sql(`update puzzles set published = true where id in (${hidden.map((h) => `'${h}'`).join(',')})`);
 
@@ -44,10 +44,9 @@ const restore = () => hidden.length && sql(`update puzzles set published = true 
   await vis(bob.getByText('Puzzles', { exact: true })).click();
   await alice.goto(alice.url(), { waitUntil: 'networkidle' });
 
-  for (const p of [alice, bob]) await vis(p.getByText('9×9', { exact: true })).click();
   await vis(bob.getByTestId('make-easy')).waitFor({ timeout: 15000 });
   await vis(alice.getByTestId('make-easy')).waitFor({ timeout: 15000 });
-  step('No 9×9 Easy left: both see "Make a new one"');
+  step('No Easy puzzles left: both see "Make a new one"');
   await bob.screenshot({ path: `${OUT}/make-bob-offer.png` });
 
   await vis(bob.getByTestId('make-easy')).click();
@@ -57,7 +56,7 @@ const restore = () => hidden.length && sql(`update puzzles set published = true 
   await alice.screenshot({ path: `${OUT}/make-alice-making.png` });
 
   const t0 = Date.now();
-  await vis(alice.getByTestId('score-easy')).waitFor({ timeout: 180000 });
+  await vis(alice.getByTestId('score-easy')).waitFor({ timeout: 300000 }); // a 15x15 takes a minute or two
   await vis(bob.getByTestId('score-easy')).waitFor({ timeout: 30000 });
   const score = await vis(alice.getByTestId('score-easy')).textContent();
   step(`The new puzzle appeared for both after ${Math.round((Date.now() - t0) / 1000)}s (difficulty ${score}/10)`);
@@ -66,8 +65,8 @@ const restore = () => hidden.length && sql(`update puzzles set published = true 
   await vis(alice.getByTestId('choice-easy')).click();
   await alice.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   const size = sql(`select p.size from games g join puzzles p on p.id = g.puzzle_id join groups gr on gr.id = g.group_id where gr.name = 'Makers ${run}'`);
-  if (size !== '9') throw new Error(`expected a 9x9 game, got ${size}`);
-  step('Alice started the new 9×9 puzzle for the group');
+  if (size !== '15') throw new Error(`expected a 15x15 game, got ${size}`);
+  step('Alice started the new 15×15 puzzle for the group');
   await alice.screenshot({ path: `${OUT}/make-alice-game.png` });
 
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');

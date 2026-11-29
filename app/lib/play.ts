@@ -63,13 +63,8 @@ export function useStartGame() {
 }
 
 // Full-size 15x15 is the default: room for a group to solve together for a while.
-export const DEFAULT_SIZE = 15;
-export const SIZES = [
-  { value: 15, label: "Full 15×15" },
-  { value: 9, label: "9×9" },
-  { value: 7, label: "7×7" },
-  { value: 5, label: "Mini 5×5" },
-];
+/** Every puzzle is a full 15x15; the levels differ in how familiar the words are. */
+export const PUZZLE_SIZE = 15;
 export const DIFFICULTIES: { value: Difficulty; label: string }[] = [
   { value: "easy", label: "Easy" },
   { value: "medium", label: "Medium" },
