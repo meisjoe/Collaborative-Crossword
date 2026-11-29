@@ -89,7 +89,7 @@ function givesAway(clue, answer, base) {
 // Clues: dropped if they use any of those words or other sensitive ones
 // (COKE keeps "Carbon fuel..." but not "Street names for cocaine").
 const EXPLICIT = /\b(sexual (?:intercourse|activity|arousal|desire|acts?|partners?|relations)|sexually (?:arous\w*|explicit|active|provocative)|genital|genitals|genitalia|penis|vagina|vulva|testicles?|scrotum|porn\w*|erotic\w*|orgasm\w*|intercourse|copulat\w*|masturbat\w*|prostitut\w*|whore\w*|brothel|obscene|lewd|fornicat\w*|rape|raped|rapist)\b/i;
-const MAIN_ADULT = /\b(offensive (?:term|name|word)|derogatory|disparaging|vulgar|anus|rectum|feces|excrement|urine|urinat\w*|cocaine|heroin|marijuana|cannabis|hashish|illicit|psychoactive|hallucinogen\w*|amphetamines?|narcotics?|condoms?|contraceptives?|slut\w*)\b/i;
+const MAIN_ADULT = /\b(offensive (?:term|name|word)|derogatory|disparaging|vulgar|reproductive (?:gland|organ)s?|anus|rectum|feces|excrement|urine|urinat\w*|cocaine|heroin|marijuana|cannabis|hashish|illicit|psychoactive|hallucinogen\w*|amphetamines?|narcotics?|condoms?|contraceptives?|slut\w*)\b/i;
 const CLUE_ONLY = /\b(sex|sexual|sexually|breasts?|nipples?|nude|naked|anal|buttocks|drunk\w*|intoxicat\w*|suicide|stimulant|adultery|slang|street names?|offensive)\b/i;
 const ADULT = MAIN_ADULT;
 const unsafe = (clue) => EXPLICIT.test(clue) || MAIN_ADULT.test(clue) || CLUE_ONLY.test(clue) || clue.toUpperCase().replace(/[^A-Z ]/g, " ").split(/\s+/).some((w) => blocked.has(w));
@@ -239,7 +239,12 @@ for (const answer of answers) {
         .filter((l) => l && !givesAway(l, answer, base) && zipf(l) >= (form ? 2.8 : 2.5))
         .sort((a, b) => zipf(b) - zipf(a))
         .slice(0, 2);
-      for (const syn of syns) add(answer, cap(syn), i === 0 ? 2 : 3, "wordnet-synonym", 60 - i * 10 + zipf(syn));
+      // Synonyms are the main clues. A common word for the main meaning is easy
+      // (ARROGANCE: "Pride"); a less common one medium; other meanings hard.
+      for (const syn of syns) {
+        const d = i === 0 ? (zipf(syn) >= 4 ? 1 : 2) : i === 1 && zipf(syn) >= 4.5 ? 2 : 3;
+        add(answer, cap(syn), d, "wordnet-synonym", 60 - i * 10 + zipf(syn));
+      }
       // Definitions: the main meaning is the easiest clue.
       if (!form && i < 2) {
         // The first part of the definition, or the next if that gives the answer away.
@@ -269,6 +274,32 @@ for (const answer of answers) {
   }
 }
 
+// Word forms with no proper clue borrow their base word's: MEAL "Supper" ->
+// MEALS "Suppers", "Kind of tree" -> "Kinds of trees" (only real, common forms).
+const proper = (a) => (bank.get(a) ?? []).some((c) => c.source !== "wordnet-definition");
+let borrowed = 0;
+for (const answer of answers) {
+  if (blocked.has(answer) || adultAnswers.includes(answer) || proper(answer)) continue;
+  const base = lex.lookup(answer)?.inflectionOf;
+  const kind = formKind(answer, base);
+  if (!base || !kind) continue;
+  for (const c of bank.get(base) ?? []) {
+    if (c.source === "wordnet-definition" || /abbr|for short/i.test(c.clue)) continue;
+    let f = null;
+    const kindOf = c.clue.match(/^Kind of (.+)$/);
+    if (kindOf && kind === "s") f = pluralize(kindOf[1]) && `Kinds of ${pluralize(kindOf[1])}`;
+    else if (/^[A-Za-z]+$/.test(c.clue)) {
+      const w = inflect(c.clue, kind);
+      if (w && zipf(w) >= 1.5) f = cap(w); // any real form (made-up ones like "runned" never appear)
+    }
+    if (f && !givesAway(f, answer, base)) {
+      add(answer, f, c.difficulty, "derived", c.score - 5);
+      borrowed++;
+    }
+  }
+}
+console.log(`${borrowed} clues borrowed from base words for word forms.`);
+
 // Keep the best few per answer, with a spread of difficulties where possible.
 let total = 0;
 const lines = [
@@ -278,12 +309,16 @@ const lines = [
 ];
 for (const answer of [...bank.keys()].sort()) {
   const list = bank.get(answer).sort((a, b) => b.score - a.score);
+  // Definitions are only hints (players don't like them as the clue): keep two.
+  const main = list.filter((c) => c.source !== "wordnet-definition");
+  const defs = list.filter((c) => c.source === "wordnet-definition").slice(0, 2);
   const keep = [];
   for (const d of [1, 2, 3]) {
-    const best = list.find((c) => c.difficulty === d);
+    const best = main.find((c) => c.difficulty === d);
     if (best) keep.push(best);
   }
-  for (const c of list) if (keep.length < MAX_PER_ANSWER && !keep.includes(c)) keep.push(c);
+  for (const c of main) if (keep.length < MAX_PER_ANSWER - defs.length && !keep.includes(c)) keep.push(c);
+  keep.push(...defs);
   for (const c of keep.sort((a, b) => b.score - a.score)) {
     lines.push(`${answer}\t${c.difficulty}\t${c.source}\t${c.clue.replace(/\s+/g, " ")}`);
     total++;

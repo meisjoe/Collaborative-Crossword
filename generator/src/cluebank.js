@@ -29,6 +29,11 @@ export class ClueBank {
     return this.clues.has(answer);
   }
 
+  /** Can this answer get a proper clue (not just a dictionary definition)? */
+  canClue(answer) {
+    return (this.clues.get(answer) ?? []).some((c) => c.source !== "wordnet-definition");
+  }
+
   /**
    * A clue for each answer, suited to the puzzle's level, plus hints (other
    * clues for the same answer, easiest first). No clue is used twice in a
@@ -43,12 +48,16 @@ export class ClueBank {
     for (const s of slots) {
       const list = (this.clues.get(s.answer) ?? []).filter((c) => !used.has(c.clue.toLowerCase()));
       if (!list.length) continue;
+      // The clue itself is never a dictionary definition (unless that's all there is).
       // Hand-written clues first within each difficulty; the file keeps the rest best-first.
-      const pick = order.map((d) => list.find((c) => c.difficulty === d && c.source === "curated") ?? list.find((c) => c.difficulty === d)).find(Boolean);
+      const main = list.filter((c) => c.source !== "wordnet-definition");
+      const from = main.length ? main : list;
+      const pick = order.map((d) => from.find((c) => c.difficulty === d && c.source === "curated") ?? from.find((c) => c.difficulty === d)).find(Boolean);
       used.add(pick.clue.toLowerCase());
+      // Hints should help: a definition first (it explains), then the easiest other clues.
       const hints = list
         .filter((c) => c !== pick)
-        .sort((a, b) => a.difficulty - b.difficulty)
+        .sort((a, b) => (b.source === "wordnet-definition") - (a.source === "wordnet-definition") || a.difficulty - b.difficulty)
         .slice(0, 3)
         .map((c) => c.clue);
       out.set(s.id, { clue: pick.clue, alternates: hints, clueDifficulty: pick.difficulty, source: pick.source });

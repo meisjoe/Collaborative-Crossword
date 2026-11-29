@@ -110,7 +110,14 @@ const MAX_REVIEW_ROUNDS = 3;
 const lex = new Lexicon();
 const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
-  exclude: [...readList(EXCLUDE_FILE), ...readList(ADULT_FILE), ...(opt["no-abbreviations"] ? lex.abbreviations : [])],
+  exclude: [
+    ...readList(EXCLUDE_FILE),
+    ...readList(ADULT_FILE),
+    ...(opt["no-abbreviations"] ? lex.abbreviations : []),
+  ],
+  // With bank clues, words the bank can only define (no synonym, blank, etc.)
+  // are used only when the grid needs them.
+  avoid: useBank ? unclueable() : [],
 });
 
 let seed = opt.seed ? Number(opt.seed) : Math.floor(Math.random() * 2 ** 31);
@@ -228,6 +235,12 @@ function fillOnce(rng, banned) {
     if (abbrevs <= cap) return res;
   }
   return null;
+}
+
+function unclueable() {
+  bank ??= new ClueBank();
+  const all = fs.readFileSync(path.join(here, "data", "wordlist.txt"), "utf8").split("\n").map((l) => l.split(";")[0]).filter(Boolean);
+  return all.filter((w) => !bank.canClue(w));
 }
 
 // Clues from the clue bank, suited to the puzzle's level; dictionary drafts

@@ -10,10 +10,12 @@ const A = 65;
 export class WordList {
   /**
    * @param {string} file path to a WORD;SCORE list
-   * @param {{minScore?: number, exclude?: Iterable<string>}} opts
+   * @param {{minScore?: number, exclude?: Iterable<string>, avoid?: Iterable<string>, avoidPenalty?: number}} opts
+   *   avoid: words still allowed but scored lower, so the filler uses them only when needed
    */
-  constructor(file, { minScore = 0, exclude = [] } = {}) {
+  constructor(file, { minScore = 0, exclude = [], avoid = [], avoidPenalty = 20 } = {}) {
     const excluded = new Set([...exclude].map((w) => w.toUpperCase()));
+    const avoided = new Set([...avoid].map((w) => w.toUpperCase()));
     this.byLength = new Map(); // length -> { words, scores, bits, all }
     const buckets = new Map();
     for (const line of fs.readFileSync(file, "utf8").split("\n")) {
@@ -22,9 +24,10 @@ export class WordList {
       const word = raw.trim().toUpperCase();
       const score = s === undefined ? 50 : Number(s);
       if (!/^[A-Z]+$/.test(word) || score < minScore || excluded.has(word)) continue;
+      const kept = avoided.has(word) ? score - avoidPenalty : score;
       if (!buckets.has(word.length)) buckets.set(word.length, new Map());
       const b = buckets.get(word.length);
-      if (!b.has(word) || b.get(word) < score) b.set(word, score);
+      if (!b.has(word) || b.get(word) < kept) b.set(word, kept);
     }
     for (const [len, map] of buckets) {
       const words = [...map.keys()];

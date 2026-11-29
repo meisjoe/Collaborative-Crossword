@@ -58,10 +58,15 @@ word list), each rated 1 easy, 2 medium or 3 hard. `scripts/build-clue-bank.mjs`
   words that fill most grids: ERA, ORE, ALOE, OAK, plus function words like
   THAN and WHICH, and month and other abbreviations). These always come first.
   Add to this file freely, then rebuild.
-- **Open English WordNet** (CC BY 4.0): synonyms (BIG: "Large"), short
-  definitions, fill-in-the-blanks from example sentences ("___ eclipse"),
-  categories ("Kind of tree"), and full names for abbreviations ("Ribonucleic
-  acid, for short"). Word forms get matching synonyms (CARRIED: "Transported").
+- **Open English WordNet** (CC BY 4.0): synonyms (GLEAM: "Glow"; a common
+  synonym for the main meaning is an easy clue, rarer meanings hard),
+  fill-in-the-blanks from example sentences ("___ eclipse"), categories
+  ("Kind of tree"), and full names for abbreviations ("Ribonucleic acid, for
+  short"). Word forms get matching synonyms (CARRIED: "Transported") or borrow
+  their base word's (MEALS: "Suppers").
+- **Definitions are only hints**, never the clue itself: players found them
+  dull. When the generator uses the bank, words it can only define are avoided
+  in grids unless the fill needs one.
 
 It is **family-friendly**: clues mentioning sexual, bodily or drug topics are
 dropped, and answers whose main meaning is one of those are listed in
