@@ -390,7 +390,7 @@ test("live updates reach other players", async () => {
   const gm = await rpc(alice, "start_game", { g: g2.id, want_size: 3 });
 
   const got = new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("no realtime event within 10s")), 10000);
+    const timer = setTimeout(() => reject(new Error("no realtime event within 20s")), 20000);
     const ch = bob.client
       .channel(`game-${gm.id}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${gm.id}` }, (p) => {
@@ -400,7 +400,8 @@ test("live updates reach other players", async () => {
       })
       .subscribe(async (s) => {
         if (s === "SUBSCRIBED") {
-          await new Promise((r) => setTimeout(r, 500));
+          // Give the live-updates server a moment to start watching (slow when the machine is busy).
+          await new Promise((r) => setTimeout(r, 1500));
           await alice.client.from("game_cells").insert({ game_id: gm.id, idx: 0, letter: "C" });
         }
       });

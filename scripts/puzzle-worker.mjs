@@ -8,7 +8,7 @@
 //
 // Same connection settings as load-puzzles.mjs (SUPABASE_URL and
 // SUPABASE_SERVICE_ROLE_KEY, or the local stack). With ANTHROPIC_API_KEY set the
-// generator writes real clues with Claude; without it, draft clues.
+// generator writes clues with Claude; without it, clues come from the clue bank.
 
 import fs from "node:fs";
 import os from "node:os";
@@ -28,7 +28,7 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 function generate(size, level) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "puzzle-"));
   const args = [generator, "--size", String(size), "--difficulty", level, "--count", "1", "--seed", String(Math.floor(Math.random() * 1e9)), "--out", out];
-  if (!process.env.ANTHROPIC_API_KEY) args.push("--no-clues", "--draft-clues");
+  // Without ANTHROPIC_API_KEY the generator takes clues from the clue bank.
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { cwd: path.dirname(generator), stdio: ["ignore", "ignore", "pipe"] });
     let err = "";

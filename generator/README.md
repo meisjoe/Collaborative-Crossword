@@ -1,9 +1,10 @@
 # Crossword Generator
 
 Makes original crossword puzzles: builds a symmetric grid, fills it with real
-words, then has Claude write the clues and flag any answers that shouldn't be
-there (offensive, too obscure, not a word). Flagged answers are swapped out
-automatically.
+words, then clues it, either from the **clue bank** (about 190,000 clues,
+no API key needed) or by having Claude write the clues and flag any answers
+that shouldn't be there (offensive, too obscure, not a word). Flagged answers
+are swapped out automatically.
 
 Output is an `.ipuz` file (an open crossword format most apps can read) and a
 `preview.html` page for reviewing the puzzle.
@@ -14,7 +15,7 @@ Requires Node.js 20+.
 
 ```bash
 npm install
-export ANTHROPIC_API_KEY=sk-ant-...   # for clue writing; get one at console.anthropic.com
+export ANTHROPIC_API_KEY=sk-ant-...   # optional: Claude writes clues; without it, clues come from the clue bank
 ```
 
 ## Usage
@@ -24,7 +25,8 @@ node generate.mjs --size 5 --difficulty easy          # a mini
 node generate.mjs --size 7 --count 5                  # five 7x7s
 node generate.mjs --size 9 --theme "pizza night" --include PIZZA --include OVEN
 node generate.mjs --size 15 --difficulty hard --title "Saturday Stumper" --author "Your Name"
-node generate.mjs --size 7 --no-clues                 # grid only, no API key needed
+node generate.mjs --size 7 --bank-clues               # clues from the clue bank even with an API key
+node generate.mjs --size 7 --no-clues                 # grid only
 node generate.mjs --layout layouts/mini-corners.txt   # your own black-square layout
 node generate.mjs --help                              # every option
 ```
@@ -43,8 +45,29 @@ Re-running with the same `--seed` (and no clues changed) reproduces the grid.
 | Difficulty | `src/difficulty.js` | Rates each puzzle's vocabulary from its answers' US frequency. |
 | Layout | `src/grid.js` | Random black-square layout following American rules: rotational symmetry, every word 3+ letters, all squares connected. |
 | Fill | `src/fill.js` | Backtracking search: fills the most-constrained slot first, checks crossings stay fillable, prefers familiar words, retries with a new layout if stuck. |
-| Clues | `src/clues.js` | One Claude call per puzzle writes a clue plus two alternates for every answer, and reviews each answer. Claude is given each answer's dictionary senses and US frequency. |
+| Clue bank | `data/clue-bank.tsv`, `src/cluebank.js` | Several clues per answer, rated easy/medium/hard. Easy puzzles take easy clues first, hard ones hard clues; the other clues become hints. Answers it doesn't cover get dictionary drafts. |
+| Clues (Claude) | `src/clues.js` | With an API key: one Claude call per puzzle writes a clue plus two alternates for every answer, and reviews each answer. Claude is given each answer's dictionary senses and US frequency. |
 | Export | `src/ipuz.js`, `src/preview.js` | `.ipuz` file and the review page. |
+
+## The clue bank
+
+`data/clue-bank.tsv` holds about 190,000 clues for 70,000 answers (85% of the
+word list), each rated 1 easy, 2 medium or 3 hard. `scripts/build-clue-bank.mjs` builds it from:
+
+- **Hand-written clues** in `data/curated-clues.tsv` (about 830, for the short
+  words that fill most grids: ERA, ORE, ALOE, OAK, plus function words like
+  THAN and WHICH, and month and other abbreviations). These always come first.
+  Add to this file freely, then rebuild.
+- **Open English WordNet** (CC BY 4.0): synonyms (BIG: "Large"), short
+  definitions, fill-in-the-blanks from example sentences ("___ eclipse"),
+  categories ("Kind of tree"), and full names for abbreviations ("Ribonucleic
+  acid, for short"). Word forms get matching synonyms (CARRIED: "Transported").
+
+It is **family-friendly**: clues mentioning sexual, bodily or drug topics are
+dropped, and answers whose main meaning is one of those are listed in
+`data/adult-words.txt` and kept out of grids. Clues never contain the answer.
+WordNet clues are plain; they're fine for testing and casual play, while
+Claude's (or an editor's) are livelier.
 
 ## Puzzle style
 
@@ -139,6 +162,8 @@ about a minute (words capped at 10 letters by default).
   (github.com/globalwordnet/english-wordnet). Credit it if you publish the data.
 - US frequency: Google Books Ngram Viewer datasets (American English, 2020
   release), CC BY 3.0. Credit Google Books Ngrams if you publish the data.
+- Clue bank: hand-written clues are original; the rest are derived from Open
+  English WordNet (CC BY 4.0), so credit WordNet if you publish the bank.
 - Claude is instructed to write original clues and not reproduce distinctive
   clues from published puzzles.
 
@@ -157,4 +182,7 @@ node scripts/build-frequencies.mjs
 curl -L -o scowl.tgz https://downloads.sourceforge.net/wordlist/scowl-2020.12.07.tar.gz
 tar xzf scowl.tgz
 node scripts/build-wordlist.mjs scowl-2020.12.07
+
+# Clue bank (needs the word list; uses the same WordNet download, gzipped is fine)
+node scripts/build-clue-bank.mjs english-wordnet-2024.xml.gz
 ```

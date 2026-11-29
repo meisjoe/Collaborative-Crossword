@@ -5,7 +5,7 @@ Solve crosswords together or alone, on iPhone, Android and the web.
 ```
 app/          Expo (React Native) app: one codebase for iOS, Android and web
 supabase/     Backend: database, security rules, live updates (Supabase)
-generator/    Puzzle generator (grids, word list, AI clues; writes .puz and .ipuz)
+generator/    Puzzle generator (grids, word list, clue bank or AI clues; writes .puz and .ipuz)
 scripts/      load-puzzles.mjs: puts generated puzzles into the database
               puzzle-worker.mjs: makes new puzzles when players run out
               make-admin.mjs: gives an account admin access
@@ -89,7 +89,7 @@ tests/        Backend tests (run against a local Supabase)
 - **Sign in with Apple and Google.** If the iPhone app offers Google sign-in, Apple requires Sign in with Apple as well.
 - **Push notifications:** for example, "Bob started a puzzle in Sunday Solvers".
 - **https links that open the app** ("universal links"). For now, the phone apps share `crossword://` links.
-- **Real clues:** the loaded puzzles use rough draft clues taken from dictionary definitions. Real clues need an Anthropic API key; see `generator/README.md`.
+- **Livelier clues:** puzzles are clued from the clue bank (about 190,000 clues: about 830 hand-written, the rest from WordNet; see `generator/README.md`). They're plain but proper crossword clues. Claude-written clues need an Anthropic API key.
 - **An app name, icon and store listings.**
 
 ## Running it locally
@@ -103,7 +103,7 @@ npm test                                # backend tests
 
 # Puzzles
 cd generator && npm install
-node generate.mjs --size 5 --difficulty easy --count 10 --no-clues --draft-clues --out puzzles/batch
+node generate.mjs --size 5 --difficulty easy --count 10 --out puzzles/batch   # clues from the clue bank
 cd .. && node scripts/load-puzzles.mjs generator/puzzles/batch
 node scripts/puzzle-worker.mjs          # keeps running: makes new puzzles on request
 

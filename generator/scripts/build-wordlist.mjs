@@ -68,11 +68,15 @@ for (const w of ["CUM", "SEC", "PEND", "ACT", "COLA", "APP", "STAT", "TRANS", "F
 
 const candidates = new Map(); // WORD -> isProper (from SCOWL capitalization)
 const wordnetOnly = new Set(); // words only the dictionary has (often technical)
-function add(word, proper) {
+function add(word, proper, ordinary = false) {
   if (!/^[A-Za-z]+$/.test(word)) return; // no apostrophes, hyphens, accents
   if (/^[A-Z]{2,}$/.test(word) || /[a-z][A-Z]/.test(word)) return; // no acronyms (CSS) or oddities (iPod)
   const w = word.toUpperCase();
-  if (w.length < 3 || w.length > 15 || blocklist.has(w) || rareAbbrevs.has(w)) return;
+  if (w.length < 3 || w.length > 15 || blocklist.has(w)) return;
+  // SCOWL also lists some everyday words as rare abbreviations (ORE for Oregon,
+  // OAK, GEM, SLED): only drop those that aren't ordinary words in their own
+  // right (listed as words at a common level, or common in US usage).
+  if (rareAbbrevs.has(w) && !ordinary && lex.zipf(w) < 3.5) return;
   if (/^[IVX]+$/.test(w)) return; // Roman numerals (III, XIV) from book counts
   candidates.set(w, (candidates.get(w) ?? true) && proper);
 }
@@ -81,7 +85,8 @@ for (const file of fs.readdirSync(finalDir)) {
   const m = file.match(/^(english|american)-(words|upper|proper-names)\.(\d+)$/);
   if (!m || Number(m[3]) > 70) continue;
   const text = fs.readFileSync(path.join(finalDir, file), "latin1");
-  for (const line of text.split("\n")) add(line.trim(), m[2] !== "words");
+  const ordinary = m[2] === "words" && Number(m[3]) <= 50;
+  for (const line of text.split("\n")) add(line.trim(), m[2] !== "words", ordinary);
 }
 const inScowlWords = new Set(candidates.keys());
 const phrases = new Set(); // two-word phrases (ICECREAM = "ice cream")
@@ -109,6 +114,9 @@ for (const a of commonAbbrevs) {
   wordnetOnly.delete(a);
   abbrevs.push(a);
 }
+// Month abbreviations are kept as everyday words above; mark them as
+// abbreviations so their clues say so ("Spring mo.").
+for (const a of ["JAN", "FEB", "APR", "AUG", "SEPT", "OCT", "NOV", "DEC"]) if (candidates.has(a) && !abbrevs.includes(a)) abbrevs.push(a);
 const abbrevSet = new Set(abbrevs);
 
 const MIN_SCORE = 5;

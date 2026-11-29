@@ -19,6 +19,7 @@ import { toIpuz } from "./src/ipuz.js";
 import { previewHtml } from "./src/preview.js";
 import { toPuz } from "./src/puz.js";
 import { Lexicon } from "./src/lexicon.js";
+import { ClueBank } from "./src/cluebank.js";
 import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS } from "./src/difficulty.js";
 
 const HELP = `Usage: node generate.mjs [options]
@@ -39,9 +40,12 @@ const HELP = `Usage: node generate.mjs [options]
   --max-abbrevs N     most abbreviations (NASA, ETC) allowed in one puzzle
                       (default: about 1 per 10 answers)
   --no-abbreviations  don't use abbreviations at all
-  --no-clues          skip the AI clue step (no API key needed)
-  --draft-clues       with --no-clues: fill in rough clues from dictionary
-                      definitions, for testing the app (not for publishing)
+  --bank-clues        take clues from the clue bank (data/clue-bank.tsv) instead of
+                      writing them with Claude. This is the default when
+                      ANTHROPIC_API_KEY isn't set
+  --no-clues          no clues at all
+  --draft-clues       with --no-clues: rough clues from dictionary definitions,
+                      for testing the app (not for publishing)
   --title TEXT        puzzle title
   --author TEXT       byline
   --seed N            random seed, to reproduce a puzzle
@@ -61,6 +65,7 @@ const { values: opt } = parseArgs({
     "black-ratio": { type: "string" },
     "no-clues": { type: "boolean", default: false },
     "draft-clues": { type: "boolean", default: false },
+    "bank-clues": { type: "boolean", default: false },
     "max-abbrevs": { type: "string" },
     "no-abbreviations": { type: "boolean", default: false },
     title: { type: "string" },
@@ -77,6 +82,7 @@ if (opt.help) {
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const EXCLUDE_FILE = path.join(here, "data", "exclude.txt");
+const ADULT_FILE = path.join(here, "data", "adult-words.txt"); // family-friendly: never in grids
 const readList = (f) =>
   fs.existsSync(f)
     ? fs.readFileSync(f, "utf8").split("\n").map((l) => l.trim().toUpperCase()).filter((l) => l && !l.startsWith("#"))
@@ -90,6 +96,9 @@ if (!["easy", "medium", "hard"].includes(difficulty)) fail("--difficulty must be
 const maxWord = Number(opt["max-word"] ?? (size >= 13 ? 10 : size));
 const blackRatio = opt["black-ratio"] ? Number(opt["black-ratio"]) : defaultBlackRatio(size);
 const wantClues = !opt["no-clues"];
+// Clues from the bank unless asked otherwise and Claude is available.
+const useBank = wantClues && (opt["bank-clues"] || !process.env.ANTHROPIC_API_KEY);
+let bank = null; // loaded on first use
 const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : 6000;
 const MAX_ATTEMPTS = 60;
 const MAX_REVIEW_ROUNDS = 3;
@@ -97,7 +106,7 @@ const MAX_REVIEW_ROUNDS = 3;
 const lex = new Lexicon();
 const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
-  exclude: [...readList(EXCLUDE_FILE), ...(opt["no-abbreviations"] ? lex.abbreviations : [])],
+  exclude: [...readList(EXCLUDE_FILE), ...readList(ADULT_FILE), ...(opt["no-abbreviations"] ? lex.abbreviations : [])],
 });
 
 let seed = opt.seed ? Number(opt.seed) : Math.floor(Math.random() * 2 ** 31);
@@ -129,6 +138,10 @@ async function makePuzzle(puzzleSeed) {
     log(describeRating(rateVocabulary(answers, lex)));
     if (!wantClues) {
       if (opt["draft-clues"]) clues = draftClues(result.slots);
+      break;
+    }
+    if (useBank) {
+      clues = bankClues(result.slots);
       break;
     }
 
@@ -210,6 +223,24 @@ function fillOnce(rng, banned) {
     if (abbrevs <= cap) return res;
   }
   return null;
+}
+
+// Clues from the clue bank, suited to the puzzle's level; dictionary drafts
+// for any answer the bank doesn't have yet.
+function bankClues(slots) {
+  bank ??= new ClueBank();
+  const picked = bank.cluesFor(slots.map((s) => ({ answer: s.answer, id: slotId(s) })), difficulty);
+  const missing = slots.filter((s) => !picked.has(slotId(s)));
+  const drafts = missing.length ? draftClues(missing) : new Map();
+  const out = new Map();
+  for (const s of slots) {
+    const id = slotId(s);
+    const b = picked.get(id);
+    if (b) out.set(id, { clue: b.clue, alternates: [...b.alternates, `Starts with ${s.answer[0]}`], problem: "none", clueDifficulty: b.clueDifficulty });
+    else out.set(id, drafts.get(id));
+  }
+  log(`Clues from the clue bank: ${slots.length - missing.length} of ${slots.length}${missing.length ? ` (dictionary drafts for ${missing.map((s) => s.answer).join(", ")})` : ""}`);
+  return out;
 }
 
 // Rough clues from dictionary definitions, so the app has something to show
