@@ -12696,6 +12696,9 @@ BACKDROP	1	wordnet-synonym	Background
 BACKDROP	2	wordnet-category	Kind of scenery
 BACKDROPS	2	wordnet-synonym	Backgrounds
 BACKDROPS	2	wordnet-category	Kinds of sceneries
+BACKED	1	claude	Stood behind
+BACKED	2	claude	Reversed, as a car
+BACKED	3	claude	Put money into
 BACKER	1	wordnet-synonym	Angel
 BACKER	1	wordnet-definition	Someone who provides financial support for some venture
 BACKER	2	wordnet-category	Kind of patron
@@ -13836,14 +13839,14 @@ BARDE	1	wordnet-definition	Put a caparison on
 BARDEEN	1	wordnet-definition	United States physicist who won the Nobel prize for physics twice
 BARDEEN	2	wordnet-category	Kind of physicist
 BARDS	2	wordnet-category	Kinds of poets
+BARE	2	claude	Lay open
+BARE	3	claude	___ minimum
 BARE	2	wordnet-synonym	Air
 BARE	3	wordnet-synonym	Spare
 BARE	3	wordnet-synonym	Publicize
 BARE	3	wordnet-synonym	Scanty
-BARE	3	phrase-blank	___ bones
 BARE	1	wordnet-definition	Having no clothes on the body
 BARE	1	wordnet-definition	Expose to view
-BARE	3	wordnet-synonym	Strip
 BAREBACK	1	wordnet-definition	Riding without a saddle
 BAREBACK	1	wordnet-definition	Without a saddle
 BAREBONES	1	wordnet-definition	Most basic facts or elements
@@ -14460,12 +14463,14 @@ BATES	1	claude	Motel owner in "Psycho"
 BATES	2	claude	Kathy of "Misery"
 BATES	3	claude	Norman of horror
 BATES	2	wordnet-category	Kinds of placentals
+BATH	1	claude	Tub soak
+BATH	2	claude	English spa city
+BATH	3	claude	Bubble ___
 BATH	3	phrase-blank	___ water
 BATH	3	phrase-blank	Steam ___
 BATH	1	wordnet-definition	Town in southwestern England on the River Avon
 BATH	1	wordnet-definition	Vessel containing liquid in which something is immersed
 BATH	2	wordnet-category	Kind of town
-BATH	2	wordnet-category	Kind of vessel
 BATHE	1	wordnet-definition	Act of swimming for pleasure or recreation
 BATHE	1	wordnet-definition	Cleanse the entire body
 BATHE	2	wordnet-category	Kind of swimming
@@ -14889,12 +14894,14 @@ BEARON	1	wordnet-definition	Be relevant to
 BEARON	3	wordnet-synonym	Push
 BEARON	3	wordnet-synonym	Continue
 BEARON	2	wordnet-definition	Have an effect upon
+BEARS	1	claude	Chicago football team
+BEARS	2	claude	Grizzlies and pandas
+BEARS	3	claude	Pessimistic investors
 BEARS	3	wordnet-synonym	Holds
 BEARS	3	wordnet-synonym	Nurses
 BEARS	3	wordnet-synonym	Births
 BEARS	3	wordnet-synonym	Delivers
 BEARS	3	wordnet-synonym	Stands
-BEARS	3	wordnet-synonym	Supports
 BEARSKIN	3	wordnet-synonym	Busby
 BEARSKIN	2	wordnet-category	Kind of fur
 BEARSKIN	2	wordnet-definition	Tall hat
@@ -15222,12 +15229,12 @@ BEECHER	2	wordnet-category	Kind of reverend
 BEECHES	2	wordnet-category	Kinds of trees
 BEECHWOOD	1	wordnet-definition	Used for flooring and containers and plywood and tool handles
 BEECHWOOD	2	wordnet-category	Kind of wood
+BEEF	1	claude	Steak source
+BEEF	2	claude	Gripe or complaint
+BEEF	3	claude	Bulk up, with "up"
 BEEF	2	wordnet-synonym	Crab
 BEEF	2	phrase-blank	___ cattle
 BEEF	2	phrase-blank	Ground ___
-BEEF	3	phrase-blank	Roast ___
-BEEF	3	phrase-blank	Corned ___
-BEEF	3	phrase-blank	___ up
 BEEF	1	wordnet-definition	Cattle that are reared for their meat
 BEEF	1	wordnet-definition	Complain
 BEEFBROTH	2	wordnet-category	Kind of broth
@@ -16083,14 +16090,14 @@ BENNYGOODMAN	1	wordnet-definition	United States clarinetist who in 1934 formed a
 BENS	2	wordnet-category	Kinds of mountains
 BENSIRA	1	wordnet-definition	Apocryphal book mainly of maxims
 BENSIRA	2	wordnet-category	Kind of book
+BENT	1	claude	Not straight
+BENT	2	claude	Natural talent
+BENT	3	claude	___ out of shape
 BENT	1	wordnet-synonym	Set
 BENT	1	wordnet-definition	Fixed in your purpose
 BENT	1	wordnet-definition	Relatively permanent inclination to react in a particular way
 BENT	3	wordnet-synonym	Crumpled
 BENT	3	wordnet-synonym	Dented
-BENT	2	wordnet-category	Kind of inclination
-BENT	3	wordnet-synonym	Hang
-BENT	3	wordnet-synonym	Knack
 BENTGRASS	1	wordnet-definition	Grass for pastures and lawns especially bowling and putting greens
 BENTGRASS	2	wordnet-category	Kind of grass
 BENTHAM	3	phrase-blank	Jeremy ___
@@ -16850,6 +16857,9 @@ BIGFISH	2	wordnet-synonym	Big deal
 BIGFISH	1	wordnet-definition	Important influential person
 BIGGAME	1	wordnet-definition	Large animals that are hunted for sport
 BIGGAME	2	wordnet-category	Kind of game
+BIGGER	1	claude	Of larger size
+BIGGER	2	claude	Not as small
+BIGGER	3	claude	"We're gonna need a ___ boat"
 BIGGER	1	wordnet-synonym	Larger
 BIGGER	1	wordnet-definition	Large or big relative to something else
 BIGGIN	1	wordnet-definition	Child's tight-fitting cap
@@ -19902,13 +19912,14 @@ BOSON	2	wordnet-category	Kind of particle
 BOSONS	2	wordnet-category	Kinds of particles
 BOSPORUS	1	wordnet-definition	Strait connecting the Mediterranean and the Black Sea
 BOSPORUS	2	wordnet-category	Kind of strait
+BOSS	1	claude	Office supervisor
+BOSS	2	claude	Order around
+BOSS	3	claude	Springsteen's nickname, with "The"
 BOSS	1	wordnet-synonym	Chief
 BOSS	1	wordnet-synonym	Stamp
 BOSS	2	wordnet-synonym	Foreman
-BOSS	2	wordnet-synonym	Brag
 BOSS	1	wordnet-definition	Exceptionally good
 BOSS	1	wordnet-definition	Person who exercises control over workers
-BOSS	2	wordnet-category	Kind of supervisor
 BOSSED	2	wordnet-synonym	Stamped
 BOSSING	2	wordnet-synonym	Stamping
 BOSSISM	2	wordnet-category	Kind of domination
@@ -21657,6 +21668,9 @@ BROKENHEART	1	wordnet-definition	Devastating sorrow and despair
 BROKENHEART	2	wordnet-category	Kind of sorrow
 BROKENHEARTED	2	wordnet-synonym	Heartbroken
 BROKENHEARTED	1	wordnet-definition	Full of sorrow
+BROKER	1	claude	Stock agent
+BROKER	2	claude	Real estate go-between
+BROKER	3	claude	Negotiate, as a deal
 BROKER	1	wordnet-synonym	Factor
 BROKER	1	wordnet-synonym	Agent
 BROKER	3	phrase-blank	Insurance ___
@@ -21974,6 +21988,9 @@ BRUNSWICK	2	wordnet-category	Kind of town
 BRUNSWICK	2	wordnet-definition	Town in southeast Georgia near the Atlantic coast
 BRUNT	1	wordnet-definition	Main force of a blow etc
 BRUNT	2	wordnet-category	Kind of force
+BRUSH	1	claude	Detangling tool
+BRUSH	2	claude	Paint applicator
+BRUSH	3	claude	___ your teeth
 BRUSH	2	wordnet-synonym	Thicket
 BRUSH	1	wordnet-definition	Dense growth of bushes
 BRUSH	2	wordnet-category	Kind of vegetation
@@ -24876,8 +24893,10 @@ CANVASSERS	2	wordnet-synonym	Solicitors
 CANVASSERS	2	wordnet-category	Kinds of petitioners
 CANVASSING	1	wordnet-definition	Persuasion of voters in a political campaign
 CANVASSING	2	wordnet-category	Kind of persuasion
+CANYON	1	claude	Deep gorge
+CANYON	2	claude	Grand ___
+CANYON	3	claude	Arizona landform
 CANYON	2	wordnet-synonym	Canon
-CANYON	2	phrase-blank	Grand ___
 CANYON	1	wordnet-definition	Ravine formed by a river in an area with little rainfall
 CANYON	2	wordnet-category	Kind of ravine
 CANYONS	2	wordnet-synonym	Canons
@@ -24929,12 +24948,12 @@ CAPACITY	1	wordnet-definition	Capability to perform or produce
 CAPACITY	3	wordnet-synonym	Content
 CAPACITY	2	wordnet-definition	Susceptibility of something to a particular treatment
 CAPARISONED	1	wordnet-definition	Clothed in finery
+CAPE	1	claude	Superhero cloak
+CAPE	2	claude	___ Cod
+CAPE	3	claude	Coastal headland
 CAPE	2	wordnet-synonym	Ness
 CAPE	3	wordnet-synonym	Mantle
 CAPE	2	phrase-blank	___ town
-CAPE	2	phrase-blank	___ cod
-CAPE	2	phrase-blank	___ verde
-CAPE	2	phrase-blank	___ may
 CAPE	1	wordnet-definition	Strip of land projecting into a body of water
 CAPE	2	wordnet-definition	Sleeveless garment like a cloak but shorter
 CAPEANN	2	wordnet-category	Kind of peninsula
@@ -26754,13 +26773,13 @@ CAVILS	2	wordnet-category	Kinds of evasions
 CAVING	2	wordnet-synonym	Undermining
 CAVITIES	2	wordnet-synonym	Pits
 CAVITIES	2	wordnet-category	Kinds of holes
+CAVITY	1	claude	Dentist's discovery
+CAVITY	2	claude	Hollow space
+CAVITY	3	claude	Chest ___
 CAVITY	1	wordnet-synonym	Pit
 CAVITY	2	phrase-blank	Oral ___
 CAVITY	3	phrase-blank	Nasal ___
-CAVITY	3	phrase-blank	Abdominal ___
-CAVITY	3	phrase-blank	Thoracic ___
 CAVITY	1	wordnet-definition	Sizeable hole
-CAVITY	3	wordnet-synonym	Caries
 CAVITY	2	wordnet-definition	Space that is surrounded by something
 CAVORT	1	wordnet-synonym	Sport
 CAVORT	2	wordnet-synonym	Lark
@@ -27010,6 +27029,9 @@ CELTIC	2	wordnet-synonym	Gaelic
 CELTS	2	wordnet-category	Kinds of Europeans
 CEMBALO	2	wordnet-synonym	Harpsichord
 CEMBALO	1	wordnet-definition	Clavier with strings that are plucked by plectra mounted on pivots
+CEMENT	1	claude	Concrete ingredient
+CEMENT	2	claude	Make permanent
+CEMENT	3	claude	Sidewalk material
 CEMENT	2	phrase-blank	Portland ___
 CEMENT	2	wordnet-category	Kind of concrete
 CEMENT	2	wordnet-definition	Used with water and sand or gravel to make concrete and mortar
@@ -27489,6 +27511,9 @@ CHAIN	1	wordnet-definition	Series of things depending on each other as if linked
 CHAINGANG	2	wordnet-category	Kind of gang
 CHAINREACTION	1	wordnet-definition	Series of chemical reactions in
 CHAINREACTION	2	wordnet-definition	Self-sustaining nuclear reaction
+CHAINS	1	claude	Bike parts
+CHAINS	2	claude	Restaurant franchises
+CHAINS	3	claude	Prisoner's shackles
 CHAINS	2	wordnet-synonym	Irons
 CHAINS	2	phrase-blank	In ___
 CHAINS	1	wordnet-definition	Metal shackles
@@ -28115,6 +28140,9 @@ CHARTRES	2	wordnet-category	Kind of town
 CHARTREUSE	1	wordnet-definition	Aromatic green or yellow liqueur flavored with orange peel and hyssop
 CHARTREUSE	1	wordnet-definition	Shade of green tinged with yellow
 CHARTREUSE	2	wordnet-category	Kind of green
+CHARTS	1	claude	Billboard lists
+CHARTS	2	claude	Maps for sailors
+CHARTS	3	claude	Bar graphs
 CHARTS	2	wordnet-synonym	Graphs
 CHARWOMAN	1	wordnet-definition	Human female employed to do housework
 CHARWOMAN	2	wordnet-category	Kind of cleaner
@@ -28942,12 +28970,12 @@ CHINTZY	2	wordnet-synonym	Punk
 CHINTZY	1	wordnet-definition	Of very poor quality
 CHINTZY	2	wordnet-definition	Embarrassingly stingy
 CHIOS	1	wordnet-definition	Island in the Aegean Sea off the west coast of Turkey
+CHIP	1	claude	Poker token
+CHIP	2	claude	Salsa scooper
+CHIP	3	claude	Computer processor
 CHIP	1	wordnet-synonym	Bit
 CHIP	2	wordnet-synonym	Scrap
 CHIP	2	wordnet-synonym	Come off
-CHIP	2	wordnet-synonym	Break away
-CHIP	3	wordnet-synonym	Nick
-CHIP	3	phrase-blank	Blue ___
 CHIP	1	wordnet-definition	Small fragment of something broken off from the whole
 CHIP	1	wordnet-definition	Break off
 CHIPBOARD	1	wordnet-definition	Cheap hard material made from wood chips that are pressed together
@@ -30813,6 +30841,9 @@ CLINGSTONE	1	wordnet-definition	Fruit whose flesh adheres strongly to the pit
 CLINGTO	2	wordnet-synonym	Clutch
 CLINGTO	1	wordnet-definition	Hold firmly, usually with one's hands
 CLINGY	1	wordnet-definition	Excessively emotional and attached
+CLINIC	1	claude	Doctor's office
+CLINIC	2	claude	Walk-in medical center
+CLINIC	3	claude	Training session
 CLINIC	1	wordnet-definition	Medical establishment run by a group of medical specialists
 CLINIC	2	wordnet-definition	Meeting for diagnosis of problems and instruction
 CLINICAL	2	phrase-blank	___ trial
@@ -31203,6 +31234,9 @@ CLOUDED	3	wordnet-synonym	Blurred
 CLOUDINESS	2	wordnet-synonym	Overcast
 CLOUDING	1	wordnet-definition	Process whereby water particles become visible in the sky
 CLOUDING	2	wordnet-category	Kind of vaporization
+CLOUDS	1	claude	Sky puffs
+CLOUDS	2	claude	Head in the ___
+CLOUDS	3	claude	Blurs, as judgment
 CLOUDS	3	wordnet-synonym	Obscures
 CLOUDS	3	wordnet-synonym	Mists
 CLOUDY	2	wordnet-synonym	Nebulous
@@ -31380,12 +31414,12 @@ CNIDARIAN	2	wordnet-category	Kind of invertebrate
 CNIDARIANS	2	wordnet-category	Kinds of invertebrates
 CNN	1	curated	Cable news channel
 CNN	2	curated	24-hour news network, for short
+COACH	1	claude	Team leader
+COACH	2	claude	Economy class
+COACH	3	claude	Horse-drawn carriage
 COACH	1	wordnet-synonym	Manager
 COACH	1	wordnet-synonym	Train
 COACH	2	wordnet-synonym	Handler
-COACH	3	wordnet-synonym	Tutor
-COACH	3	phrase-blank	Football ___
-COACH	3	phrase-blank	Basketball ___
 COACH	1	wordnet-definition	Someone in charge of training an athlete or a team
 COACH	1	wordnet-definition	Teach and supervise
 COACHED	1	wordnet-synonym	Trained
@@ -33184,13 +33218,14 @@ COMMISSIONERS	2	wordnet-category	Kinds of administrators
 COMMISSIONING	1	wordnet-definition	Act of granting authority to undertake certain functions
 COMMISSIONING	2	wordnet-category	Kind of authorization
 COMMISSURE	1	wordnet-definition	Bundle of nerve fibers passing from one side to the other of the brain
+COMMIT	1	claude	Make a pledge
+COMMIT	2	claude	Carry out, as a crime
+COMMIT	3	claude	Save code changes, in Git
 COMMIT	1	wordnet-synonym	Pull
 COMMIT	1	wordnet-definition	Perform an act, usually with a negative connotation
 COMMIT	3	wordnet-synonym	Give
 COMMIT	3	wordnet-synonym	Devote
 COMMIT	2	wordnet-definition	Make a set of changes permanent
-COMMIT	3	wordnet-synonym	Charge
-COMMIT	3	wordnet-synonym	Send
 COMMITMENT	3	wordnet-synonym	Loyalty
 COMMITMENT	3	wordnet-synonym	Dedication
 COMMITMENT	1	wordnet-definition	Trait of sincere and steadfast fixity of purpose
@@ -36917,6 +36952,9 @@ COOP	3	wordnet-synonym	Cage
 COOP	3	phrase-blank	Chicken ___
 COOP	1	wordnet-definition	Jointly owned commercial enterprise that produces
 COOP	1	wordnet-definition	Farm building for housing poultry
+COOPER	1	claude	Barrel maker
+COOPER	2	claude	Gary of "High Noon"
+COOPER	3	claude	Mini ___ (car)
 COOPER	3	phrase-blank	___ union
 COOPER	3	phrase-blank	Gary ___
 COOPER	1	wordnet-definition	United States industrialist who built the first American locomotive
@@ -40599,6 +40637,9 @@ CUPRIC	1	wordnet-definition	Of or containing divalent copper
 CUPRITE	1	wordnet-definition	Mineral consisting of cuprous oxide that is a source of copper
 CUPRITE	2	wordnet-category	Kind of mineral
 CUPROUS	1	wordnet-definition	Of or containing divalent copper
+CUPS	1	claude	Coffee mugs
+CUPS	2	claude	Measuring ___
+CUPS	3	claude	Tea ___
 CUPULE	1	wordnet-definition	Cup-shaped structure of hardened bracts at the base of an acorn
 CUPULE	2	wordnet-category	Kind of cup
 CUPULE	2	wordnet-definition	Sucker on the feet of certain flies
@@ -40674,6 +40715,9 @@ CURDLES	2	wordnet-synonym	Clots
 CURDLING	2	wordnet-synonym	Coagulation
 CURDLING	2	wordnet-synonym	Clotting
 CURDLING	1	wordnet-definition	Process of forming semisolid lumps in a liquid
+CURE	1	claude	Remedy for an illness
+CURE	2	claude	Preserve, as ham
+CURE	3	claude	Make well
 CURE	1	wordnet-synonym	Therapeutic
 CURE	1	wordnet-synonym	Remedy
 CURE	2	wordnet-synonym	Heal
@@ -41769,6 +41813,9 @@ DANGLING	1	wordnet-synonym	Suspension
 DANGLING	1	wordnet-synonym	Hanging
 DANGLING	1	wordnet-definition	Act of suspending something
 DANGLING	2	wordnet-category	Kind of support
+DANIEL	1	claude	Lions' den prophet
+DANIEL	2	claude	Radcliffe of "Harry Potter"
+DANIEL	3	claude	Boone of the frontier
 DANIEL	3	phrase-blank	___ webster
 DANIEL	3	phrase-blank	___ boone
 DANIEL	1	wordnet-definition	Youth who was taken into the court of Nebuchadnezzar
@@ -47302,7 +47349,9 @@ DINGY	1	wordnet-definition	Thickly covered with ingrained dirt or soot
 DINGY	3	wordnet-synonym	Blue
 DINGY	3	wordnet-synonym	Dark
 DINGY	2	wordnet-definition	Discolored by impurities
-DINING	1	phrase-blank	___ room
+DINING	1	claude	Eating out
+DINING	2	claude	___ room
+DINING	3	claude	Fine ___
 DINING	3	phrase-blank	___ table
 DINING	3	phrase-blank	___ area
 DINING	1	wordnet-definition	Act of eating dinner
@@ -49757,14 +49806,14 @@ DIVESTITURE	2	wordnet-definition	Sale by a company of a product line or a subsid
 DIVESTITURES	2	wordnet-category	Kinds of court order
 DIVESTS	2	wordnet-synonym	Strips
 DIVESTS	2	wordnet-synonym	Deprives
+DIVIDE	1	claude	Split up
+DIVIDE	2	claude	Continental ___
+DIVIDE	3	claude	___ and conquer
 DIVIDE	1	wordnet-synonym	Separate
 DIVIDE	1	wordnet-synonym	Split
 DIVIDE	3	wordnet-synonym	Fraction
-DIVIDE	3	wordnet-synonym	Watershed
-DIVIDE	3	phrase-blank	Great ___
 DIVIDE	1	wordnet-definition	Serious disagreement between two groups of people
 DIVIDE	1	wordnet-definition	Separate into parts or portions
-DIVIDE	2	wordnet-category	Kind of disagreement
 DIVIDED	3	phrase-blank	___ up
 DIVIDED	1	wordnet-definition	Separated into parts or pieces
 DIVIDED	3	wordnet-synonym	Shared
@@ -51728,13 +51777,14 @@ DRIVER	3	phrase-blank	Device ___
 DRIVER	1	wordnet-definition	Operator of a motor vehicle
 DRIVER	2	wordnet-category	Kind of operator
 DRIVERS	2	wordnet-category	Kinds of operators
+DRIVES	1	claude	Golf tee shots
+DRIVES	2	claude	Hard disks
+DRIVES	3	claude	Pushes forward
 DRIVES	2	wordnet-synonym	Thrusts
 DRIVES	3	wordnet-synonym	Motors
 DRIVES	3	wordnet-synonym	Efforts
 DRIVES	3	wordnet-synonym	Causes
 DRIVES	2	wordnet-category	Kinds of propulsions
-DRIVES	3	wordnet-synonym	Forces
-DRIVES	3	wordnet-synonym	Rams
 DRIVEWAY	1	wordnet-definition	Road leading up to a private house
 DRIVEWAY	2	wordnet-category	Kind of road
 DRIVEWAYS	2	wordnet-category	Kinds of roads
@@ -52960,6 +53010,9 @@ EARMARKS	3	wordnet-synonym	Trademarks
 EARMARKS	3	wordnet-synonym	Hallmarks
 EARMARKS	2	wordnet-category	Kinds of markers
 EARMUFFS	2	wordnet-category	Kinds of coverings
+EARN	1	claude	Make money
+EARN	2	claude	Be worthy of
+EARN	3	claude	___ one's keep
 EARN	1	wordnet-synonym	Make
 EARN	1	wordnet-synonym	Clear
 EARN	3	wordnet-synonym	Win
