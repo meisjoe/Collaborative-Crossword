@@ -64575,6 +64575,9 @@ FIREPLUG	2	wordnet-synonym	Plug
 FIREPROOF	1	claude	Resistant to flames
 FIREPROOF	2	claude	Like a safe's walls
 FIREPROOF	3	claude	Won't burn
+FIRES	1	claude	Campsite blazes
+FIRES	2	claude	Lets go from a job
+FIRES	3	claude	Shoots, as a cannon
 FIRES	2	wordnet-category	Kinds of woods
 FIRESIDE	2	wordnet-synonym	Hearth
 FIRESIDE	1	wordnet-definition	Area near a fireplace
@@ -64603,13 +64606,13 @@ FIREWEED	2	wordnet-definition	American weedy plant with small white or greenish 
 FIREWOOD	1	wordnet-definition	Wood used for fuel
 FIREWOOD	2	wordnet-category	Kind of fuel
 FIREWORK	1	wordnet-definition	Device with an explosive that burns at a low rate
+FIRING	1	claude	Kiln process for pottery
+FIRING	2	claude	Letting go from a job
+FIRING	3	claude	___ squad
 FIRING	1	wordnet-synonym	Fire
 FIRING	2	wordnet-synonym	Discharge
-FIRING	3	phrase-blank	___ squad
 FIRING	3	phrase-blank	___ line
 FIRING	3	wordnet-synonym	Lighting
-FIRING	3	wordnet-synonym	Inflammation
-FIRING	2	wordnet-category	Kind of attack
 FIRING	2	wordnet-definition	Act of discharging a gun
 FIRINGLINE	1	wordnet-definition	Line from which soldiers deliver fire
 FIRINGLINE	2	wordnet-category	Kind of line
@@ -64794,6 +64797,9 @@ FISH	1	wordnet-definition	Seek indirectly
 FISHBOWL	1	wordnet-definition	State of affairs in which you have no privacy
 FISHBOWL	2	wordnet-category	Kind of situation
 FISHED	2	wordnet-synonym	Angled
+FISHER	1	claude	One with a rod and reel
+FISHER	2	claude	Carrie of "Star Wars"
+FISHER	3	claude	Weasel-like mammal
 FISHER	3	wordnet-synonym	Black cat
 FISHER	2	wordnet-definition	Large dark brown North American arboreal carnivorous mammal
 FISHERIES	2	wordnet-category	Kinds of workplaces
@@ -66034,6 +66040,9 @@ FLOUNDER	1	wordnet-definition	Walk with great difficulty
 FLOUNDERED	2	wordnet-synonym	Staggered
 FLOUNDERING	2	wordnet-synonym	Staggering
 FLOUNDERS	2	wordnet-synonym	Staggers
+FLOUR	1	claude	Bread-baking powder
+FLOUR	2	claude	All-purpose ___
+FLOUR	3	claude	Dust with powder, as a pan
 FLOUR	2	phrase-blank	Wheat ___
 FLOUR	1	wordnet-definition	Fine powdery foodstuff obtained by grinding
 FLOURISH	1	wordnet-synonym	Expand
@@ -66202,6 +66211,9 @@ FLUIDITY	1	wordnet-definition	Property of flowing easily
 FLUIDITY	2	wordnet-definition	Changeable quality
 FLUIDMECHANICS	2	wordnet-synonym	Hydraulics
 FLUIDMECHANICS	2	wordnet-category	Kind of mechanics
+FLUIDS	1	claude	Liquids to drink
+FLUIDS	2	claude	"Drink plenty of ___"
+FLUIDS	3	claude	Water and oil, e.g.
 FLUIDS	2	wordnet-category	Kinds of substances
 FLUKE	2	wordnet-synonym	Good fortune
 FLUKE	1	wordnet-definition	Stroke of luck
@@ -66557,6 +66569,9 @@ FOLD	2	wordnet-definition	Group of people who adhere to a common faith
 FOLDABLE	2	wordnet-synonym	Folding
 FOLDABLE	1	wordnet-definition	Capable of being folded up and stored
 FOLDED	3	wordnet-synonym	Closed
+FOLDER	1	claude	Manila file holder
+FOLDER	2	claude	Desktop icon for files
+FOLDER	3	claude	Poker player who quits a hand
 FOLDER	2	wordnet-synonym	Brochure
 FOLDER	2	wordnet-synonym	Booklet
 FOLDER	3	phrase-blank	File ___
@@ -66628,6 +66643,9 @@ FOLKLORE	1	wordnet-definition	Unwritten lore of a culture
 FOLKLORE	2	wordnet-category	Kind of lore
 FOLKMUSIC	1	wordnet-definition	Traditional and typically anonymous music
 FOLKMUSIC	2	wordnet-category	Kind of popular music
+FOLKS	1	claude	Parents, informally
+FOLKS	2	claude	Regular people
+FOLKS	3	claude	"That's all, ___!"
 FOLKS	3	wordnet-synonym	Common people
 FOLKS	1	wordnet-definition	Your parents
 FOLKS	2	wordnet-category	Kind of kin
@@ -69709,14 +69727,14 @@ FUNNIES	2	wordnet-category	Kind of cartoon
 FUNNILY	2	wordnet-synonym	Strangely
 FUNNILY	2	wordnet-synonym	Oddly
 FUNNILY	1	wordnet-definition	In a strange manner
+FUNNY	1	claude	Laugh-out-loud good
+FUNNY	2	claude	Strange, as a feeling
+FUNNY	3	claude	___ bone
 FUNNY	2	wordnet-synonym	Comic
 FUNNY	2	wordnet-synonym	Amusing
 FUNNY	2	wordnet-synonym	Good story
-FUNNY	3	wordnet-synonym	Odd
-FUNNY	3	wordnet-synonym	Curious
 FUNNY	1	wordnet-definition	Arousing or provoking laughter
 FUNNY	1	wordnet-definition	Account of an amusing incident
-FUNNY	3	wordnet-synonym	Suspect
 FUNNYSTORY	2	wordnet-synonym	Good story
 FUNNYSTORY	1	wordnet-definition	Account of an amusing incident
 FUNNYSTORY	2	wordnet-category	Kind of joke
@@ -71459,14 +71477,14 @@ GENTILES	2	wordnet-synonym	Pagans
 GENTILITY	1	wordnet-synonym	Breeding
 GENTILITY	1	wordnet-definition	Elegance by virtue of fineness of manner and expression
 GENTILITY	2	wordnet-category	Kind of elegance
+GENTLE	1	claude	Soft and kind
+GENTLE	2	claude	Mild, as a breeze
+GENTLE	3	claude	___ giant
 GENTLE	1	wordnet-synonym	Soft
 GENTLE	2	wordnet-synonym	Appease
 GENTLE	2	wordnet-synonym	Assuage
-GENTLE	3	wordnet-synonym	Entitle
-GENTLE	3	phrase-blank	___ breeze
 GENTLE	1	wordnet-definition	Soft and mild
 GENTLE	1	wordnet-definition	Cause to be more favorably inclined
-GENTLE	3	wordnet-synonym	Blue
 GENTLEBREEZE	1	wordnet-definition	Wind moving 8-12 knots
 GENTLEBREEZE	2	wordnet-category	Kind of breeze
 GENTLED	2	wordnet-synonym	Entitled
@@ -72550,13 +72568,14 @@ GLAMOROUS	1	wordnet-definition	Having an air of allure, romance and excitement
 GLAMOUR	2	wordnet-synonym	Witch
 GLAMOUR	2	wordnet-synonym	Hex
 GLAMOUR	1	wordnet-definition	Cast a spell over someone or something
+GLANCE	1	claude	Quick look
+GLANCE	2	claude	Quick peek
+GLANCE	3	claude	At first ___
 GLANCE	2	wordnet-synonym	Glimpse
 GLANCE	2	wordnet-synonym	Peek
 GLANCE	2	wordnet-synonym	Glint
-GLANCE	3	phrase-blank	___ over
-GLANCE	1	wordnet-definition	Quick look
 GLANCE	1	wordnet-definition	Take a brief look at
-GLANCE	2	wordnet-category	Kind of look
+GLANCE	2	wordnet-definition	Hit at an angle
 GLANCED	2	wordnet-synonym	Peeked
 GLANCES	2	wordnet-synonym	Glimpses
 GLANCES	2	wordnet-category	Kinds of looks
@@ -75647,6 +75666,9 @@ GROUT	3	claude	Fill between tiles
 GROUT	1	wordnet-definition	Thin mortar that can be poured and used to fill cracks in masonry
 GROUT	2	wordnet-category	Kind of plaster
 GROUTS	2	wordnet-category	Kinds of plasters
+GROVE	1	claude	Fruit orchard
+GROVE	2	claude	Small wood
+GROVE	3	claude	Orange ___
 GROVE	3	wordnet-synonym	Plantation
 GROVE	3	wordnet-synonym	Orchard
 GROVE	1	wordnet-definition	Small growth of trees without underbrush
@@ -75711,6 +75733,9 @@ GROWNUP	1	wordnet-definition	Fully developed person from maturity onward
 GROWNUP	2	wordnet-category	Kind of person
 GROWNUPS	1	wordnet-synonym	Adults
 GROWNUPS	2	wordnet-category	Kinds of persons
+GROWS	1	claude	Gets bigger
+GROWS	2	claude	Raises, as crops
+GROWS	3	claude	Money doesn't ___ on trees
 GROWS	1	wordnet-synonym	Turns
 GROWTH	1	claude	Increase in size
 GROWTH	2	claude	Personal development
@@ -75929,6 +75954,9 @@ GUARDRAIL	2	wordnet-category	Kind of railing
 GUARDRAILS	2	wordnet-category	Kinds of railings
 GUARDROOM	1	wordnet-definition	Cell in which soldiers who are prisoners are confined
 GUARDROOM	2	wordnet-category	Kind of cell
+GUARDS	1	claude	Palace sentries
+GUARDS	2	claude	Keeps safe
+GUARDS	3	claude	Basketball positions
 GUARDS	3	wordnet-synonym	Wards
 GUARDS	3	wordnet-synonym	Holds
 GUARDS	3	wordnet-synonym	Defends
@@ -76545,6 +76573,9 @@ HABERDASHERY	1	wordnet-definition	Store where men's clothes are sold
 HABERDASHERY	2	wordnet-category	Kind of shop
 HABILIMENTS	2	wordnet-synonym	Wears
 HABILIMENTS	2	wordnet-category	Kinds of coverings
+HABIT	1	claude	Daily routine
+HABIT	2	claude	Nun's garment
+HABIT	3	claude	Force of ___
 HABIT	2	wordnet-synonym	Wont
 HABIT	2	wordnet-synonym	Use
 HABIT	1	wordnet-definition	Established custom
@@ -77309,13 +77340,13 @@ HANDYNASTY	3	claude	Era of the Silk Road
 HANDYNASTY	2	wordnet-synonym	Han
 HANDYNASTY	1	wordnet-definition	Imperial dynasty that ruled China and expanded its boundaries
 HANDYNASTY	2	wordnet-category	Kind of dynasty
+HANG	1	claude	Put on a hook
+HANG	2	claude	Get the ___ of it
+HANG	3	claude	___ out with friends
 HANG	1	wordnet-synonym	Bent
 HANG	2	wordnet-synonym	Knack
 HANG	2	phrase-blank	___ on
 HANG	2	phrase-blank	___ out
-HANG	2	phrase-blank	___ up
-HANG	2	phrase-blank	___ around
-HANG	2	phrase-blank	___ in
 HANG	1	wordnet-definition	Special way of doing something
 HANGAR	1	wordnet-definition	Large structure at an airport where aircraft can be stored
 HANGAR	2	wordnet-category	Kind of structure
@@ -77812,6 +77843,9 @@ HARP	1	wordnet-definition	Chordophone that has a triangular frame consisting of 
 HARP	1	wordnet-definition	Come back to
 HARP	3	wordnet-synonym	Harmonica
 HARPED	2	derived	Dwelled
+HARPER	1	claude	Lee of "Mockingbird"
+HARPER	2	claude	___ Lee
+HARPER	3	claude	Harp player
 HARPER	2	wordnet-category	Kind of musician
 HARPERS	3	phrase-blank	___ ferry
 HARPERS	2	wordnet-category	Kinds of musicians
@@ -78788,6 +78822,9 @@ HEAT	1	wordnet-definition	Form of energy that is transferred by a difference in 
 HEAT	1	wordnet-definition	Make hot or hotter
 HEATCONTENT	2	wordnet-synonym	Enthalpy
 HEATDISSIPATION	2	wordnet-category	Kind of cooling
+HEATED	1	claude	Warmed up
+HEATED	2	claude	Passionate, as an argument
+HEATED	3	claude	___ pool
 HEATED	2	wordnet-synonym	Het
 HEATED	3	phrase-blank	___ up
 HEATED	1	wordnet-definition	Made warm or hot
@@ -80361,10 +80398,12 @@ HINTS	3	wordnet-synonym	Mites
 HINTS	2	wordnet-category	Kinds of suggestions
 HINTS	3	wordnet-synonym	Suggestions
 HINTS	3	wordnet-synonym	Traces
+HIP	1	claude	Trendy and cool
+HIP	2	claude	Joint below the waist
+HIP	3	claude	___ hop
 HIP	2	wordnet-synonym	Hep
 HIP	3	wordnet-synonym	Pelvis
 HIP	3	phrase-blank	___ joint
-HIP	3	phrase-blank	___ to
 HIP	1	wordnet-definition	Informed about the latest trends
 HIP	1	wordnet-definition	Either side of the body below the waist and above the thigh
 HIPBONE	1	wordnet-definition	Large flaring bone forming one half of the pelvis
@@ -80431,12 +80470,14 @@ HIRES	2	wordnet-synonym	Engages
 HIRES	3	wordnet-synonym	Leases
 HIRES	3	wordnet-synonym	Rents
 HIRES	3	wordnet-synonym	Takes
+HIRING	1	claude	Taking on staff
+HIRING	2	claude	"Now ___" (window sign)
+HIRING	3	claude	Recruiting new staff
 HIRING	1	wordnet-synonym	Engaging
 HIRING	1	wordnet-synonym	Employing
 HIRING	3	wordnet-synonym	Leasing
 HIRING	3	wordnet-synonym	Renting
 HIRING	3	phrase-blank	___ hall
-HIRING	3	wordnet-synonym	Taking
 HIRINGFREEZE	2	wordnet-category	Kind of freeze
 HIROHITO	1	wordnet-definition	Emperor of Japan who renounced his divinity
 HIROHITO	2	wordnet-category	Kind of emperor
@@ -81946,6 +81987,9 @@ HOTELIER	2	wordnet-category	Kind of administrator
 HOTELIERS	2	wordnet-category	Kinds of administrators
 HOTELMANAGER	2	wordnet-category	Kind of administrator
 HOTELROOM	2	wordnet-category	Kind of bedroom
+HOTELS	1	claude	Places with lobbies
+HOTELS	2	claude	Monopoly red pieces
+HOTELS	3	claude	Roadside inns
 HOTELS	2	wordnet-category	Kinds of buildings
 HOTFOOT	1	wordnet-synonym	Speed
 HOTFOOT	1	wordnet-synonym	Race
@@ -82160,6 +82204,9 @@ HOW	1	curated	In what way
 HOW	2	curated	"___ are you?"
 HOW	3	curated	Know-___
 HOW	1	phrase-blank	And ___
+HOWARD	1	claude	Ron of film
+HOWARD	2	claude	Stern of radio
+HOWARD	3	claude	D.C. university
 HOWARD	3	phrase-blank	___ hughes
 HOWARD	1	wordnet-definition	English actor of stage and screen
 HOWARD	2	wordnet-category	Kind of actor
@@ -82659,6 +82706,9 @@ HUNGERS	2	wordnet-category	Kinds of drives
 HUNGERSTRIKE	1	wordnet-definition	Voluntary fast undertaken as a means of protest
 HUNGERSTRIKE	2	wordnet-category	Kind of fast
 HUNGOVER	1	wordnet-definition	Suffering the aftereffects of the consumption of alcohol
+HUNGRY	1	claude	Ready for a meal
+HUNGRY	2	claude	Ready to eat
+HUNGRY	3	claude	"The Very ___ Caterpillar"
 HUNGRY	3	wordnet-synonym	Thirsty
 HUNGRY	1	wordnet-definition	Feeling a need or desire to eat food
 HUNGRY	2	wordnet-definition	Extremely desirous
@@ -90801,11 +90851,13 @@ JACKBOOTS	2	wordnet-category	Kinds of boots
 JACKDAW	2	wordnet-synonym	Daw
 JACKDAW	1	wordnet-definition	Common black-and-grey Eurasian bird noted for thievery
 JACKDAWS	2	derived	Daws
+JACKET	1	claude	Light coat
+JACKET	2	claude	Book cover
+JACKET	3	claude	Potato skin
 JACKET	3	phrase-blank	Dust ___
 JACKET	1	wordnet-definition	Short coat
 JACKET	3	wordnet-synonym	Cap
 JACKET	3	wordnet-synonym	Crown
-JACKET	2	wordnet-category	Kind of coat
 JACKET	2	wordnet-definition	Outer wrapping or casing
 JACKETED	3	derived	Caped
 JACKETED	3	derived	Crowned
@@ -91200,13 +91252,13 @@ JAY	2	wordnet-definition	United States diplomat (Abbr.)
 JAYGOULD	2	wordnet-synonym	Gould
 JAYGOULD	1	wordnet-definition	United States financier who gained control of the Erie Railroad
 JAYS	2	wordnet-category	Kinds of diplomats
+JAZZ	1	claude	Miles Davis genre
+JAZZ	2	claude	Utah team
+JAZZ	3	claude	___ up (enliven)
 JAZZ	1	wordnet-synonym	Wind
 JAZZ	2	wordnet-synonym	Nothingness
 JAZZ	3	phrase-blank	___ band
-JAZZ	3	phrase-blank	___ festival
-JAZZ	3	phrase-blank	___ musician
 JAZZ	1	wordnet-definition	Empty rhetoric or insincere or exaggerated talk
-JAZZ	2	wordnet-category	Kind of talk
 JAZZ	2	wordnet-definition	Genre of popular music that originated in New Orleans around 1900
 JAZZBAND	2	wordnet-synonym	Combo
 JAZZED	1	derived	Winded
@@ -91899,6 +91951,9 @@ JOINTRESOLUTION	1	wordnet-definition	Resolution passed by both houses of Congres
 JOINTRESOLUTION	2	wordnet-category	Kind of resolution
 JOINTRETURN	1	wordnet-definition	Return filed by a husband and wife
 JOINTRETURN	2	wordnet-category	Kind of tax return
+JOINTS	1	claude	Knees and elbows
+JOINTS	2	claude	Places, slangily
+JOINTS	3	claude	Carpentry connections
 JOINTS	3	wordnet-synonym	Articulates
 JOINTS	3	wordnet-synonym	Junctions
 JOINTURE	2	wordnet-synonym	Union
@@ -92233,7 +92288,9 @@ JUDGEMENT	1	wordnet-definition	Legal document stating the reasons for a judicial
 JUDGEMENT	3	wordnet-synonym	Judging
 JUDGEMENT	2	wordnet-definition	Opinion formed by judging something
 JUDGEMENT	3	wordnet-synonym	Discernment
-JUDGES	1	wordnet-definition	Book of the Old Testament
+JUDGES	1	claude	Court officials
+JUDGES	2	claude	Talent show panel
+JUDGES	3	claude	Book of the Old Testament
 JUDGES	2	wordnet-category	Kind of book
 JUDGESHIP	2	wordnet-synonym	Judicature
 JUDGESHIP	2	wordnet-category	Kind of position
@@ -92411,6 +92468,9 @@ JUMP	1	wordnet-synonym	Bound
 JUMP	2	wordnet-synonym	Leap
 JUMP	1	wordnet-definition	Sudden and decisive increase
 JUMP	1	wordnet-definition	Move forward by leaps and bounds
+JUMPED	1	claude	Leapt over
+JUMPED	2	claude	Flinched in surprise
+JUMPED	3	claude	___ ship
 JUMPED	2	wordnet-synonym	Bounded
 JUMPED	2	wordnet-synonym	Leaped
 JUMPED	2	wordnet-synonym	Started
@@ -94295,6 +94355,9 @@ LABEL	2	wordnet-definition	Trade name of a company that produces musical recordi
 LABELED	2	wordnet-synonym	Tagged
 LABELING	3	wordnet-synonym	Marking
 LABELING	3	wordnet-synonym	Judging
+LABELS	1	claude	Price tags
+LABELS	2	claude	Record companies
+LABELS	3	claude	Sorts into categories
 LABELS	3	wordnet-synonym	Marks
 LABELS	3	wordnet-synonym	Tags
 LABELS	3	wordnet-synonym	Judges
@@ -95943,13 +96006,13 @@ LAYOFF	2	wordnet-category	Kind of closure
 LAYOFFS	1	wordnet-synonym	Breaks
 LAYOFFS	1	wordnet-synonym	Stops
 LAYOFFS	2	wordnet-category	Kinds of closures
+LAYOUT	1	claude	Floor plan
+LAYOUT	2	claude	Page design
+LAYOUT	3	claude	Room arrangement
 LAYOUT	1	wordnet-synonym	Range
 LAYOUT	1	wordnet-synonym	Array
 LAYOUT	2	wordnet-synonym	Set
-LAYOUT	3	wordnet-synonym	Set up
 LAYOUT	1	wordnet-definition	Plan or design of something that is laid out
-LAYOUT	2	wordnet-category	Kind of design
-LAYOUT	3	wordnet-synonym	Present
 LAYOUT	2	wordnet-definition	Get ready for a particular purpose or event
 LAYOUTS	1	wordnet-synonym	Ranges
 LAYOUTS	2	wordnet-synonym	Arrays
@@ -96560,6 +96623,9 @@ LEG	2	wordnet-category	Kind of limb
 LEG	3	wordnet-synonym	Branch
 LEGACIES	2	wordnet-synonym	Bequests
 LEGACIES	2	wordnet-category	Kinds of gifts
+LEGACY	1	claude	Family inheritance
+LEGACY	2	claude	Lasting impact
+LEGACY	3	claude	Alumni's kid applicant
 LEGACY	2	wordnet-synonym	Bequest
 LEGACY	1	wordnet-definition	Gift of personal property by will
 LEGACY	2	wordnet-category	Kind of gift
@@ -100214,6 +100280,9 @@ LOVELINESS	2	wordnet-category	Kind of beauty
 LOVELL	1	wordnet-definition	English astronomer who pioneered radio astronomy
 LOVELL	2	wordnet-category	Kind of astronomer
 LOVELORN	2	wordnet-synonym	Bereft
+LOVELY	1	claude	Simply beautiful
+LOVELY	2	claude	Utterly delightful
+LOVELY	3	claude	"Isn't She ___"
 LOVELY	3	wordnet-synonym	Adorable
 LOVELY	3	wordnet-synonym	Endearing
 LOVELY	1	wordnet-definition	Appealing to the emotions as well as the eye
@@ -101803,12 +101872,13 @@ MAKEFUN	1	wordnet-synonym	Guy
 MAKEFUN	2	wordnet-synonym	Rib
 MAKEFUN	1	wordnet-definition	Subject to laughter or ridicule
 MAKEGOOD	1	wordnet-definition	Act as promised
+MAKEIT	1	claude	Hit the big time
+MAKEIT	2	claude	Arrive on time
+MAKEIT	3	claude	"___ so" (Picard's order)
 MAKEIT	1	wordnet-synonym	Survive
 MAKEIT	2	wordnet-synonym	Come through
 MAKEIT	3	wordnet-synonym	Arrive
-MAKEIT	3	wordnet-synonym	Get in
 MAKEIT	1	wordnet-definition	Continue in existence after
-MAKEIT	3	wordnet-synonym	Pass
 MAKEIT	2	wordnet-definition	Succeed in a big way
 MAKENOISE	1	wordnet-synonym	Noise
 MAKENOISE	1	wordnet-definition	Emit a noise
