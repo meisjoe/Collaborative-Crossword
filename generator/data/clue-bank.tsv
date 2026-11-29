@@ -97837,6 +97837,7 @@ LESS	2	claude	"___ is more"
 LESS	3	claude	Minus, in math
 LESS	1	wordnet-definition	Quantifier meaning not as great in amount or degree
 LESS	1	wordnet-definition	Used to form the comparative of some adjectives and adverbs, indicates
+LESSEE	1	claude	One holding a lease
 LESSEE	2	claude	One who rents
 LESSEE	3	claude	Lessor's counterpart
 LESSEE	1	wordnet-definition	Tenant who holds a lease
@@ -100840,6 +100841,9 @@ LOSE	1	wordnet-definition	Fail to keep or to maintain
 LOSER	2	wordnet-synonym	Failure
 LOSER	2	wordnet-definition	Person with a record of failing
 LOSERS	3	wordnet-synonym	Failures
+LOSES	1	claude	Can't find
+LOSES	2	claude	Comes in second
+LOSES	3	claude	Sheds, as weight
 LOSETRACK	1	wordnet-definition	Fail to keep informed or aware
 LOSING	1	claude	Coming up short
 LOSING	2	claude	Misplacing one's keys
@@ -101393,6 +101397,9 @@ LUGOSI	2	wordnet-category	Kind of actor
 LUGS	2	wordnet-synonym	Tugs
 LUGS	3	wordnet-synonym	Blocks
 LUGUBRIOUS	1	wordnet-definition	Excessively mournful
+LUKE	1	claude	Skywalker of "Star Wars"
+LUKE	2	claude	Gospel writer
+LUKE	3	claude	Cool ___ (Newman film)
 LUKE	1	wordnet-definition	Apostle closely associated with St. Paul
 LUKE	2	wordnet-category	Kind of Apostle
 LUKE	2	wordnet-definition	One of the four Gospels in the New Testament
@@ -101779,7 +101786,9 @@ LYING	1	wordnet-definition	Deliberate act of deviating from the truth
 LYLY	1	wordnet-definition	English writer noted for his elaborate style
 LYLY	2	wordnet-category	Kind of writer
 LYMEDISEASE	1	wordnet-definition	Acute inflammatory disease characterized by a rash with joint swelling
-LYMPH	2	phrase-blank	___ node
+LYMPH	1	claude	Clear body fluid
+LYMPH	2	claude	___ node
+LYMPH	3	claude	Immune-system fluid
 LYMPH	1	wordnet-definition	Thin coagulable fluid containing white blood cells and chyle
 LYMPHADENITIS	2	wordnet-category	Kind of inflammation
 LYMPHADENOPATHY	2	wordnet-category	Kind of pathology
@@ -106242,6 +106251,9 @@ MERGE	3	wordnet-synonym	Mix
 MERGE	3	wordnet-synonym	Combine
 MERGE	1	wordnet-definition	Become one
 MERGE	2	wordnet-definition	Mix together different elements
+MERGED	1	claude	Joined into one
+MERGED	2	claude	Joined lanes
+MERGED	3	claude	Became one company
 MERGED	1	wordnet-synonym	Integrated
 MERGED	1	wordnet-synonym	Incorporated
 MERGED	1	wordnet-definition	Formed or united into a whole
@@ -106717,6 +106729,9 @@ METRICTON	2	wordnet-synonym	Tonne
 METRICTON	1	wordnet-definition	Unit of weight equivalent to 1000 kilograms
 METRITIS	1	wordnet-definition	Inflammation of the lining of the uterus
 METRITIS	2	wordnet-category	Kind of inflammation
+METRO	1	claude	Underground train
+METRO	2	claude	City area
+METRO	3	claude	Paris underground
 METRO	1	wordnet-synonym	Tube
 METRO	1	wordnet-synonym	Underground
 METRO	1	wordnet-definition	Electric railway operating below the surface of the ground
@@ -108930,8 +108945,10 @@ MOIRE	2	wordnet-synonym	Watered
 MOIRE	1	wordnet-definition	Having a wavelike pattern
 MOIRE	1	wordnet-definition	Silk fabric with a wavy surface pattern
 MOIRE	2	wordnet-category	Kind of fabric
+MOIST	1	claude	A bit damp
+MOIST	2	claude	Like a good cake
+MOIST	3	claude	Slightly wet
 MOIST	2	wordnet-synonym	Damp
-MOIST	1	wordnet-definition	Slightly wet
 MOISTEN	1	wordnet-synonym	Wash
 MOISTEN	2	wordnet-synonym	Dampen
 MOISTEN	3	wordnet-synonym	Drizzle
@@ -110040,6 +110057,9 @@ MOSCOW	2	claude	Kremlin city
 MOSCOW	3	claude	___ mule (cocktail)
 MOSCOW	1	wordnet-definition	City of central European Russia
 MOSELLE	2	wordnet-category	Kind of white wine
+MOSES	1	claude	Ten Commandments receiver
+MOSES	2	claude	Red Sea parter
+MOSES	3	claude	Grandma ___ (folk painter)
 MOSES	2	wordnet-category	Kind of prophet
 MOSES	2	wordnet-definition	United States painter of colorful and primitive rural scenes
 MOSEY	1	wordnet-definition	Walk leisurely
@@ -110048,6 +110068,9 @@ MOSH	2	wordnet-synonym	Thrash
 MOSH	1	wordnet-definition	Dance the slam dance
 MOSQUE	1	wordnet-definition	Muslim place of worship that usually has a minaret
 MOSQUITO	1	wordnet-definition	Two-winged insect whose female has a long proboscis to pierce the skin
+MOSS	1	claude	Forest floor cover
+MOSS	2	claude	Rolling stones gather none
+MOSS	3	claude	Kate of fashion
 MOSS	3	phrase-blank	Peat ___
 MOSS	1	wordnet-definition	Tiny leafy-stemmed flowerless plants
 MOSSES	1	claude	Forest floor growths
@@ -114652,6 +114675,9 @@ NORMALS	2	wordnet-category	Kinds of practices
 NORMALSCHOOL	2	wordnet-synonym	Teachers college
 NORMALSCHOOL	1	wordnet-definition	Two-year school for training elementary teachers
 NORMALSCHOOL	2	wordnet-category	Kind of junior college
+NORMAN	1	claude	___ Conquest
+NORMAN	2	claude	Rockwell the painter
+NORMAN	3	claude	Bates of "Psycho"
 NORMAN	3	phrase-blank	___ mailer
 NORMAN	3	phrase-blank	___ rockwell
 NORMAN	1	wordnet-definition	United States operatic soprano
@@ -119609,6 +119635,9 @@ OVERLORD	2	wordnet-category	Kind of ruler
 OVERLORDS	1	wordnet-synonym	Masters
 OVERLORDS	2	wordnet-synonym	Lords
 OVERLORDS	2	wordnet-category	Kinds of rulers
+OVERLY	1	claude	Too much so
+OVERLY	2	claude	To excess
+OVERLY	3	claude	To a fault
 OVERLY	1	wordnet-synonym	Too
 OVERLY	2	wordnet-synonym	Excessively
 OVERLY	1	wordnet-definition	To a degree exceeding normal or proper limits
@@ -121394,14 +121423,14 @@ PARBOIL	2	wordnet-synonym	Blanch
 PARBOIL	1	wordnet-definition	Cook briefly
 PARBOILED	2	derived	Blanched
 PARBOILING	2	derived	Blanching
+PARCEL	1	claude	Mailed package
+PARCEL	2	claude	Plot of land
+PARCEL	3	claude	___ out (distribute)
 PARCEL	1	wordnet-synonym	Package
 PARCEL	2	wordnet-synonym	Share
 PARCEL	2	wordnet-synonym	Portion
-PARCEL	3	phrase-blank	___ post
 PARCEL	1	wordnet-definition	Wrapped container
 PARCEL	1	wordnet-definition	Divide into parts
-PARCEL	3	wordnet-synonym	Tract
-PARCEL	2	wordnet-category	Kind of container
 PARCELED	1	derived	Packaged
 PARCELED	2	derived	Shared
 PARCELED	2	derived	Portioned
@@ -121557,7 +121586,13 @@ PARKAS	2	wordnet-category	Kinds of jackets
 PARKAVENUE	1	wordnet-definition	Fashionable residential street in New York City
 PARKAVENUE	2	wordnet-category	Kind of street
 PARKBENCH	2	wordnet-category	Kind of bench
+PARKED	1	claude	Left the car
+PARKED	2	claude	Not moving
+PARKED	3	claude	Put aside, as an idea
 PARKED	1	wordnet-definition	That have been left
+PARKER	1	claude	Peter of Spider-Man fame
+PARKER	2	claude	Charlie of bebop
+PARKER	3	claude	Fountain pen brand
 PARKER	3	phrase-blank	Charlie ___
 PARKER	1	wordnet-definition	United States saxophonist and leader of the bop style of jazz
 PARKER	2	wordnet-definition	United States writer noted for her sharp wit
@@ -122134,8 +122169,10 @@ PASTAS	1	claude	Penne and linguine
 PASTAS	2	claude	Italian noodles
 PASTAS	3	claude	Dishes like ziti
 PASTAS	2	wordnet-category	Kinds of dishes
+PASTE	1	claude	Craft glue
+PASTE	2	claude	Ctrl+V action
+PASTE	3	claude	Tomato ___
 PASTE	2	wordnet-synonym	Glue
-PASTE	3	phrase-blank	Tomato ___
 PASTE	1	wordnet-definition	Any mixture of a soft and malleable consistency
 PASTE	1	wordnet-definition	Join or attach with or as if with glue
 PASTE	2	wordnet-category	Kind of composition
@@ -124732,6 +124769,9 @@ PESSIMISM	2	wordnet-category	Kind of despair
 PESSIMISM	2	wordnet-definition	General disposition to look on the dark side
 PESSIMIST	1	wordnet-definition	Person who expects the worst
 PESSIMISTIC	1	wordnet-definition	Expecting the worst possible outcome
+PEST	1	claude	Total nuisance
+PEST	2	claude	Garden bug
+PEST	3	claude	___ control
 PEST	2	wordnet-synonym	Plague
 PEST	3	wordnet-synonym	Cuss
 PEST	2	wordnet-definition	Any epidemic disease with a high death rate
@@ -125352,6 +125392,9 @@ PHOTOMETRY	1	wordnet-definition	Measurement of the properties of light
 PHOTOMETRY	2	wordnet-category	Kind of measurement
 PHOTOMONTAGE	2	wordnet-category	Kind of collage
 PHOTOMONTAGES	2	wordnet-category	Kinds of collages
+PHOTON	1	claude	Particle of light
+PHOTON	2	claude	Quantum of light
+PHOTON	3	claude	___ torpedo (Star Trek weapon)
 PHOTON	1	wordnet-definition	Quantum of electromagnetic radiation
 PHOTOPHOBIA	1	wordnet-definition	Morbid fear of light
 PHOTOPHOBIA	2	wordnet-definition	Pain in the eye resulting from exposure to bright light
@@ -126394,6 +126437,9 @@ PIPES	2	wordnet-synonym	Shoots
 PIPES	3	wordnet-synonym	Hits
 PIPES	3	wordnet-synonym	Whips
 PIPES	3	wordnet-synonym	Spots
+PIPING	1	claude	Plumbing system
+PIPING	2	claude	Cake decorating technique
+PIPING	3	claude	___ hot
 PIPING	2	wordnet-synonym	Steaming
 PIPING	3	wordnet-synonym	Pipe
 PIPING	1	wordnet-definition	Thin strip of covered cord used to edge hems
@@ -126614,14 +126660,14 @@ PITTSFIELD	2	wordnet-category	Kind of town
 PITUITARY	2	phrase-blank	___ gland
 PITUITARY	1	wordnet-definition	Master gland of the endocrine system
 PITUITARYGLAND	1	wordnet-definition	Master gland of the endocrine system
+PITY	1	claude	Feeling of sympathy
+PITY	2	claude	"What a ___!"
+PITY	3	claude	___ party
 PITY	1	wordnet-synonym	Ruth
 PITY	2	wordnet-synonym	Compassionate
 PITY	2	wordnet-synonym	Feel for
-PITY	2	wordnet-synonym	Pathos
-PITY	3	wordnet-synonym	Shame
 PITY	1	wordnet-definition	Feeling of sympathy and sorrow for the misfortunes of others
 PITY	1	wordnet-definition	Share the suffering of
-PITY	3	wordnet-synonym	Compassion
 PITYING	3	derived	Shaming
 PITYINGLY	1	wordnet-definition	In a sympathetic manner
 PIUSX	2	wordnet-definition	Pope who condemned religious modernism (Abbr.)
@@ -126658,6 +126704,9 @@ PIXILATED	1	wordnet-synonym	Arch
 PIXILATED	2	wordnet-synonym	Wicked
 PIXILATED	1	wordnet-definition	Naughtily or annoyingly playful
 PIZARRO	1	wordnet-definition	Spanish conquistador who conquered the Incas in what is now Peru
+PIZZA	1	claude	Pepperoni pie
+PIZZA	2	claude	Slice of Italy
+PIZZA	3	claude	Deep-dish dish
 PIZZA	2	wordnet-category	Kind of dish
 PIZZAS	2	wordnet-category	Kinds of dishes
 PIZZAZZ	2	wordnet-synonym	Dynamism
@@ -127379,13 +127428,14 @@ PLEBISCITES	2	wordnet-category	Kinds of votes
 PLECTRUM	1	wordnet-synonym	Pick
 PLECTRUM	1	wordnet-definition	Small thin device used to pluck a stringed instrument
 PLECTRUM	2	wordnet-category	Kind of device
+PLEDGE	1	claude	Solemn promise
+PLEDGE	2	claude	___ of Allegiance
+PLEDGE	3	claude	Fraternity newbie
 PLEDGE	2	wordnet-synonym	Plight
 PLEDGE	3	wordnet-synonym	Subscribe
 PLEDGE	1	wordnet-definition	Deposit of personal property as security for a debt
 PLEDGE	1	wordnet-definition	Promise solemnly and formally
 PLEDGE	3	wordnet-synonym	Drink
-PLEDGE	3	wordnet-synonym	Toast
-PLEDGE	3	wordnet-synonym	Assurance
 PLEDGED	2	wordnet-synonym	Sworn
 PLEDGED	1	wordnet-definition	Bound by or as if by an oath
 PLEDGEE	2	wordnet-category	Kind of actor
@@ -128932,6 +128982,9 @@ PORTAGE	1	wordnet-definition	Cost of carrying or transporting
 PORTAGE	2	wordnet-category	Kind of cost
 PORTAGE	2	wordnet-definition	Overland track between navigable waterways
 PORTAGES	2	wordnet-category	Kinds of costs
+PORTAL	1	claude	Grand gateway
+PORTAL	2	claude	Web login page
+PORTAL	3	claude	Doorway to another world
 PORTAL	2	phrase-blank	___ vein
 PORTAL	1	wordnet-definition	Grand and imposing entrance
 PORTAL	2	wordnet-category	Kind of entrance
@@ -129979,7 +130032,9 @@ PRAY	3	wordnet-synonym	Beg
 PRAY	3	wordnet-synonym	Implore
 PRAY	1	wordnet-definition	Address a deity, a prophet, a saint or an object of worship
 PRAY	2	wordnet-definition	Call upon in supplication
-PRAYED	3	derived	Implored
+PRAYED	1	claude	Said grace
+PRAYED	2	claude	Hoped fervently
+PRAYED	3	claude	Knelt in church
 PRAYER	1	claude	Bedtime request to heaven
 PRAYER	2	claude	Lord's ___
 PRAYER	3	claude	Long shot, as in "not a ___"
@@ -131216,9 +131271,9 @@ PRICE	2	wordnet-synonym	Terms
 PRICE	1	wordnet-definition	United States operatic soprano
 PRICE	1	wordnet-definition	Property of having material worth
 PRICECONTROL	2	wordnet-category	Kind of control
-PRICED	1	derived	Costed
-PRICED	2	derived	Damaged
-PRICED	3	derived	Tolled
+PRICED	1	claude	Tagged with a cost
+PRICED	2	claude	Reasonably ___
+PRICED	3	claude	Valued at
 PRICEINCREASE	2	wordnet-category	Kind of increase
 PRICEINDEX	2	wordnet-category	Kind of index
 PRICELESS	2	wordnet-synonym	Invaluable
@@ -132025,6 +132080,9 @@ PRODUCTLINE	1	wordnet-synonym	Line
 PRODUCTLINE	2	wordnet-category	Kind of merchandise
 PRODUCTS	2	wordnet-synonym	Wares
 PRODUCTS	2	wordnet-category	Kinds of commodities
+PROF	1	claude	Teacher at a university, briefly
+PROF	2	claude	Lecturer, briefly
+PROF	3	claude	College teacher, for short
 PROF	1	wordnet-definition	Someone who is a member of the faculty at a college or university
 PROFANATION	2	wordnet-synonym	Blasphemy
 PROFANATION	2	wordnet-synonym	Desecration
@@ -133229,6 +133287,9 @@ PROVERB	2	wordnet-category	Kind of saying
 PROVERBIAL	2	wordnet-definition	Widely known and spoken of
 PROVERBIALLY	1	wordnet-definition	In the manner of something that has become a byword
 PROVERBS	2	wordnet-category	Kind of book
+PROVES	1	claude	Shows clearly
+PROVES	2	claude	Shows to be true
+PROVES	3	claude	Rises, as dough
 PROVES	2	wordnet-synonym	Shows
 PROVES	3	wordnet-synonym	Demonstrates
 PROVES	3	wordnet-synonym	Evidences
@@ -133371,6 +133432,9 @@ PROXIMATE	2	wordnet-definition	Very close in space or time
 PROXIMITY	1	wordnet-definition	Property of being close together
 PROXIMITY	2	wordnet-definition	Region close around a person or thing
 PROXIMO	1	wordnet-definition	In or of the next month after the present
+PROXY	1	claude	Official stand-in
+PROXY	2	claude	Voting substitute
+PROXY	3	claude	___ server
 PROXY	2	wordnet-synonym	Placeholder
 PROXY	2	wordnet-synonym	Procurator
 PROXY	1	wordnet-definition	Person authorized to act for another
@@ -134053,14 +134117,14 @@ PUN	3	claude	Play on words
 PUN	1	wordnet-definition	Humorous play on words
 PUN	1	wordnet-definition	Make a play on words
 PUN	2	wordnet-category	Kind of fun
+PUNCH	1	claude	Boxer's blow
+PUNCH	2	claude	Party drink
+PUNCH	3	claude	___ line
 PUNCH	2	wordnet-synonym	Plug
 PUNCH	2	wordnet-synonym	Lick
 PUNCH	2	wordnet-synonym	Slug
-PUNCH	3	phrase-blank	___ in
-PUNCH	3	phrase-blank	___ line
 PUNCH	1	wordnet-definition	Blow with the fist
 PUNCH	1	wordnet-definition	Deliver a quick blow to
-PUNCH	2	wordnet-category	Kind of blow
 PUNCHBOWL	1	wordnet-definition	Large bowl for serving beverages
 PUNCHBOWL	2	wordnet-category	Kind of bowl
 PUNCHED	3	wordnet-synonym	Perforated
@@ -135202,6 +135266,9 @@ QUARTILE	2	wordnet-category	Kind of mark
 QUARTILES	2	wordnet-category	Kinds of marks
 QUARTO	2	wordnet-category	Kind of size
 QUARTOS	2	wordnet-category	Kinds of sizes
+QUARTZ	1	claude	Crystal in watches
+QUARTZ	2	claude	Common mineral
+QUARTZ	3	claude	Rose ___
 QUARTZ	1	wordnet-synonym	Crystal
 QUARTZ	3	phrase-blank	___ crystal
 QUARTZ	1	wordnet-definition	Colorless glass made of almost pure silica
@@ -135727,6 +135794,9 @@ QUONDAM	1	wordnet-synonym	Former
 QUONDAM	1	wordnet-definition	Belonging to some prior time
 QUORUM	2	wordnet-category	Kind of gathering
 QUORUMS	2	wordnet-category	Kinds of gatherings
+QUOTA	1	claude	Sales target
+QUOTA	2	claude	Fixed share
+QUOTA	3	claude	Set allotment
 QUOTA	1	wordnet-definition	Prescribed number
 QUOTA	2	wordnet-category	Kind of number
 QUOTA	2	wordnet-definition	Proportional share assigned to each participant
@@ -135758,6 +135828,9 @@ QUOTED	2	claude	Gave a price estimate
 QUOTED	3	claude	In quotation marks
 QUOTED	1	wordnet-synonym	Cited
 QUOTER	2	wordnet-category	Kind of communicator
+QUOTES	1	claude	Famous sayings
+QUOTES	2	claude	Price estimates
+QUOTES	3	claude	Cites a source
 QUOTES	2	wordnet-synonym	Cites
 QUOTES	3	wordnet-synonym	Citations
 QUOTES	2	wordnet-category	Kinds of punctuations
@@ -135784,6 +135857,9 @@ RABBET	2	wordnet-definition	Cut a rectangular groove into
 RABBETED	2	derived	Rebated
 RABBETS	2	wordnet-synonym	Rebates
 RABBETS	2	wordnet-category	Kinds of grooves
+RABBI	1	claude	Synagogue leader
+RABBI	2	claude	Jewish teacher
+RABBI	3	claude	Bar mitzvah officiant
 RABBI	1	wordnet-definition	Hebrew title of respect for a Jewish scholar or teacher
 RABBI	1	wordnet-definition	Spiritual leader of a Jewish congregation
 RABBI	2	wordnet-category	Kind of title
@@ -137859,12 +137935,12 @@ REBECCA	2	wordnet-category	Kind of wife
 REBEKAH	2	wordnet-synonym	Rebecca
 REBEKAH	1	wordnet-definition	Wife of Isaac and mother of Jacob and Esau
 REBEKAH	2	wordnet-category	Kind of wife
+REBEL	1	claude	Rise up
+REBEL	2	claude	Nonconformist type
+REBEL	3	claude	"___ Without a Cause"
 REBEL	1	wordnet-synonym	Rise
 REBEL	1	wordnet-synonym	Arise
 REBEL	2	wordnet-synonym	Johnny
-REBEL	2	wordnet-synonym	Insurgent
-REBEL	2	wordnet-synonym	Reb
-REBEL	3	wordnet-synonym	Maverick
 REBEL	1	wordnet-definition	‘greyback’ derived from their grey Confederate uniforms
 REBEL	1	wordnet-definition	Renounce a former allegiance
 REBELLED	1	claude	Rose in revolt
