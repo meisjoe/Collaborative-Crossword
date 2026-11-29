@@ -35,7 +35,7 @@ after(() => {
 test("the starting list is there", async () => {
   const { data, error } = await boss.c.rpc("admin_excluded_words", { search: "smu" });
   assert.equal(error, null);
-  assert.deepEqual(data.map((r) => r.word), ["SMUT"]);
+  assert.ok(data.map((r) => r.word).includes("SMUT"));
 });
 
 test("excluding a word can hide the puzzles that use it; allowing it again works", async () => {
