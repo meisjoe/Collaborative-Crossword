@@ -251,8 +251,8 @@ function cluePenalties() {
   const all = fs.readFileSync(path.join(here, "data", "wordlist.txt"), "utf8").split("\n").map((l) => l.split(";")[0]).filter(Boolean);
   const out = new Map();
   for (const w of all) {
-    if (!bank.canClue(w)) out.set(w, 20);
-    else if (!bank.hasWritten(w)) out.set(w, 8);
+    if (!bank.canClue(w)) out.set(w, 35);
+    else if (!bank.hasWritten(w)) out.set(w, 18);
   }
   return out;
 }
