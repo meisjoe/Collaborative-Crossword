@@ -100397,6 +100397,9 @@ LUCKS	3	wordnet-synonym	Hazards
 LUCKS	3	wordnet-synonym	Chances
 LUCKS	3	wordnet-synonym	Fortunes
 LUCKS	2	wordnet-category	Kinds of conditions
+LUCKY	1	claude	In fortune's favor
+LUCKY	2	claude	___ charm
+LUCKY	3	claude	Like a four-leaf clover find
 LUCKY	1	wordnet-definition	Occurring by chance
 LUCKY	3	wordnet-synonym	Golden
 LUCKY	3	wordnet-synonym	Favorable
@@ -101739,6 +101742,8 @@ MAKER	2	phrase-blank	Decision ___
 MAKER	1	wordnet-definition	Terms referring to the Judeo-Christian God
 MAKER	2	wordnet-category	Kind of God
 MAKER	2	wordnet-definition	Business engaged in manufacturing some product
+MAKERS	1	claude	Product manufacturers
+MAKERS	3	claude	Hobbyist builders
 MAKERS	2	wordnet-synonym	Lords
 MAKERS	2	wordnet-synonym	Creators
 MAKERS	3	wordnet-synonym	Manufacturers
@@ -103147,6 +103152,9 @@ MARRIES	3	wordnet-synonym	Ties
 MARRING	2	wordnet-synonym	Impairing
 MARROW	1	phrase-blank	Bone ___
 MARROW	1	wordnet-definition	Fatty network of connective tissue that fills the cavities of bones
+MARRY	1	claude	Tie the knot
+MARRY	2	claude	Walk down the aisle
+MARRY	3	claude	Combine, as flavors
 MARRY	2	wordnet-synonym	Wed
 MARRY	2	wordnet-synonym	Espouse
 MARRY	3	wordnet-synonym	Tie
@@ -103455,6 +103463,9 @@ MASSCULTURE	2	wordnet-category	Kind of culture
 MASSED	1	derived	Aggregated
 MASSENET	1	wordnet-definition	French composer best remembered for his pop operas
 MASSENET	2	wordnet-category	Kind of composer
+MASSES	1	claude	The general public
+MASSES	2	claude	Church services
+MASSES	3	claude	Large amounts
 MASSES	1	wordnet-synonym	People
 MASSES	2	wordnet-synonym	Multitude
 MASSES	1	wordnet-definition	Common people generally
@@ -105268,13 +105279,13 @@ MERGE	2	wordnet-definition	Mix together different elements
 MERGED	1	wordnet-synonym	Integrated
 MERGED	1	wordnet-synonym	Incorporated
 MERGED	1	wordnet-definition	Formed or united into a whole
+MERGER	1	claude	Corporate union
+MERGER	2	claude	Joining of two companies
+MERGER	3	claude	Acquisition deal
 MERGER	2	wordnet-synonym	Uniting
 MERGER	2	wordnet-synonym	Amalgamation
 MERGER	3	wordnet-synonym	Fusion
-MERGER	3	wordnet-synonym	Unification
-MERGER	3	phrase-blank	___ agreement
 MERGER	1	wordnet-definition	Combination of two or more commercial companies
-MERGER	2	wordnet-category	Kind of consolidation
 MERGER	2	wordnet-definition	Occurrence that involves the production of a union
 MERGERAGREEMENT	2	wordnet-category	Kind of contract
 MERGERS	2	wordnet-category	Kinds of consolidations
@@ -105629,13 +105640,13 @@ METEOROLOGISTS	2	wordnet-category	Kinds of specialists
 METEOROLOGY	1	wordnet-definition	Predicting what the weather will be
 METEOROLOGY	2	wordnet-category	Kind of prediction
 METEOROLOGY	2	wordnet-definition	Earth science dealing with phenomena of the atmosphere
+METER	1	claude	Parking ___
+METER	2	claude	Poetic rhythm
+METER	3	claude	About 39 inches
 METER	2	wordnet-synonym	Metre
 METER	2	phrase-blank	Square ___
 METER	2	phrase-blank	Cubic ___
-METER	3	phrase-blank	Flow ___
-METER	3	phrase-blank	___ reading
 METER	1	wordnet-definition	Basic unit of length adopted under the Systeme International d'Unites
-METER	3	wordnet-synonym	Measure
 METER	2	wordnet-definition	Any of various measuring instruments for measuring a quantity
 METERED	3	derived	Measured
 METERED	3	derived	Timed
@@ -107785,6 +107796,9 @@ MODES	1	claude	Phone settings
 MODES	2	claude	Methods of travel
 MODES	3	claude	Airplane and silent, e.g.
 MODES	2	wordnet-category	Kinds of adolescents
+MODEST	1	claude	Humble about success
+MODEST	2	claude	Not one to brag
+MODEST	3	claude	Not showy
 MODEST	2	wordnet-synonym	Small
 MODEST	1	wordnet-definition	Marked by simplicity
 MODEST	2	wordnet-definition	Not large but sufficient in size or amount
@@ -109553,6 +109567,9 @@ MOVIEINDUSTRY	2	wordnet-synonym	Film industry
 MOVIEINDUSTRY	2	wordnet-category	Kind of industry
 MOVIEMAKING	2	wordnet-synonym	Film making
 MOVIEMAKING	2	wordnet-category	Kind of devising
+MOVIES	1	claude	Hollywood films
+MOVIES	2	claude	Night at the ___
+MOVIES	3	claude	Place with popcorn and a screen
 MOVIES	1	wordnet-synonym	Films
 MOVIES	1	wordnet-synonym	Pictures
 MOVIES	2	wordnet-category	Kinds of products
@@ -110572,6 +110589,9 @@ MYSTIFYING	2	wordnet-synonym	Mysterious
 MYSTIFYING	1	wordnet-definition	Of an obscure nature
 MYSTIQUE	1	wordnet-definition	Aura of heightened value or interest or meaning surrounding a person
 MYSTIQUE	2	wordnet-category	Kind of air
+MYTH	1	claude	Ancient legend
+MYTH	2	claude	Greek ___
+MYTH	3	claude	Widely held false belief
 MYTH	1	wordnet-definition	Traditional story accepted as history
 MYTH	2	wordnet-category	Kind of story
 MYTHIC	3	wordnet-synonym	Fabulous
@@ -112950,10 +112970,12 @@ NOBILITY	3	wordnet-synonym	Grandeur
 NOBILITY	1	wordnet-definition	Privileged class holding hereditary titles
 NOBILITY	2	wordnet-category	Kind of elite
 NOBILITY	2	wordnet-definition	Quality of elevation of mind and exaltation of character or ideals
+NOBLE	1	claude	Of aristocratic birth
+NOBLE	2	claude	Morally upright
+NOBLE	3	claude	___ gas
 NOBLE	1	wordnet-synonym	Lord
 NOBLE	2	wordnet-synonym	Imposing
 NOBLE	2	wordnet-synonym	Stately
-NOBLE	3	phrase-blank	___ gas
 NOBLE	1	wordnet-definition	Impressive in size, manner, or appearance
 NOBLE	1	wordnet-definition	Titled peer of the realm
 NOBLEGAS	2	wordnet-synonym	Inert gas
@@ -113601,6 +113623,9 @@ NORMANS	2	wordnet-category	Kinds of sopranos
 NORMATIVE	3	wordnet-synonym	Prescriptive
 NORMATIVE	1	wordnet-definition	Relating to or dealing with norms
 NORMATIVE	2	wordnet-definition	Pertaining to giving directives or rules
+NORMS	1	claude	Social standards
+NORMS	2	claude	Social conventions
+NORMS	3	claude	Statistical averages
 NORMS	3	wordnet-synonym	Averages
 NORMS	2	wordnet-category	Kinds of standards
 NORRIS	1	wordnet-definition	United States writer
@@ -113883,6 +113908,9 @@ NOTIFICATIONS	2	wordnet-category	Kinds of due process
 NOTIFIED	1	wordnet-synonym	Advised
 NOTIFIED	2	wordnet-synonym	Apprised
 NOTIFIES	2	wordnet-synonym	Advises
+NOTIFY	1	claude	Give notice
+NOTIFY	2	claude	Send an alert to
+NOTIFY	3	claude	Let know
 NOTIFY	1	wordnet-synonym	Advise
 NOTIFY	2	wordnet-synonym	Apprise
 NOTIFY	1	wordnet-definition	Inform of something
@@ -117115,6 +117143,9 @@ ORGANON	1	wordnet-definition	System of principles for philosophic or scientific 
 ORGANON	2	wordnet-category	Kind of system
 ORGANOPHOSPHATE	1	wordnet-definition	Insecticide that interferes with an insect's nervous system
 ORGANOPHOSPHATE	2	wordnet-category	Kind of insecticide
+ORGANS	1	claude	Heart and lungs
+ORGANS	2	claude	Church instruments
+ORGANS	3	claude	Pipe ___
 ORGANS	1	wordnet-definition	Edible viscera of a butchered animal
 ORGANS	2	wordnet-category	Kind of meat
 ORGANTRANSPLANT	2	wordnet-synonym	Transplantation
@@ -119171,6 +119202,9 @@ PACKAGING	3	wordnet-synonym	Promotion
 PACKAGING	3	wordnet-synonym	Publicity
 PACKAGING	1	wordnet-definition	Business of packing
 PACKAGING	2	wordnet-definition	Message issued in behalf of some product or cause or idea or person
+PACKED	1	claude	Crowded to capacity
+PACKED	2	claude	Ready to travel
+PACKED	3	claude	Jam-___ (full)
 PACKED	2	wordnet-synonym	Jammed
 PACKED	1	wordnet-definition	Extremely crowed or filled to capacity
 PACKED	2	wordnet-definition	Pressed together or compressed
@@ -119457,6 +119491,9 @@ PAL	2	wordnet-synonym	Chum
 PAL	1	wordnet-definition	Close friend who accompanies their buddies in their activities
 PAL	1	wordnet-definition	Become friends
 PAL	2	wordnet-category	Kind of friend
+PALACE	1	claude	Royal residence
+PALACE	2	claude	Buckingham ___
+PALACE	3	claude	Grand mansion
 PALACE	1	wordnet-synonym	Castle
 PALACE	1	wordnet-definition	Large and stately mansion
 PALACE	2	wordnet-category	Kind of mansion
@@ -121256,6 +121293,9 @@ PATHOS	3	wordnet-synonym	Pity
 PATHOS	1	wordnet-definition	Quality that arouses emotions
 PATHOS	2	wordnet-category	Kind of quality
 PATHOS	2	wordnet-definition	Feeling of sympathy and sorrow for the misfortunes of others
+PATHS	1	claude	Hiking trails
+PATHS	2	claude	Routes taken
+PATHS	3	claude	Crossed ___
 PATHS	1	wordnet-synonym	Ways
 PATHS	3	wordnet-synonym	Routes
 PATHS	2	wordnet-category	Kinds of courses
