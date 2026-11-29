@@ -1125,12 +1125,12 @@ ACCOMPLISHMENTS	2	wordnet-synonym	Achievements
 ACCOMPLISHMENTS	2	wordnet-synonym	Skills
 ACCOMPLISHMENTS	3	wordnet-synonym	Acquisitions
 ACCOMPLISHMENTS	2	wordnet-category	Kinds of actions
+ACCORD	1	claude	Formal agreement
+ACCORD	2	claude	Honda sedan
+ACCORD	3	claude	Of one's own ___
 ACCORD	1	wordnet-synonym	Agreement
 ACCORD	1	wordnet-synonym	Agree
 ACCORD	2	wordnet-synonym	Concord
-ACCORD	2	wordnet-synonym	Grant
-ACCORD	3	wordnet-synonym	Conformity
-ACCORD	3	wordnet-synonym	Allot
 ACCORD	1	wordnet-definition	Harmony of people's opinions or actions or characters
 ACCORD	1	wordnet-definition	Go together
 ACCORDANCE	2	wordnet-synonym	Conformity
@@ -2996,11 +2996,13 @@ ADVIL	2	wordnet-synonym	Ibuprofen
 ADVIL	1	wordnet-definition	Nonsteroidal anti-inflammatory
 ADVISABILITY	2	wordnet-category	Kind of wisdom
 ADVISABLE	1	wordnet-definition	Worthy of being recommended or suggested
+ADVISE	1	claude	Give counsel to
+ADVISE	2	claude	Make a recommendation
+ADVISE	3	claude	Give tips to
 ADVISE	1	wordnet-synonym	Counsel
 ADVISE	3	wordnet-synonym	Notify
 ADVISE	3	wordnet-synonym	Give notice
 ADVISE	3	wordnet-synonym	Suggest
-ADVISE	3	wordnet-synonym	Propose
 ADVISE	2	wordnet-definition	Inform of something
 ADVISED	1	wordnet-definition	Having the benefit of careful prior consideration or counsel
 ADVISED	2	wordnet-definition	Having received information
@@ -4126,14 +4128,14 @@ AIMLESS	3	wordnet-synonym	Drifting
 AIMLESS	2	wordnet-definition	Continually changing especially as from one abode
 AIMLESSLY	1	wordnet-definition	Without aim
 AIMLESSNESS	1	wordnet-definition	Quality of lacking any definite purpose
+AIMS	1	claude	Life goals
+AIMS	2	claude	Points at a target
+AIMS	3	claude	Means to do
 AIMS	1	wordnet-synonym	Purposes
 AIMS	1	wordnet-synonym	Takes
 AIMS	1	wordnet-synonym	Designs
 AIMS	2	wordnet-synonym	Trains
 AIMS	2	wordnet-synonym	Objects
-AIMS	2	wordnet-synonym	Objectives
-AIMS	3	wordnet-synonym	Proposes
-AIMS	3	wordnet-synonym	Gets
 AIN	1	claude	"___'t Misbehavin'"
 AIN	2	claude	Hebrew letter
 AIN	3	claude	River in France
@@ -5182,12 +5184,14 @@ ALLOWS	2	wordnet-synonym	Lets
 ALLOWS	3	wordnet-synonym	Grants
 ALLOWS	3	wordnet-synonym	Reserves
 ALLOWS	3	wordnet-synonym	Appropriates
+ALLOY	1	claude	Metal blend
+ALLOY	2	claude	Bronze, for one
+ALLOY	3	claude	___ wheels
 ALLOY	1	wordnet-synonym	Metal
 ALLOY	3	wordnet-synonym	Admixture
 ALLOY	3	phrase-blank	___ steel
 ALLOY	1	wordnet-definition	Mixture containing two or more metallic elements or metallic
 ALLOY	1	wordnet-definition	Lower in value by increasing the base-metal content
-ALLOY	2	wordnet-category	Kind of mixture
 ALLOYED	1	wordnet-definition	Debased by mixture with an inferior element
 ALLOYED	2	wordnet-definition	Blended to obtain a desired property
 ALLOYS	1	claude	Bronze and brass
@@ -6259,6 +6263,9 @@ ANALGESIC	1	wordnet-definition	Capable of relieving pain
 ANALGESIC	1	wordnet-definition	Medicine used to relieve pain
 ANALGESIC	2	wordnet-category	Kind of medicine
 ANALGESICS	2	wordnet-category	Kinds of medicines
+ANALOG	1	claude	Not digital
+ANALOG	2	claude	Like a watch with hands
+ANALOG	3	claude	Close counterpart
 ANALOG	1	wordnet-synonym	Linear
 ANALOG	1	wordnet-synonym	Parallel
 ANALOG	1	wordnet-definition	Of a circuit or device having an output
@@ -6472,6 +6479,9 @@ ANDORRA	1	wordnet-definition	Small republic in the eastern Pyrenees between Spai
 ANDRADITE	1	wordnet-definition	Garnet consisting of calcium iron silicate
 ANDRADITE	2	wordnet-category	Kind of garnet
 ANDREISAKHAROV	2	wordnet-definition	Soviet physicist and dissident (Abbr.)
+ANDREW	1	claude	Apostle and fisherman
+ANDREW	2	claude	Prince, son of Elizabeth II
+ANDREW	3	claude	Jackson of the $20 bill
 ANDREW	2	phrase-blank	___ jackson
 ANDREW	3	phrase-blank	___ johnson
 ANDREW	3	phrase-blank	___ carnegie
@@ -6584,6 +6594,9 @@ ANGELICAL	3	wordnet-synonym	Saintly
 ANGELIQUE	2	wordnet-category	Kind of herb
 ANGELO	3	phrase-blank	San ___
 ANGELOLOGY	2	wordnet-category	Kind of theology
+ANGELS	1	claude	Halo wearers
+ANGELS	2	claude	Los Angeles baseball team
+ANGELS	3	claude	Startup investors
 ANGELS	3	wordnet-synonym	Saints
 ANGELS	3	wordnet-synonym	Backers
 ANGELS	2	wordnet-definition	Highest waterfall (Abbr.)
@@ -12022,6 +12035,9 @@ AUTOTOMY	2	wordnet-category	Kind of removal
 AUTOTROPH	2	wordnet-category	Kind of plant
 AUTOTROPHIC	1	wordnet-definition	Of or relating to organisms
 AUTOTROPHS	2	wordnet-category	Kinds of plants
+AUTUMN	1	claude	Fall season
+AUTUMN	2	claude	Leaf-raking time
+AUTUMN	3	claude	Season after summer
 AUTUMN	1	wordnet-synonym	Fall
 AUTUMN	1	wordnet-definition	Season when the leaves fall from the trees
 AUTUMN	2	wordnet-category	Kind of season
@@ -12468,6 +12484,9 @@ AWRY	1	wordnet-definition	Turned or twisted toward one side
 AWRY	1	wordnet-definition	Away from the correct or expected course
 AXENIC	1	wordnet-definition	Raised under sterile conditions
 AXENIC	2	wordnet-definition	Completely free from other organisms
+AXIAL	1	claude	Of an axis
+AXIAL	2	claude	Like Earth's tilt
+AXIAL	3	claude	Along a central line
 AXIAL	1	wordnet-definition	Of or relating to or resembling an axis of rotation
 AXIAL	2	wordnet-definition	Relating to or attached to the axis
 AXIALLY	1	wordnet-definition	With respect to an axis
@@ -14076,11 +14095,13 @@ BARRATRY	2	wordnet-category	Kind of traffic
 BARRATRY	2	wordnet-definition	Crime of a judge whose judgment is influenced by bribery
 BARRED	1	wordnet-definition	Preventing entry or exit or a course of action
 BARRED	2	wordnet-definition	Marked with stripes or bands
+BARREL	1	claude	Wine cask
+BARREL	2	claude	Gun tube
+BARREL	3	claude	Over a ___ (stuck)
 BARREL	3	wordnet-synonym	Cask
 BARREL	3	phrase-blank	Gun ___
 BARREL	1	wordnet-definition	Tube through which a bullet travels when a gun is fired
 BARREL	3	wordnet-synonym	Drum
-BARREL	2	wordnet-category	Kind of tube
 BARREL	2	wordnet-definition	Cylindrical container that holds liquids
 BARRELED	2	wordnet-definition	Tapered toward both ends
 BARRELHOUSE	1	wordnet-definition	Cheap drinking and dancing establishment
@@ -14835,12 +14856,14 @@ BEAMING	1	wordnet-synonym	Glad
 BEAMING	1	wordnet-definition	Cheerful and bright
 BEAMING	3	wordnet-synonym	Radiant
 BEAMING	2	wordnet-definition	Pleased and proud
+BEAMS	1	claude	Ceiling rafters
+BEAMS	2	claude	Smiles broadly
+BEAMS	3	claude	Light rays
 BEAMS	3	wordnet-synonym	Shines
 BEAMS	3	wordnet-synonym	Rays
 BEAMS	2	wordnet-category	Kinds of signals
 BEAMS	3	wordnet-synonym	Sends
 BEAMS	3	wordnet-synonym	Broadcasts
-BEAMS	3	wordnet-synonym	Shafts
 BEAN	3	phrase-blank	Black ___
 BEAN	1	wordnet-definition	Hit on the head, especially with a pitched baseball
 BEAN	3	wordnet-synonym	Dome
@@ -19175,6 +19198,9 @@ BOISTEROUSNESS	2	wordnet-definition	Property of being noisy and lively and unres
 BOKCHOY	2	wordnet-definition	Elongated head of dark green leaves on thick white stalks
 BOLA	1	wordnet-definition	Cord fastened around the neck with an ornamental clasp
 BOLA	2	wordnet-definition	Rope with weights attached to the ends
+BOLD	1	claude	Brave and daring
+BOLD	2	claude	Thick type
+BOLD	3	claude	___ and the Beautiful
 BOLD	1	wordnet-definition	Fearless and daring
 BOLD	1	wordnet-definition	Typeface with thick heavy lines
 BOLD	3	wordnet-synonym	Sheer
@@ -19748,6 +19774,9 @@ BOOTLEGS	2	derived	Contrabands
 BOOTLESS	2	wordnet-synonym	Vain
 BOOTLESS	2	wordnet-synonym	Futile
 BOOTLESS	1	wordnet-definition	Unproductive of success
+BOOTS	1	claude	Rain footwear
+BOOTS	2	claude	Kicks out
+BOOTS	3	claude	Starts up, as a computer
 BOOTS	3	wordnet-synonym	Trunks
 BOOTS	3	wordnet-synonym	Charges
 BOOTS	3	wordnet-synonym	Kicks
@@ -23525,6 +23554,9 @@ BUYER	1	wordnet-synonym	Purchaser
 BUYER	2	wordnet-synonym	Vendee
 BUYER	1	wordnet-definition	Person who buys
 BUYER	2	wordnet-category	Kind of customer
+BUYERS	1	claude	Mall shoppers
+BUYERS	2	claude	Paying customers
+BUYERS	3	claude	Home ___
 BUYERS	2	wordnet-synonym	Purchasers
 BUYERS	2	wordnet-category	Kinds of customers
 BUYFOOD	2	wordnet-synonym	Take out
@@ -23959,14 +23991,14 @@ CAJOLERY	1	wordnet-definition	Flattery intended to persuade
 CAJOLES	2	derived	Coaxes
 CAJOLING	2	derived	Coaxing
 CAJUN	1	wordnet-definition	Louisianian descended from Acadian immigrants from Nova Scotia
+CAKE	1	claude	Birthday dessert
+CAKE	2	claude	Piece of ___
+CAKE	3	claude	Coat with mud
 CAKE	1	wordnet-synonym	Bar
 CAKE	1	wordnet-synonym	Coat
 CAKE	3	wordnet-synonym	Patty
-CAKE	3	phrase-blank	Chocolate ___
-CAKE	3	phrase-blank	Birthday ___
 CAKE	1	wordnet-definition	Block of solid substance
 CAKE	1	wordnet-definition	Form a coat over
-CAKE	2	wordnet-category	Kind of block
 CAKED	2	wordnet-synonym	Coated
 CAKES	1	claude	Bakery treats
 CAKES	2	claude	Birthday desserts
@@ -26601,6 +26633,9 @@ CATNAPS	2	wordnet-synonym	Naps
 CATNAPS	2	wordnet-category	Kinds of sleepings
 CATNIP	1	wordnet-definition	Used in the past as a domestic remedy
 CATNIP	2	wordnet-category	Kind of herb
+CATS	1	claude	House felines
+CATS	2	claude	Broadway musical
+CATS	3	claude	Cool ___ (jazz fans)
 CATS	2	wordnet-synonym	Cts
 CATS	3	wordnet-synonym	Guys
 CATS	3	wordnet-synonym	Casts
@@ -26673,6 +26708,9 @@ CAULINE	2	wordnet-definition	Especially of leaves
 CAULK	1	wordnet-definition	Waterproof filler and sealant that is used in building
 CAULKED	1	wordnet-definition	Having cracks and crevices stopped up with a filler
 CAULKING	1	wordnet-definition	Waterproof filler and sealant that is used in building
+CAUSAL	1	claude	Of cause and effect
+CAUSAL	2	claude	Linked by reason
+CAUSAL	3	claude	___ relationship
 CAUSAL	3	phrase-blank	___ factor
 CAUSALAGENT	1	wordnet-synonym	Cause
 CAUSALAGENT	1	wordnet-definition	Any entity that produces an effect or is responsible for events
@@ -28327,12 +28365,13 @@ CHAW	2	wordnet-synonym	Chew
 CHAW	1	wordnet-definition	Wad of something chewable as tobacco
 CHAW	1	wordnet-definition	Chew without swallowing
 CHE	3	phrase-blank	___ guevara
+CHEAP	1	claude	Low in price
+CHEAP	2	claude	Tight with money
+CHEAP	3	claude	___ seats
 CHEAP	2	wordnet-synonym	Inexpensive
 CHEAP	3	wordnet-synonym	Loud
 CHEAP	3	wordnet-synonym	Flash
 CHEAP	1	wordnet-definition	Relatively low in price or charging low prices
-CHEAP	3	wordnet-synonym	Punk
-CHEAP	3	wordnet-synonym	Bum
 CHEAP	2	wordnet-definition	Tastelessly showy
 CHEAPEN	2	wordnet-synonym	Degrade
 CHEAPEN	1	wordnet-definition	Lower the grade of something
@@ -182776,6 +182815,7 @@ VERIFIERS	2	wordnet-category	Kinds of supporters
 VERIFIES	2	wordnet-synonym	Controls
 VERIFIES	3	wordnet-synonym	Asserts
 VERIFIES	3	wordnet-synonym	Affirms
+VERIFY	1	claude	Check to be sure
 VERIFY	2	claude	Check facts
 VERIFY	3	claude	Two-step ___
 VERIFY	2	wordnet-synonym	Control
@@ -185090,6 +185130,9 @@ WALT	2	phrase-blank	___ disney
 WALT	2	phrase-blank	___ whitman
 WALTDISNEY	1	wordnet-abbreviation	Walter Elias Disney, for short
 WALTDISNEY	2	wordnet-definition	United States film maker who pioneered animated cartoons (Abbr.)
+WALTER	1	claude	Cronkite of the evening news
+WALTER	2	claude	White of "Breaking Bad"
+WALTER	3	claude	Disney's first name
 WALTER	3	phrase-blank	___ reed
 WALTER	3	phrase-blank	___ scott
 WALTER	3	phrase-blank	___ lippmann
@@ -185387,6 +185430,9 @@ WARN	3	wordnet-synonym	Discourage
 WARN	3	wordnet-synonym	Admonish
 WARN	1	wordnet-definition	Notify of danger, potential harm, or risk
 WARN	2	wordnet-definition	Advise or counsel in terms of someone's behavior
+WARNED	1	claude	Gave a caution
+WARNED	2	claude	Gave a heads-up
+WARNED	3	claude	Told in advance
 WARNED	3	wordnet-synonym	Discouraged
 WARNED	3	wordnet-synonym	Admonished
 WARNER	1	claude	Bros. of film
@@ -185540,6 +185586,9 @@ WASHCLOTH	2	wordnet-synonym	Flannel
 WASHCLOTHS	2	derived	Flannels
 WASHDAY	1	wordnet-definition	Day set aside for doing household laundry
 WASHDAY	2	wordnet-category	Kind of day
+WASHED	1	claude	Cleaned with soap
+WASHED	2	claude	___ up (past one's prime)
+WASHED	3	claude	Ran through the laundry
 WASHED	2	wordnet-definition	Sometimes used in combination
 WASHER	2	wordnet-category	Kind of worker
 WASHER	2	wordnet-definition	Seal consisting of a flat disk placed to prevent leakage
@@ -187900,14 +187949,14 @@ WINDOWSILL	2	wordnet-category	Kind of sill
 WINDOWSILLS	2	wordnet-category	Kinds of sills
 WINDPIPE	2	wordnet-synonym	Trachea
 WINDPIPE	1	wordnet-definition	Membranous tube with cartilaginous rings
+WINDS	1	claude	Gusty breezes
+WINDS	2	claude	Coils up, as yarn
+WINDS	3	claude	Turns a watch's crown
 WINDS	2	wordnet-synonym	Threads
 WINDS	2	wordnet-synonym	Noses
 WINDS	2	wordnet-synonym	Twists
 WINDS	2	wordnet-synonym	Scents
 WINDS	2	wordnet-synonym	Wanders
-WINDS	3	wordnet-synonym	Curves
-WINDS	3	wordnet-synonym	Rolls
-WINDS	3	wordnet-synonym	Wraps
 WINDSCREEN	1	wordnet-definition	Transparent screen to protect occupants of a vehicle
 WINDSCREEN	2	wordnet-category	Kind of screen
 WINDSCREENS	2	wordnet-category	Kinds of screens
@@ -188424,6 +188473,9 @@ WITWATERSRAND	1	wordnet-definition	Rocky region in the southern Transvaal in nor
 WITWATERSRAND	2	wordnet-category	Kind of region
 WIVE	1	wordnet-definition	Take as a wife
 WIVE	2	wordnet-definition	Marry a woman, take a wife
+WIVES	1	claude	Married women
+WIVES	2	claude	Henry VIII had six
+WIVES	3	claude	Old ___' tale
 WIVES	2	wordnet-category	Kinds of womans
 WIZ	1	wordnet-synonym	Star
 WIZ	2	wordnet-synonym	Sensation
@@ -189151,6 +189203,9 @@ WORTHLESSNESS	1	wordnet-definition	Having no qualities that would render it valu
 WORTHLESSNESS	2	wordnet-category	Kind of quality
 WORTHLESSNESS	2	wordnet-definition	Quality of being without practical use
 WORTHWHILE	1	wordnet-definition	Sufficiently valuable to justify the investment of time or interest
+WORTHY	1	claude	Deserving of praise
+WORTHY	2	claude	Of real merit
+WORTHY	3	claude	"We're not ___!"
 WORTHY	2	wordnet-synonym	Suitable
 WORTHY	3	wordnet-synonym	Desirable
 WORTHY	1	wordnet-definition	Being honorable or admirable
@@ -190480,6 +190535,9 @@ ZIMBABWE	2	wordnet-synonym	Rhodesia
 ZIMBABWE	1	wordnet-definition	Landlocked republic in south central Africa formerly called Rhodesia
 ZIMBABWEAN	2	wordnet-category	Kind of African
 ZIMBABWEANS	2	wordnet-category	Kinds of Africans
+ZINC	1	claude	Element in pennies
+ZINC	2	claude	___ oxide (sunscreen)
+ZINC	3	claude	Galvanizing metal
 ZINC	3	phrase-blank	___ oxide
 ZINC	3	phrase-blank	___ deficiency
 ZINC	1	wordnet-definition	Bluish-white lustrous metallic element
