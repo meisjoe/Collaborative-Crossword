@@ -5,6 +5,8 @@ import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
 import { PUZZLE_SIZE, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
+import { OfflinePuzzles, OfflineStatus } from "../../components/OfflinePuzzles";
+import { useOffline } from "../../lib/offline";
 import type { Difficulty } from "../../lib/types";
 import { Body, Button, Card, ErrorText, Heading, Screen } from "../../components/ui";
 
@@ -22,6 +24,7 @@ export default function Play() {
   const router = useRouter();
   const { allowance } = useAllowance();
   const [games, setGames] = useState<GameRow[]>([]);
+  const { online, syncedAt } = useOffline();
 
   useFocusEffect(
     useCallback(() => {
@@ -30,15 +33,24 @@ export default function Play() {
         .select("id, started_at, completed_at, group_id, puzzles(title, size, difficulty, difficulty_score), groups(name)")
         .order("started_at", { ascending: false })
         .limit(20)
-        .then(({ data }) => setGames((data as any) ?? []));
-    }, []),
+        .then(({ data }) => data && setGames(data as any));
+    }, [syncedAt]),
   );
 
   const inProgress = games.filter((g) => !g.completed_at);
   const done = games.filter((g) => g.completed_at);
 
+  if (!online) {
+    return (
+      <Screen>
+        <OfflinePuzzles />
+      </Screen>
+    );
+  }
+
   return (
     <Screen>
+      <OfflineStatus />
       <Card>
         <Heading>New puzzle</Heading>
         <PuzzlePicker size={PUZZLE_SIZE} />

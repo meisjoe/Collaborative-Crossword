@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getCalendars } from "expo-localization";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 import { supabase } from "./supabase";
 import { needsSecondStep } from "./twoFactor";
 import type { Profile } from "./types";
@@ -32,6 +34,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setSecondStep(pending);
     if (pending) return setProfile(null); // nothing loads until the app code is entered
     const { data, error } = await supabase.from("profiles").select("*").eq("id", s.user.id).single();
+    if (error && isOffline(error)) {
+      // No connection: use the copy saved last time.
+      const saved = await AsyncStorage.getItem(`profile:${s.user.id}`).catch(() => null);
+      return setProfile(saved ? (JSON.parse(saved) as Profile) : null);
+    }
+    if (data) AsyncStorage.setItem(`profile:${s.user.id}`, JSON.stringify(data)).catch(() => {});
     if (error?.message.includes("account_suspended")) {
       suspended = true;
       await supabase.auth.signOut();
@@ -50,9 +58,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
-      setSession(data.session);
-      await loadProfile(data.session);
+    supabase.auth.getSession().then(async ({ data, error }) => {
+      // Offline with an expired sign-in token, the refresh fails: keep the
+      // saved session so the player can keep solving; it refreshes once online.
+      const s = data.session ?? (error && isOffline(error) ? await savedSession() : null);
+      setSession(s);
+      await loadProfile(s);
       setLoading(false);
 
     });
@@ -72,3 +83,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export const useAuth = () => useContext(AuthContext);
+
+const isOffline = (e: { message?: string }) => /fetch|network|load failed|timed? ?out|abort/i.test(e.message ?? "");
+
+async function savedSession(): Promise<Session | null> {
+  const key = (supabase.auth as unknown as { storageKey: string }).storageKey;
+  const raw = Platform.OS === "web" ? globalThis.localStorage?.getItem(key) : await AsyncStorage.getItem(key);
+  try {
+    const s = raw ? JSON.parse(raw) : null;
+    return s?.access_token && s?.user ? (s as Session) : null;
+  } catch {
+    return null;
+  }
+}

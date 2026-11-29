@@ -20,22 +20,45 @@ import { penaltyNote, useGameHelp } from "../../lib/help";
 import { describeAllowance, useAllowance } from "../../lib/play";
 import { PUZZLE_SIZE } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
+import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [game, setGame] = useState<Game | null>(null);
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [error, setError] = useState("");
+  const off = useOffline();
+  const router = useRouter();
+  const movedTo = off.store.moved[id];
+
+  // A game started offline has a server id once it's synced.
+  useEffect(() => {
+    if (movedTo) router.replace(`/game/${movedTo}`);
+  }, [movedTo, router]);
 
   useEffect(() => {
+    if (!off.ready || movedTo) return;
+    const saved = () => {
+      const b = off.boardFor(id);
+      if (!b) return false;
+      setGame(b.game);
+      setPuzzle(b.puzzle);
+      return true;
+    };
     (async () => {
+      if (isLocalGame(id)) return saved() || setError("This puzzle isn't saved on this device.");
       const { data: g, error } = await supabase.from("games").select("*").eq("id", id).maybeSingle();
+      if (error && isNetworkError(error)) {
+        off.noConnection();
+        return saved() || setError("You're offline, and this puzzle isn't saved on this device.");
+      }
       if (error || !g) return setError(error ? friendlyError(error) : "This puzzle isn't available to you.");
       const { data: p } = await supabase.from("puzzles").select("*").eq("id", g.puzzle_id).single();
       setGame(g);
       setPuzzle(p);
     })();
-  }, [id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, off.ready]);
 
   if (error) return <View style={{ padding: 16 }}><ErrorText>{error}</ErrorText></View>;
   if (!game || !puzzle) return <Loading />;
@@ -71,22 +94,59 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [pickNext, setPickNext] = useState(false);
   const { allowance } = useAllowance();
   const [nextGame, setNextGame] = useState<{ id: string; started_by: string } | null>(null);
+  const off = useOffline();
+  const offRef = useRef(off);
+  offRef.current = off;
+  const local = isLocalGame(initialGame.id);
+  const offline = local || !off.online;
 
   // Solo: your letters use the normal text color, so revealed (blue) letters stand out.
   const colors = isGroup ? groupData.colors : {};
   const done = !!game.completed_at;
 
-  // ---- load + live updates for squares and game status
+  // ---- load squares: from the server, with any letters typed offline on top;
+  // or from the copy on this device when there's no connection. Reloads after
+  // each sync, since a sync can hand words to whoever finished them first.
   useEffect(() => {
+    const o = offRef.current;
+    const fromDevice = () => {
+      const b = o.boardFor(game.id);
+      if (!b) return;
+      const map: Record<number, Cell> = {};
+      for (const c of b.cells) map[c.idx] = c;
+      setCells(map);
+    };
+    if (local) return fromDevice();
     supabase
       .from("game_cells")
       .select("*")
       .eq("game_id", game.id)
-      .then(({ data }) => {
-        const map: Record<number, Cell> = {};
-        for (const c of data ?? []) map[c.idx] = c;
-        setCells(map);
+      .then(({ data, error }) => {
+        if (error) {
+          if (isNetworkError(error)) o.noConnection();
+          return fromDevice();
+        }
+        o.remember(game, puzzle, data ?? []);
+        fromDevice();
       });
+    supabase
+      .from("games")
+      .select("*")
+      .eq("id", game.id)
+      .maybeSingle()
+      .then(({ data }) => data && setGame(data));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.id, local, off.syncedAt]);
+
+  // Losing the connection mid-game: keep what's on screen on the device.
+  useEffect(() => {
+    if (offline && !local) offRef.current.remember(game, puzzle, Object.values(cells));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offline]);
+
+  // ---- live updates for squares and game status
+  useEffect(() => {
+    if (local) return;
     const ch = supabase
       .channel(`game-${game.id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${game.id}` }, (p) => {
@@ -107,18 +167,18 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     return () => {
       supabase.removeChannel(ch);
     };
-  }, [game.id]);
+  }, [game.id, local]);
 
   // ---- points are hidden while solving (so they can't be used to check
   // answers) and shown once the puzzle is finished.
   useEffect(() => {
-    if (!done) return;
+    if (!done || local) return;
     supabase.rpc("my_game_points", { gm: game.id }).then(({ data }) => setMyPoints((data as number) ?? 0));
   }, [done, game.id]);
 
   // ---- group games: notice when someone starts the next puzzle
   useEffect(() => {
-    if (!initialGame.group_id) return;
+    if (!initialGame.group_id || local) return;
     const ch = supabase
       .channel(`next-${initialGame.id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "games", filter: `group_id=eq.${initialGame.group_id}` }, (p) => {
@@ -134,7 +194,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   // ---- see where everyone else is (group games)
   const presence = useRef<ReturnType<typeof supabase.channel> | null>(null);
   useEffect(() => {
-    if (!isGroup) return;
+    if (!isGroup || local) return;
     const ch = supabase.channel(`presence-${game.id}`, { config: { presence: { key: me } } });
     ch.on("presence", { event: "sync" }, () => {
       const state = ch.presenceState<{ idx: number; name: string }>();
@@ -203,12 +263,17 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         else delete next[idx];
         return next;
       });
+      // Offline: keep it on the device with the time it was typed.
+      if (offline) return offRef.current.type(game.id, idx, letter);
       const { error } = letter
         ? await supabase.from("game_cells").upsert({ game_id: game.id, idx, letter })
         : await supabase.from("game_cells").delete().eq("game_id", game.id).eq("idx", idx);
-      if (error) setError(friendlyError(error));
+      if (error && isNetworkError(error)) {
+        offRef.current.noConnection();
+        offRef.current.type(game.id, idx, letter);
+      } else if (error) setError(friendlyError(error));
     },
-    [cells, done, game.id, me],
+    [cells, done, game.id, me, offline],
   );
 
   const typeLetter = useCallback(
@@ -283,6 +348,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   async function runHelp(action: HelpAction) {
     setError("");
     if (!clue) return;
+    if (offline) return setError("Help needs a connection. Your letters are saved and will sync when you're back online.");
     const wordCells = a.cellsOf(clue);
     const scopeCells = (scope: "square" | "word" | "puzzle") => (scope === "square" ? [sel.idx] : scope === "word" ? wordCells : null);
     if (action.kind === "hint") {
@@ -313,7 +379,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   }
 
   // ---- layout
-  const sidePanel = wide && isGroup ? 380 : 0;
+  const sidePanel = wide && isGroup && !offline ? 380 : 0;
   const clueColumns = wide ? 300 : 0;
   const availW = Math.min(width - 32 - sidePanel - clueColumns, 560);
   const availH = height - (showKeyboard ? 300 : 160);
@@ -327,7 +393,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       options={{
         title: puzzle.title,
         headerRight: () =>
-          isGroup && !wide ? (
+          isGroup && !wide && !offline ? (
             <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 12 }} accessibilityLabel="Chat" testID="toggle-chat">
               <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
             </Pressable>
@@ -336,7 +402,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     />
   );
 
-  if (chatOpen && isGroup && !wide) {
+  if (chatOpen && isGroup && !wide && !offline) {
     return (
       <>
         {header}
@@ -344,6 +410,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       </>
     );
   }
+
+  const offlineNote = offline ? (
+    <Text style={{ color: t.muted, fontSize: 13, textAlign: "center" }} testID="offline-note">
+      {local
+        ? "Started offline. It's saved on this device and syncs when you're back online."
+        : "You're offline. Your letters are saved and will sync when you're back online."}
+    </Text>
+  ) : null;
 
   const status = (
     <View style={styles.status}>
@@ -488,6 +562,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         {header}
         <View style={{ flex: 1, backgroundColor: t.bg, paddingHorizontal: 8, paddingTop: 6, gap: 6 }}>
           {status}
+          {offlineNote}
           <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} />
           {clueBar}
           {done ? actions : compactActions}
@@ -504,6 +579,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <View style={{ flex: 1, flexDirection: "row", backgroundColor: t.bg }}>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 10, alignItems: "center" }}>
           {status}
+          {offlineNote}
           <View style={{ flexDirection: "row", gap: 20, alignItems: "flex-start" }}>
             <View style={{ gap: 10, width: gridWidth }}>
               <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
@@ -514,7 +590,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {actions}
           {error ? <Body muted>{error}</Body> : null}
         </ScrollView>
-        {wide && isGroup && (
+        {wide && isGroup && !offline && (
           <View style={{ width: sidePanel, borderLeftWidth: 1, borderColor: t.line }}>
             <Chat groupId={game.group_id!} gameId={game.id} names={groupData.names} colors={groupData.colors} />
           </View>

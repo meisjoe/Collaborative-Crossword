@@ -7,6 +7,17 @@ import { ThemeProvider, useAppearance, useTheme } from "../lib/theme";
 import { Button, Card, Loading, Screen } from "../components/ui";
 import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
 import { supabase } from "../lib/supabase";
+import { OfflineProvider } from "../lib/offline";
+import { Platform } from "react-native";
+
+// Web: keep the app itself cached so a closed tab can reopen without a
+// connection (the puzzles are kept by the offline store). Not in development,
+// where the bundle changes on every save.
+if (Platform.OS === "web" && !__DEV__ && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  const register = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register);
+}
 
 // Remember where someone was headed (e.g. a friend link) while they sign in.
 let pendingPath: string | null = null;
@@ -91,7 +102,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <AuthProvider>
-          <Gate />
+          <OfflineProvider>
+            <Gate />
+          </OfflineProvider>
         </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>
