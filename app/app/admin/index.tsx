@@ -62,6 +62,7 @@ export default function AdminHome() {
         </Body>
         <Button title="Open support inbox" onPress={() => router.push("/admin/support")} testID="admin-inbox" />
         <Button kind="secondary" title="Clues to review" onPress={() => router.push("/admin/clues")} testID="admin-clues" />
+        <Button kind="secondary" title="Excluded words" onPress={() => router.push("/admin/words")} testID="admin-words" />
       </Card>
 
       <Card>

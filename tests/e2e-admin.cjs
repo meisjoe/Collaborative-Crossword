@@ -114,6 +114,21 @@ async function signIn(p, name) {
   await pat.getByText('New puzzle').waitFor({ timeout: 20000 });
   step('Unbanned: Pat signs in again');
 
+  // Excluded words: add one, see it listed, allow it again.
+  await boss.goto(BASE + '/admin', { waitUntil: 'networkidle' });
+  await vis(boss.getByTestId('admin-words')).click();
+  await vis(boss.getByTestId('excluded-SMUT')).waitFor({ timeout: 10000 });
+  const word = `ZQX${run.replace(/[^a-z]/g, '').toUpperCase().slice(0, 3)}`;
+  await vis(boss.getByTestId('exclude-word')).fill(word.toLowerCase());
+  await vis(boss.getByTestId('exclude-reason')).fill('Testing the list');
+  await vis(boss.getByTestId('word-usage')).waitFor({ timeout: 10000 });
+  await vis(boss.getByTestId('exclude-add')).click();
+  await vis(boss.getByTestId(`excluded-${word}`)).waitFor({ timeout: 10000 });
+  await boss.screenshot({ path: `${OUT}/admin-words.png`, fullPage: true });
+  await vis(boss.getByTestId(`allow-${word}`)).click();
+  await boss.getByTestId(`excluded-${word}`).waitFor({ state: 'detached', timeout: 10000 });
+  step('Admin excluded a word, saw it listed, and allowed it again');
+
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await browser.close();
 })().catch((e) => {

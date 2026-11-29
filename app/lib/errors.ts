@@ -53,6 +53,8 @@ const MESSAGES: Record<string, string> = {
   "Invalid TOTP code": "That code didn't work. Codes change every 30 seconds; check the time on your phone is right.",
   clue_contains_answer: "The clue can't contain the answer.",
   bad_clue: "Clues can be 1 to 80 characters.",
+  bad_word: "Enter a word of 2 to 30 letters.",
+  not_excluded: "That word isn't on the list.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
 };

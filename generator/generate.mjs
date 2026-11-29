@@ -49,6 +49,7 @@ const HELP = `Usage: node generate.mjs [options]
   --no-clues          no clues at all
   --draft-clues       with --no-clues: rough clues from dictionary definitions,
                       for testing the app (not for publishing)
+  --exclude-file F    more words to keep out, one per line (repeatable)
   --title TEXT        puzzle title
   --author TEXT       byline
   --seed N            random seed, to reproduce a puzzle
@@ -70,6 +71,7 @@ const { values: opt } = parseArgs({
     "no-clues": { type: "boolean", default: false },
     "draft-clues": { type: "boolean", default: false },
     "bank-clues": { type: "boolean", default: false },
+    "exclude-file": { type: "string", multiple: true, default: [] },
     "max-abbrevs": { type: "string" },
     "no-abbreviations": { type: "boolean", default: false },
     title: { type: "string" },
@@ -116,6 +118,7 @@ const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
   exclude: [
     ...readList(EXCLUDE_FILE),
+    ...opt["exclude-file"].flatMap(readList), // e.g. the admins' list, from the puzzle worker
     ...readList(ADULT_FILE),
     ...flaggedOut(),
     ...(opt["no-abbreviations"] ? lex.abbreviations : []),

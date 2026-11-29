@@ -32,9 +32,24 @@ const once = process.argv.includes("--once");
 const db = serviceClient();
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-function generate(size, level) {
+// The admins' excluded words (Admin > Excluded words), fresh for every puzzle.
+async function excludedWords(dir) {
+  const words = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("excluded_words").select("word").range(from, from + 999);
+    if (error) throw error;
+    words.push(...data.map((r) => r.word));
+    if (data.length < 1000) break;
+  }
+  const file = path.join(dir, "excluded.txt");
+  fs.writeFileSync(file, words.join("\n") + "\n");
+  return file;
+}
+
+async function generate(size, level) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "puzzle-"));
-  const args = [generator, "--size", String(size), "--difficulty", level, "--count", "1", "--seed", String(Math.floor(Math.random() * 1e9)), "--out", out];
+  const args = [generator, "--size", String(size), "--difficulty", level, "--count", "1", "--seed", String(Math.floor(Math.random() * 1e9)), "--out", out,
+    "--exclude-file", await excludedWords(out)];
   // Without ANTHROPIC_API_KEY the generator takes clues from the clue bank.
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { cwd: path.dirname(generator), stdio: ["ignore", "ignore", "pipe"] });
