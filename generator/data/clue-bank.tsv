@@ -140721,12 +140721,14 @@ REMAKE	2	wordnet-category	Kind of creation
 REMAKES	2	wordnet-category	Kinds of creations
 REMAKING	1	wordnet-definition	Creation that is created again or anew
 REMAKING	2	wordnet-category	Kind of creation
+REMAND	1	claude	Send back to a lower court
+REMAND	2	claude	Return to custody
+REMAND	3	claude	Legal send-back
 REMAND	2	wordnet-synonym	Remit
 REMAND	3	wordnet-synonym	Jail
 REMAND	3	wordnet-synonym	Lag
 REMAND	1	wordnet-definition	Act of sending an accused person back into custody to await trial
 REMAND	1	wordnet-definition	Refer to another committee or authority or court for decision
-REMAND	2	wordnet-category	Kind of return
 REMANDED	3	wordnet-synonym	Imprisoned
 REMANDED	3	wordnet-synonym	Incarcerated
 REMANDING	3	derived	Jailing
@@ -141233,12 +141235,14 @@ RENTIERS	2	wordnet-category	Kinds of investors
 RENTING	1	wordnet-synonym	Rental
 RENTING	1	wordnet-definition	Act of paying for the use of something
 RENTING	2	wordnet-category	Kind of transaction
+RENTS	1	claude	Leases out
+RENTS	2	claude	Monthly housing payments
+RENTS	3	claude	Tears, old-style
 RENTS	2	wordnet-synonym	Leases
 RENTS	3	wordnet-synonym	Tears
 RENTS	3	wordnet-synonym	Lets
 RENTS	3	wordnet-synonym	Splits
 RENTS	3	wordnet-synonym	Takes
-RENTS	3	wordnet-synonym	Hires
 RENTSEEKING	1	wordnet-definition	Theory that a person
 RENTSEEKING	2	wordnet-category	Kind of economic theory
 RENUNCIANT	1	wordnet-definition	Used especially of behavior
@@ -143466,6 +143470,9 @@ REVILE	1	wordnet-definition	Spread negative information about
 REVILED	1	derived	Railed
 REVILES	2	wordnet-synonym	Rails
 REVILING	2	wordnet-synonym	Railing
+REVISE	1	claude	Edit a draft
+REVISE	2	claude	Update, as a forecast
+REVISE	3	claude	Study for exams, in Britain
 REVISE	1	wordnet-definition	Act of rewriting something
 REVISE	2	wordnet-category	Kind of rewriting
 REVISED	2	phrase-blank	___ version
@@ -143881,12 +143888,13 @@ RIBBING	3	wordnet-synonym	Tease
 RIBBING	1	wordnet-definition	Framework of ribs
 RIBBING	2	wordnet-category	Kind of framework
 RIBBING	2	wordnet-definition	Act of harassing someone playfully or maliciously
+RIBBON	1	claude	Gift wrap trim
+RIBBON	2	claude	Blue ___ (first prize)
+RIBBON	3	claude	Typewriter ink strip
 RIBBON	1	wordnet-synonym	Thread
 RIBBON	3	wordnet-synonym	Palm
 RIBBON	3	wordnet-synonym	Medal
-RIBBON	2	phrase-blank	Blue ___
 RIBBON	1	wordnet-definition	Any long object resembling a thin line
-RIBBON	2	wordnet-category	Kind of object
 RIBBON	2	wordnet-definition	Award for winning a championship or commemorating some other event
 RIBBONS	2	wordnet-synonym	Threads
 RIBBONS	3	wordnet-synonym	Palms
@@ -144545,6 +144553,9 @@ RISE	1	wordnet-synonym	Come up
 RISE	3	wordnet-synonym	Ascending
 RISE	1	wordnet-definition	Growth in strength or number or importance
 RISE	1	wordnet-definition	Move upward
+RISEN	1	claude	Up from bed
+RISEN	2	claude	Like baked bread
+RISEN	3	claude	Gone up, as prices
 RISEN	1	wordnet-definition	Above the horizon
 RISER	2	wordnet-category	Kind of actor
 RISER	2	wordnet-definition	Vertical pipe in a building
@@ -144871,6 +144882,9 @@ ROASTS	3	wordnet-synonym	Guys
 ROASTS	3	wordnet-synonym	Ribs
 ROASTS	3	wordnet-synonym	Knocks
 ROASTS	2	wordnet-category	Kinds of cuts
+ROB	1	claude	Hold up a bank
+ROB	2	claude	Steal from
+ROB	3	claude	___ Peter to pay Paul
 ROB	3	wordnet-synonym	Hook
 ROB	3	wordnet-synonym	Plume
 ROB	1	wordnet-definition	Take something away by force or without the consent of the owner
@@ -146258,12 +146272,14 @@ RUGOSE	1	wordnet-definition	Of leaves
 RUGS	2	wordnet-synonym	Carpets
 RUHR	1	wordnet-definition	Tributary of the Rhine
 RUHR	2	wordnet-category	Kind of river
+RUIN	1	claude	Totally wreck
+RUIN	2	claude	Ancient remains
+RUIN	3	claude	Spoil completely
 RUIN	1	wordnet-synonym	Destroy
 RUIN	1	wordnet-definition	Irrecoverable state of devastation and destruction
 RUIN	1	wordnet-definition	Destroy completely
 RUIN	3	wordnet-synonym	Break
 RUIN	3	wordnet-synonym	Bankrupt
-RUIN	2	wordnet-category	Kind of devastation
 RUINATION	1	wordnet-definition	Irrecoverable state of devastation and destruction
 RUINATION	3	wordnet-synonym	Downfall
 RUINATION	2	wordnet-category	Kind of devastation
@@ -146318,6 +146334,9 @@ RULER	2	claude	12-inch measuring stick
 RULER	3	claude	King or queen
 RULER	2	wordnet-category	Kind of actor
 RULER	2	wordnet-definition	Measuring stick consisting of a strip of wood or metal
+RULERS	1	claude	Reigning monarchs
+RULERS	2	claude	Measuring sticks
+RULERS	3	claude	Kings and queens
 RULERS	2	wordnet-category	Kinds of actors
 RULES	1	claude	Game regulations
 RULES	2	claude	Reigns over
@@ -147179,14 +147198,14 @@ SAIDA	2	wordnet-category	Kind of city
 SAIGA	2	wordnet-category	Kind of antelope
 SAIGON	1	wordnet-definition	City in South Vietnam
 SAIGON	2	wordnet-category	Kind of city
+SAIL	1	claude	Boat's canvas
+SAIL	2	claude	Glide over water
+SAIL	3	claude	Set ___
 SAIL	1	wordnet-synonym	Sheet
 SAIL	2	wordnet-synonym	Canvas
 SAIL	3	wordnet-synonym	Cruise
-SAIL	3	wordnet-synonym	Sweep
 SAIL	1	wordnet-definition	Large piece of fabric by means of
 SAIL	1	wordnet-definition	Traverse or travel on
-SAIL	3	wordnet-synonym	Voyage
-SAIL	3	wordnet-synonym	Navigate
 SAILBOAT	1	wordnet-definition	Small sailing vessel
 SAILCLOTH	1	wordnet-definition	Strong fabric used for making sails and tents
 SAILCLOTH	2	wordnet-category	Kind of fabric
@@ -147436,6 +147455,9 @@ SALIENT	2	wordnet-category	Kind of projection
 SALIENTS	2	wordnet-category	Kinds of projections
 SALINA	2	wordnet-category	Kind of town
 SALINAS	2	wordnet-category	Kinds of towns
+SALINE	1	claude	Salty, as a solution
+SALINE	2	claude	IV solution
+SALINE	3	claude	Contact lens rinse
 SALINE	3	phrase-blank	___ solution
 SALINE	1	wordnet-definition	Containing salt
 SALINE	1	wordnet-definition	Isotonic solution of sodium chloride and distilled water
@@ -147564,6 +147586,9 @@ SALTONSEA	2	wordnet-category	Kind of lake
 SALTPETER	1	wordnet-definition	Used especially as a fertilizer and explosive
 SALTPETER	2	wordnet-category	Kind of nitrate
 SALTPORK	2	wordnet-category	Kind of pork
+SALTS	1	claude	Epsom ___
+SALTS	2	claude	Old sailors
+SALTS	3	claude	Seasons with sodium
 SALTS	1	wordnet-abbreviation	Strategic Arms Limitation Talks, for short
 SALTS	2	wordnet-category	Kinds of compounds
 SALTS	2	wordnet-definition	Negotiations between the United States (Abbr.)
@@ -148405,12 +148430,12 @@ SAUTERNES	1	wordnet-definition	Semisweet golden-colored table
 SAUTERNES	2	wordnet-category	Kind of white wine
 SAUVIGNONBLANC	1	wordnet-definition	White wine grape grown in California
 SAUVIGNONBLANC	2	wordnet-definition	California wine
+SAVAGE	1	claude	Wild and fierce
+SAVAGE	2	claude	Brutal in attack
 SAVAGE	1	wordnet-synonym	Fell
 SAVAGE	2	wordnet-synonym	Cruel
 SAVAGE	3	wordnet-synonym	Wolf
 SAVAGE	3	wordnet-synonym	Blast
-SAVAGE	3	wordnet-synonym	Beast
-SAVAGE	3	wordnet-synonym	Feral
 SAVAGE	1	wordnet-definition	Able or disposed to inflict pain or suffering
 SAVAGE	1	wordnet-definition	Member of an uncivilized people
 SAVAGED	3	wordnet-synonym	Blasted
@@ -148851,6 +148876,9 @@ SCAR	2	wordnet-synonym	Mark
 SCAR	3	wordnet-synonym	Scratch
 SCAR	1	wordnet-definition	Mark left by the healing of injured tissue
 SCAR	2	wordnet-definition	Indication of damage
+SCARCE	1	claude	In short supply
+SCARCE	2	claude	Hard to find
+SCARCE	3	claude	Make oneself ___ (disappear)
 SCARCE	1	wordnet-synonym	Just
 SCARCE	1	wordnet-synonym	Hardly
 SCARCE	3	wordnet-synonym	Barely
@@ -149422,6 +149450,9 @@ SCORECARD	1	wordnet-synonym	Card
 SCORECARD	2	wordnet-category	Kind of record
 SCORECARDS	1	wordnet-synonym	Cards
 SCORECARDS	2	wordnet-category	Kinds of records
+SCORED	1	claude	Made a goal
+SCORED	2	claude	Graded, as a test
+SCORED	3	claude	Etched lines on
 SCORED	2	wordnet-synonym	Marked
 SCOREKEEPER	2	wordnet-category	Kind of official
 SCORELESS	2	wordnet-synonym	Pointless
@@ -149632,12 +149663,12 @@ SCRAMBLING	3	wordnet-synonym	Beating
 SCRAMS	1	wordnet-synonym	Gets
 SCRANTON	1	wordnet-definition	Industrial city of northeastern Pennsylvania
 SCRANTON	2	wordnet-category	Kind of city
+SCRAP	1	claude	Leftover piece
+SCRAP	2	claude	Toss out
+SCRAP	3	claude	___ metal
 SCRAP	1	wordnet-synonym	Bit
 SCRAP	1	wordnet-synonym	Chip
 SCRAP	2	wordnet-synonym	Junk
-SCRAP	3	wordnet-synonym	Dispute
-SCRAP	3	wordnet-synonym	Trash
-SCRAP	3	wordnet-synonym	Quarrel
 SCRAP	1	wordnet-definition	Small fragment of something broken off from the whole
 SCRAP	1	wordnet-definition	Dispose of
 SCRAPBOOK	1	wordnet-definition	Album into which clippings or notes or pictures can be pasted
@@ -152375,13 +152406,14 @@ SEWARD	2	wordnet-category	Kind of politician
 SEWED	2	wordnet-synonym	Sewn
 SEWED	2	wordnet-synonym	Stitched
 SEWED	1	wordnet-definition	Fastened with stitches
+SEWER	1	claude	Underground drain
+SEWER	2	claude	One who stitches
+SEWER	3	claude	Manhole access
 SEWER	3	wordnet-synonym	Toilet
 SEWER	3	wordnet-synonym	Gutter
 SEWER	2	phrase-blank	___ system
-SEWER	3	phrase-blank	Storm ___
 SEWER	1	wordnet-definition	Waste pipe that carries away sewage or surface water
 SEWER	1	wordnet-definition	Someone who sews
-SEWER	2	wordnet-category	Kind of drain
 SEWERAGE	2	wordnet-synonym	Sewage
 SEWERAGE	2	wordnet-category	Kind of waste
 SEWERAGE	2	wordnet-definition	Waste pipe that carries away sewage or surface water
@@ -152603,6 +152635,9 @@ SHAKY	3	wordnet-synonym	Trembling
 SHAKY	3	wordnet-synonym	Shivering
 SHAKY	3	wordnet-synonym	Precarious
 SHAKY	2	wordnet-definition	Vibrating slightly and irregularly
+SHALE	1	claude	Layered rock
+SHALE	2	claude	Oil source rock
+SHALE	3	claude	Fracking target
 SHALE	2	phrase-blank	Oil ___
 SHALE	3	phrase-blank	___ oil
 SHALE	1	wordnet-definition	Sedimentary rock formed by the deposition of successive layers of clay
@@ -154393,7 +154428,9 @@ SIDEBOARDS	2	wordnet-category	Kinds of boards
 SIDECAR	1	wordnet-definition	Cocktail made of orange liqueur with lemon juice and brandy
 SIDECAR	2	wordnet-category	Kind of cocktail
 SIDECARS	2	wordnet-category	Kinds of cocktails
-SIDED	3	derived	Faced
+SIDED	1	claude	Took the part of, with "with"
+SIDED	2	claude	Two-___ (like a coin)
+SIDED	3	claude	One-___ (unfair)
 SIDEDISH	1	wordnet-definition	Dish that is served with, but is subordinate to, a main course
 SIDEDISH	2	wordnet-category	Kind of dish
 SIDEDOOR	1	claude	Alternate entrance
@@ -154560,6 +154597,9 @@ SIFTERS	2	wordnet-category	Kinds of sieves
 SIFTING	1	wordnet-definition	Act of separating grain from chaff
 SIFTING	2	wordnet-category	Kind of separation
 SIFTS	3	wordnet-synonym	Strains
+SIGH	1	claude	Weary breath
+SIGH	2	claude	"Ho-hum" sound
+SIGH	3	claude	___ of relief
 SIGH	1	wordnet-definition	Utterance made by exhaling audibly
 SIGH	1	wordnet-definition	Breathe deeply and heavily
 SIGH	2	wordnet-category	Kind of utterance
@@ -154781,6 +154821,9 @@ SILHOUETTE	1	wordnet-definition	Outline of a solid object
 SILHOUETTE	2	wordnet-category	Kind of outline
 SILHOUETTE	2	wordnet-definition	Drawing of the outline of an object
 SILHOUETTES	2	wordnet-category	Kinds of outlines
+SILICA	1	claude	Sand component
+SILICA	2	claude	___ gel packet
+SILICA	3	claude	Quartz, chemically
 SILICA	2	phrase-blank	___ gel
 SILICA	1	wordnet-definition	White or colorless vitreous insoluble solid
 SILICA	2	wordnet-category	Kind of oxide
@@ -154838,14 +154881,14 @@ SILLINESS	2	wordnet-category	Kind of folly
 SILLINESS	2	wordnet-definition	Impulsive scatterbrained manner
 SILLS	1	wordnet-definition	United States operatic soprano
 SILLS	2	wordnet-category	Kind of soprano
+SILLY	1	claude	Goofy and playful
+SILLY	2	claude	Not serious
+SILLY	3	claude	___ Putty
 SILLY	2	wordnet-synonym	Goofy
 SILLY	2	wordnet-synonym	Wacky
 SILLY	3	wordnet-synonym	Dizzy
-SILLY	3	wordnet-synonym	Giddy
 SILLY	1	wordnet-definition	Ludicrous, foolish
 SILLY	1	wordnet-definition	Word used for misbehaving children
-SILLY	3	wordnet-synonym	Ridiculous
-SILLY	3	wordnet-synonym	Pathetic
 SILO	1	claude	Farm grain tower
 SILO	2	claude	Missile launch pit
 SILO	3	claude	Isolated department, in business
@@ -156401,14 +156444,14 @@ SLEWING	3	wordnet-synonym	Sliding
 SLEWS	1	wordnet-synonym	Scores
 SLEWS	1	wordnet-synonym	Tons
 SLEWS	1	wordnet-definition	Large number or amount
+SLICE	1	claude	Pizza piece
+SLICE	2	claude	Cut thin
+SLICE	3	claude	Golf mis-hit
 SLICE	1	wordnet-synonym	Piece
 SLICE	2	wordnet-synonym	Slit
 SLICE	1	wordnet-definition	Share of something
 SLICE	1	wordnet-definition	Make a clean cut through
 SLICE	3	wordnet-synonym	Cut
-SLICE	3	wordnet-synonym	Slash
-SLICE	2	wordnet-category	Kind of share
-SLICE	3	wordnet-synonym	Fade
 SLICED	2	wordnet-synonym	Chopped
 SLICED	2	wordnet-synonym	Shredded
 SLICED	1	wordnet-definition	Prepared by cutting
@@ -156761,6 +156804,9 @@ SLOWDOWNS	2	wordnet-synonym	Slows
 SLOWDOWNS	2	wordnet-synonym	Lags
 SLOWDOWNS	3	wordnet-synonym	Slacks
 SLOWDOWNS	2	wordnet-category	Kinds of delays
+SLOWED	1	claude	Cut speed
+SLOWED	2	claude	Eased off the gas
+SLOWED	3	claude	Lost momentum
 SLOWED	2	wordnet-synonym	Retarded
 SLOWER	1	claude	Less speedy
 SLOWER	2	claude	Not as fast
@@ -158939,14 +158985,14 @@ SORREL	1	wordnet-definition	Any plant or flower of the genus Oxalis
 SORREL	2	wordnet-category	Kind of herb
 SORRELS	3	wordnet-synonym	Docks
 SORRELS	2	wordnet-category	Kinds of herbs
+SORROW	1	claude	Deep grief
+SORROW	2	claude	Great sadness
+SORROW	3	claude	Drown one's ___s
 SORROW	2	wordnet-synonym	Grieve
 SORROW	3	wordnet-synonym	Regret
 SORROW	3	wordnet-synonym	Rue
 SORROW	1	wordnet-definition	Emotion of great sadness associated with loss or bereavement
 SORROW	1	wordnet-definition	Feel grief
-SORROW	3	wordnet-synonym	Grief
-SORROW	2	wordnet-category	Kind of sadness
-SORROW	3	wordnet-synonym	Sadness
 SORROWED	2	wordnet-synonym	Grieved
 SORROWFULLY	2	wordnet-definition	With sadness
 SORROWING	1	claude	Grieving a loss
@@ -161919,6 +161965,9 @@ STAMPING	1	derived	Casting
 STAMPING	2	derived	Molding
 STAMPING	2	derived	Stumping
 STAMPING	2	derived	Stomping
+STAMPS	1	claude	Postage squares
+STAMPS	2	claude	Stomps one's feet
+STAMPS	3	claude	Collector's album items
 STAMPS	2	wordnet-synonym	Casts
 STAMPS	2	wordnet-synonym	Molds
 STAMPS	2	wordnet-synonym	Stumps
@@ -162107,6 +162156,9 @@ STARCHY	3	wordnet-synonym	Stiff
 STARCHY	2	wordnet-definition	Rigidly formal
 STARDUST	1	wordnet-definition	Dreamy romantic or sentimental quality
 STARDUST	2	wordnet-category	Kind of romanticism
+STARE	1	claude	Fixed look
+STARE	2	claude	Gawk openly
+STARE	3	claude	___ down
 STARE	1	wordnet-synonym	Gaze
 STARE	1	wordnet-definition	Fixed look with eyes open wide
 STARE	1	wordnet-definition	Look at with fixed eyes
@@ -162489,6 +162541,9 @@ STAYON	1	wordnet-definition	Continue in a place, position, or situation
 STAYPUT	1	wordnet-synonym	Remain
 STAYPUT	1	wordnet-synonym	Stick
 STAYPUT	1	wordnet-definition	Be in a certain place and not leave
+STAYS	1	claude	Remains behind
+STAYS	2	claude	Hotel visits
+STAYS	3	claude	Court postponements
 STAYS	2	wordnet-synonym	Girdle
 STAYS	2	wordnet-synonym	Corset
 STAYS	1	wordnet-definition	Woman's close-fitting foundation garment
@@ -162690,6 +162745,9 @@ STEERS	3	wordnet-synonym	Guides
 STEERS	2	wordnet-category	Kinds of guidances
 STEICHEN	1	wordnet-definition	United States photographer who pioneered artistic photography
 STEICHEN	2	wordnet-category	Kind of photographer
+STEIN	1	claude	Beer mug
+STEIN	2	claude	Gertrude of literature
+STEIN	3	claude	Oktoberfest vessel
 STEIN	3	phrase-blank	Gertrude ___
 STEIN	1	wordnet-definition	Experimental expatriate United States writer
 STEIN	1	wordnet-definition	Mug intended for serving beer
@@ -163044,13 +163102,14 @@ STICKLEBACK	1	wordnet-definition	Subjects of much research
 STICKLER	1	wordnet-definition	Someone who insists on something
 STICKPIN	1	wordnet-definition	Decorative pin that is worn in a necktie
 STICKPIN	2	wordnet-category	Kind of pin
+STICKS	1	claude	Fallen twigs
+STICKS	2	claude	Adheres to
+STICKS	3	claude	The boondocks
 STICKS	1	wordnet-synonym	Deposits
 STICKS	2	wordnet-synonym	Wedges
 STICKS	2	wordnet-synonym	Remains
 STICKS	3	wordnet-synonym	Stays
 STICKS	3	wordnet-synonym	Bonds
-STICKS	3	wordnet-synonym	Binds
-STICKS	2	wordnet-category	Kinds of implements
 STICKTO	1	wordnet-synonym	Bond
 STICKTO	2	wordnet-synonym	Bind
 STICKTO	2	wordnet-synonym	Follow
@@ -164012,14 +164071,14 @@ STRAKE	1	wordnet-definition	Thick plank forming a ridge along the side of a wood
 STRAKE	2	wordnet-category	Kind of board
 STRAKES	2	wordnet-synonym	Wales
 STRAKES	2	wordnet-category	Kinds of boards
+STRAND	1	claude	Single hair
+STRAND	2	claude	Leave high and dry
+STRAND	3	claude	DNA ___
 STRAND	2	wordnet-synonym	Maroon
 STRAND	1	wordnet-definition	Street in west central London famous for its theaters and hotels
 STRAND	1	wordnet-definition	Pattern forming a unity within a larger structural whole
 STRAND	3	wordnet-synonym	Ground
 STRAND	3	wordnet-synonym	Chain
-STRAND	3	wordnet-synonym	String
-STRAND	2	wordnet-category	Kind of street
-STRAND	2	wordnet-category	Kind of form
 STRANDED	1	wordnet-synonym	Isolated
 STRANDED	1	wordnet-definition	Cut off or left behind
 STRANDING	3	wordnet-synonym	Grounding
@@ -164122,13 +164181,13 @@ STRAUSS	1	wordnet-definition	German composer of many operas
 STRAUSS	2	wordnet-category	Kind of composer
 STRAUSS	2	wordnet-definition	Composed many famous waltzes and became known as the ‘waltz king’
 STRAVINSKY	2	wordnet-category	Kind of composer
+STRAW	1	claude	Drinking tube
+STRAW	2	claude	Last ___
+STRAW	3	claude	Hay's cousin
 STRAW	3	wordnet-synonym	Stalk
 STRAW	3	wordnet-synonym	Stubble
 STRAW	3	phrase-blank	___ hat
-STRAW	3	phrase-blank	Last ___
 STRAW	1	wordnet-definition	Plant fiber used e.g. for making baskets and hats or as fodder
-STRAW	3	wordnet-synonym	Wheat
-STRAW	3	wordnet-synonym	Pale yellow
 STRAW	2	wordnet-definition	Material consisting of seed coverings and small pieces of stem
 STRAWBERRIES	2	wordnet-category	Kinds of berries
 STRAWBERRY	1	wordnet-definition	Sweet fleshy red fruit
@@ -167171,14 +167230,14 @@ SURFICIAL	1	wordnet-definition	Pertaining to or occurring on or near the earth's
 SURFING	1	wordnet-definition	Sport of riding a surfboard toward the shore on the crest of a wave
 SURFS	2	wordnet-synonym	Breakers
 SURFS	2	wordnet-category	Kinds of waves
+SURGE	1	claude	Sudden rush
+SURGE	2	claude	Power ___
+SURGE	3	claude	Swell suddenly
 SURGE	1	wordnet-synonym	Rush
 SURGE	2	wordnet-synonym	Heave
 SURGE	2	wordnet-synonym	Spate
-SURGE	3	wordnet-synonym	Zoom
-SURGE	3	wordnet-synonym	Soar
 SURGE	1	wordnet-definition	Sudden forceful flow
 SURGE	1	wordnet-definition	Rise and move, as in waves or billows
-SURGE	3	wordnet-synonym	Tide
 SURGED	2	wordnet-synonym	Heaved
 SURGED	3	wordnet-synonym	Soared
 SURGEON	2	phrase-blank	___ general
