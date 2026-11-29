@@ -28481,12 +28481,14 @@ CHEDDAR	2	wordnet-category	Kind of village
 CHEDDAR	2	wordnet-category	Kind of cheese
 CHEDDARCHEESE	1	wordnet-definition	Hard smooth-textured cheese
 CHEDDARCHEESE	2	wordnet-category	Kind of cheese
+CHEEK	1	claude	Saucy nerve
+CHEEK	2	claude	Spot for a blush
+CHEEK	3	claude	Turn the other ___
 CHEEK	1	wordnet-definition	Either side of the face below the eyes
 CHEEK	1	wordnet-definition	Speak impudently to
 CHEEK	3	wordnet-synonym	Buttock
 CHEEK	2	wordnet-category	Kind of feature
 CHEEK	3	wordnet-synonym	Face
-CHEEK	3	wordnet-synonym	Nerve
 CHEEKBONE	2	wordnet-synonym	Zygomatic
 CHEEKBONE	2	wordnet-category	Kind of bone
 CHEEKBONES	2	wordnet-category	Kinds of bones
@@ -30073,6 +30075,9 @@ CITIES	3	claude	"A Tale of Two ___"
 CITIES	2	phrase-blank	Twin ___
 CITIES	2	wordnet-category	Kinds of municipalities
 CITIFIED	1	wordnet-definition	Being or having the customs or manners or dress of a city person
+CITING	1	claude	Quoting as a source
+CITING	2	claude	Ticketing, as a driver
+CITING	3	claude	Giving as an example
 CITING	2	wordnet-synonym	Naming
 CITING	2	wordnet-synonym	Mentioning
 CITING	3	wordnet-synonym	Referencing
@@ -30879,12 +30884,12 @@ CLIMAXED	2	wordnet-synonym	Culminated
 CLIMAXES	2	wordnet-synonym	Culminates
 CLIMAXES	2	wordnet-category	Kinds of junctures
 CLIMAXING	2	wordnet-synonym	Culminating
+CLIMB	1	claude	Scale a mountain
+CLIMB	2	claude	Rock ___
+CLIMB	3	claude	Go up the ladder
 CLIMB	1	wordnet-synonym	Rise
 CLIMB	1	wordnet-synonym	Raise
 CLIMB	2	wordnet-synonym	Ascend
-CLIMB	3	wordnet-synonym	Mounting
-CLIMB	2	phrase-blank	___ up
-CLIMB	3	phrase-blank	___ down
 CLIMB	1	wordnet-definition	Upward slope or grade
 CLIMB	1	wordnet-definition	Go upward with gradual or continuous progress
 CLIMBDOWN	1	wordnet-synonym	Withdrawal
@@ -32285,6 +32290,9 @@ COLDWAR	2	wordnet-category	Kind of hostility
 COLDWATER	1	wordnet-definition	Disparagement of a plan or hope or expectation
 COLDWEATHER	2	wordnet-category	Kind of weather
 COLDWORK	1	wordnet-definition	Shape without heat
+COLE	1	claude	Nat King ___
+COLE	2	claude	Porter of song
+COLE	3	claude	___slaw (picnic side)
 COLE	2	wordnet-synonym	Kale
 COLE	3	phrase-blank	___ porter
 COLE	1	wordnet-definition	Hardy cabbage with coarse curly leaves that do not form a head
@@ -32951,6 +32959,9 @@ COMEDOWN	1	wordnet-definition	Move downward and lower, but not necessarily all t
 COMEDOWN	1	wordnet-definition	Decline to a lower status or level
 COMEDOWN	3	wordnet-synonym	Precipitate
 COMEDOWN	2	wordnet-category	Kind of humiliation
+COMEDY	1	claude	Sitcom genre
+COMEDY	2	claude	Stand-up routine
+COMEDY	3	claude	Romantic ___
 COMEDY	3	phrase-blank	Musical ___
 COMEDY	3	phrase-blank	Divine ___
 COMEDY	1	wordnet-definition	Light and humorous drama with a happy ending
@@ -36851,11 +36862,13 @@ CONVEX	2	wordnet-synonym	Bulging
 CONVEX	1	wordnet-definition	Curving or bulging outward
 CONVEXITY	2	wordnet-category	Kind of shape
 CONVEXITY	2	wordnet-definition	Shape that curves or bulges outward
+CONVEY	1	claude	Get across, as an idea
+CONVEY	2	claude	Carry from place to place
+CONVEY	3	claude	Put into words
 CONVEY	2	wordnet-synonym	Carry
 CONVEY	2	wordnet-synonym	Express
 CONVEY	1	wordnet-definition	Make known
 CONVEY	3	wordnet-synonym	Communicate
-CONVEY	3	wordnet-synonym	Transmit
 CONVEY	2	wordnet-definition	Serve as a means for expressing something
 CONVEYANCE	3	wordnet-synonym	Imparting
 CONVEYANCE	1	wordnet-definition	Document effecting a property transfer
@@ -37177,6 +37190,9 @@ COPIES	3	wordnet-synonym	Replicates
 COPILOT	1	wordnet-definition	Relief pilot on an airplane
 COPILOT	2	wordnet-category	Kind of pilot
 COPILOTS	2	wordnet-category	Kinds of pilots
+COPING	1	claude	Managing stress
+COPING	2	claude	Wall's top layer
+COPING	3	claude	___ mechanism
 COPING	2	wordnet-synonym	Cope
 COPING	2	wordnet-synonym	Header
 COPING	1	wordnet-definition	Brick that is laid sideways at the top of a wall
@@ -37817,12 +37833,13 @@ CORSICA	1	wordnet-definition	Island in the Mediterranean
 CORSICA	2	wordnet-category	Kind of island
 CORSICA	2	wordnet-definition	Birthplace of Napoleon Bonaparte
 CORTES	1	wordnet-definition	Spanish conquistador who defeated the Aztecs and conquered Mexico
+CORTEX	1	claude	Brain's outer layer
+CORTEX	2	claude	Gray matter
+CORTEX	3	claude	Prefrontal ___
 CORTEX	2	phrase-blank	Cerebral ___
 CORTEX	2	phrase-blank	Visual ___
 CORTEX	3	phrase-blank	Motor ___
 CORTEX	3	phrase-blank	Frontal ___
-CORTEX	3	phrase-blank	Auditory ___
-CORTEX	3	phrase-blank	Parietal ___
 CORTEX	2	wordnet-definition	Tissue forming the outer layer of an organ or structure in plant
 CORTICAL	1	wordnet-definition	Of or relating to a cortex
 CORTICOSTEROID	1	wordnet-definition	Steroid hormone produced by the adrenal cortex or synthesized
@@ -37926,8 +37943,10 @@ COST	3	wordnet-synonym	Monetary value
 COST	2	phrase-blank	Average ___
 COST	1	wordnet-definition	Total spent for goods or services including money and time and labor
 COST	1	wordnet-definition	Be priced at
+COSTA	1	claude	___ Rica
+COSTA	2	claude	___ del Sol
+COSTA	3	claude	Coast, in Spanish
 COSTA	3	wordnet-synonym	Rib
-COSTA	1	phrase-blank	___ rica
 COSTA	2	phrase-blank	___ rican
 COSTA	1	wordnet-definition	Riblike part of a plant or animal
 COSTA	2	wordnet-category	Kind of structure
@@ -38498,6 +38517,9 @@ COURTYARDS	2	wordnet-category	Kinds of areas
 COUSCOUS	1	wordnet-definition	Spicy dish that originated in northern Africa
 COUSCOUS	2	wordnet-category	Kind of dish
 COUSCOUS	2	wordnet-definition	Pasta made in northern Africa of crushed and steamed semolina
+COUSIN	1	claude	Aunt's child
+COUSIN	2	claude	Kissing ___
+COUSIN	3	claude	Close relative
 COUSIN	3	phrase-blank	First ___
 COUSIN	3	phrase-blank	Second ___
 COUSIN	1	wordnet-definition	Child of your aunt or uncle
@@ -40425,10 +40447,12 @@ CUBES	2	claude	Pair of dice
 CUBES	3	claude	Cuts into small squares
 CUBES	3	wordnet-synonym	Lads
 CUBES	2	wordnet-category	Kinds of novices
+CUBIC	1	claude	Like a die's shape
+CUBIC	2	claude	___ zirconia
+CUBIC	3	claude	Third-degree, as an equation
 CUBIC	2	phrase-blank	___ meter
 CUBIC	2	phrase-blank	___ foot
 CUBIC	3	phrase-blank	___ centimeter
-CUBIC	3	phrase-blank	___ yard
 CUBIC	1	wordnet-definition	Involving the cube and no higher power of a quantity or variable
 CUBIC	2	wordnet-definition	Having the shape of a cube
 CUBICAL	1	wordnet-definition	Shaped like a cube
@@ -41578,6 +41602,9 @@ DADAISM	1	wordnet-definition	Nihilistic art movement
 DADDIES	2	wordnet-synonym	Pas
 DADDIES	2	wordnet-synonym	Pops
 DADDIES	2	wordnet-category	Kinds of fathers
+DADDY	1	claude	Papa, to a kid
+DADDY	2	claude	Big ___
+DADDY	3	claude	Who's your ___?
 DADDY	1	wordnet-synonym	Dad
 DADDY	1	wordnet-synonym	Pop
 DADDY	1	wordnet-definition	Informal term for a father
@@ -43504,11 +43531,12 @@ DEDUCTIONS	3	wordnet-synonym	Discounts
 DEDUCTIONS	3	wordnet-synonym	Implications
 DEDUCTIVE	2	wordnet-definition	Involving inferences from general principles
 DEDUCTS	3	wordnet-synonym	Derives
+DEED	1	claude	Noble act
+DEED	2	claude	Property document
+DEED	3	claude	Good ___
 DEED	1	wordnet-synonym	Title
 DEED	2	wordnet-synonym	Act
 DEED	3	wordnet-synonym	Human activity
-DEED	3	phrase-blank	Trust ___
-DEED	3	phrase-blank	Quitclaim ___
 DEED	1	wordnet-definition	Legal document signed and sealed
 DEED	2	wordnet-definition	Something that people do or cause to happen
 DEEDS	1	claude	Good acts
@@ -45458,6 +45486,9 @@ DEPTH	3	claude	___ charge
 DEPTH	1	wordnet-definition	Extent downward or backward or inward
 DEPTH	2	wordnet-category	Kind of extent
 DEPTH	2	wordnet-definition	Degree of psychological or intellectual profundity
+DEPTHS	1	claude	Ocean bottoms
+DEPTHS	2	claude	Lowest points
+DEPTHS	3	claude	Profound levels
 DEPTHS	1	wordnet-definition	Deepest and most remote part
 DEPTHS	2	wordnet-category	Kind of region
 DEPUTATION	1	wordnet-synonym	Commission
@@ -46819,6 +46850,9 @@ DIARISTS	1	wordnet-synonym	Journalists
 DIARISTS	2	wordnet-category	Kinds of writers
 DIARRHEA	1	wordnet-definition	Frequent and watery bowel movements
 DIARRHEA	2	wordnet-category	Kind of symptom
+DIARY	1	claude	Private journal
+DIARY	2	claude	"Dear ___..."
+DIARY	3	claude	Anne Frank's book
 DIARY	1	wordnet-synonym	Journal
 DIARY	1	wordnet-definition	Daily written record of experiences and observations
 DIARY	2	wordnet-category	Kind of writing
@@ -47003,11 +47037,17 @@ DIELECTRICS	2	wordnet-synonym	Insulators
 DIELECTRICS	2	wordnet-category	Kinds of materials
 DIEM	2	phrase-blank	Per ___
 DIENCEPHALON	1	wordnet-definition	Posterior division of the forebrain
+DIES	1	claude	Passes away
+DIES	2	claude	Pair of dice
+DIES	3	claude	Fades out, as a fire
 DIES	1	wordnet-synonym	Passes
 DIES	2	wordnet-synonym	Expires
 DIES	2	wordnet-category	Kinds of cubes
 DIES	3	wordnet-synonym	Fails
 DIES	3	wordnet-synonym	Breaks
+DIESEL	1	claude	Truck fuel
+DIESEL	2	claude	Vin of action films
+DIESEL	3	claude	Big rig engine type
 DIESEL	2	phrase-blank	___ fuel
 DIESEL	2	phrase-blank	___ engine
 DIESEL	3	phrase-blank	___ oil
@@ -48588,13 +48628,14 @@ DISGUSTED	2	wordnet-synonym	Tired of
 DISGUSTED	1	wordnet-definition	Having a strong distaste from surfeit
 DISGUSTS	2	wordnet-synonym	Revolts
 DISGUSTS	2	wordnet-category	Kinds of dislikes
+DISH	1	claude	Dinner plate
+DISH	2	claude	Spill the gossip
+DISH	3	claude	Satellite ___
 DISH	1	wordnet-synonym	Serve
 DISH	3	phrase-blank	Petri ___
 DISH	3	phrase-blank	Side ___
 DISH	1	wordnet-definition	Provide
 DISH	2	wordnet-definition	Particular item of prepared food
-DISH	3	wordnet-synonym	Beauty
-DISH	3	wordnet-synonym	Peach
 DISHABILLE	1	wordnet-definition	State of being carelessly or partially dressed
 DISHABILLE	2	wordnet-category	Kind of condition
 DISHARMONIOUS	2	wordnet-synonym	Discordant
@@ -49487,6 +49528,9 @@ DISTAFF	1	wordnet-synonym	Female
 DISTAFF	1	wordnet-definition	Characteristic of or peculiar to a woman
 DISTAFF	1	wordnet-definition	Sphere of work by women
 DISTAFF	2	wordnet-category	Kind of sphere
+DISTAL	1	claude	Far from the center
+DISTAL	2	claude	Toward the fingertips, anatomically
+DISTAL	3	claude	Proximal's opposite
 DISTAL	1	wordnet-definition	Situated farthest from point of attachment or origin, as of a limb
 DISTAL	2	wordnet-definition	Directed away from the midline or mesial plane of the body
 DISTALLY	1	wordnet-definition	Far from the center
@@ -50865,6 +50909,9 @@ DOS	1	wordnet-abbreviation	Department of State, for short
 DOS	3	phrase-blank	___ passos
 DOS	2	wordnet-definition	Operating system that is on a disk (Abbr.)
 DOS	2	wordnet-definition	Federal department in the United States that sets (Abbr.)
+DOSAGE	1	claude	Medicine amount
+DOSAGE	2	claude	Prescription detail
+DOSAGE	3	claude	Milligrams per day
 DOSAGE	1	wordnet-synonym	Dose
 DOSAGE	1	wordnet-definition	Quantity of an active agent taken in or absorbed at any one time
 DOSAGE	2	wordnet-definition	Measured portion of medicine taken at any one time
@@ -51572,13 +51619,14 @@ DRAWN	2	wordnet-definition	Having the curtains or draperies closed or pulled shu
 DRAWNEAR	1	wordnet-synonym	Approach
 DRAWNEAR	1	wordnet-synonym	Near
 DRAWNEAR	1	wordnet-definition	Move towards
+DRAWS	1	claude	Makes sketches
+DRAWS	2	claude	Tie games
+DRAWS	3	claude	Attracts, as a crowd
 DRAWS	2	wordnet-synonym	Pulls
 DRAWS	3	wordnet-synonym	Attractions
 DRAWS	3	wordnet-synonym	Lines
 DRAWS	3	wordnet-synonym	Describes
 DRAWS	3	wordnet-synonym	Ties
-DRAWS	3	wordnet-synonym	Makes
-DRAWS	3	wordnet-synonym	Lots
 DRAWSTRING	1	wordnet-synonym	String
 DRAWSTRING	1	wordnet-definition	Tie consisting of a cord that goes through a seam around an opening
 DRAWSTRING	2	wordnet-category	Kind of tie
@@ -51764,12 +51812,12 @@ DRIER	3	wordnet-synonym	Dryer
 DRIER	1	wordnet-definition	Substance that promotes drying
 DRIER	2	wordnet-definition	Appliance that removes moisture
 DRIERS	3	wordnet-synonym	Dryers
+DRIFT	1	claude	Snow pile
+DRIFT	2	claude	Float aimlessly
+DRIFT	3	claude	Catch my ___?
 DRIFT	1	wordnet-synonym	Blow
 DRIFT	2	wordnet-synonym	Float
 DRIFT	2	wordnet-synonym	Impetus
-DRIFT	3	wordnet-synonym	Stray
-DRIFT	3	wordnet-synonym	Err
-DRIFT	3	phrase-blank	___ away
 DRIFT	1	wordnet-definition	Force that moves something along
 DRIFT	1	wordnet-definition	Be in motion due to some air or water current
 DRIFTED	2	wordnet-synonym	Floated
@@ -51795,14 +51843,14 @@ DRIFTS	3	wordnet-synonym	Rolls
 DRIFTS	2	wordnet-category	Kinds of forces
 DRIFTWOOD	1	wordnet-definition	Wood that is floating or that has been washed ashore
 DRIFTWOOD	2	wordnet-category	Kind of wood
+DRILL	1	claude	Power tool
+DRILL	2	claude	Practice routine
+DRILL	3	claude	Fire ___
 DRILL	1	wordnet-synonym	Bore
 DRILL	3	phrase-blank	___ bit
 DRILL	3	phrase-blank	___ hole
 DRILL	1	wordnet-definition	Tool with a sharp point
 DRILL	1	wordnet-definition	Make a hole, especially with a pointed power or hand tool
-DRILL	3	wordnet-synonym	Practice
-DRILL	3	wordnet-synonym	Exercise
-DRILL	2	wordnet-category	Kind of tool
 DRILLBIT	2	wordnet-category	Kind of bit
 DRILLED	1	wordnet-definition	Trained in a skill by repetitious practice
 DRILLHOLE	1	wordnet-synonym	Bore
@@ -51844,6 +51892,9 @@ DRINKING	2	wordnet-category	Kind of consumption
 DRINKINGAGE	1	wordnet-definition	Age at which is legal for a person to buy alcoholic beverages
 DRINKINGAGE	2	wordnet-category	Kind of age
 DRINKINGWATER	2	wordnet-category	Kind of beverage
+DRINKS	1	claude	Cold beverages
+DRINKS	2	claude	Takes sips
+DRINKS	3	claude	Happy hour orders
 DRINKS	3	wordnet-synonym	Beverages
 DRINKS	3	wordnet-synonym	Pledges
 DRINKS	2	wordnet-category	Kinds of helpings
@@ -54308,6 +54359,9 @@ EIGHTIETH	1	wordnet-definition	Position 80 in a countable series of things
 EIGHTIETH	2	wordnet-category	Kind of rank
 EIGHTS	2	wordnet-category	Kinds of schools
 EIGHTS	2	wordnet-category	Kinds of digits
+EIGHTY	1	claude	Four score
+EIGHTY	2	claude	Octogenarian's age
+EIGHTY	3	claude	Days in Verne's trip around the world
 EIGHTY	1	wordnet-definition	Being ten more than seventy
 EINDHOVEN	1	wordnet-definition	City in southeastern Netherlands noted for electrical industry
 EINDHOVEN	2	wordnet-category	Kind of city
@@ -59402,8 +59456,10 @@ EXALTED	1	wordnet-synonym	Elevated
 EXALTED	1	wordnet-definition	Of high moral or intellectual value
 EXALTS	2	wordnet-synonym	Proclaims
 EXALTS	3	wordnet-synonym	Inspires
+EXAM	1	claude	School test
+EXAM	2	claude	Doctor's checkup
+EXAM	3	claude	Final ___
 EXAM	1	wordnet-synonym	Test
-EXAM	3	phrase-blank	Final ___
 EXAM	3	phrase-blank	Bar ___
 EXAM	3	phrase-blank	Entrance ___
 EXAM	1	wordnet-definition	Set of questions or exercises evaluating skill or knowledge
@@ -61457,8 +61513,10 @@ FACEVALUE	2	wordnet-synonym	Nominal value
 FACEVALUE	1	wordnet-definition	Value of a security that is set by the company issuing it
 FACEVALUE	2	wordnet-category	Kind of value
 FACEVALUE	2	wordnet-definition	Apparent worth as opposed to the real worth
+FACIAL	1	claude	Spa treatment
+FACIAL	2	claude	___ expression
+FACIAL	3	claude	___ hair
 FACIAL	2	phrase-blank	___ nerve
-FACIAL	3	phrase-blank	___ hair
 FACIAL	1	wordnet-definition	Of or concerning the face
 FACIAL	2	wordnet-definition	Of or pertaining to the outside surface of an object
 FACIALHAIR	1	wordnet-definition	Hair on the face
@@ -62012,6 +62070,9 @@ FALTERINGLY	2	wordnet-synonym	Unsteadily
 FALTERINGLY	1	wordnet-definition	In an unsteady manner
 FALTERS	2	wordnet-category	Kinds of pauses
 FALUNGONG	2	wordnet-category	Kind of movement
+FAME	1	claude	Celebrity status
+FAME	2	claude	Hall of ___
+FAME	3	claude	Fifteen minutes of ___
 FAME	2	wordnet-synonym	Celebrity
 FAME	2	wordnet-synonym	Renown
 FAME	1	wordnet-definition	State or quality of being widely honored and acclaimed
@@ -62817,6 +62878,9 @@ FEAR	2	wordnet-synonym	Care
 FEAR	2	wordnet-synonym	Concern
 FEAR	1	wordnet-definition	Emotion experienced in anticipation of some specific pain or danger
 FEAR	1	wordnet-definition	Be afraid or feel anxious or apprehensive about a possible
+FEARED	1	claude	Greatly dreaded
+FEARED	2	claude	Was afraid of
+FEARED	3	claude	Much-___ (scary)
 FEARED	3	wordnet-synonym	Dreaded
 FEARFUL	3	wordnet-synonym	Terrible
 FEARFUL	3	wordnet-synonym	Awful
@@ -64950,6 +65014,9 @@ FITNESS	2	phrase-blank	Physical ___
 FITNESS	1	wordnet-definition	Quality of being suitable
 FITNESS	2	wordnet-category	Kind of suitability
 FITNESS	2	wordnet-definition	Good physical condition
+FITS	1	claude	Temper tantrums
+FITS	2	claude	Suits perfectly
+FITS	3	claude	___ and starts
 FITS	1	wordnet-synonym	Scenes
 FITS	1	wordnet-synonym	Suits
 FITS	2	wordnet-synonym	Accommodates
@@ -65652,6 +65719,9 @@ FLESHLY	1	wordnet-definition	Marked by the appetites and passions of the body
 FLESHY	1	wordnet-synonym	Heavy
 FLESHY	2	wordnet-synonym	Overweight
 FLETCHER	1	wordnet-definition	Prolific English dramatist who collaborated with Francis Beaumont
+FLEW	1	claude	Traveled by air
+FLEW	2	claude	Soared high
+FLEW	3	claude	Rushed by
 FLEX	1	claude	Bend, as a muscle
 FLEX	2	claude	Show off, slangily
 FLEX	3	claude	Adjustable, as work hours
@@ -66493,7 +66563,9 @@ FOB	1	wordnet-definition	Deceive somebody
 FOBBED	2	wordnet-synonym	Tricked
 FOBS	2	wordnet-synonym	Tricks
 FOBS	2	wordnet-synonym	Foxes
-FOCAL	2	phrase-blank	___ point
+FOCAL	1	claude	At the center
+FOCAL	2	claude	___ point
+FOCAL	3	claude	___ length of a lens
 FOCAL	2	phrase-blank	___ length
 FOCAL	1	wordnet-definition	Having or localized centrally at a focus
 FOCAL	2	wordnet-definition	Of or relating to a focus
