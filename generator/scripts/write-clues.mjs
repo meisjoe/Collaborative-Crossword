@@ -33,6 +33,7 @@ const OUT = data("claude-clues.tsv");
 const FLAGGED = data("claude-flagged.tsv");
 const STATE = data(".write-clues-state.json");
 
+const MIN_WORDS = 2;
 const SYSTEM = `You write clues for American-style crossword puzzles in a family-friendly app.
 
 For each answer, write three ORIGINAL clues:
@@ -41,7 +42,7 @@ For each answer, write three ORIGINAL clues:
 - hard: a clever angle, light misdirection, or a less familiar meaning; end with "?" when it's wordplay. Examples: OAK "Mighty one from a little nut?", ARIA "Air in an opera house", EEL "Electric swimmer".
 
 Rules:
-- Describe the answer the way a newspaper crossword clue does. Don't give a bare one-word synonym, and don't write a dictionary definition. Keep clues short: usually 2 to 7 words, never more than 60 characters.
+- Describe the answer the way a newspaper crossword clue does: every clue is at least two words. Never a one-word synonym (not "Kind" for ILK, but "Of that ___ (that sort)"), and never a dictionary definition. Keep clues short: usually 2 to 7 words, never more than 60 characters.
 - Write every clue yourself in your own words. Never reproduce a clue you remember from a published puzzle (New York Times or any other); if a familiar clue comes to mind, write a different one.
 - Never use the answer, or a word sharing its root, in the clue.
 - Match the answer's form: plural answers get plural clues, past tense gets past tense, and so on.
@@ -141,7 +142,7 @@ async function wait(batchId) {
 const letters = (s) => s.toUpperCase().replace(/[^A-Z]/g, "");
 /** Drop clues that contain the answer or run long. */
 function usable(clue, answer) {
-  if (!clue || clue.length > 60) return false;
+  if (!clue || clue.length > 60 || clue.split(/\s+/).length < MIN_WORDS) return false;
   if (answer.length >= 3 && letters(clue).includes(answer)) return false;
   return true;
 }
