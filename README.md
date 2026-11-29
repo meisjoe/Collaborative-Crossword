@@ -71,6 +71,7 @@ tests/        Backend tests (run against a local Supabase)
   - **Display names** can change any time (each change still needs a code). To add a waiting period, set `name_change_days` in `app_config`.
   - **Forgot password?** on the sign-in screen: a code to your email, then a new password. Passwords need 8+ characters.
   - **Email me a code instead:** sign in with a code sent to your email, no password needed.
+- **Continue with Apple / Google** on the sign-in screen (shown only once those are switched on). On iPhones Apple uses its own Face ID sheet; elsewhere a secure browser window or page opens and comes back to `/auth-callback`. Signing in with Google or Apple on an email that already has an account goes into that same account. Apple may give a hidden forwarding address; codes still arrive through it. Accounts made this way have no password until they "Set a password" (with an emailed code), and two-factor still applies.
 - **Two-factor authentication** (Me → Two-factor authentication): scan a QR code (or paste the key) into any authenticator app, enter the first code, and save 10 one-time recovery codes. After that every sign-in (password or emailed code), password reset and account change also needs the app code. The server enforces it: until the app code is entered, the API refuses everything except using a recovery code. A recovery code turns two-factor off so someone who lost their phone can get in and set it up again (10 tries an hour). **Admins must have it on** to use any admin tool or see support conversations; admins can reset a player's two-factor after checking it's really them.
   - Emails use the templates in `supabase/templates/`. "Your password/email was changed" heads-up emails are set up in `config.toml` for the hosted service (the local one is too old to send them). Locally, all emails land in the test mailbox at http://127.0.0.1:54324.
   - To change someone's email or password by hand for support, run SQL with `set local app.trusted_account_change = 'on'` first.
@@ -127,6 +128,20 @@ npx expo start                          # press w for web, or scan the QR code w
 | Small always-on server (e.g. Fly.io, Railway, a $5 VPS) | Runs the puzzle worker, with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY` set | ~$5/mo |
 
 To deploy the backend: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
+
+## Turning on Apple and Google sign-in
+
+The buttons appear by themselves once a provider is switched on in Supabase (Authentication → Sign In / Providers). Your Supabase callback address is `https://<project-ref>.supabase.co/auth/v1/callback`. Add `https://<your-domain>/auth-callback` and `crossword://auth-callback` under Authentication → URL Configuration → Redirect URLs.
+
+**Google** (free): in Google Cloud Console → APIs & Services → Credentials, create an OAuth client ID of type *Web application*, with the Supabase callback address above as an authorized redirect URI. Put its client ID and secret into Supabase's Google provider. (Set the consent screen's app name and logo, too.)
+
+**Apple** (included in the $99/yr developer account): in developer.apple.com → Certificates, IDs & Profiles:
+1. On the app's App ID (`com.example.crossword`, change it to yours in `app/app.json`), turn on *Sign in with Apple*.
+2. Create a *Services ID* (e.g. `com.yourname.crossword.web`) for the web, with your domain and the Supabase callback address.
+3. Create a *Key* with Sign in with Apple enabled and download the `.p8` file.
+4. In Supabase's Apple provider, enter the Services ID and App ID as client IDs, and the secret made from the key (Supabase's Apple page links a generator; the secret has to be renewed every 6 months).
+
+Phone builds: the iPhone app needs a development or store build (`eas build`), not Expo Go, for the Apple sheet. Never paste keys into chat or commit them.
 
 ## Local development note
 

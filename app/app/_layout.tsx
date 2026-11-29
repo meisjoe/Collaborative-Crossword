@@ -23,7 +23,8 @@ function Gate() {
     if (loading) return;
     const onSignIn = segments[0] === "sign-in";
     const onReset = segments[0] === "forgot-password"; // works signed out; the code then signs you in
-    if (!session && !onSignIn && !onReset) {
+    const onCallback = segments[0] === "auth-callback"; // back from Apple/Google, finishing sign-in
+    if (!session && !onSignIn && !onReset && !onCallback) {
       if (pathname && pathname !== "/") pendingPath = pathname;
       router.replace("/sign-in");
     } else if (session && onSignIn) {
@@ -63,6 +64,7 @@ function Gate() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Home" }} />
         <Stack.Screen name="sign-in" options={{ headerShown: false }} />
         <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
+        <Stack.Screen name="auth-callback" options={{ headerShown: false }} />
         <Stack.Screen name="account" options={{ title: "Account" }} />
         <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
         <Stack.Screen name="game/[id]" options={{ title: "" }} />

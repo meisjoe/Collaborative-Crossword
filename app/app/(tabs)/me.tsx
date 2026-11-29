@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useAppearance, type Appearance } from "../../lib/theme";
 import { useRegions } from "../../lib/leaderboard";
@@ -16,6 +17,11 @@ export default function Me() {
   const { preference, setPreference } = useAppearance();
   const regions = useRegions();
   const regionName = regions.find((r) => r.code === profile?.region)?.name;
+  const [methods, setMethods] = useState<{ has_password: boolean; providers: string[] } | null>(null);
+  useEffect(() => {
+    if (session) supabase.rpc("my_sign_in_methods").then(({ data }) => setMethods(data));
+  }, [session]);
+  const linked = (methods?.providers ?? []).filter((p) => p === "google" || p === "apple").map((p) => (p === "google" ? "Google" : "Apple"));
 
   return (
     <Screen>
@@ -23,10 +29,11 @@ export default function Me() {
         <Heading>Account</Heading>
         <Body testID="me-name">{profile?.display_name}</Body>
         <Body muted style={{ fontSize: 14 }} testID="me-email">{session?.user.email}</Body>
+        {linked.length > 0 && <Body muted style={{ fontSize: 14 }}>Also signs in with {linked.join(" and ")}</Body>}
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <Button small kind="secondary" title="Change name" onPress={() => router.push("/account?change=name")} testID="change-name" />
           <Button small kind="secondary" title="Change email" onPress={() => router.push("/account?change=email")} testID="change-email" />
-          <Button small kind="secondary" title="Change password" onPress={() => router.push("/account?change=password")} testID="change-password" />
+          <Button small kind="secondary" title={methods && !methods.has_password ? "Set a password" : "Change password"} onPress={() => router.push("/account?change=password")} testID="change-password" />
           <Button small kind="secondary" title="Two-factor authentication" onPress={() => router.push("/two-factor")} testID="open-two-factor" />
         </View>
         <Body muted style={{ fontSize: 13 }}>Each change is confirmed with a code sent to your email.</Body>

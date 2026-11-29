@@ -13,5 +13,7 @@ export const supabase = createClient(url, key, {
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: Platform.OS === "web",
+    // Apple/Google sign-in come back with a one-time code that this client swaps for a session.
+    flowType: "pkce",
   },
 });

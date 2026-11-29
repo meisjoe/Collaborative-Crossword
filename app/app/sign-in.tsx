@@ -7,6 +7,7 @@ import { suspended } from "../lib/auth";
 import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { Body, Button, ErrorText, Field, Screen, Title } from "../components/ui";
 import { EmailCode } from "../components/EmailCode";
+import { SocialSignIn } from "../components/SocialSignIn";
 import { confirmCode, sendCode } from "../lib/account";
 
 export default function SignIn() {
@@ -52,6 +53,7 @@ export default function SignIn() {
         <Title>Crossword</Title>
         <Body muted>Solve crosswords together with friends, or on your own.</Body>
       </View>
+      <SocialSignIn />
       {mode === "sign-up" && (
         <Field label="Display name" value={name} onChangeText={setName} placeholder="What friends will see" autoComplete="nickname" testID="name" />
       )}

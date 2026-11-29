@@ -32,6 +32,10 @@ export default function Account() {
   const [again, setAgain] = useState("");
   const [error, setError] = useState("");
   const [nextNameChange, setNextNameChange] = useState<string | null | undefined>(undefined);
+  const [hasPassword, setHasPassword] = useState(true);
+  useEffect(() => {
+    supabase.rpc("my_sign_in_methods").then(({ data }) => data && setHasPassword(data.has_password));
+  }, []);
   const [everyDays, setEveryDays] = useState(0); // 0 = no waiting period between name changes
 
   useEffect(() => {
@@ -92,11 +96,13 @@ export default function Account() {
       ? `Your name is now ${profile?.display_name ?? value.trim()}.${everyDays ? ` You can change it again in ${everyDays} days.` : ""}`
       : change === "email"
         ? `Your email is now ${email}. Use it to sign in from now on.`
-        : "Your password is changed. Use the new one next time you sign in.";
+        : hasPassword
+          ? "Your password is changed. Use the new one next time you sign in."
+          : "Your password is set. You can now also sign in with your email and password.";
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: TITLES[change] }} />
+      <Stack.Screen options={{ title: change === "password" && !hasPassword ? "Set a password" : TITLES[change] }} />
       {step === "done" ? (
         <Card>
           <Body testID="account-done">{done}</Body>
