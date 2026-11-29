@@ -4,13 +4,15 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "../lib/auth";
 import { ThemeProvider, useAppearance, useTheme } from "../lib/theme";
-import { Loading } from "../components/ui";
+import { Button, Card, Loading, Screen } from "../components/ui";
+import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
+import { supabase } from "../lib/supabase";
 
 // Remember where someone was headed (e.g. a friend link) while they sign in.
 let pendingPath: string | null = null;
 
 function Gate() {
-  const { session, loading } = useAuth();
+  const { session, loading, secondStep } = useAuth();
   const segments = useSegments();
   const pathname = usePathname();
   const router = useRouter();
@@ -33,6 +35,20 @@ function Gate() {
 
   if (loading) return <Loading />;
 
+  // Signed in, waiting for the authenticator-app code. (The account and
+  // password-reset screens ask for it in their own steps.)
+  if (session && secondStep && !["account", "forgot-password"].includes(segments[0] as string)) {
+    return (
+      <Screen style={{ justifyContent: "center", maxWidth: 480, width: "100%", alignSelf: "center" }}>
+        <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+        <Card>
+          <TwoFactorPrompt onDone={() => {}} />
+        </Card>
+        <Button small kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut()} testID="two-factor-sign-out" />
+      </Screen>
+    );
+  }
+
   return (
     <>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
@@ -48,6 +64,7 @@ function Gate() {
         <Stack.Screen name="sign-in" options={{ headerShown: false }} />
         <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
         <Stack.Screen name="account" options={{ title: "Account" }} />
+        <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
         <Stack.Screen name="game/[id]" options={{ title: "" }} />
         <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
         <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />

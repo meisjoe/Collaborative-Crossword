@@ -54,10 +54,19 @@ async function signIn(p, name) {
   await vis(pat.getByText('My grid stopped saving letters 😕')).waitFor({ timeout: 10000 });
   step('Pat played a puzzle and wrote to support');
 
-  // Boss: Admin from the Me tab.
+  // Boss: Admin from the Me tab. Admin tools need two-factor first.
+  const { totp } = await import('./totp.mjs');
   await boss.reload({ waitUntil: 'networkidle' });
   await boss.getByText('Me', { exact: true }).last().click();
   await vis(boss.getByTestId('open-admin')).click();
+  await vis(boss.getByTestId('admin-setup-two-factor')).click();
+  await vis(boss.getByTestId('setup-two-factor')).click();
+  const secret = (await vis(boss.getByTestId('totp-secret')).textContent()).trim();
+  await vis(boss.getByTestId('setup-code')).fill(totp(secret));
+  await vis(boss.getByTestId('setup-confirm')).click();
+  await vis(boss.getByTestId('codes-saved')).click();
+  step('Admin had to turn on two-factor before using admin tools');
+  await boss.goto(BASE + '/admin', { waitUntil: 'networkidle' });
   await vis(boss.getByTestId('stat-started')).waitFor({ timeout: 15000 });
   await vis(boss.getByTestId(`admin-user-${email('Pat')}`)).waitFor({ timeout: 10000 });
   step('Boss sees totals and Pat in the account list');

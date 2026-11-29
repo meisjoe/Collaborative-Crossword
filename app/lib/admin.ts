@@ -14,6 +14,19 @@ export function useIsAdmin() {
   return isAdmin;
 }
 
+/** Can this account use admin tools right now? Admins need two-factor on. */
+export function useAdminAccess() {
+  const { session } = useAuth();
+  const [access, setAccess] = useState<"loading" | "no" | "needs-two-factor" | "ok">("loading");
+  useEffect(() => {
+    if (!session) return;
+    supabase.rpc("my_security_status").then(({ data }) =>
+      setAccess(!data?.is_admin ? "no" : !data.two_factor ? "needs-two-factor" : "ok"),
+    );
+  }, [session]);
+  return access;
+}
+
 /** Days and weeks in admin stats follow this device's clock. */
 export const adminTz = () => getCalendars()[0]?.timeZone ?? "UTC";
 
@@ -51,6 +64,7 @@ export type AdminUserDetail = {
   joined_at: string;
   last_sign_in_at: string | null;
   is_admin: boolean;
+  two_factor: boolean;
   banned_at: string | null;
   ban_reason: string | null;
   subscription_until: string | null;
@@ -99,5 +113,6 @@ const ACTION_WORDS: Record<string, (d: any) => string> = {
   ban: (d) => `Banned: ${d.reason}`,
   unban: () => "Unbanned",
   support_reply: () => "Replied to support",
+  reset_two_factor: () => "Reset two-factor",
 };
 export const describeAction = (a: AdminUserDetail["actions"][number]) => (ACTION_WORDS[a.action]?.(a.details) ?? a.action);

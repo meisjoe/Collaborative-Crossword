@@ -8,6 +8,8 @@ import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { allowChange, confirmCode, MIN_PASSWORD, passwordProblem, sendCode } from "../lib/account";
 import { shortDate } from "../lib/admin";
 import { EmailCode } from "../components/EmailCode";
+import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
+import { needsSecondStep } from "../lib/twoFactor";
 import { Body, Button, Card, ErrorText, Field, Heading, Loading, Screen } from "../components/ui";
 import { Text } from "react-native";
 
@@ -25,7 +27,7 @@ export default function Account() {
   const t = useTheme();
   const router = useRouter();
   const email = session?.user.email ?? "";
-  const [step, setStep] = useState<"edit" | "confirm" | "new-email" | "done">("edit");
+  const [step, setStep] = useState<"edit" | "confirm" | "second" | "new-email" | "done">("edit");
   const [value, setValue] = useState("");
   const [again, setAgain] = useState("");
   const [error, setError] = useState("");
@@ -40,13 +42,14 @@ export default function Account() {
     });
   }, [change]);
 
-  if (!session || !profile || nextNameChange === undefined) return <Loading />;
+  // (The profile reloads after the code, so it may be briefly missing mid-change.)
+  if (!session || nextNameChange === undefined || (!profile && step === "edit")) return <Loading />;
 
   function next() {
     setError("");
     if (change === "name") {
       if (!value.trim()) return setError("Enter a name.");
-      if (value.trim() === profile!.display_name) return setError("That's your name already.");
+      if (value.trim() === profile?.display_name) return setError("That's your name already.");
       if (containsLink(value)) return setError(NO_LINKS_IN_NAMES);
     } else if (change === "email") {
       if (!/^\S+@\S+\.\S+$/.test(value.trim())) return setError("Enter a valid email address.");
@@ -56,6 +59,12 @@ export default function Account() {
       if (problem) return setError(problem);
     }
     setStep("confirm");
+  }
+
+  // After the emailed code: accounts with two-factor also need the app code.
+  async function afterEmailCode() {
+    if (await needsSecondStep()) setStep("second");
+    else await apply();
   }
 
   // After the code to the current address is confirmed.
@@ -80,7 +89,7 @@ export default function Account() {
 
   const done =
     change === "name"
-      ? `Your name is now ${profile.display_name}.${everyDays ? ` You can change it again in ${everyDays} days.` : ""}`
+      ? `Your name is now ${profile?.display_name ?? value.trim()}.${everyDays ? ` You can change it again in ${everyDays} days.` : ""}`
       : change === "email"
         ? `Your email is now ${email}. Use it to sign in from now on.`
         : "Your password is changed. Use the new one next time you sign in.";
@@ -117,6 +126,10 @@ export default function Account() {
             testID="new-email-code"
           />
         </Card>
+      ) : step === "second" ? (
+        <Card>
+          <TwoFactorPrompt onDone={apply} intro="Your account has two-factor on: enter the code from your authenticator app to finish." />
+        </Card>
       ) : step === "confirm" ? (
         <Card>
           <Heading>Confirm it's you</Heading>
@@ -125,7 +138,7 @@ export default function Account() {
             intro={`To keep your account safe, we'll email a code to ${email}.`}
             send={() => sendCode(email)}
             check={(code) => confirmCode(email, code)}
-            onDone={apply}
+            onDone={afterEmailCode}
             testID="confirm-code"
           />
           <Button small kind="secondary" title="Go back" onPress={() => setStep("edit")} />
@@ -135,7 +148,7 @@ export default function Account() {
           {change === "name" && (
             <>
               <Body>
-                Your name now: <Text style={{ fontWeight: "700" }}>{profile.display_name}</Text>
+                Your name now: <Text style={{ fontWeight: "700" }}>{profile?.display_name}</Text>
               </Body>
               {nextNameChange ? (
                 <Body testID="name-too-soon">

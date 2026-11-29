@@ -27,6 +27,7 @@ export default function Me() {
           <Button small kind="secondary" title="Change name" onPress={() => router.push("/account?change=name")} testID="change-name" />
           <Button small kind="secondary" title="Change email" onPress={() => router.push("/account?change=email")} testID="change-email" />
           <Button small kind="secondary" title="Change password" onPress={() => router.push("/account?change=password")} testID="change-password" />
+          <Button small kind="secondary" title="Two-factor authentication" onPress={() => router.push("/two-factor")} testID="open-two-factor" />
         </View>
         <Body muted style={{ fontSize: 13 }}>Each change is confirmed with a code sent to your email.</Body>
       </Card>

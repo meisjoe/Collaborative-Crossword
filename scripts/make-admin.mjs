@@ -32,4 +32,4 @@ const { error } = remove
   ? await db.from("admins").delete().eq("user_id", user.id)
   : await db.from("admins").upsert({ user_id: user.id });
 if (error) throw error;
-console.log(remove ? `${email} is no longer an admin.` : `${email} is now an admin. Open Me → Admin in the app.`);
+console.log(remove ? `${email} is no longer an admin.` : `${email} is now an admin. Open Me → Admin in the app (you'll be asked to turn on two-factor first).`);

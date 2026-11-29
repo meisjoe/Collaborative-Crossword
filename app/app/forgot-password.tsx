@@ -3,6 +3,8 @@ import { useRouter } from "expo-router";
 import { supabase } from "../lib/supabase";
 import { allowChange, MIN_PASSWORD, passwordProblem } from "../lib/account";
 import { EmailCode } from "../components/EmailCode";
+import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
+import { needsSecondStep } from "../lib/twoFactor";
 import { Body, Button, Card, ErrorText, Field, Heading, Screen, Title } from "../components/ui";
 
 /** Forgot password: a code to your email, then choose a new password. */
@@ -11,7 +13,7 @@ export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
-  const [step, setStep] = useState<"email" | "code" | "password">("email");
+  const [step, setStep] = useState<"email" | "code" | "second" | "password">("email");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -53,10 +55,15 @@ export default function ForgotPassword() {
               const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code, type: "recovery" });
               if (error) throw error;
             }}
-            onDone={() => setStep("password")}
+            onDone={async () => setStep((await needsSecondStep()) ? "second" : "password")}
             testID="reset-code"
           />
           <Button small kind="secondary" title="Use a different email" onPress={() => setStep("email")} />
+        </Card>
+      )}
+      {step === "second" && (
+        <Card>
+          <TwoFactorPrompt onDone={() => setStep("password")} intro="Your account has two-factor on: enter the code from your authenticator app." />
         </Card>
       )}
       {step === "password" && (

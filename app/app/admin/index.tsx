@@ -4,9 +4,9 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
-import { PERIODS, PERIOD_NOW, adminTz, useIsAdmin, type AdminUserRow, type Period } from "../../lib/admin";
+import { PERIODS, PERIOD_NOW, adminTz, useAdminAccess, type AdminUserRow, type Period } from "../../lib/admin";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
-import { NotAdmin, Stat } from "../../components/AdminBits";
+import { adminGate, Stat } from "../../components/AdminBits";
 
 type Overview = {
   accounts: number;
@@ -21,7 +21,8 @@ type Overview = {
 export default function AdminHome() {
   const t = useTheme();
   const router = useRouter();
-  const isAdmin = useIsAdmin();
+  const access = useAdminAccess();
+  const isAdmin = access === "ok";
   const [overview, setOverview] = useState<Overview | null>(null);
   const [statPeriod, setStatPeriod] = useState<Period>("day");
   const [listPeriod, setListPeriod] = useState<Period | "all">("week");
@@ -46,8 +47,8 @@ export default function AdminHome() {
     return () => clearTimeout(timer);
   }, [isAdmin, search, listPeriod]);
 
-  if (isAdmin === null) return <Loading />;
-  if (!isAdmin) return <NotAdmin />;
+  const gate = adminGate(access);
+  if (gate) return gate;
   const p = overview?.periods[statPeriod];
 
   return (

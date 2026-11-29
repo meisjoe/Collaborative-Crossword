@@ -12,14 +12,14 @@ import {
   bucketLabel,
   describeAction,
   shortDate,
-  useIsAdmin,
+  useAdminAccess,
   type AdminUserDetail,
   type Period,
   type Ticket,
   type UsageRow,
 } from "../../../lib/admin";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../../components/ui";
-import { NotAdmin, Stat } from "../../../components/AdminBits";
+import { adminGate, Stat } from "../../../components/AdminBits";
 
 type Length = "7" | "30" | "365" | "custom" | "forever";
 
@@ -28,7 +28,8 @@ export default function AdminUser() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const t = useTheme();
   const router = useRouter();
-  const isAdmin = useIsAdmin();
+  const access = useAdminAccess();
+  const isAdmin = access === "ok";
   const [user, setUser] = useState<AdminUserDetail | null>(null);
   const [period, setPeriod] = useState<Period>("day");
   const [usage, setUsage] = useState<UsageRow[] | null>(null);
@@ -73,8 +74,8 @@ export default function AdminUser() {
     load();
   }
 
-  if (isAdmin === null) return <Loading />;
-  if (!isAdmin) return <NotAdmin />;
+  const gate = adminGate(access);
+  if (gate) return gate;
   if (!user) return error ? <Screen><ErrorText>{error}</ErrorText></Screen> : <Loading />;
 
   const days = length === "forever" ? null : length === "custom" ? parseInt(customDays, 10) : parseInt(length, 10);
@@ -124,7 +125,21 @@ export default function AdminUser() {
           {"\n"}Joined {shortDate(user.joined_at)} · last signed in {user.last_sign_in_at ? timeAgo(user.last_sign_in_at) : "never"}
           {"\n"}Friend code {user.friend_code} · {user.time_zone}
           {"\n"}In {user.groups} group{user.groups === 1 ? "" : "s"} · {user.friends} friend{user.friends === 1 ? "" : "s"}
+          {"\n"}Two-factor: <Text testID="admin-two-factor">{user.two_factor ? "on" : "off"}</Text>
         </Body>
+        {user.two_factor && !user.is_admin && (
+          <Button
+            small
+            kind="danger"
+            title="Reset two-factor"
+            busy={busy === "2fa"}
+            onPress={async () => {
+              if (!(await confirm("Reset two-factor?", `Only do this after checking it's really ${user.display_name} (e.g. they wrote from their account email). They can sign in with just their password or an emailed code, then set it up again.`, "Reset"))) return;
+              act("2fa", "admin_reset_two_factor", {}, "Two-factor turned off. They can set it up again in Me → Two-factor authentication.");
+            }}
+            testID="reset-two-factor"
+          />
+        )}
       </Card>
 
       <Card>

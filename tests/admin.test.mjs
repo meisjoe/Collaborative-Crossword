@@ -3,6 +3,7 @@ import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 import { execSync } from "node:child_process";
+import { enableTwoFactor } from "./totp.mjs";
 
 const status = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
 const admin = createClient(status.API_URL, status.SERVICE_ROLE_KEY, { auth: { persistSession: false } });
@@ -29,6 +30,8 @@ before(async () => {
   for (const n of ["boss", "pat", "mal", "nina"]) u[n] = await signUp(n);
   const { error } = await admin.from("admins").insert({ user_id: u.boss.id });
   if (error) throw error;
+  // Admin tools need two-factor (tested in two-factor.test.mjs).
+  await enableTwoFactor(u.boss.client);
 });
 
 test("only admins can use admin tools", async () => {

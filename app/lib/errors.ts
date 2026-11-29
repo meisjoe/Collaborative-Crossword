@@ -46,6 +46,11 @@ const MESSAGES: Record<string, string> = {
   "Email rate limit exceeded": "Too many emails sent. Please try again in a little while.",
   "should be different from the old password": "Choose a password you haven't used here before.",
   "Signups not allowed for otp": "There's no account with that email.",
+  two_factor_required: "Enter the code from your authenticator app first.",
+  admin_needs_two_factor: "Admin tools need two-factor authentication. Turn it on in Me → Two-factor authentication.",
+  too_many_attempts: "Too many tries. Please wait an hour and try again.",
+  no_two_factor: "Two-factor isn't on for that account.",
+  "Invalid TOTP code": "That code didn't work. Codes change every 30 seconds; check the time on your phone is right.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
 };

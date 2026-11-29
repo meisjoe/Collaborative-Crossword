@@ -5,9 +5,9 @@ import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { timeAgo } from "../../lib/play";
-import { useIsAdmin, type Ticket } from "../../lib/admin";
+import { useAdminAccess, type Ticket } from "../../lib/admin";
 import { Body, Chips, ErrorText, Loading, Screen } from "../../components/ui";
-import { NotAdmin } from "../../components/AdminBits";
+import { adminGate } from "../../components/AdminBits";
 
 type Status = "open" | "closed" | "all";
 
@@ -15,7 +15,8 @@ type Status = "open" | "closed" | "all";
 export default function AdminSupport() {
   const t = useTheme();
   const router = useRouter();
-  const isAdmin = useIsAdmin();
+  const access = useAdminAccess();
+  const isAdmin = access === "ok";
   const [status, setStatus] = useState<Status>("open");
   const [tickets, setTickets] = useState<Ticket[] | null>(null);
   const [error, setError] = useState("");
@@ -27,8 +28,8 @@ export default function AdminSupport() {
     }, [isAdmin, status]),
   );
 
-  if (isAdmin === null) return <Loading />;
-  if (!isAdmin) return <NotAdmin />;
+  const gate = adminGate(access);
+  if (gate) return gate;
 
   return (
     <Screen>

@@ -1,6 +1,7 @@
 import { Text, View } from "react-native";
 import { useTheme } from "../lib/theme";
-import { Body, Screen } from "./ui";
+import { useRouter } from "expo-router";
+import { Body, Button, Card, Heading, Loading, Screen } from "./ui";
 
 export function Stat({ label, value, testID }: { label: string; value: number | string; testID?: string }) {
   const t = useTheme();
@@ -18,4 +19,25 @@ export function NotAdmin() {
       <Body>This page is for admins only.</Body>
     </Screen>
   );
+}
+
+export function AdminNeedsTwoFactor() {
+  const router = useRouter();
+  return (
+    <Screen>
+      <Card>
+        <Heading>Turn on two-factor first</Heading>
+        <Body>Admin tools can ban accounts and give away free access, so admin accounts need two-factor authentication.</Body>
+        <Button title="Set up two-factor" onPress={() => router.push("/two-factor")} testID="admin-setup-two-factor" />
+      </Card>
+    </Screen>
+  );
+}
+
+/** Shown instead of an admin page until access is confirmed. Null = go ahead. */
+export function adminGate(access: "loading" | "no" | "needs-two-factor" | "ok") {
+  if (access === "loading") return <Loading />;
+  if (access === "no") return <NotAdmin />;
+  if (access === "needs-two-factor") return <AdminNeedsTwoFactor />;
+  return null;
 }

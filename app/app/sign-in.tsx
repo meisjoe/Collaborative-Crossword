@@ -6,10 +6,12 @@ import { friendlyError } from "../lib/errors";
 import { suspended } from "../lib/auth";
 import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { Body, Button, ErrorText, Field, Screen, Title } from "../components/ui";
+import { EmailCode } from "../components/EmailCode";
+import { confirmCode, sendCode } from "../lib/account";
 
 export default function SignIn() {
   const router = useRouter();
-  const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-up");
+  const [mode, setMode] = useState<"sign-in" | "sign-up" | "email-code">("sign-up");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -62,6 +64,26 @@ export default function SignIn() {
         autoComplete="email"
         testID="email"
       />
+      {mode === "email-code" ? (
+        <>
+          {/^\S+@\S+\.\S+$/.test(email.trim()) ? (
+            <EmailCode
+              key={email.trim()}
+              email={email.trim()}
+              intro="We'll email you a code to sign in. No password needed."
+              send={() => sendCode(email.trim())}
+              check={(code) => confirmCode(email.trim(), code)}
+              onDone={() => {}}
+              sendLabel="Email me a code"
+              testID="signin-code"
+            />
+          ) : (
+            <Body muted>Enter your account email, and we'll send you a code to sign in.</Body>
+          )}
+          <Button kind="secondary" title="Use my password instead" onPress={() => (setMode("sign-in"), setError(""))} testID="use-password" />
+        </>
+      ) : (
+      <>
       <Field
         label="Password"
         value={password}
@@ -74,10 +96,18 @@ export default function SignIn() {
       <ErrorText>{error}</ErrorText>
       {notice ? <Body>{notice}</Body> : null}
       <Button title={mode === "sign-up" ? "Create account" : "Sign in"} onPress={submit} busy={busy} testID="submit" />
-      {mode === "sign-in" && <Button kind="secondary" title="Forgot password?" onPress={() => router.push("/forgot-password")} testID="forgot-password" />}
+      {mode === "sign-in" && (
+        <>
+          <Button kind="secondary" title="Email me a code instead" onPress={() => (setMode("email-code"), setError(""))} testID="email-code-instead" />
+          <Button kind="secondary" title="Forgot password?" onPress={() => router.push("/forgot-password")} testID="forgot-password" />
+        </>
+      )}
+      </>
+      )}
       <Button
         kind="secondary"
         title={mode === "sign-up" ? "I already have an account" : "Create a new account"}
+        testID="switch-mode"
         onPress={() => {
           setMode(mode === "sign-up" ? "sign-in" : "sign-up");
           setError("");

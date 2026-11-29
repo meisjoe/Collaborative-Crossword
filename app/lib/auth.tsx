@@ -2,10 +2,13 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session } from "@supabase/supabase-js";
 import { getCalendars } from "expo-localization";
 import { supabase } from "./supabase";
+import { needsSecondStep } from "./twoFactor";
 import type { Profile } from "./types";
 
 type AuthState = {
   session: Session | null;
+  /** Signed in but still needs the authenticator-app code. */
+  secondStep: boolean;
   profile: Profile | null;
   loading: boolean;
   refreshProfile: () => Promise<void>;
@@ -15,15 +18,19 @@ type AuthState = {
 export let suspended = false;
 export const clearSuspended = () => (suspended = false);
 
-const AuthContext = createContext<AuthState>({ session: null, profile: null, loading: true, refreshProfile: async () => {} });
+const AuthContext = createContext<AuthState>({ session: null, secondStep: false, profile: null, loading: true, refreshProfile: async () => {} });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [secondStep, setSecondStep] = useState(false);
 
   async function loadProfile(s: Session | null) {
     if (!s) return setProfile(null);
+    const pending = await needsSecondStep();
+    setSecondStep(pending);
+    if (pending) return setProfile(null); // nothing loads until the app code is entered
     const { data, error } = await supabase.from("profiles").select("*").eq("id", s.user.id).single();
     if (error?.message.includes("account_suspended")) {
       suspended = true;
@@ -58,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, refreshProfile: () => loadProfile(session) }}>
+    <AuthContext.Provider value={{ session, secondStep, profile, loading, refreshProfile: () => loadProfile(session) }}>
       {children}
     </AuthContext.Provider>
   );
