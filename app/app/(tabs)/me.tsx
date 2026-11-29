@@ -7,11 +7,13 @@ import { useAuth } from "../../lib/auth";
 import { friendlyError } from "../../lib/errors";
 import { NO_LINKS_IN_NAMES, containsLink } from "../../lib/safety";
 import { describeAllowance, useAllowance } from "../../lib/play";
+import { useIsAdmin } from "../../lib/admin";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Screen } from "../../components/ui";
 
 export default function Me() {
   const { profile, session, refreshProfile } = useAuth();
   const { allowance } = useAllowance();
+  const isAdmin = useIsAdmin();
   const router = useRouter();
   const [name, setName] = useState(profile?.display_name ?? "");
   const [error, setError] = useState("");
@@ -64,6 +66,12 @@ export default function Me() {
         <Body>{describeAllowance(allowance)}</Body>
         {!allowance?.subscribed && !allowance?.prize_until && <Button title="See options" onPress={() => router.push("/paywall")} />}
       </Card>
+      <Card>
+        <Heading>Help</Heading>
+        <Body muted style={{ fontSize: 14 }}>Questions, problems or ideas? Write to us and we'll reply here.</Body>
+        <Button kind="secondary" title="Contact support" onPress={() => router.push("/support")} testID="contact-support" />
+      </Card>
+      {isAdmin && <Button title="Admin" onPress={() => router.push("/admin")} testID="open-admin" />}
       <Button kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut()} />
     </Screen>
   );

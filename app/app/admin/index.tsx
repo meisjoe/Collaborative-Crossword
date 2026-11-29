@@ -1,0 +1,130 @@
+import { useCallback, useEffect, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { supabase } from "../../lib/supabase";
+import { useTheme } from "../../lib/theme";
+import { friendlyError } from "../../lib/errors";
+import { PERIODS, PERIOD_NOW, adminTz, useIsAdmin, type AdminUserRow, type Period } from "../../lib/admin";
+import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
+import { NotAdmin, Stat } from "../../components/AdminBits";
+
+type Overview = {
+  accounts: number;
+  banned: number;
+  subscribed: number;
+  free_access: number;
+  open_tickets: number;
+  periods: Record<Period, { new_accounts: number; active_players: number; puzzles_started: number; puzzles_solved: number; paid_starts: number; new_puzzles_made: number }>;
+};
+
+/** Admin home: totals, the support inbox, and every account by how much they play. */
+export default function AdminHome() {
+  const t = useTheme();
+  const router = useRouter();
+  const isAdmin = useIsAdmin();
+  const [overview, setOverview] = useState<Overview | null>(null);
+  const [statPeriod, setStatPeriod] = useState<Period>("day");
+  const [listPeriod, setListPeriod] = useState<Period | "all">("week");
+  const [search, setSearch] = useState("");
+  const [users, setUsers] = useState<AdminUserRow[] | null>(null);
+  const [error, setError] = useState("");
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!isAdmin) return;
+      supabase.rpc("admin_overview", { tz: adminTz() }).then(({ data, error }) => (error ? setError(friendlyError(error)) : setOverview(data as Overview)));
+    }, [isAdmin]),
+  );
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    const timer = setTimeout(async () => {
+      const { data, error } = await supabase.rpc("admin_users", { search: search.trim(), period: listPeriod, tz: adminTz(), lim: 100 });
+      if (error) return setError(friendlyError(error));
+      setUsers(data as AdminUserRow[]);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [isAdmin, search, listPeriod]);
+
+  if (isAdmin === null) return <Loading />;
+  if (!isAdmin) return <NotAdmin />;
+  const p = overview?.periods[statPeriod];
+
+  return (
+    <Screen>
+      <Card>
+        <Heading>Support</Heading>
+        <Body testID="open-tickets">
+          {overview ? `${overview.open_tickets} open conversation${overview.open_tickets === 1 ? "" : "s"}` : "…"}
+        </Body>
+        <Button title="Open support inbox" onPress={() => router.push("/admin/support")} testID="admin-inbox" />
+      </Card>
+
+      <Card>
+        <Heading>Totals</Heading>
+        {overview && (
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            <Stat label="Accounts" value={overview.accounts} />
+            <Stat label="Subscribed" value={overview.subscribed} />
+            <Stat label="Free access (given)" value={overview.free_access} />
+            <Stat label="Banned" value={overview.banned} />
+          </View>
+        )}
+        <Chips options={PERIODS.map((x) => ({ ...x, label: PERIOD_NOW[x.value] }))} value={statPeriod} onChange={setStatPeriod} />
+        {p && (
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            <Stat label="Puzzles started" value={p.puzzles_started} testID="stat-started" />
+            <Stat label="Puzzles solved" value={p.puzzles_solved} />
+            <Stat label="Players active" value={p.active_players} />
+            <Stat label="New accounts" value={p.new_accounts} />
+            <Stat label="Starts not using a free puzzle" value={p.paid_starts} />
+            <Stat label="New puzzles made" value={p.new_puzzles_made} />
+          </View>
+        )}
+        <Body muted style={{ fontSize: 13 }}>Days and weeks follow this device's clock ({adminTz()}). Weeks start Monday.</Body>
+      </Card>
+
+      <Card>
+        <Heading>Accounts</Heading>
+        <Field label="Search by name, email or friend code" value={search} onChangeText={setSearch} autoCapitalize="none" testID="admin-search" />
+        <Chips
+          options={[...PERIODS.map((x) => ({ value: x.value as Period | "all", label: PERIOD_NOW[x.value] })), { value: "all", label: "All time" }]}
+          value={listPeriod}
+          onChange={setListPeriod}
+        />
+        <Body muted style={{ fontSize: 13 }}>Busiest first. Started = used one of their puzzles; joined = played in someone else's.</Body>
+        <ErrorText>{error}</ErrorText>
+        {users === null ? (
+          <Body muted>Loading…</Body>
+        ) : users.length === 0 ? (
+          <Body muted>No accounts match.</Body>
+        ) : (
+          users.map((u) => (
+            <Pressable
+              key={u.id}
+              onPress={() => router.push(`/admin/user/${u.id}`)}
+              accessibilityRole="button"
+              testID={`admin-user-${u.email}`}
+              style={({ pressed }) => ({ paddingVertical: 10, borderTopWidth: 1, borderTopColor: t.line, opacity: pressed ? 0.7 : 1, flexDirection: "row", gap: 10, alignItems: "center" })}
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: t.text, fontSize: 16, fontWeight: "600" }}>
+                  {u.display_name}
+                  {u.is_admin ? <Text style={{ color: t.accent }}> · admin</Text> : null}
+                  {u.banned ? <Text style={{ color: t.wrong }}> · banned</Text> : null}
+                </Text>
+                <Text style={{ color: t.muted, fontSize: 13 }} numberOfLines={1}>
+                  {u.email} · {u.plan}
+                </Text>
+              </View>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={{ color: t.text, fontWeight: "700" }}>{u.started} started</Text>
+                <Text style={{ color: t.muted, fontSize: 13 }}>{u.joined} joined · {u.solved} solved</Text>
+              </View>
+            </Pressable>
+          ))
+        )}
+      </Card>
+    </Screen>
+  );
+}

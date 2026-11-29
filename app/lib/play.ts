@@ -24,6 +24,8 @@ export function useAllowance() {
 export function describeAllowance(a: Allowance | null) {
   if (!a) return "";
   if (a.subscribed) return "Unlimited puzzles";
+  if (a.gift_until === "forever") return "Unlimited puzzles (free, no end date)";
+  if (a.gift_until) return `Unlimited puzzles until ${new Date(a.gift_until).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })} (free)`;
   if (a.prize_until) return `Unlimited puzzles until ${new Date(a.prize_until).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })} (weekly prize)`;
   const left = Math.max(0, a.free_per_day - a.free_used_today);
   const free = `${left} of ${a.free_per_day} free puzzles left today`;

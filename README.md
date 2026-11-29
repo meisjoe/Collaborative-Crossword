@@ -8,6 +8,7 @@ supabase/     Backend: database, security rules, live updates (Supabase)
 generator/    Puzzle generator (grids, word list, AI clues; writes .puz and .ipuz)
 scripts/      load-puzzles.mjs: puts generated puzzles into the database
               puzzle-worker.mjs: makes new puzzles when players run out
+              make-admin.mjs: gives an account admin access
 tests/        Backend tests (run against a local Supabase)
 ```
 
@@ -65,6 +66,13 @@ tests/        Backend tests (run against a local Supabase)
   - Each region's time zone is in the `regions` table, the prize length is a setting in `app_config`, and the point formula is `word_points()`.
 - **Appearance:** System, Light or Dark, under Me. Saved on each device.
 - **Puzzle files:** the generator writes `.puz` (Across Lite, the format almost every crossword app opens) and `.ipuz` (the open JSON standard).
+- **Support:** Me → Contact support. Players write in (no links, like chat) and see replies in the app; writing again reopens a closed conversation.
+- **Admin** (Me → Admin, only for admin accounts). Admins are added only from the command line: `node scripts/make-admin.mjs you@example.com` (`--remove` to take it away). Every admin action is checked on the server and logged on the account.
+  - **Dashboard:** accounts, subscribers, free access given, bans, open support conversations; and for today / this week / month / year: puzzles started and solved, active players, new accounts, starts that didn't use a free puzzle, and new puzzles made.
+  - **Accounts:** search by name, email or friend code; listed busiest first for the chosen period. Each account shows email, sign-in times, plan, credits, groups and friends, and **puzzles per day (last 14), week (12), month (12) or year (5)**, split into started (free or paid) and joined, plus solved and all-time totals. Times follow the admin's device clock.
+  - **Free unlimited puzzles:** 1 week, 30 days, 1 year, any number of days, or no end. Extra days go after any they already have; it can be ended any time. Puzzle credits can be given too.
+  - **Ban** (with a reason): signs them out everywhere at once, blocks signing in, takes them out of their groups (ownership passes on as if they'd left) and off the leaderboards and prizes. **Unban** lets them sign in again; they rejoin groups by invite. Admins can't be banned.
+  - **Support inbox:** open / closed / all, newest first, flagged when waiting for a reply. Admins reply as "Support" (and can include links), close or reopen, and jump to the account.
 
 ## Not done yet
 

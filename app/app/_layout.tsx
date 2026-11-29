@@ -52,6 +52,11 @@ function Gate() {
         <Stack.Screen name="region" options={{ title: "Your region", presentation: "modal" }} />
         <Stack.Screen name="f/[code]" options={{ title: "Friend link" }} />
         <Stack.Screen name="join/[code]" options={{ title: "Group invite" }} />
+        <Stack.Screen name="support/index" options={{ title: "Support" }} />
+        <Stack.Screen name="support/[id]" options={{ title: "Support" }} />
+        <Stack.Screen name="admin/index" options={{ title: "Admin" }} />
+        <Stack.Screen name="admin/support" options={{ title: "Support inbox" }} />
+        <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />
       </Stack>
     </>
   );

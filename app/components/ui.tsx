@@ -33,9 +33,9 @@ export function Heading({ children }: { children: ReactNode }) {
   return <Text style={[styles.heading, { color: t.muted }]}>{children}</Text>;
 }
 
-export function Body({ children, muted, style }: { children: ReactNode; muted?: boolean; style?: object }) {
+export function Body({ children, muted, style, testID }: { children: ReactNode; muted?: boolean; style?: object; testID?: string }) {
   const t = useTheme();
-  return <Text style={[styles.body, { color: muted ? t.muted : t.text }, style]}>{children}</Text>;
+  return <Text testID={testID} style={[styles.body, { color: muted ? t.muted : t.text }, style]}>{children}</Text>;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {

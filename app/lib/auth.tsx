@@ -11,6 +11,10 @@ type AuthState = {
   refreshProfile: () => Promise<void>;
 };
 
+/** Set when an account turns out to be suspended, so sign-in can say why. */
+export let suspended = false;
+export const clearSuspended = () => (suspended = false);
+
 const AuthContext = createContext<AuthState>({ session: null, profile: null, loading: true, refreshProfile: async () => {} });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -20,7 +24,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function loadProfile(s: Session | null) {
     if (!s) return setProfile(null);
-    const { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).single();
+    const { data, error } = await supabase.from("profiles").select("*").eq("id", s.user.id).single();
+    if (error?.message.includes("account_suspended")) {
+      suspended = true;
+      await supabase.auth.signOut();
+      return setProfile(null);
+    }
     // Keep the server's copy of this device's time zone current. It decides the
     // player's region (leaderboard and prize), when their week ends, and when
     // their daily free puzzles reset.

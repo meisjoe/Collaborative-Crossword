@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { supabase } from "../lib/supabase";
 import { friendlyError } from "../lib/errors";
+import { suspended } from "../lib/auth";
 import { NO_LINKS_IN_NAMES, containsLink } from "../lib/safety";
 import { Body, Button, ErrorText, Field, Screen, Title } from "../components/ui";
 
@@ -10,7 +11,7 @@ export default function SignIn() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(suspended ? "This account has been suspended." : "");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 

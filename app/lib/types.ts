@@ -24,7 +24,7 @@ export type Game = {
 };
 export type Cell = { game_id: string; idx: number; letter: string; filled_by: string | null; revealed: boolean };
 export type Message = { id: number; group_id: string; game_id: string | null; user_id: string | null; body: string; created_at: string };
-export type Allowance = { subscribed: boolean; prize_until: string | null; free_per_day: number; free_used_today: number; credits: number };
+export type Allowance = { subscribed: boolean; gift_until: string | null; prize_until: string | null; free_per_day: number; free_used_today: number; credits: number };
 export type Region = { code: string; name: string; short_name: string; sort: number; time_zone: string };
 export type LeaderRow = { rank: number; user_id: string; display_name: string; region: string | null; points: number; is_me: boolean };
 export type Prize = { week: string; region: string; user_id: string; points: number; starts_at: string; ends_at: string };
