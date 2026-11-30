@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
@@ -203,6 +203,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     const ch = supabase
       .channel(`game-${game.id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${game.id}` }, (p) => {
+        // A square that changes (whoever changed it) is no longer the checked mistake: drop its slash.
+        const changed = ((p.eventType === "DELETE" ? p.old : p.new) as Cell).idx;
+        setWrong((w) => (w.has(changed) ? new Set([...w].filter((x) => x !== changed)) : w));
         if (p.eventType === "DELETE") {
           const idx = (p.old as Cell).idx;
           setCells((prev) => {
@@ -382,9 +385,19 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     [a, sel.idx],
   );
 
+  // Only the puzzle on screen listens to the keyboard. Puzzles opened earlier
+  // stay mounted, hidden, behind it, and would otherwise type at their own cursor.
+  const [focused, setFocused] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+
   // Physical keyboard on the web.
   useEffect(() => {
-    if (Platform.OS !== "web") return;
+    if (Platform.OS !== "web" || !focused) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
@@ -405,7 +418,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [backspace, clue, dir, goToClue, move, puzzle, select, sel.idx, typeLetter]);
+  }, [backspace, clue, dir, focused, goToClue, move, puzzle, select, sel.idx, typeLetter]);
 
   // ---- help: hints, checking, clearing mistakes, revealing (each costs points)
   async function runHelp(action: HelpAction) {

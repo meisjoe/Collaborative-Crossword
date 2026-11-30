@@ -58,7 +58,7 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, cursor
               <Text style={[styles.num, { fontSize: Math.max(8, cellSize * 0.26), color: t.muted }]}>{a.numbers[idx]}</Text>
             ) : null}
             <Text style={{ fontSize: cellSize * 0.56, fontWeight: "600", color: letterColor }}>{cell?.letter ?? ""}</Text>
-            {wrong.has(idx) && <View pointerEvents="none" style={[styles.slash, { backgroundColor: t.wrong }]} />}
+            {wrong.has(idx) && <View pointerEvents="none" testID={`wrong-${idx}`} style={[styles.slash, { backgroundColor: t.wrong }]} />}
           </Pressable>
         );
       })}
