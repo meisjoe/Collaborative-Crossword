@@ -4,7 +4,6 @@
 // shouldn't be in a published puzzle (offensive, too obscure, not a real
 // word). The generator re-fills the grid without flagged answers.
 
-import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = process.env.CLUE_MODEL ?? "claude-opus-5-5";
 
@@ -72,6 +71,9 @@ const SCHEMA = {
  * @returns {Promise<Map<string, {clue:string, alternates:string[], problem:string}>>} keyed by slot id ("12A")
  */
 export async function writeClues(slots, { difficulty = "medium", theme, lexicon } = {}) {
+  // Loaded only here, so making puzzles from the clue bank (no API key) works
+  // without the Anthropic package installed.
+  const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic();
   // Give Claude the dictionary sense(s) and US frequency for each answer, so
   // clues match a real meaning and the familiarity check is grounded in data.

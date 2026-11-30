@@ -66,6 +66,10 @@ if (!fs.existsSync(path.join(root, "node_modules"))) {
   say("Installing tools (first run only)…");
   run("npm install");
 }
+if (!fs.existsSync(path.join(root, "generator", "node_modules"))) {
+  say("Installing the puzzle generator's packages (first run only)…");
+  run("npm install", path.join(root, "generator"));
+}
 if (!fs.existsSync(path.join(app, "node_modules"))) {
   say("Installing the app's packages (first run only)…");
   run("npm install", app);
