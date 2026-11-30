@@ -14,11 +14,9 @@ const LEVELS = [
   { key: "expert", label: "Expert" },
 ] as const;
 
-/** Online: how many puzzles are saved, and anything the last sync needs to say. */
+/** Online: anything the last sync needs to say. */
 export function OfflineStatus() {
-  const t = useTheme();
   const off = useOffline();
-  const n = off.store.puzzles.length;
   return (
     <>
       {off.store.notices.length > 0 && (
@@ -30,11 +28,6 @@ export function OfflineStatus() {
           ))}
           <Button small kind="secondary" title="OK" onPress={off.dismissNotices} />
         </Card>
-      )}
-      {n > 0 && (
-        <Text style={{ color: t.muted, fontSize: 13 }} testID="offline-count">
-          {n} puzzle{n === 1 ? "" : "s"} saved for offline play
-        </Text>
       )}
     </>
   );
@@ -87,7 +80,7 @@ export function OfflinePuzzles() {
         {LEVELS.map((l) => (
           <View key={l.key} style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             <Text style={{ color: levelColor(l.key, t), fontWeight: "700", width: 80 }}>{l.label}</Text>
-            <Text style={{ color: t.muted, flex: 1 }}>{levels[l.key].length} saved</Text>
+            <Text style={{ color: t.muted, flex: 1 }}>{levels[l.key].length ? "" : "None saved"}</Text>
             <Button small title="Start" disabled={!levels[l.key].length} onPress={() => start(l.key)} testID={`offline-start-${l.key}`} />
           </View>
         ))}

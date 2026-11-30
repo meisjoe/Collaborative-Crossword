@@ -18,8 +18,9 @@ const sql = (q) => execSync(`psql "${status.DB_URL}" -tA -v ON_ERROR_STOP=1`, { 
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
   await p.getByTestId('name').fill('Flyer'); await p.getByTestId('email').fill(`flyer-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
-  await p.getByTestId('offline-count').waitFor({ timeout: 30000 });
-  out.push('online: ' + (await p.getByTestId('offline-count').innerText()));
+  // Wait for the download to land on the device.
+  await p.waitForFunction(() => Object.keys(localStorage).some((k) => k.startsWith('offline:v1:') && JSON.parse(localStorage.getItem(k)).puzzles.length > 0), null, { timeout: 30000 });
+  out.push('online: puzzles downloaded for offline play');
   await p.screenshot({ path: `${OUT}/offline-1-online.png` });
 
   // Wheels up.
