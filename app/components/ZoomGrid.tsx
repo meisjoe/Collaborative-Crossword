@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pressable, ScrollView, View, type LayoutChangeEvent } from "react-native";
+import { Platform, Pressable, ScrollView, View, type GestureResponderEvent, type LayoutChangeEvent } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "../lib/theme";
 import { Grid } from "./Grid";
@@ -8,11 +8,15 @@ type GridProps = Omit<React.ComponentProps<typeof Grid>, "cellSize">;
 
 // Smallest square that's comfortable to tap with a finger.
 const TAP_SIZE = 34;
+// Biggest a pinch can make a square.
+const MAX_CELL = 72;
 
 /**
  * The grid for phones: fills the space it's given. When the whole grid would
  * make squares too small to tap (big puzzles), it zooms in and scrolls to keep
  * the selected square in view; a button toggles between zoomed and whole-grid.
+ * Pinching (two fingers, or a trackpad pinch / Ctrl + scroll on a computer)
+ * zooms anywhere in between.
  */
 export function ZoomGrid(props: GridProps) {
   const t = useTheme();
@@ -21,8 +25,55 @@ export function ZoomGrid(props: GridProps) {
   const fit = box.w ? Math.floor(Math.min(box.w - 2, box.h - 2) / n) : 0;
   const needsZoom = fit > 0 && fit < TAP_SIZE - 6;
   const [zoomed, setZoomed] = useState<boolean | null>(null);
-  const isZoomed = zoomed ?? needsZoom;
-  const cell = isZoomed ? Math.max(TAP_SIZE, fit) : Math.max(12, Math.min(fit, 72));
+  const isPreset = zoomed ?? needsZoom;
+  const whole = Math.max(12, Math.min(fit, MAX_CELL)); // the whole grid fits
+  const [pinched, setPinched] = useState<number | null>(null); // a size chosen by pinching
+  const clamp = (c: number) => Math.round(Math.max(whole, Math.min(MAX_CELL, c)));
+  const cell = pinched != null ? clamp(pinched) : isPreset ? Math.max(TAP_SIZE, fit) : whole;
+  const isZoomed = cell > whole;
+
+  // Two-finger pinch: scale from the size when the fingers went down.
+  const pinch = useRef<{ d0: number; c0: number } | null>(null);
+  const [pinching, setPinching] = useState(false);
+  const spread = (e: GestureResponderEvent) => {
+    const [a, b] = e.nativeEvent.touches;
+    return Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY);
+  };
+  const onTouchStart = (e: GestureResponderEvent) => {
+    if (e.nativeEvent.touches.length === 2) {
+      pinch.current = { d0: spread(e), c0: cell };
+      setPinching(true);
+    }
+  };
+  const onTouchMove = (e: GestureResponderEvent) => {
+    if (!pinch.current || e.nativeEvent.touches.length !== 2) return;
+    const next = clamp((pinch.current.c0 * spread(e)) / pinch.current.d0);
+    if (next !== cell) setPinched(next);
+  };
+  const onTouchEnd = (e: GestureResponderEvent) => {
+    if (e.nativeEvent.touches.length < 2 && pinch.current) {
+      pinch.current = null;
+      setPinching(false);
+    }
+  };
+
+  // Computers: trackpad pinch arrives as Ctrl + scroll.
+  const viewport = useRef<React.ComponentRef<typeof View>>(null);
+  const cellRef = useRef(cell);
+  cellRef.current = cell;
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const el = viewport.current as unknown as HTMLElement | null;
+    if (!el?.addEventListener) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      setPinched(clamp(cellRef.current * Math.exp(-e.deltaY / 100)));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [box.w, whole]);
 
   const vertical = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const horizontal = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -44,23 +95,35 @@ export function ZoomGrid(props: GridProps) {
   };
 
   return (
-    <View style={{ flex: 1, alignSelf: "stretch" }} onLayout={onLayout} testID="grid-viewport">
+    <View
+      ref={viewport}
+      style={{ flex: 1, alignSelf: "stretch" }}
+      onLayout={onLayout}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
+      testID="grid-viewport"
+    >
       {box.w > 0 && (
-        <ScrollView ref={vertical} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }} scrollEnabled={isZoomed} showsVerticalScrollIndicator={false}>
+        <ScrollView ref={vertical} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }} scrollEnabled={isZoomed && !pinching} showsVerticalScrollIndicator={false}>
           <ScrollView
             ref={horizontal}
             horizontal
             contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
-            scrollEnabled={isZoomed}
+            scrollEnabled={isZoomed && !pinching}
             showsHorizontalScrollIndicator={false}
           >
             <Grid {...props} cellSize={cell} />
           </ScrollView>
         </ScrollView>
       )}
-      {(needsZoom || zoomed) && (
+      {(needsZoom || zoomed != null || pinched != null) && (
         <Pressable
-          onPress={() => setZoomed(!isZoomed)}
+          onPress={() => {
+            setPinched(null);
+            setZoomed(!isZoomed);
+          }}
           accessibilityLabel={isZoomed ? "Show whole grid" : "Zoom in"}
           testID="zoom-toggle"
           style={{

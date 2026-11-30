@@ -516,19 +516,21 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   );
 
   const wordValue = clue ? help.valueOf(dir, clue.number) : undefined;
-  const helpButton = (
-    <>
-      <View style={styles.actions}>
-        <Button small kind="secondary" title="Help…" onPress={() => setHelpOpen(true)} testID="help" />
-      </View>
-      <HelpMenu
-        visible={helpOpen}
-        onClose={() => setHelpOpen(false)}
-        onAction={runHelp}
-        hintsLeft={wordValue?.hints_left ?? 0}
-        isGroup={isGroup}
-      />
-    </>
+  const helpMenu = (
+    <HelpMenu visible={helpOpen} onClose={() => setHelpOpen(false)} onAction={runHelp} hintsLeft={wordValue?.hints_left ?? 0} isGroup={isGroup} />
+  );
+  // Help sits right beside the clue it's about.
+  const helpTrigger = (
+    <Pressable
+      onPress={() => setHelpOpen(true)}
+      accessibilityRole="button"
+      accessibilityLabel="Help with this clue"
+      testID="help"
+      style={({ pressed }) => ({ alignItems: "center", justifyContent: "center", gap: 2, paddingHorizontal: 12, borderRadius: 8, alignSelf: "stretch", borderWidth: 1, borderColor: t.line, backgroundColor: pressed ? t.selectedWord : t.card })}
+    >
+      <Ionicons name="help-buoy-outline" size={20} color={t.text} />
+      <Text style={{ color: t.text, fontSize: 12, fontWeight: "600" }}>Help</Text>
+    </Pressable>
   );
 
   const clueBar = clue && (
@@ -559,8 +561,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       </Pressable>
     </View>
   );
+  const clueRow = clue && (
+    <View style={{ flexDirection: "row", gap: 8, alignItems: "stretch" }}>
+      <View style={{ flex: 1 }}>{clueBar}</View>
+      {!done && helpTrigger}
+    </View>
+  );
 
-  const compactActions = done ? null : helpButton;
+
 
   const actions = done ? (
     <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
@@ -604,9 +612,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         </Modal>
       </View>
     </View>
-  ) : (
-    helpButton
-  );
+  ) : null;
 
   const clueLists = clueColumns > 0 && (
     <ScrollView style={{ width: clueColumns, maxHeight: cellSize * a.n + 120 }} contentContainerStyle={{ gap: 12 }}>
@@ -637,8 +643,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {status}
           {offlineNote}
           <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} />
-          {clueBar}
-          {done ? actions : compactActions}
+          {clueRow}
+          {actions}
+          {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
         </View>
         {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
@@ -656,11 +663,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           <View style={{ flexDirection: "row", gap: 20, alignItems: "flex-start" }}>
             <View style={{ gap: 10, width: gridWidth }}>
               <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
-              {clueBar}
+              {clueRow}
             </View>
             {clueLists}
           </View>
           {actions}
+          {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
         </ScrollView>
         {wide && isGroup && !offline && (
