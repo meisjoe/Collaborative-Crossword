@@ -254,6 +254,10 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const presence = useRef<ReturnType<typeof supabase.channel> | null>(null);
   useEffect(() => {
     if (!isGroup || local) return;
+    // The topic has to be shared with the other players, so it can't be made unique per
+    // screen. If another copy of this screen left one behind, drop it first: adding
+    // listeners to an already-joined channel throws and blanks the page.
+    for (const old of supabase.getChannels()) if (old.topic === `realtime:presence-${game.id}`) supabase.removeChannel(old);
     const ch = supabase.channel(`presence-${game.id}`, { config: { presence: { key: me } } });
     ch.on("presence", { event: "sync" }, () => {
       const state = ch.presenceState<{ idx: number; name: string }>();

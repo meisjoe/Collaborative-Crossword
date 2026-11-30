@@ -16,6 +16,12 @@ import { levelColor } from "./PuzzlePicker";
 import { Badge } from "./Badge";
 import { Chips } from "./ui";
 
+/** Go to a page, unless it's already open: pushing the same page again stacks a second copy of it. */
+function goTo(router: ReturnType<typeof useRouter>, path: string, href: string) {
+  if (href.split("?")[0] === path) return;
+  router.push(href as never);
+}
+
 type GroupRow = { id: string; name: string };
 type Progress = { group_id: string; game_id: string; level: string; filled: number; squares: number };
 type SoloGame = { id: string; started_at: string; puzzles: { title: string; size: number; difficulty_score: number | null } | null };
@@ -48,14 +54,14 @@ function TopBar() {
     <View
       style={{ height: TOPBAR, flexDirection: "row", alignItems: "center", gap: 24, paddingHorizontal: 20, borderBottomWidth: 1, borderColor: t.line, backgroundColor: t.card, zIndex: 10 }}
     >
-      <Pressable onPress={() => router.push("/")} accessibilityRole="link">
+      <Pressable onPress={() => goTo(router, path, "/")} accessibilityRole="link">
         <Text style={{ color: t.text, fontSize: 20, fontWeight: "800" }}>Crossword</Text>
       </Pressable>
       <View style={{ flexDirection: "row", gap: 4, flex: 1 }}>
         {links.map((l) => (
           <Pressable
             key={l.href}
-            onPress={() => router.push(l.href as never)}
+            onPress={() => goTo(router, path, l.href)}
             accessibilityRole="link"
             testID={`nav-${l.label.toLowerCase()}`}
             style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, backgroundColor: l.active ? t.selectedWord : "transparent" }}
@@ -72,6 +78,7 @@ function TopBar() {
 function AccountMenu() {
   const t = useTheme();
   const router = useRouter();
+  const path = usePathname();
   const { profile, session } = useAuth();
   const isAdmin = useIsAdmin();
   const { preference, setPreference } = useAppearance();
@@ -81,7 +88,7 @@ function AccountMenu() {
   const initials = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
   const go = (href: string) => {
     setOpen(false);
-    router.push(href as never);
+    goTo(router, path, href);
   };
 
   const item = (icon: keyof typeof Ionicons.glyphMap, label: string, onPress: () => void, testID: string) => (
@@ -204,7 +211,7 @@ function Sidebar() {
       {/* Group settings: on the group you're in, and on any group you point at. */}
       {groupId && (active || hover === key) && (
         <Pressable
-          onPress={() => router.push(`/group/${groupId}/settings`)}
+          onPress={() => goTo(router, path, `/group/${groupId}/settings`)}
           onHoverIn={() => setHover(key)}
           accessibilityRole="button"
           accessibilityLabel="Group settings"
@@ -226,7 +233,7 @@ function Sidebar() {
           ? row(
               "solo",
               path === `/game/${solo.id}`,
-              () => router.push(`/game/${solo.id}`),
+              () => goTo(router, path, `/game/${solo.id}`),
               <>
                 <Text style={{ color: t.text, fontWeight: "600" }} numberOfLines={1}>
                   Continue your puzzle
@@ -240,7 +247,7 @@ function Sidebar() {
           : row(
               "solo-new",
               path === "/",
-              () => router.push("/"),
+              () => goTo(router, path, "/"),
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <Ionicons name="add-circle-outline" size={18} color={t.accent} />
                 <Text style={{ color: t.text, fontWeight: "600" }}>New solo puzzle</Text>
@@ -249,7 +256,7 @@ function Sidebar() {
             )}
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, paddingTop: 16 }}>
           <Text style={{ color: t.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.8 }}>GROUPS</Text>
-          <Pressable onPress={() => router.push("/new-group")} accessibilityLabel="New group" testID="sidebar-new-group" hitSlop={8}>
+          <Pressable onPress={() => goTo(router, path, "/new-group")} accessibilityLabel="New group" testID="sidebar-new-group" hitSlop={8}>
             <Ionicons name="add" size={20} color={t.muted} />
           </Pressable>
         </View>
@@ -260,7 +267,7 @@ function Sidebar() {
           return row(
             g.id,
             path === `/group/${g.id}` || path === `/group/${g.id}/settings` || (!!pr && path === `/game/${pr.game_id}`), // the group, its settings or its puzzle
-            () => router.push(pr ? `/game/${pr.game_id}` : `/group/${g.id}`), // straight into its puzzle, if one's going
+            () => goTo(router, path, pr ? `/game/${pr.game_id}` : `/group/${g.id}`), // straight into its puzzle, if one's going
             <>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <Text style={{ color: t.text, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>

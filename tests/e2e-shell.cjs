@@ -66,12 +66,17 @@ const tab = (p, label) => p.getByText(label, { exact: true }).last().click();
   await p.getByTestId('menu-notifications').click();
   await p.waitForURL(/notifications/);
   out.push('menu → Notifications opens ' + p.url().replace(BASE, ''));
+  // A group with a puzzle going opens that puzzle; one without opens its page to start one.
   await p.getByTestId(`sidebar-group-${g1.id}`).click();
+  await p.waitForURL(new RegExp(`/game/${gg.id}`));
+  await p.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
+  out.push('group with a puzzle going opens ' + p.url().replace(BASE, '').replace(gg.id, '<its puzzle>'));
+  await p.getByTestId(`sidebar-group-${g2.id}`).click();
   await p.waitForURL(/\/group\//);
   await p.getByTestId('choice-easy').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   await snap(p, 'shell-group');
   await p.getByTestId('sidebar-solo').click();
-  await p.getByTestId('grid').waitFor({ timeout: 20000 });
+  await p.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   await snap(p, 'shell-solo-puzzle');
   await p.goto(`${BASE}/game/${gg.id}`, { waitUntil: 'load' });
   await p.getByTestId('grid').waitFor({ timeout: 20000 });
