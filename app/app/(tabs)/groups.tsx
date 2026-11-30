@@ -7,6 +7,8 @@ import type { Group } from "../../lib/types";
 import { Body, Button, Card, Heading, Screen } from "../../components/ui";
 import { useTheme } from "../../lib/theme";
 import { levelColor } from "../../components/PuzzlePicker";
+import { useUnread } from "../../lib/unread";
+import { Badge } from "../../components/Badge";
 
 type Row = Group & { group_members: { count: number }[] };
 type Progress = { group_id: string; game_id: string; title: string; size: number; level: string; filled: number; squares: number };
@@ -18,6 +20,7 @@ export default function Groups() {
   const t = useTheme();
   const [groups, setGroups] = useState<Row[]>([]);
   const [progress, setProgress] = useState<Record<string, Progress>>({});
+  const unread = useUnread();
 
   useFocusEffect(
     useCallback(() => {
@@ -27,6 +30,7 @@ export default function Groups() {
         .order("created_at", { ascending: false })
         .then(({ data }) => setGroups((data as any) ?? []));
       // Each group's puzzle in progress and how full it is.
+      unread.refresh();
       supabase.rpc("my_group_progress").then(({ data }) => {
         const map: Record<string, Progress> = {};
         for (const r of (data as Progress[]) ?? []) map[r.group_id] = r;
@@ -45,7 +49,10 @@ export default function Groups() {
         <Card key={g.id}>
           <Pressable onPress={() => router.push(`/group/${g.id}`)} accessibilityRole="button" testID={`group-${g.id}`} style={{ gap: 4 }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Body style={{ fontWeight: "600" }}>{g.name}</Body>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
+                <Body style={{ fontWeight: "600" }}>{g.name}</Body>
+                <Badge count={unread.counts[g.id] ?? 0} testID={`unread-${g.id}`} />
+              </View>
               {g.owner_id === session?.user.id && <Body muted style={{ fontSize: 14 }}>Owner</Body>}
             </View>
             <Body muted style={{ fontSize: 14 }}>

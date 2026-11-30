@@ -8,6 +8,7 @@ import { Button, Card, Loading, Screen } from "../components/ui";
 import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
 import { supabase } from "../lib/supabase";
 import { OfflineProvider } from "../lib/offline";
+import { UnreadProvider } from "../lib/unread";
 import { Platform } from "react-native";
 
 // Web: keep the app itself cached so a closed tab can reopen without a
@@ -103,7 +104,9 @@ export default function RootLayout() {
       <ThemeProvider>
         <AuthProvider>
           <OfflineProvider>
-            <Gate />
+            <UnreadProvider>
+              <Gate />
+            </UnreadProvider>
           </OfflineProvider>
         </AuthProvider>
       </ThemeProvider>

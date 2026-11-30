@@ -7,6 +7,7 @@ import { friendlyError } from "../lib/errors";
 import type { Message } from "../lib/types";
 import { NO_LINKS_MESSAGE, containsLink } from "../lib/safety";
 import { Button, ErrorText } from "./ui";
+import { useUnread } from "../lib/unread";
 
 /**
  * A group's chat. One running conversation per group; messages sent during a
@@ -32,6 +33,9 @@ export function Chat({
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const list = useRef<FlatList<Message>>(null);
+  const { showing } = useUnread();
+  // While this chat is on screen its messages count as read.
+  useEffect(() => showing(groupId), [groupId, showing]);
 
   useEffect(() => {
     let alive = true;

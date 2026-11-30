@@ -21,6 +21,8 @@ import { describeAllowance, useAllowance } from "../../lib/play";
 import { PUZZLE_SIZE } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
+import { useUnread } from "../../lib/unread";
+import { Badge } from "../../components/Badge";
 import { gameTitle } from "../../lib/title";
 
 export default function GameScreen() {
@@ -101,6 +103,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   offRef.current = off;
   const local = isLocalGame(initialGame.id);
   const offline = local || !off.online;
+  const unreadChat = useUnread().counts[initialGame.group_id ?? ""] ?? 0;
   // Group games send each letter as it's typed so everyone sees it live. Solo
   // games keep letters on the device and back them up about once a minute
   // (and when the grid is full, on leaving, and before using help).
@@ -446,6 +449,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           isGroup && !wide && !offline ? (
             <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 12 }} accessibilityLabel="Chat" testID="toggle-chat">
               <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
+              {!chatOpen && <Badge count={unreadChat} testID="chat-unread" style={{ position: "absolute", top: -6, right: 2 }} />}
             </Pressable>
           ) : null,
       }}

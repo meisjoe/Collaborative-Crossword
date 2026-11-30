@@ -16,6 +16,7 @@ import { Chat } from "../../components/Chat";
 import { ColorPicker } from "../../components/ColorPicker";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
 import { gameTitle } from "../../lib/title";
+import { useUnread } from "../../lib/unread";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -27,6 +28,7 @@ export default function GroupScreen() {
   const { width } = useWindowDimensions();
   const wide = width >= 900;
   const data = useGroup(id);
+  const unread = useUnread();
   const [tab, setTab] = useState<"puzzles" | "chat" | "members">("puzzles");
 
   useEffect(() => {
@@ -37,6 +39,7 @@ export default function GroupScreen() {
   const isOwner = data.group.owner_id === me;
 
   const puzzles = <PuzzlesPanel groupId={id} names={data.names} />;
+  const unreadChat = unread.counts[id] ?? 0;
   const members = <MembersPanel data={data} isOwner={isOwner} me={me!} />;
   const chat = <Chat groupId={id} names={data.names} colors={data.colors} />;
 
@@ -57,7 +60,7 @@ export default function GroupScreen() {
             <Chips
               options={[
                 { value: "puzzles", label: "Puzzles" },
-                { value: "chat", label: "Chat" },
+                { value: "chat", label: unreadChat ? `Chat (${unreadChat})` : "Chat" },
                 { value: "members", label: "Members" },
               ]}
               value={tab}
