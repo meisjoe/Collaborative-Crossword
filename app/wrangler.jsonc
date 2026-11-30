@@ -1,0 +1,10 @@
+// Cloudflare Workers: serves the exported web app (npx expo export -p web --output-dir dist).
+// Every page is the same single-page app, so unknown paths get index.html.
+{
+  "name": "collaborative-crossword",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -38,7 +38,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "export:web": "expo export -p web && node scripts/precache.mjs dist"
+    "export:web": "expo export -p web && node scripts/precache.mjs dist",
+    "build:web": "node scripts/check-env.mjs && expo export -p web --output-dir dist && node scripts/precache.mjs dist"
   },
   "private": true
 }
