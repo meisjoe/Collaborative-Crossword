@@ -44,6 +44,7 @@ tests/        Backend tests (run against a local Supabase)
   - **Points stay hidden while solving,** so they can't be used to check answers: no running total, no "+N" when a word is right, and leaderboards don't move mid-puzzle. Points settle (help penalties applied) when the puzzle is finished, shown as "You earned N points", or when the player's week ends if it isn't finished. The clue bar shows what the current word is worth and any hints shown. The amounts are `hint_penalty` and `check_multiplier` in `app_config`.
   - The answers stay on the server, so players can't peek.
 - **Chat safety:** chat is text only. No images or files can be sent, messages are never shown as clickable links, and the server refuses any message containing a link (web addresses, bare domains like example.com or bit.ly/…, mailto:/data:/javascript: links, and "example dot com" spellings). Emojis are fine. The same rule covers display names and group names. The check is `contains_link()` in the database, mirrored in `app/lib/safety.ts` so people see why before sending.
+- **Push notifications** (phone app; Me → Notification settings). Each kind can be switched off: group chat, friends solving your group's puzzle, new group puzzles, a group puzzle finished (with your points), friend requests and new friends, being added to a group, winning the weekly prize, and a puzzle you asked for being ready. Never for your own actions. To keep it quiet: chat is bundled per group ("3 new messages…"), held 30 seconds, sent at most every 5 minutes, and dropped if you read it meanwhile; "friend solving" only fires after they've typed 5 letters in 10 minutes, at most once per friend per group every 3 hours, and not while you're solving it yourself. Events queue in `notifications_outbox` (already filtered by settings); `node scripts/notify-worker.mjs` sends them through Expo's push service and forgets phones that uninstalled. The phone asks for permission from the settings screen; signing out stops notifications to that phone. The web app shows the settings but gets no pushes.
 - **Unread chat badges:** a count on a puzzle's chat button (phones), on each group card and the Groups tab, and on a group's Chat tab. The server keeps what each person has read in each group (`group_reads`), so every device agrees; an open chat marks itself read, and history from before you joined doesn't count as new.
 - **Group chat:** one ongoing chat per group that lasts as long as the group exists. Each message records which puzzle was going on. On wide screens the chat sits beside the puzzle; on phones it opens from the chat icon.
 - **Free limit:**
@@ -96,7 +97,6 @@ tests/        Backend tests (run against a local Supabase)
 
 - **Payments:** the paywall screen is a placeholder. The plan is to use RevenueCat for the App Store and Google Play (both require their own in-app purchases for digital goods) and Stripe for the web. Webhooks would write to the `subscriptions` and `puzzle_credits` tables, which players can't change.
 - **Sign in with Apple and Google.** If the iPhone app offers Google sign-in, Apple requires Sign in with Apple as well.
-- **Push notifications:** for example, "Bob started a puzzle in Sunday Solvers".
 - **https links that open the app** ("universal links"). For now, the phone apps share `crossword://` links.
 - **Livelier clues:** puzzles are clued from the clue bank (about 190,000 clues: about 830 hand-written, the rest from WordNet; see `generator/README.md`). They're plain but proper crossword clues. Claude-written clues need an Anthropic API key.
 - **An app name, icon and store listings.**
@@ -134,7 +134,9 @@ npx expo start                          # press w for web, or scan the QR code w
 | A domain | Website, and links that open the app | ~$12/yr |
 | Email sending (e.g. Resend) | Sign-in codes; Supabase's built-in sender only allows a few emails an hour | Free for 3,000/mo |
 | Anthropic API key | Writing clues | Cents per puzzle |
-| Small always-on server (e.g. Fly.io, Railway, a $5 VPS) | Runs the puzzle worker, with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY` set | ~$5/mo |
+| Small always-on server (e.g. Fly.io, Railway, a $5 VPS) | Runs the puzzle worker and the notify worker (`scripts/notify-worker.mjs`), with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `ANTHROPIC_API_KEY` set | ~$5/mo |
+
+Push notifications need the app linked to an Expo project (`npx eas init` in `app/`, which adds the project ID to `app.json`), Apple push credentials (EAS sets these up on the first `eas build`) and a Firebase project for Android (its `google-services.json`). Expo's push service is free. If you turn on "enhanced push security" in Expo, give the notify worker `EXPO_ACCESS_TOKEN`.
 
 To deploy the backend: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 

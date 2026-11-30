@@ -23,7 +23,10 @@ test("each of my groups shows its latest unfinished puzzle and how much is fille
   const { data: grp } = await kim.client.rpc("create_group", { group_name: "Progress", member_ids: [lee.id] });
   const { data: game, error } = await kim.client.rpc("start_game", { g: grp.id, want_size: 15 });
   if (error) throw error;
-  for (const [i, l] of [[0, "A"], [1, "B"]]) await lee.client.from("game_cells").upsert({ game_id: game.id, idx: i, letter: l });
+  // Two open squares (the first squares of some puzzles are black).
+  const { data: sol } = await admin.from("puzzle_solutions").select("solution").eq("puzzle_id", game.puzzle_id).single();
+  const open = [...sol.solution].map((ch, i) => (ch === "#" ? -1 : i)).filter((i) => i >= 0).slice(0, 2);
+  for (const i of open) await lee.client.from("game_cells").upsert({ game_id: game.id, idx: i, letter: "A" });
 
   const { data: mine } = await kim.client.rpc("my_group_progress");
   const row = mine.find((r) => r.group_id === grp.id);

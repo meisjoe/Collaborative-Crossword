@@ -10,6 +10,7 @@ import { useIsAdmin } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useOffline } from "../../lib/offline";
 import { SignInMethods } from "../../components/SignInMethods";
+import { forgetThisPhone } from "../../lib/push";
 import { confirm } from "../../lib/confirm";
 import { friendlyError } from "../../lib/errors";
 
@@ -40,6 +41,7 @@ export default function Me() {
       );
       if (!ok) return;
     }
+    await forgetThisPhone().catch(() => {}); // no more notifications here
     // "local" signs out this device even with no connection.
     await supabase.auth.signOut({ scope: "local" });
   }
@@ -74,6 +76,11 @@ export default function Me() {
         <Body muted style={{ fontSize: 13 }}>Each change is confirmed with a code sent to your email.</Body>
         <Button small kind="secondary" title="Sign out of all other devices" onPress={signOutOthers} testID="sign-out-others" />
         {signOutNote ? <Body muted style={{ fontSize: 13 }} testID="sign-out-note">{signOutNote}</Body> : null}
+      </Card>
+      <Card>
+        <Heading>Notifications</Heading>
+        <Body muted style={{ fontSize: 14 }}>Chat, friends solving, new group puzzles and more. Choose what reaches your phone.</Body>
+        <Button small kind="secondary" title="Notification settings" onPress={() => router.push("/notifications")} testID="open-notifications" />
       </Card>
       <Card>
         <Heading>Region</Heading>

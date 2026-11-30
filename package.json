@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test --test-force-exit --test-concurrency=1 --test-reporter=spec tests/cluebank.test.mjs tests/backend.test.mjs tests/leaderboard.test.mjs tests/friends.test.mjs tests/admin.test.mjs tests/account.test.mjs tests/two-factor.test.mjs tests/social.test.mjs tests/stock.test.mjs tests/clues.test.mjs tests/excluded.test.mjs tests/offline.test.mjs tests/expert.test.mjs tests/group-progress.test.mjs tests/unread.test.mjs"
+    "test": "node --test --test-force-exit --test-concurrency=1 --test-reporter=spec tests/cluebank.test.mjs tests/backend.test.mjs tests/leaderboard.test.mjs tests/friends.test.mjs tests/admin.test.mjs tests/account.test.mjs tests/two-factor.test.mjs tests/social.test.mjs tests/stock.test.mjs tests/clues.test.mjs tests/excluded.test.mjs tests/offline.test.mjs tests/expert.test.mjs tests/group-progress.test.mjs tests/unread.test.mjs tests/notifications.test.mjs"
   },
   "keywords": [],
   "author": "",

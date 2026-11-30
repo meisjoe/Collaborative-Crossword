@@ -9,6 +9,7 @@ import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
 import { supabase } from "../lib/supabase";
 import { OfflineProvider } from "../lib/offline";
 import { UnreadProvider } from "../lib/unread";
+import { usePush } from "../lib/push";
 import { Platform } from "react-native";
 
 // Web: keep the app itself cached so a closed tab can reopen without a
@@ -30,6 +31,7 @@ function Gate() {
   const router = useRouter();
   const t = useTheme();
   const { scheme } = useAppearance();
+  usePush(!!session && !secondStep);
 
   useEffect(() => {
     if (loading) return;
@@ -79,6 +81,7 @@ function Gate() {
         <Stack.Screen name="auth-callback" options={{ headerShown: false }} />
         <Stack.Screen name="account" options={{ title: "Account" }} />
         <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
+        <Stack.Screen name="notifications" options={{ title: "Notifications" }} />
         <Stack.Screen name="game/[id]" options={{ title: "" }} />
         <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
         <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />
