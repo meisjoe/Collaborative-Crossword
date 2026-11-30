@@ -1,6 +1,6 @@
 // Screenshot walkthrough of the app on a phone, with two players (Maya on a
 // phone, Theo on a laptop) solving a generated puzzle together.
-//   node tests/walkthrough.cjs <out dir>
+//   node tests/walkthrough.cjs <out dir>        (SCHEME=dark for dark mode)
 const { chromium } = require('playwright');
 const { execSync } = require('child_process');
 const { createClient } = require('@supabase/supabase-js');
@@ -24,7 +24,7 @@ async function account(name) {
   return { client, id: data.user.id, email, profile, name };
 }
 async function open(browser, who, viewport) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, timezoneId: 'America/New_York' });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, timezoneId: 'America/New_York', colorScheme: process.env.SCHEME || 'light' });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(`${who.name}: ${e.message}`));
   p.on('dialog', (d) => d.accept());
