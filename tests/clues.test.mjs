@@ -50,7 +50,7 @@ before(async () => {
 });
 
 after(() => {
-  sql(`delete from games where puzzle_id = '${puzzleId}'; delete from clue_locks where clue like '%${run}%'; delete from clue_adjustments where clue like '%${run}%' or new_clue like '%${run}%'`);
+  sql(`delete from games where puzzle_id = '${puzzleId}'; delete from clue_locks where clue like '%${run}%'; delete from clue_flags where clue like '%${run}%'; delete from clue_adjustments where clue like '%${run}%' or new_clue like '%${run}%'`);
 });
 
 test("each word knows its answer and clue", () => {
@@ -100,4 +100,31 @@ test("clues most players need help with go to review; admins keep or rewrite the
   await p.auth.signUp({ email: `clues-player-${run}@example.com`, password: "correct-horse-battery" });
   assert.match((await p.rpc("admin_clue_review")).error?.message ?? "", /not_admin/);
   assert.match((await p.rpc("recalibrate_clues")).error?.message ?? "", /permission denied/);
+});
+
+test("admins flag a clue from a puzzle; it goes to review until rewritten or kept", async () => {
+  const { data: on, error } = await boss.c.rpc("admin_flag_clue", { p: puzzleId, the_dir: "across", the_number: 4 });
+  assert.equal(error, null);
+  assert.equal(on, true);
+  assert.deepEqual((await boss.c.rpc("admin_flagged_clues", { p: puzzleId })).data, [{ dir: "across", number: 4 }]);
+  const review = (await boss.c.rpc("admin_clue_review")).data;
+  assert.equal(review[0].answer, "ARE", "flagged clues come first");
+  assert.equal(review[0].flagged, true);
+  assert.equal(Number(review[0].plays), 25);
+
+  // Unflag, and flag again.
+  await boss.c.rpc("admin_flag_clue", { p: puzzleId, the_dir: "across", the_number: 4, on_: false });
+  assert.deepEqual((await boss.c.rpc("admin_flagged_clues", { p: puzzleId })).data, []);
+  await boss.c.rpc("admin_flag_clue", { p: puzzleId, the_dir: "across", the_number: 4 });
+
+  // Keeping it settles the flag.
+  await boss.c.rpc("admin_keep_clue", { the_answer: "ARE", the_clue: CLUES.ARE, difficulty: 3 });
+  assert.deepEqual((await boss.c.rpc("admin_flagged_clues", { p: puzzleId })).data, []);
+  assert.ok(!(await boss.c.rpc("admin_clue_review")).data.some((r) => r.clue === CLUES.ARE));
+
+  // Players can't flag, and an unknown clue is an error.
+  const p = createClient(status.API_URL, status.ANON_KEY, { auth: { persistSession: false } });
+  await p.auth.signUp({ email: `clues-flagger-${run}@example.com`, password: "correct-horse-battery" });
+  assert.match((await p.rpc("admin_flag_clue", { p: puzzleId, the_dir: "across", the_number: 4 })).error?.message ?? "", /not_admin/);
+  assert.match((await boss.c.rpc("admin_flag_clue", { p: puzzleId, the_dir: "down", the_number: 9 })).error?.message ?? "", /not_found/);
 });

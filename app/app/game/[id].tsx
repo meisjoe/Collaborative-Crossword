@@ -26,6 +26,7 @@ import { Badge } from "../../components/Badge";
 import { SettingsCog } from "../../components/SettingsCog";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
+import { useAdminAccess } from "../../lib/admin";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -109,6 +110,27 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   offRef.current = off;
   const local = isLocalGame(initialGame.id);
   const offline = local || !off.online;
+  // Admins (with two-factor on, like every admin tool) can flag a clue for a rewrite right from the clue bar.
+  const isAdmin = useAdminAccess() === "ok" && !local;
+  const [flagged, setFlagged] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!isAdmin) return;
+    supabase.rpc("admin_flagged_clues", { p: puzzle.id }).then(({ data }) =>
+      setFlagged(new Set(((data as { dir: string; number: number }[]) ?? []).map((f) => `${f.dir}${f.number}`))),
+    );
+  }, [isAdmin, puzzle.id]);
+  async function toggleFlag(d: Dir, number: number) {
+    const key = `${d}${number}`;
+    const on = !flagged.has(key);
+    const { error } = await supabase.rpc("admin_flag_clue", { p: puzzle.id, the_dir: d, the_number: number, on_: on });
+    if (error) return setError(friendlyError(error));
+    setFlagged((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }
   const unreadChat = useUnread().counts[initialGame.group_id ?? ""] ?? 0;
   // Group games send each letter as it's typed so everyone sees it live. Solo
   // games keep letters on the device and back them up about once a minute
@@ -556,13 +578,28 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           </Text>
         )}
       </Pressable>
+      {isAdmin && (
+        <Pressable
+          onPress={() => toggleFlag(dir, clue.number)}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={flagged.has(`${dir}${clue.number}`) ? "Unflag this clue" : "Flag this clue for a rewrite"}
+          testID="flag-clue"
+          style={{ alignItems: "center", paddingHorizontal: 4 }}
+        >
+          <Ionicons name={flagged.has(`${dir}${clue.number}`) ? "flag" : "flag-outline"} size={20} color={flagged.has(`${dir}${clue.number}`) ? t.accent : t.muted} />
+          <Text style={{ color: flagged.has(`${dir}${clue.number}`) ? t.accent : t.muted, fontSize: 10, fontWeight: "600" }}>
+            {flagged.has(`${dir}${clue.number}`) ? "Flagged" : "Redo"}
+          </Text>
+        </Pressable>
+      )}
       <Pressable onPress={() => { const n = stepClue(puzzle, dir, clue.number, 1); goToClue(n.dir, n.clue); }} hitSlop={10} accessibilityLabel="Next clue">
         <Ionicons name="chevron-forward" size={22} color={t.text} />
       </Pressable>
     </View>
   );
   const clueRow = clue && (
-    <View style={{ flexDirection: "row", gap: 8, alignItems: "stretch" }}>
+    <View style={{ flexDirection: "row", gap: 8, alignItems: "stretch" }} testID="clue-row">
       <View style={{ flex: 1 }}>{clueBar}</View>
       {!done && helpTrigger}
     </View>

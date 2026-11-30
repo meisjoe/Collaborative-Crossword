@@ -20,6 +20,7 @@ type Review = {
   checked: number;
   revealed: number;
   puzzles: number;
+  flagged: boolean;
 };
 type Change = { id: number; answer: string; clue: string; from_difficulty: number | null; to_difficulty: number | null; plays: number | null; help_rate: number | null; reason: string; new_clue: string | null; created_at: string };
 
@@ -48,7 +49,8 @@ function ReviewRow({ r, onDone }: { r: Review; onDone: () => void }) {
         <Text style={{ fontWeight: "800", letterSpacing: 1 }}>{r.answer}</Text>  “{r.clue}”
       </Text>
       <Text style={{ color: t.muted, fontSize: 13 }}>
-        {pct(r.help_rate)} of {r.plays} plays needed help ({r.hinted} hints, {r.checked} checks, {r.revealed} reveals) · written as {LEVEL[r.rated_difficulty]},
+        {r.flagged && <Text style={{ color: t.accent, fontWeight: "700" }}>Flagged by an admin · </Text>}
+        {r.plays === 0 ? "No finished plays yet" : `${pct(r.help_rate)} of ${r.plays} plays needed help (${r.hinted} hints, ${r.checked} checks, ${r.revealed} reveals)`} · written as {LEVEL[r.rated_difficulty]},
         now {LEVEL[r.current_difficulty]} · in {r.puzzles} puzzle{r.puzzles === 1 ? "" : "s"}
       </Text>
       <Field label="Rewrite it" value={text} onChangeText={setText} placeholder="A fairer clue" maxLength={80} testID={`rewrite-${r.answer}`} />
@@ -115,7 +117,7 @@ export default function AdminClues() {
         <Body muted style={{ fontSize: 14 }}>
           Every finished puzzle records whether players needed a hint, check or reveal on each clue. Once a clue has 20 plays, it's rated by that each
           night: up to 15% needing help is easy, up to 35% medium, more is hard. Harder clues are worth more points from then on. Clues that more than 60% of
-          players need help with show here: rewrite them, or keep them as hard.
+          players need help with show here, along with any clue an admin flagged from a puzzle (the flag in the clue bar): rewrite them, or keep them.
         </Body>
       </Card>
       <Card>
