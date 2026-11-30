@@ -13,7 +13,7 @@ const rank = (c) => {
   return i < 0 ? 99 : i;
 };
 // Which clue difficulty to try first, then next, for each puzzle level.
-const PREFERENCE = { easy: [1, 2, 3], medium: [2, 1, 3], hard: [3, 2, 1] };
+const PREFERENCE = { easy: [1, 2, 3], medium: [2, 1, 3], hard: [3, 2, 1], expert: [3, 2, 1] };
 
 export class ClueBank {
   constructor(file = new URL("../data/clue-bank.tsv", import.meta.url)) {

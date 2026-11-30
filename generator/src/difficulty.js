@@ -19,20 +19,20 @@ export const LEVELS = RATINGS.map((r) => r.name);
  * Score = (Zipf - 1) * 15: 40 = Zipf 3.7, 30 = Zipf 3, 20 = Zipf 2.3.
  */
 export function defaultMinScore(difficulty, size) {
-  const table = { easy: [40, 34, 28, 24], medium: [30, 28, 24, 22], hard: [20, 20, 18, 16] };
-  const col = size <= 7 ? 0 : size <= 9 ? 1 : size <= 11 ? 2 : 3;
+  const table = { easy: [40, 34, 28, 24, 24], medium: [30, 28, 24, 22, 22], hard: [20, 20, 18, 16, 14], expert: [16, 16, 14, 12, 10] };
+  const col = size <= 7 ? 0 : size <= 9 ? 1 : size <= 11 ? 2 : size <= 15 ? 3 : 4;
   return table[difficulty][col];
 }
 
 /** How much randomness the filler adds to word preference: more = rarer words slip in. */
-export const JITTER = { easy: 10, medium: 15, hard: 15 };
+export const JITTER = { easy: 10, medium: 15, hard: 15, expert: 15 };
 
 /**
  * Word familiarity each level aims for (score = (Zipf - 1) * 15). Easy takes the
  * most familiar words that fit; medium and hard aim lower, so the levels differ
  * mainly in their words. Override with --target-score.
  */
-export const TARGET_SCORE = { easy: null, medium: 40, hard: 28 };
+export const TARGET_SCORE = { easy: null, medium: 40, hard: 28, expert: 24 };
 
 /**
  * @param {string[]} answers

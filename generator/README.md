@@ -25,6 +25,7 @@ node generate.mjs --size 5 --difficulty easy          # a mini
 node generate.mjs --size 7 --count 5                  # five 7x7s
 node generate.mjs --size 9 --theme "pizza night" --include PIZZA --include OVEN
 node generate.mjs --size 15 --difficulty hard --title "Saturday Stumper" --author "Your Name"
+node generate.mjs --size 21 --difficulty expert       # Sunday-size expert (about 30s to 4 min)
 node generate.mjs --size 7 --bank-clues               # clues from the clue bank even with an API key
 node generate.mjs --size 7 --no-clues                 # grid only
 node generate.mjs --layout layouts/mini-corners.txt   # your own black-square layout
@@ -193,3 +194,13 @@ node scripts/build-wordlist.mjs scowl-2020.12.07
 # Clue bank (needs the word list; uses the same WordNet download, gzipped is fine)
 node scripts/build-clue-bank.mjs english-wordnet-2024.xml.gz
 ```
+
+## 21x21 (expert)
+
+Expert puzzles are 21x21 with the hardest vocabulary and clues. Big grids need
+two extra tricks in the filler (`src/fill.js`), switched on above 15x15:
+- **Lookahead:** prefer words that leave their crossing slots the most options.
+- **Backjumping:** on a dead end, jump straight back to the word that caused it
+  instead of retrying everything placed since.
+Words are capped at 9 letters and about 19% of squares are black; longer words
+made the search stall. A grid takes about 30 seconds to 4 minutes.

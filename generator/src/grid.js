@@ -105,7 +105,8 @@ export function defaultBlackRatio(size) {
   if (size <= 5) return 0.12;
   if (size <= 7) return 0.15;
   if (size <= 11) return 0.17;
-  return 0.18;
+  if (size <= 15) return 0.18;
+  return 0.19;
 }
 
 /**

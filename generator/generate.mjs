@@ -24,8 +24,8 @@ import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS, TARGET
 
 const HELP = `Usage: node generate.mjs [options]
 
-  --size N            grid size, 3-15 (default 15, the size the app uses)
-  --difficulty D      easy | medium | hard (default medium). Mainly sets how familiar
+  --size N            grid size, 3-21 (default 15, the size the app uses; expert is 21)
+  --difficulty D      easy | medium | hard | expert (default medium; expert means 21x21). Mainly sets how familiar
                       the words are (US usage frequency): easy takes the most familiar
                       words that fit; also how tricky the clues are
   --theme TEXT        a theme for the clue writer to nod to
@@ -100,16 +100,17 @@ const readList = (f) =>
 
 const layoutFromFile = opt.layout ? parseLayout(fs.readFileSync(opt.layout, "utf8")) : null;
 const size = layoutFromFile ? layoutFromFile.length : Number(opt.size);
-if (!(size >= 3 && size <= 15)) fail("--size must be between 3 and 15");
+if (!(size >= 3 && size <= 21)) fail("--size must be between 3 and 21");
 const difficulty = opt.difficulty;
-if (!["easy", "medium", "hard"].includes(difficulty)) fail("--difficulty must be easy, medium or hard");
-const maxWord = Number(opt["max-word"] ?? (size >= 13 ? 10 : size));
+if (!["easy", "medium", "hard", "expert"].includes(difficulty)) fail("--difficulty must be easy, medium, hard or expert");
+// 21x21: words up to 9 letters fill in seconds; longer ones make the search stall.
+const maxWord = Number(opt["max-word"] ?? (size > 15 ? 9 : size >= 13 ? 10 : size));
 const blackRatio = opt["black-ratio"] ? Number(opt["black-ratio"]) : defaultBlackRatio(size);
 const wantClues = !opt["no-clues"];
 // Clues from the bank unless asked otherwise and Claude is available.
 const useBank = wantClues && (opt["bank-clues"] || !process.env.ANTHROPIC_API_KEY);
 let bank = null; // loaded on first use
-const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : 6000;
+const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : size <= 15 ? 6000 : 15000;
 const MAX_ATTEMPTS = 60;
 const MAX_REVIEW_ROUNDS = 3;
 
@@ -213,7 +214,7 @@ async function makePuzzle(puzzleSeed) {
 // are cheap, so try a few fills and keep the one whose rating is closest.
 function fill(rng, banned) {
   const tries = size <= 9 ? 6 : 1;
-  const want = LEVELS.indexOf(difficulty);
+  const want = LEVELS.indexOf(difficulty === "expert" ? "hard" : difficulty);
   let best = null;
   let bestGap = Infinity;
   for (let t = 0; t < tries; t++) {
@@ -236,6 +237,8 @@ function fillOnce(rng, banned) {
       timeLimitMs: fillTime,
       jitter: JITTER[difficulty],
       target: opt["target-score"] !== undefined ? Number(opt["target-score"]) : TARGET_SCORE[difficulty],
+      lookahead: size > 15, // big grids need both to finish in time
+      backjump: size > 15,
     });
     if (!res) continue;
     // Too many abbreviations makes a puzzle feel cheap; try again.
@@ -298,7 +301,7 @@ function draftClues(slots) {
     // A last-resort hint: the first letter.
     alternates.push(`Starts with ${s.answer[0]}`);
     // Draft clues get the puzzle's level as their difficulty.
-    const clueDifficulty = { easy: 1, medium: 2, hard: 3 }[difficulty];
+    const clueDifficulty = { easy: 1, medium: 2, hard: 3, expert: 3 }[difficulty];
     out.set(slotId(s), { clue, alternates, problem: "none", draft: true, clueDifficulty });
   }
   return out;

@@ -12,6 +12,7 @@ const DIFFICULTY_GUIDE = {
   easy: "Easy (Monday-style): straightforward definitions and fill-in-the-blanks. No wordplay a beginner would miss.",
   medium: "Medium (Wednesday-style): mostly direct clues, some light misdirection and a little wordplay.",
   hard: "Hard (Saturday-style): misdirection, clever wordplay, vague-but-fair clues. Mark wordplay clues with a trailing '?'.",
+  expert: "Expert (big 21x21, hardest): Saturday-level misdirection and wordplay throughout, specialist knowledge welcome, vague-but-fair clues. Mark wordplay clues with a trailing '?'.",
 };
 
 const SYSTEM = `You are an experienced crossword editor writing clues for an original puzzle.
