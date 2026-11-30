@@ -85,7 +85,7 @@ test("a download holds unplayed puzzles and the games in progress", async () => 
   assert.deepEqual(pack.drop, [ids[0]], "a puzzle played since is dropped");
   assert.ok(pack.puzzles.every((p) => p.id !== ids[0] && p.id !== ids[1]));
   assert.ok(!("solution" in (pack.puzzles[0] ?? {})), "answers never leave the server");
-  assert.ok(pack.puzzles.length <= 15);
+  assert.ok(pack.puzzles.length <= 20, "5 per level: easy, medium, hard, expert");
   assert.ok(pack.game_ids.includes(game.id));
   // A later download only sends games that changed since the last one.
   const again = await rpc(u.ann, "offline_pack", { have: [], per_level: 0, games_since: pack.packed_at });
