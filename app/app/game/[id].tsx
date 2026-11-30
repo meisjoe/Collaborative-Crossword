@@ -24,6 +24,7 @@ import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
 import { SettingsCog } from "../../components/SettingsCog";
+import { Completion } from "../../components/Completion";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
 import { useAdminAccess } from "../../lib/admin";
@@ -634,48 +635,56 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
 
 
 
-  const actions = done ? (
-    <View style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
-      <View style={{ flexShrink: 1 }}>
-        <Text style={{ color: "#fff", fontSize: 18, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
-        {myPoints !== null && (
-          <Text style={{ color: "#fff", fontSize: 15 }} testID="game-points">
-            You earned {myPoints} point{myPoints === 1 ? "" : "s"}
+  // ---- finished: a "Solved!" card over the puzzle. It pops in with confetti
+  // when the puzzle is finished while you watch; it can be put away to look
+  // at the finished grid, and brought back.
+  const finishedBefore = useRef(!!initialGame.completed_at);
+  const celebrate = done && !finishedBefore.current;
+  const [hideCard, setHideCard] = useState(false);
+  const nextControls = (
+    <>
+      {nextGame ? (
+        <>
+          <Text style={{ color: t.text, fontSize: 14, textAlign: "center" }}>
+            {nextGame.started_by === me ? "You" : groupData.names[nextGame.started_by] ?? "Someone"} started the next puzzle
           </Text>
-        )}
+          <Button title="Join" onPress={() => router.replace(`/game/${nextGame.id}`)} testID="join-next" />
+        </>
+      ) : (
+        <>
+          <Button title={isGroup ? "Start the next puzzle" : "Next puzzle"} onPress={() => setPickNext(true)} testID="start-next" />
+          <Text style={{ color: t.muted, fontSize: 12, textAlign: "center" }}>
+            {isGroup ? "Uses one of your puzzles; others join free. " : ""}
+            {describeAllowance(allowance)}
+          </Text>
+        </>
+      )}
+      <Button kind="secondary" title="Back" onPress={() => router.back()} testID="solved-back" />
+    </>
+  );
+  const nextPicker = done && (
+    <Modal visible={pickNext} transparent animationType={Platform.OS === "web" ? "none" : "slide"} onRequestClose={() => setPickNext(false)}>
+      <Pressable style={styles.backdrop} onPress={() => setPickNext(false)} accessibilityLabel="Close" />
+      <View style={[styles.sheet, { backgroundColor: t.card, borderColor: t.line }]}>
+        <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
+          <Text style={{ color: t.text, fontSize: 18, fontWeight: "700" }}>Pick the next puzzle</Text>
+          <PuzzlePicker groupId={game.group_id} size={PUZZLE_SIZE} onStarted={() => setPickNext(false)} />
+          <Button kind="secondary" title="Close" onPress={() => setPickNext(false)} />
+        </ScrollView>
       </View>
-      <View style={{ gap: 6, alignItems: "flex-end" }}>
-        {nextGame ? (
-          <>
-            <Text style={{ color: "#fff", fontSize: 14 }}>
-              {nextGame.started_by === me ? "You" : groupData.names[nextGame.started_by] ?? "Someone"} started the next puzzle
-            </Text>
-            <Button small title="Join" onPress={() => router.replace(`/game/${nextGame.id}`)} testID="join-next" />
-          </>
-        ) : (
-          <>
-            <Button small title={isGroup ? "Start the next puzzle" : "Next puzzle"} onPress={() => setPickNext(true)} testID="start-next" />
-            <Text style={{ color: "#fff", fontSize: 12 }}>
-              {isGroup ? "Uses one of your puzzles; others join free. " : ""}
-              {describeAllowance(allowance)}
-            </Text>
-          </>
-        )}
-        <Pressable onPress={() => router.back()}>
-          <Text style={{ color: "#fff", textDecorationLine: "underline" }}>Back</Text>
-        </Pressable>
-        <Modal visible={pickNext} transparent animationType={Platform.OS === "web" ? "none" : "slide"} onRequestClose={() => setPickNext(false)}>
-          <Pressable style={styles.backdrop} onPress={() => setPickNext(false)} accessibilityLabel="Close" />
-          <View style={[styles.sheet, { backgroundColor: t.card, borderColor: t.line }]}>
-            <ScrollView contentContainerStyle={{ padding: 16, gap: 10 }}>
-              <Text style={{ color: t.text, fontSize: 18, fontWeight: "700" }}>Pick the next puzzle</Text>
-              <PuzzlePicker groupId={game.group_id} size={PUZZLE_SIZE} onStarted={() => setPickNext(false)} />
-              <Button kind="secondary" title="Close" onPress={() => setPickNext(false)} />
-            </ScrollView>
-          </View>
-        </Modal>
-      </View>
-    </View>
+    </Modal>
+  );
+  const completion = done && !hideCard && (
+    <Completion time={formatTime(elapsed)} points={myPoints} celebrate={celebrate} onHide={() => setHideCard(true)}>
+      {nextControls}
+    </Completion>
+  );
+  // With the card put away: a slim bar to bring it back.
+  const actions = done && hideCard ? (
+    <Pressable onPress={() => setHideCard(false)} style={[styles.banner, { backgroundColor: t.success }]} testID="solved-banner">
+      <Text style={{ color: "#fff", fontSize: 16, fontWeight: "700" }}>Solved in {formatTime(elapsed)}!</Text>
+      <Text style={{ color: "#fff", textDecorationLine: "underline" }}>Show results</Text>
+    </Pressable>
   ) : null;
 
   const clueLists = clueColumns > 0 && (
@@ -710,6 +719,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {actions}
           {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
+          {completion}
+          {nextPicker}
         </View>
         {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
       </>
@@ -727,12 +738,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
             <View style={{ gap: 10, width: gridWidth }}>
               <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
               {clueRow}
+              {completion}
             </View>
             {clueLists}
           </View>
           {actions}
           {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
+          {nextPicker}
         </ScrollView>
         {wide && isGroup && !offline && (
           <View style={{ width: sidePanel, borderLeftWidth: 1, borderColor: t.line }}>

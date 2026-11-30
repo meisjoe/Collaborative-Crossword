@@ -51,8 +51,8 @@ const freeUsed = (name) =>
   // Finish it quickly by revealing.
   await alice.getByTestId('help').click();
   await alice.getByTestId('help-reveal-puzzle').click();
-  await alice.getByTestId('solved-banner').waitFor({ timeout: 15000 });
-  await bob.getByTestId('solved-banner').waitFor({ timeout: 15000 });
+  await alice.getByTestId('completion').waitFor({ timeout: 15000 });
+  await bob.getByTestId('completion').waitFor({ timeout: 15000 });
   await bob.getByTestId('start-next').waitFor();
   step('Both see the solved banner with "Start the next puzzle"');
   await bob.screenshot({ path: `${OUT}/next-bob-solved.png` });
