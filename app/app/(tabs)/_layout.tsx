@@ -2,10 +2,12 @@ import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "../../lib/theme";
 import { useUnread } from "../../lib/unread";
+import { useShell } from "../../lib/shell";
 
 export default function TabsLayout() {
   const t = useTheme();
   const { total } = useUnread();
+  const { shell } = useShell(); // wide web: the top bar and sidebar replace the tabs
   const icon = (name: keyof typeof Ionicons.glyphMap) => ({ color, size }: { color: unknown; size: number }) => (
     <Ionicons name={name} color={color as string} size={size} />
   );
@@ -17,7 +19,7 @@ export default function TabsLayout() {
         headerShadowVisible: false,
         tabBarActiveTintColor: t.accent,
         tabBarInactiveTintColor: t.muted,
-        tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line },
+        tabBarStyle: shell ? { display: "none" } : { backgroundColor: t.card, borderTopColor: t.line },
         sceneStyle: { backgroundColor: t.bg },
       }}
     >

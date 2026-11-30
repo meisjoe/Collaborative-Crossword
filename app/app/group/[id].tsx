@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
@@ -17,6 +17,7 @@ import { ColorPicker } from "../../components/ColorPicker";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
 import { gameTitle } from "../../lib/title";
 import { useUnread } from "../../lib/unread";
+import { useShell } from "../../lib/shell";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -25,7 +26,7 @@ export default function GroupScreen() {
   const { session } = useAuth();
   const me = session?.user.id;
   const router = useRouter();
-  const { width } = useWindowDimensions();
+  const { width } = useShell();
   const wide = width >= 900;
   const data = useGroup(id);
   const unread = useUnread();

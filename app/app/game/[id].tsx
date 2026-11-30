@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
@@ -24,6 +24,7 @@ import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
 import { gameTitle } from "../../lib/title";
+import { useShell } from "../../lib/shell";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -73,7 +74,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const router = useRouter();
   const { session, profile } = useAuth();
   const me = session!.user.id;
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useShell();
   const a = useMemo(() => analyze(puzzle), [puzzle]);
   const groupData = useGroup(initialGame.group_id);
   const isGroup = !!initialGame.group_id;

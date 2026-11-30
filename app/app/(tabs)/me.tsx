@@ -10,7 +10,7 @@ import { useIsAdmin } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useOffline } from "../../lib/offline";
 import { SignInMethods } from "../../components/SignInMethods";
-import { forgetThisPhone } from "../../lib/push";
+import { useSignOutHere } from "../../lib/signout";
 import { confirm } from "../../lib/confirm";
 import { friendlyError } from "../../lib/errors";
 
@@ -29,22 +29,7 @@ export default function Me() {
   const off = useOffline();
   const [signOutNote, setSignOutNote] = useState("");
 
-  // This device only. Back up first; warn if something still can't be sent.
-  async function signOutHere() {
-    await off.refresh();
-    const left = off.unsynced();
-    if (left > 0) {
-      const ok = await confirm(
-        "Some progress hasn't synced",
-        "This device has letters that haven't reached the server yet (are you offline?). They'll stay saved here and sync the next time you sign in on this device.",
-        "Sign out anyway",
-      );
-      if (!ok) return;
-    }
-    await forgetThisPhone().catch(() => {}); // no more notifications here
-    // "local" signs out this device even with no connection.
-    await supabase.auth.signOut({ scope: "local" });
-  }
+  const signOutHere = useSignOutHere();
 
   // Lost phone, shared computer: end every other session, stay signed in here.
   async function signOutOthers() {

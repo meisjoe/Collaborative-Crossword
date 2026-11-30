@@ -10,6 +10,8 @@ import { supabase } from "../lib/supabase";
 import { OfflineProvider } from "../lib/offline";
 import { UnreadProvider } from "../lib/unread";
 import { usePush } from "../lib/push";
+import { useShell } from "../lib/shell";
+import { WebShell } from "../components/WebShell";
 import { Platform } from "react-native";
 
 // Web: keep the app itself cached so a closed tab can reopen without a
@@ -32,6 +34,7 @@ function Gate() {
   const t = useTheme();
   const { scheme } = useAppearance();
   usePush(!!session && !secondStep);
+  const { shell } = useShell();
 
   useEffect(() => {
     if (loading) return;
@@ -64,39 +67,43 @@ function Gate() {
     );
   }
 
+  const stack = (
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: t.bg },
+        headerTintColor: t.text,
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: t.bg },
+      }}
+    >
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Home" }} />
+      <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+      <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
+      <Stack.Screen name="auth-callback" options={{ headerShown: false }} />
+      <Stack.Screen name="account" options={{ title: "Account" }} />
+      <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
+      <Stack.Screen name="notifications" options={{ title: "Notifications" }} />
+      <Stack.Screen name="game/[id]" options={{ title: "" }} />
+      <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
+      <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />
+      <Stack.Screen name="paywall" options={{ title: "Keep solving", presentation: "modal" }} />
+      <Stack.Screen name="region" options={{ title: "Your region", presentation: "modal" }} />
+      <Stack.Screen name="f/[code]" options={{ title: "Friend link" }} />
+      <Stack.Screen name="join/[code]" options={{ title: "Group invite" }} />
+      <Stack.Screen name="support/index" options={{ title: "Support" }} />
+      <Stack.Screen name="support/[id]" options={{ title: "Support" }} />
+      <Stack.Screen name="admin/index" options={{ title: "Admin" }} />
+      <Stack.Screen name="admin/support" options={{ title: "Support inbox" }} />
+      <Stack.Screen name="admin/clues" options={{ title: "Clues" }} />
+      <Stack.Screen name="admin/words" options={{ title: "Excluded words" }} />
+      <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />
+    </Stack>
+  );
   return (
     <>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: t.bg },
-          headerTintColor: t.text,
-          headerShadowVisible: false,
-          contentStyle: { backgroundColor: t.bg },
-        }}
-      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Home" }} />
-        <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-        <Stack.Screen name="forgot-password" options={{ headerShown: false }} />
-        <Stack.Screen name="auth-callback" options={{ headerShown: false }} />
-        <Stack.Screen name="account" options={{ title: "Account" }} />
-        <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
-        <Stack.Screen name="notifications" options={{ title: "Notifications" }} />
-        <Stack.Screen name="game/[id]" options={{ title: "" }} />
-        <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
-        <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />
-        <Stack.Screen name="paywall" options={{ title: "Keep solving", presentation: "modal" }} />
-        <Stack.Screen name="region" options={{ title: "Your region", presentation: "modal" }} />
-        <Stack.Screen name="f/[code]" options={{ title: "Friend link" }} />
-        <Stack.Screen name="join/[code]" options={{ title: "Group invite" }} />
-        <Stack.Screen name="support/index" options={{ title: "Support" }} />
-        <Stack.Screen name="support/[id]" options={{ title: "Support" }} />
-        <Stack.Screen name="admin/index" options={{ title: "Admin" }} />
-        <Stack.Screen name="admin/support" options={{ title: "Support inbox" }} />
-        <Stack.Screen name="admin/clues" options={{ title: "Clues" }} />
-        <Stack.Screen name="admin/words" options={{ title: "Excluded words" }} />
-        <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />
-      </Stack>
+      {/* Wide browser windows: top bar and sidebar around every screen. */}
+      {shell ? <WebShell>{stack}</WebShell> : stack}
     </>
   );
 }
