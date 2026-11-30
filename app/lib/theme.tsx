@@ -18,6 +18,7 @@ const light = {
   revealed: "#3a6fd9",
   success: "#2f7d4f",
   gold: "#b7791f",
+  expert: "#6b3fa0",
 };
 
 const dark: typeof light = {
@@ -36,6 +37,7 @@ const dark: typeof light = {
   revealed: "#7aa2ff",
   success: "#5cc489",
   gold: "#f2c14e",
+  expert: "#b393ff",
 };
 
 export type Theme = typeof light;

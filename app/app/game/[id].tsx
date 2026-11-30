@@ -478,7 +478,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       </Text>
       {puzzle.difficulty_score ? (
         <Text style={{ color: t.muted }} testID="difficulty">
-          Difficulty {puzzle.difficulty_score}/10
+          {puzzle.size >= 21 ? "Expert · " : ""}Difficulty {puzzle.difficulty_score}/10
         </Text>
       ) : null}
       {isGroup && (

@@ -3,7 +3,7 @@
 
 import fs from "node:fs";
 
-const LEVEL = { easy: 1, medium: 2, hard: 3 };
+const LEVEL = { easy: 1, medium: 2, hard: 3, expert: 3 };
 // Which kinds of clue can be the clue itself, best first. Hand-written and
 // Claude-written descriptions lead; synonyms only when nothing else exists;
 // dictionary definitions are only ever hints.

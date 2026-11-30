@@ -118,6 +118,7 @@ function useOnline(): [boolean, () => void, () => void] {
 }
 
 function levelOf(p: Puzzle) {
+  if (p.size >= 21) return "expert";
   const s = p.difficulty_score ?? 5;
   return s <= 3 ? "easy" : s <= 6 ? "medium" : "hard";
 }
@@ -125,6 +126,7 @@ export const puzzlesByLevel = (ps: Puzzle[]) => ({
   easy: ps.filter((p) => levelOf(p) === "easy"),
   medium: ps.filter((p) => levelOf(p) === "medium"),
   hard: ps.filter((p) => levelOf(p) === "hard"),
+  expert: ps.filter((p) => levelOf(p) === "expert"),
 });
 
 export function OfflineProvider({ children }: { children: ReactNode }) {

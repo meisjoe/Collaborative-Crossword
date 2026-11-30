@@ -10,7 +10,7 @@ export type PuzzleChoice = {
   puzzle_id: string;
   title: string;
   size: number;
-  level: "easy" | "medium" | "hard";
+  level: "easy" | "medium" | "hard" | "expert";
   difficulty_score: number;
   minutes: number;
 };
@@ -19,12 +19,13 @@ const LEVELS: { key: PuzzleChoice["level"]; label: string; range: string }[] = [
   { key: "easy", label: "Easy", range: "1–3" },
   { key: "medium", label: "Medium", range: "4–6" },
   { key: "hard", label: "Hard", range: "7–10" },
+  { key: "expert", label: "Expert", range: "21×21" },
 ];
 
 type PuzzleRequest = { id: number; level: PuzzleChoice["level"]; status: string; size: number; group_id: string | null; error: string | null };
 
 export function levelColor(level: string, t: ReturnType<typeof useTheme>) {
-  return level === "easy" ? t.success : level === "medium" ? t.gold : t.wrong;
+  return level === "easy" ? t.success : level === "medium" ? t.gold : level === "expert" ? t.expert : t.wrong;
 }
 
 /**
@@ -85,7 +86,8 @@ export function PuzzlePicker({ groupId, size, onStarted }: { groupId?: string | 
     if (!session) return;
     refreshMaking();
     const onChange = async (r: PuzzleRequest) => {
-      if (r.size !== size || (r.group_id ?? null) !== (groupId ?? null)) return;
+      // Expert requests are always 21x21; the others are at this picker's size.
+      if ((r.size !== size && r.level !== "expert") || (r.group_id ?? null) !== (groupId ?? null)) return;
       if (r.status === "done") await fillMissing();
       if (r.status === "failed") setMakeError("Couldn't make that puzzle. Please try again.");
       refreshMaking();
@@ -162,7 +164,7 @@ export function PuzzlePicker({ groupId, size, onStarted }: { groupId?: string | 
                   {label} <Text style={{ color: t.muted, fontWeight: "500", fontSize: 14 }}>({range})</Text>
                 </Text>
                 <Text style={{ color: t.muted, fontSize: 14 }} testID={making[key] ? `making-${key}` : undefined}>
-                  {making[key] ? `Making your puzzle… (usually ${key === "hard" ? "2–3 minutes" : size >= 13 ? "1–2 minutes" : "under a minute"})` : groupId ? "Everyone's seen these. Make a fresh one?" : "You've seen these. Make a fresh one?"}
+                  {making[key] ? `Making your puzzle… (usually ${key === "expert" ? "2–5 minutes" : key === "hard" ? "2–3 minutes" : size >= 13 ? "1–2 minutes" : "under a minute"})` : groupId ? "Everyone's seen these. Make a fresh one?" : "You've seen these. Make a fresh one?"}
                 </Text>
               </View>
               {making[key] ? (

@@ -10,6 +10,7 @@ const LEVELS = [
   { key: "easy", label: "Easy" },
   { key: "medium", label: "Medium" },
   { key: "hard", label: "Hard" },
+  { key: "expert", label: "Expert" },
 ] as const;
 
 /** Online: how many puzzles are saved, and anything the last sync needs to say. */

@@ -55,7 +55,8 @@ async function generate(size, level) {
     const child = spawn(process.execPath, args, { cwd: path.dirname(generator), stdio: ["ignore", "ignore", "pipe"] });
     let err = "";
     child.stderr.on("data", (d) => (err += d));
-    const timer = setTimeout(() => child.kill(), 10 * 60 * 1000);
+    // 21x21 expert grids take up to several minutes.
+    const timer = setTimeout(() => child.kill(), (size > 15 ? 25 : 10) * 60 * 1000);
     child.on("close", (code) => {
       clearTimeout(timer);
       const file = code === 0 ? findIpuz(out)[0] : null;
@@ -71,9 +72,10 @@ async function handle(req) {
     const { file, out } = await generate(req.size, req.level);
     try {
       const id = await loadIpuzFile(db, file);
-      const { data } = await db.from("puzzles").select("difficulty_score").eq("id", id).single();
+      const { data } = await db.from("puzzles").select("size, difficulty_score").eq("id", id).single();
       const score = data?.difficulty_score ?? 5;
-      const level = score <= 3 ? "easy" : score <= 6 ? "medium" : "hard";
+      // Every 21x21 is expert; other sizes take their level from the score.
+      const level = data?.size >= 21 ? "expert" : score <= 3 ? "easy" : score <= 6 ? "medium" : "hard";
       // A near miss still goes in the library for that other level.
       if (level === req.level) made = id;
       else log(`  try ${i}: scored ${score}/10 (${level}); trying again`);

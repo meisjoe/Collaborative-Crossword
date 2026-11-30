@@ -42,7 +42,7 @@ function convert(ipuz) {
   // What makes each word hard, for leaderboard points.
   const editor = ipuz["org.crossword-generator:editor"] ?? {};
   const vocab = editor.vocabulary?.words ?? {};
-  const levels = { easy: 1, medium: 2, hard: 3 };
+  const levels = { easy: 1, medium: 2, hard: 3, expert: 3 };
   const words = ["Across", "Down"].flatMap((dir) =>
     ipuz.clues[dir].map((c) => {
       const v = vocab[c.answer] ?? {};

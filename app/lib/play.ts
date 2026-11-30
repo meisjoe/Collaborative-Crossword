@@ -69,6 +69,7 @@ export const DIFFICULTIES: { value: Difficulty; label: string }[] = [
   { value: "easy", label: "Easy" },
   { value: "medium", label: "Medium" },
   { value: "hard", label: "Hard" },
+  { value: "expert", label: "Expert" },
 ];
 
 export function timeAgo(iso: string) {
