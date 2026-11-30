@@ -63,6 +63,10 @@ const step = (s) => console.log('✓', s);
     await p.getByTestId('solved-banner').click();
     await p.getByTestId('completion').waitFor();
     step(`${label}: brought back`);
+    // Back works even when the puzzle was opened directly (nothing to go back to).
+    await p.getByTestId('solved-back').click();
+    await p.waitForURL(/\/group\//, { timeout: 10000 });
+    step(`${label}: Back → ${p.url().replace(BASE, '').replace(/[0-9a-f-]{36}/, '<id>')}`);
   }
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await b.close();

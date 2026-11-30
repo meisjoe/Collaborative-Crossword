@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { supabase } from "../../lib/supabase";
+import { useUnread } from "../../lib/unread";
 import { useAuth } from "../../lib/auth";
 import { friendlyError } from "../../lib/errors";
 import { shareLink, shareableLink } from "../../lib/links";
@@ -12,6 +13,7 @@ export default function Friends() {
   const { profile } = useAuth();
   const { friends, reload: reloadFriends } = useFriends();
   const { suggestions, requests, reload: reloadSuggestions } = useFriendSuggestions();
+  const { refreshRequests } = useUnread();
   const reload = () => {
     reloadFriends();
     reloadSuggestions();
@@ -41,6 +43,7 @@ export default function Friends() {
     const { error } = await supabase.rpc(fn, args);
     if (error) setError(friendlyError(error));
     reload();
+    refreshRequests(); // the Friends badge
   }
 
   const together = (s: { shared_groups: string[]; puzzles_together?: number }) =>

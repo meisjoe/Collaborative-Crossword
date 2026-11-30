@@ -660,7 +660,13 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           </Text>
         </>
       )}
-      <Button kind="secondary" title="Back" onPress={() => router.back()} testID="solved-back" />
+      <Button
+        kind="secondary"
+        title={isGroup ? "Back to the group" : "Back"}
+        // Opened from a link, a reload or the menu, there may be nothing to go back to.
+        onPress={() => (isGroup ? router.navigate(`/group/${game.group_id}` as never) : router.canGoBack() ? router.back() : router.navigate("/"))}
+        testID="solved-back"
+      />
     </>
   );
   const nextPicker = done && (

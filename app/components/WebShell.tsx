@@ -45,6 +45,7 @@ function TopBar() {
   const t = useTheme();
   const router = useRouter();
   const path = usePathname();
+  const { requests } = useUnread();
   const links: { label: string; href: string; active: boolean }[] = [
     { label: "Play", href: "/", active: path === "/" },
     { label: "Leaders", href: "/leaders", active: path.startsWith("/leaders") },
@@ -64,9 +65,10 @@ function TopBar() {
             onPress={() => goTo(router, path, l.href)}
             accessibilityRole="link"
             testID={`nav-${l.label.toLowerCase()}`}
-            style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, backgroundColor: l.active ? t.selectedWord : "transparent" }}
+            style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, backgroundColor: l.active ? t.selectedWord : "transparent" }}
           >
             <Text style={{ color: l.active ? t.text : t.muted, fontWeight: "600" }}>{l.label}</Text>
+            {l.label === "Friends" && <Badge count={requests} testID="friends-badge" />}
           </Pressable>
         ))}
       </View>

@@ -67,7 +67,8 @@ export function PhoneNav() {
   const t = useTheme();
   const router = useRouter();
   const path = usePathname();
-  const { total } = useUnread();
+  const { total, requests } = useUnread();
+  const badge = (label: string) => (label === "Groups" ? total : label === "Friends" ? requests : 0);
   const insets = useSafeAreaInsets();
   const tucked = isTucked(path);
   const [open, setOpen] = useState(false);
@@ -96,7 +97,7 @@ export function PhoneNav() {
         <Text style={{ color: t.muted, fontSize: 12, fontWeight: "600" }}>
           Menu
         </Text>
-        {total > 0 && (
+        {total + requests > 0 && (
           <View
             style={{
               width: 8,
@@ -176,8 +177,9 @@ export function PhoneNav() {
             >
               <View>
                 <Ionicons name={item.icon} size={22} color={color} />
-                {item.label === "Groups" && total > 0 && (
+                {badge(item.label) > 0 && (
                   <View
+                    testID={`nav-badge-${item.label.toLowerCase()}`}
                     style={{
                       position: "absolute",
                       top: -4,
@@ -194,7 +196,7 @@ export function PhoneNav() {
                     <Text
                       style={{ color: "#fff", fontSize: 11, fontWeight: "700" }}
                     >
-                      {total > 99 ? "99+" : total}
+                      {badge(item.label) > 99 ? "99+" : badge(item.label)}
                     </Text>
                   </View>
                 )}

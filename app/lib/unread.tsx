@@ -1,3 +1,4 @@
+// Unread group chat, and friend requests waiting for you.
 // Unread group chat: counts per group for the badges on the chat button, the
 // group cards and the Groups tab. The server keeps what each person has read
 // (group_reads), so counts agree across devices. New messages arrive live; an
@@ -14,9 +15,12 @@ type Unread = {
   /** A chat on screen: its messages are read as they arrive. Returns a cleanup. */
   showing: (groupId: string) => () => void;
   markRead: (groupId: string, upto?: number) => void;
+  /** Friend requests waiting for your answer (the Friends badge). */
+  requests: number;
+  refreshRequests: () => Promise<void>;
 };
 
-const Ctx = createContext<Unread>({ counts: {}, total: 0, refresh: async () => {}, showing: () => () => {}, markRead: () => {} });
+const Ctx = createContext<Unread>({ counts: {}, total: 0, refresh: async () => {}, showing: () => () => {}, markRead: () => {}, requests: 0, refreshRequests: async () => {} });
 export const useUnread = () => useContext(Ctx);
 
 export function UnreadProvider({ children }: { children: ReactNode }) {
@@ -24,6 +28,13 @@ export function UnreadProvider({ children }: { children: ReactNode }) {
   const me = session?.user.id ?? null;
   const [counts, setCounts] = useState<Record<string, number>>({});
   const open = useRef(new Map<string, number>()); // group -> chats showing it
+  const [requests, setRequests] = useState(0);
+
+  const refreshRequests = useCallback(async () => {
+    if (!me) return setRequests(0);
+    const { data, error } = await supabase.rpc("incoming_friend_requests");
+    if (!error && data) setRequests((data as unknown[]).length);
+  }, [me]);
 
   const refresh = useCallback(async () => {
     if (!me) return setCounts({});
@@ -55,6 +66,7 @@ export function UnreadProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!me) return;
     refresh();
+    refreshRequests();
     // New messages in any of my groups (the server only sends me those).
     const ch = supabase
       .channel(`unread-${me}-${Math.random().toString(36).slice(2)}`)
@@ -64,14 +76,24 @@ export function UnreadProvider({ children }: { children: ReactNode }) {
         if (open.current.get(m.group_id)) return markRead(m.group_id, m.id);
         setCounts((c) => ({ ...c, [m.group_id]: (c[m.group_id] ?? 0) + 1 }));
       })
-      .subscribe((st) => st === "SUBSCRIBED" && refresh()); // catch up after a reconnect
-    const sub = AppState.addEventListener("change", (s) => s === "active" && refresh());
+      // Friend requests sent to me, or taken back.
+      .on("postgres_changes", { event: "*", schema: "public", table: "friend_requests", filter: `to_user=eq.${me}` }, () => refreshRequests())
+      .subscribe((st) => {
+        if (st !== "SUBSCRIBED") return; // catch up after a reconnect
+        refresh();
+        refreshRequests();
+      });
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s !== "active") return;
+      refresh();
+      refreshRequests();
+    });
     return () => {
       supabase.removeChannel(ch);
       sub.remove();
     };
-  }, [me, refresh, markRead]);
+  }, [me, refresh, markRead, refreshRequests]);
 
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
-  return <Ctx.Provider value={{ counts, total, refresh, showing, markRead }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ counts, total, refresh, showing, markRead, requests, refreshRequests }}>{children}</Ctx.Provider>;
 }
