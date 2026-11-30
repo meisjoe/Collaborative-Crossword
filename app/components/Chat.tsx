@@ -35,20 +35,28 @@ export function Chat({
 
   useEffect(() => {
     let alive = true;
-    supabase
-      .from("messages")
-      .select("*")
-      .eq("group_id", groupId)
-      .order("created_at", { ascending: false })
-      .limit(100)
-      .then(({ data }) => alive && setMessages((data ?? []).reverse()));
+    let joined = false;
+    const load = () =>
+      supabase
+        .from("messages")
+        .select("*")
+        .eq("group_id", groupId)
+        .order("created_at", { ascending: false })
+        .limit(100)
+        .then(({ data }) => alive && data && setMessages(data.reverse()));
+    load();
     const channel = supabase
       .channel(`chat-${groupId}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` }, (p) => {
         const m = p.new as Message;
         setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
       })
-      .subscribe();
+      .subscribe((st) => {
+        // Back after a dropped connection: fetch what was missed.
+        if (st !== "SUBSCRIBED") return;
+        if (joined) load();
+        joined = true;
+      });
     return () => {
       alive = false;
       supabase.removeChannel(channel);

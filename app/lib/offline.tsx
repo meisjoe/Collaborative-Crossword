@@ -26,9 +26,12 @@ type Store = {
   moved: Record<string, string>; // local id -> server game id, once synced
   groups: { id: string; name: string }[];
   notices: string[]; // what the last sync wants the player to know
+  clockOffset: number; // server time minus this device's clock, in ms
+  known: Record<string, number>; // per game: the last letter-log id this device has seen
+  othersAt: Record<string, number>; // per game: when a sync found letters from elsewhere
 };
 
-const EMPTY: Store = { packedAt: null, puzzles: [], games: {}, local: {}, pending: {}, moved: {}, groups: [], notices: [] };
+const EMPTY: Store = { packedAt: null, puzzles: [], games: {}, local: {}, pending: {}, moved: {}, groups: [], notices: [], clockOffset: 0, known: {}, othersAt: {} };
 const PER_LEVEL = 5;
 const REPACK_MS = 30 * 60e3;
 const TOPUP_MS = 5 * 60e3; // when the server had too few puzzles to fill the download
@@ -132,16 +135,56 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
   const storeRef = useRef(store);
   const busy = useRef<Promise<void> | null>(null);
   const key = uid ? `offline:v1:${uid}` : null;
+  // Web: every tab shares one saved copy. Each change starts from the saved
+  // copy (localStorage is read and written synchronously) and other tabs pick
+  // it up from the "storage" event, so tabs never overwrite each other.
+  const web = Platform.OS === "web" && typeof localStorage !== "undefined";
+  const readSaved = useCallback((): Store | null => {
+    if (!web || !key) return null;
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? { ...EMPTY, ...(JSON.parse(raw) as Store) } : null;
+    } catch {
+      return null;
+    }
+  }, [web, key]);
 
   const update = useCallback(
     (fn: (s: Store) => Store) => {
-      const next = fn(storeRef.current);
+      const next = fn(readSaved() ?? storeRef.current);
       storeRef.current = next;
       setStore(next);
-      if (key) AsyncStorage.setItem(key, JSON.stringify(next)).catch(() => {});
+      if (!key) return;
+      if (web) {
+        try {
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {}
+      } else AsyncStorage.setItem(key, JSON.stringify(next)).catch(() => {});
     },
-    [key],
+    [key, web, readSaved],
   );
+
+  useEffect(() => {
+    if (!web || !key) return;
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== key || !e.newValue) return;
+      const s = { ...EMPTY, ...(JSON.parse(e.newValue) as Store) };
+      storeRef.current = s;
+      setStore(s);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, [web, key]);
+
+  /** The time now by the server's clock (as last measured). */
+  const serverNow = useCallback(() => new Date(Date.now() + storeRef.current.clockOffset), []);
+  /** Measure the clock difference from a request that returned the server's time. */
+  const measure = (sentAt: number, serverTime: string | undefined) => {
+    const back = Date.now();
+    if (!serverTime || back - sentAt > 5000) return; // too slow to be accurate
+    const offset = Date.parse(serverTime) - (sentAt + back) / 2;
+    update((c) => ({ ...c, clockOffset: Math.round(offset) }));
+  };
 
   // Load this player's saved puzzles and letters.
   useEffect(() => {
@@ -167,9 +210,9 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
       while (busy.current) await busy.current;
       let done = () => {};
       busy.current = new Promise<void>((r) => (done = r));
-      try {
+      const body = async () => {
         // 1. Send what was typed offline.
-        const s = storeRef.current;
+        const s = readSaved() ?? storeRef.current;
         const sent: Record<string, number> = {};
         const games: any[] = [];
         for (const lg of Object.values(s.local)) {
@@ -180,18 +223,30 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
         for (const [id, entries] of Object.entries(s.pending)) {
           if (isLocalGame(id) || !entries.length) continue;
           sent[id] = entries.length;
-          games.push({ local_id: id, game_id: id, entries });
+          games.push({ local_id: id, game_id: id, known: s.known[id] ?? null, entries });
         }
         if (games.length) {
+          const sentAt = Date.now();
           const { data, error } = await supabase.rpc("sync_offline", { payload: { games } });
           if (error) {
             if (isNetworkError(error)) noConnection();
             return;
           }
+          measure(sentAt, (data as any).server_time);
           const notices: string[] = [];
           update((cur) => {
-            const next: Store = { ...cur, local: { ...cur.local }, pending: { ...cur.pending }, moved: { ...cur.moved } };
-            for (const r of (data as any).results as { local_id: string; status: string; game_id?: string; flagged?: boolean }[]) {
+            const next: Store = {
+              ...cur,
+              local: { ...cur.local },
+              pending: { ...cur.pending },
+              moved: { ...cur.moved },
+              known: { ...cur.known },
+              othersAt: { ...cur.othersAt },
+            };
+            type Result = { local_id: string; status: string; game_id?: string; flagged?: boolean; latest?: number; others?: boolean };
+            for (const r of (data as any).results as Result[]) {
+              if (r.game_id && r.latest) next.known[r.game_id] = r.latest;
+              if (r.game_id && r.others) next.othersAt[r.game_id] = Date.now();
               const lg = cur.local[r.local_id];
               const title = lg?.puzzle.title ?? cur.games[r.local_id]?.puzzle.title ?? "A puzzle";
               // Letters typed while this sync was under way go next time.
@@ -211,12 +266,13 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
 
         // 2. Top up the download.
         const cur = storeRef.current;
-        const age = cur.packedAt ? Date.now() - Date.parse(cur.packedAt) : Infinity;
+        const age = cur.packedAt ? serverNow().getTime() - Date.parse(cur.packedAt) : Infinity;
         const short = cur.puzzles.length < PER_LEVEL * 3 && age > TOPUP_MS;
         let changed = games.length > 0;
         if (force || age > REPACK_MS || short) {
           changed = true;
           // Only games that changed since the last download come back in full.
+          const sentAt = Date.now();
           const { data, error } = await supabase.rpc("offline_pack", {
             have: cur.puzzles.map((p) => p.id),
             per_level: PER_LEVEL,
@@ -226,23 +282,42 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
             if (isNetworkError(error)) noConnection();
             return;
           }
-          const pack = data as { packed_at: string; puzzles: Puzzle[]; drop: string[]; game_ids: string[]; games: Snapshot[] };
+          const pack = data as {
+            packed_at: string;
+            server_time: string;
+            puzzles: Puzzle[];
+            drop: string[];
+            game_ids: string[];
+            games: (Snapshot & { latest: number | null })[];
+          };
+          measure(sentAt, pack.server_time);
           const { data: groups } = await supabase.from("groups").select("id, name").order("name");
           update((c) => {
             const keep = c.puzzles.filter((p) => !pack.drop.includes(p.id));
             const games: Record<string, Snapshot> = {};
             for (const id of pack.game_ids) if (c.games[id]) games[id] = c.games[id];
-            for (const g of pack.games) games[g.game.id] = g;
-            return { ...c, packedAt: pack.packed_at, puzzles: [...keep, ...pack.puzzles], games, groups: groups ?? c.groups };
+            const known = { ...c.known };
+            for (const { latest, ...g } of pack.games) {
+              games[g.game.id] = g;
+              if (latest) known[g.game.id] = latest;
+            }
+            return { ...c, packedAt: pack.packed_at, puzzles: [...keep, ...pack.puzzles], games, known, groups: groups ?? c.groups };
           });
         }
         if (changed) setSyncedAt(Date.now());
+      };
+      try {
+        // Web: only one tab talks to the server at a time; the others skip.
+        const locks = web ? (navigator as any).locks : null;
+        if (locks) await locks.request(`offline-sync:${uid}`, { ifAvailable: true }, async (lock: unknown) => lock && (await body()));
+        else await body();
       } finally {
         busy.current = null;
         done();
       }
     },
-    [uid, update, noConnection],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [uid, update, noConnection, readSaved, web, serverNow],
   );
 
   // Back online (or just opened): sync, then download. Then once a minute,
@@ -266,9 +341,9 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
     (gameId: string, idx: number, letter: string | null) =>
       update((s) => ({
         ...s,
-        pending: { ...s.pending, [gameId]: [...(s.pending[gameId] ?? []), { i: idx, l: letter ?? "", t: new Date().toISOString() }] },
+        pending: { ...s.pending, [gameId]: [...(s.pending[gameId] ?? []), { i: idx, l: letter ?? "", t: serverNow().toISOString() }] },
       })),
-    [update],
+    [update, serverNow],
   );
 
   const remember = useCallback(
@@ -308,7 +383,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
       update((s) => ({
         ...s,
         puzzles: s.puzzles.filter((x) => x.id !== puzzleId),
-        local: { ...s.local, [id]: { local_id: id, puzzle: p, group_id: groupId, started_at: new Date().toISOString() } },
+        local: { ...s.local, [id]: { local_id: id, puzzle: p, group_id: groupId, started_at: serverNow().toISOString() } },
       }));
       return id;
     },

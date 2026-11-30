@@ -21,7 +21,17 @@ async function signUp(name) {
   });
   if (error) throw error;
   const { data: profile } = await client.from("profiles").select("*").eq("id", data.user.id).single();
-  return { client, id: data.user.id, profile };
+  return { client, id: data.user.id, profile, email: `off-${name}-${run}@example.com` };
+}
+// The same player on another device: its own sign-in, sending a device id.
+async function onDevice(user, device) {
+  const client = createClient(status.API_URL, status.ANON_KEY, {
+    auth: { persistSession: false },
+    global: { headers: { "x-device-id": device } },
+  });
+  const { error } = await client.auth.signInWithPassword({ email: user.email, password: "correct-horse-battery" });
+  if (error) throw error;
+  return { ...user, client };
 }
 async function rpc(user, fn, args) {
   const { data, error } = await user.client.rpc(fn, args);
@@ -38,9 +48,9 @@ const events = async (game) =>
 
 // 3x3 with a black centre:  C A T / A # E / B E E
 before(async () => {
-  for (const n of ["ann", "ben"]) u[n] = await signUp(n);
+  for (const n of ["ann", "ben", "cat", "dan"]) u[n] = await signUp(n);
   await admin.from("subscriptions").insert({ user_id: u.ann.id, active_until: new Date(Date.now() + 864e5).toISOString(), source: "web" });
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 10; i++) {
     const { data: pz } = await admin
       .from("puzzles")
       .insert({ title: `Offline ${run} ${i}`, size: 3, difficulty: "easy", grid: [[1, 0, 2], [0, "#", 0], [3, 0, 0]], clues: { across: [], down: [] } })
@@ -95,7 +105,9 @@ test("whoever finished a word first gets it, even if they synced later", async (
   const out = await rpc(u.ann, "sync_offline", {
     payload: { games: [{ local_id: "a", game_id: game.id, entries: typed(30, [[0, "C"], [1, "A"], [2, "T"]]) }] },
   });
-  assert.deepEqual(out.results, [{ local_id: "a", status: "synced", game_id: game.id, flagged: false }]);
+  const { local_id, status: st, game_id, flagged } = out.results[0];
+  assert.deepEqual({ local_id, st, game_id, flagged }, { local_id: "a", st: "synced", game_id: game.id, flagged: false });
+  assert.ok(out.server_time, "the server's time comes back so devices can correct their clocks");
   assert.deepEqual(await events(game), [{ user_id: u.ann.id, dir: "across", number: 1 }]);
   const { data: cells } = await admin.from("game_cells").select("idx, filled_by").eq("game_id", game.id).order("idx");
   assert.deepEqual(cells.map((c) => c.filled_by), [u.ann.id, u.ann.id, u.ann.id], "the squares take the first solver's colour");
@@ -148,4 +160,64 @@ test("times out of order are flagged: they count as typed at sync and score noth
   assert.equal(out.results[0].flagged, true);
   assert.deepEqual(await events(game), []);
   assert.equal(sql(`select bool_or(scores) from cell_entries where game_id = '${game.id}' and offline`), "f");
+});
+
+// ---------------------------------------------------------------- several devices
+
+const devicePack = (user, device, iso) => sql(`insert into offline_packs (user_id, packed_at, device) values ('${user.id}', '${iso}', '${device}')`);
+
+test("each device has its own last download, so another device staying online doesn't spoil a flight", async () => {
+  const phone = await onDevice(u.cat, "phone");
+  const game = await rpc(phone, "start_game", { want_puzzle: ids[7] });
+  sql(`delete from offline_packs where user_id = '${u.cat.id}'`);
+  await devicePack(u.cat, "phone", ago(60));
+  await devicePack(u.cat, "laptop", ago(5)); // the laptop at home kept refreshing
+  const out = await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "p", game_id: game.id, entries: typed(30, [[0, "C"], [1, "A"], [2, "T"]]) }] } });
+  assert.equal(out.results[0].flagged, false);
+  assert.deepEqual((await events(game)).map((e) => e.user_id), [u.cat.id]);
+});
+
+test("group games: offline letters typed after the player was online on another device get no head start", async () => {
+  const phone = await onDevice(u.ann, "phone");
+  const game = await rpc(u.ann, "start_game", { g: group.id, want_puzzle: ids[8] });
+  sql(`delete from offline_packs where user_id = '${u.ann.id}'`);
+  await devicePack(u.ann, "phone", ago(60));
+  await devicePack(u.ann, "tablet", ago(20)); // online on the tablet, able to watch the board
+  for (const [i, l] of [[0, "C"], [1, "A"], [2, "T"]]) await type(u.ben, game, i, l);
+  const out = await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "g", game_id: game.id, entries: typed(10, [[0, "C"], [1, "A"], [2, "T"]]) }] } });
+  assert.equal(out.results[0].flagged, false);
+  assert.deepEqual((await events(game)).map((e) => e.user_id), [u.ben.id], "Ben keeps the word");
+  // Letters from before the tablet came online keep their times.
+  const bee = typed(40, [[6, "B"], [7, "E"], [8, "E"]]);
+  await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "g", game_id: game.id, entries: bee }] } });
+  const owner = (await events(game)).find((e) => e.dir === "across" && e.number === 3);
+  assert.equal(owner?.user_id, u.ann.id);
+});
+
+test("two devices are given different puzzles to keep", async () => {
+  sql(`update app_config set value = '3' where key = 'pool_size'`);
+  try {
+    const phone = await onDevice(u.dan, "phone");
+    const laptop = await onDevice(u.dan, "laptop");
+    const a = await rpc(phone, "offline_pack", { have: [], per_level: 5 });
+    const b = await rpc(laptop, "offline_pack", { have: [], per_level: 5 });
+    assert.ok(a.puzzles.length > 0);
+    const onPhone = new Set(a.puzzles.map((p) => p.id));
+    assert.ok(b.puzzles.every((p) => !onPhone.has(p.id)), "no puzzle on both");
+  } finally {
+    sql(`update app_config set value = '15' where key = 'pool_size'`);
+  }
+});
+
+test("a sync says when letters arrived from elsewhere since the device last looked", async () => {
+  const phone = await onDevice(u.dan, "phone");
+  const laptop = await onDevice(u.dan, "laptop");
+  const game = await rpc(phone, "start_game", { want_puzzle: ids[9] });
+  const first = await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "s", game_id: game.id, entries: typed(1, [[0, "C"]]) }] } });
+  assert.equal(first.results[0].others, false);
+  await rpc(laptop, "sync_offline", { payload: { games: [{ local_id: "s", game_id: game.id, known: first.results[0].latest, entries: typed(0.5, [[1, "A"]]) }] } });
+  const again = await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "s", game_id: game.id, known: first.results[0].latest, entries: typed(0.2, [[2, "T"]]) }] } });
+  assert.equal(again.results[0].others, true);
+  const next = await rpc(phone, "sync_offline", { payload: { games: [{ local_id: "s", game_id: game.id, known: again.results[0].latest, entries: typed(0.1, [[3, "A"]]) }] } });
+  assert.equal(next.results[0].others, false);
 });

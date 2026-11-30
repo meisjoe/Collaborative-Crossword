@@ -110,6 +110,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const done = !!game.completed_at;
 
   const cellsLoaded = useRef(false);
+  // A full reload is needed after the live connection comes back (letters may
+  // have been missed) or when a backup finds letters typed elsewhere (say, the
+  // same player on another device).
+  const [reconnects, setReconnects] = useState(0);
+  const othersAt = off.store.othersAt[initialGame.id] ?? 0;
+  const lastReload = useRef({ reconnects: 0, othersAt });
   // ---- load squares: from the server, with any letters typed offline on top;
   // or from the copy on this device when there's no connection. Reloads after
   // each sync, since a sync can hand words to whoever finished them first.
@@ -124,7 +130,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     };
     if (local) return fromDevice();
     // Solo: after a backup only the game's status can have changed (finished?).
-    if (!isGroup && cellsLoaded.current) {
+    const full = reconnects !== lastReload.current.reconnects || othersAt !== lastReload.current.othersAt;
+    lastReload.current = { reconnects, othersAt };
+    if (!isGroup && cellsLoaded.current && !full) {
       supabase.from("games").select("*").eq("id", game.id).maybeSingle().then(({ data }) => data && setGame(data));
       return;
     }
@@ -148,7 +156,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       .maybeSingle()
       .then(({ data }) => data && setGame(data));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [game.id, local, off.syncedAt]);
+  }, [game.id, local, off.syncedAt, reconnects, othersAt]);
 
   // Losing the connection mid-game: keep what's on screen on the device.
   useEffect(() => {
@@ -159,6 +167,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   // ---- live updates for squares and game status (group games)
   useEffect(() => {
     if (local || !isGroup) return;
+    let joined = false;
     const ch = supabase
       .channel(`game-${game.id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${game.id}` }, (p) => {
@@ -175,7 +184,13 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         }
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${game.id}` }, (p) => setGame(p.new as Game))
-      .subscribe();
+      .subscribe((st) => {
+        // Rejoining after a dropped connection: reload, since changes made
+        // while disconnected aren't replayed.
+        if (st !== "SUBSCRIBED") return;
+        if (joined) setReconnects((n) => n + 1);
+        joined = true;
+      });
     return () => {
       supabase.removeChannel(ch);
     };
