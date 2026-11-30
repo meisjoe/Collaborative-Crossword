@@ -1,6 +1,9 @@
 // Turn database error codes into words people understand.
 const MESSAGES: Record<string, string> = {
   not_signed_in: "Please sign in first.",
+  identity_already_exists: "That account already signs into a different Crossword account. Contact support (Me → Contact support) and we'll help merge them.",
+  "Identity is already linked to another user": "That account already signs into a different Crossword account. Contact support (Me → Contact support) and we'll help merge them.",
+  "Manual linking is disabled": "Connecting Google or Apple isn't switched on yet.",
   friend_code_not_found: "That friend link isn't valid anymore.",
   cannot_friend_self: "That's your own friend link. Share it with someone else!",
   not_friends: "You can only add people you're friends with.",

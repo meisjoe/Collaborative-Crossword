@@ -9,6 +9,7 @@ import { describeAllowance, useAllowance } from "../../lib/play";
 import { useIsAdmin } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useOffline } from "../../lib/offline";
+import { SignInMethods } from "../../components/SignInMethods";
 import { confirm } from "../../lib/confirm";
 import { friendlyError } from "../../lib/errors";
 
@@ -56,7 +57,6 @@ export default function Me() {
     setSignOutNote(error ? friendlyError(error) : "Signed out of all your other devices.");
   }
 
-  const linked = (methods?.providers ?? []).filter((p) => p === "google" || p === "apple").map((p) => (p === "google" ? "Google" : "Apple"));
 
   return (
     <Screen>
@@ -64,7 +64,7 @@ export default function Me() {
         <Heading>Account</Heading>
         <Body testID="me-name">{profile?.display_name}</Body>
         <Body muted style={{ fontSize: 14 }} testID="me-email">{session?.user.email}</Body>
-        {linked.length > 0 && <Body muted style={{ fontSize: 14 }}>Also signs in with {linked.join(" and ")}</Body>}
+        <SignInMethods email={session?.user.email} />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <Button small kind="secondary" title="Change name" onPress={() => router.push("/account?change=name")} testID="change-name" />
           <Button small kind="secondary" title="Change email" onPress={() => router.push("/account?change=email")} testID="change-email" />
