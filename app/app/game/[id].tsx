@@ -567,19 +567,29 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Pressable style={{ flex: 1, gap: 2 }} onPress={() => select(sel.idx)}>
         <Text style={{ color: t.text, fontSize: 16 }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
-          {clueText(clue)}
+          {clue.clue || "(clue coming soon)"}
         </Text>
         {help.hintsFor(dir, clue.number).map((h) => (
           <Text key={h.id} style={{ color: t.muted, fontSize: 14 }} testID="hint-text">
             Hint: {h.clue}
           </Text>
         ))}
-        {wordValue && (
-          <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12 }} testID="word-value">
-            {wordValue.multiplier === 0
-                ? "Revealed: no points"
-                : `Worth ${wordValue.points} pts${wordValue.multiplier < 1 ? ` (was ${wordValue.base_points}: ${penaltyNote(wordValue, help.hintsFor(dir, clue.number).length)})` : ""}`}
-          </Text>
+        {(wordValue || (clue.words ?? 1) > 1) && (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            {/* Answers of more than one word say so, left of the points. */}
+            {(clue.words ?? 1) > 1 && (
+              <View style={{ borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, borderWidth: 1, borderColor: t.text }} testID="word-count">
+                <Text style={{ color: t.text, fontSize: 12, fontWeight: "700" }}>{clue.words} words</Text>
+              </View>
+            )}
+            {wordValue && (
+              <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12, flexShrink: 1 }} testID="word-value">
+                {wordValue.multiplier === 0
+                    ? "Revealed: no points"
+                    : `Worth ${wordValue.points} pts${wordValue.multiplier < 1 ? ` (was ${wordValue.base_points}: ${penaltyNote(wordValue, help.hintsFor(dir, clue.number).length)})` : ""}`}
+              </Text>
+            )}
+          </View>
         )}
       </Pressable>
       {isAdmin && (
