@@ -8,6 +8,9 @@ import { useAuth } from "../../lib/auth";
 import { describeAllowance, useAllowance } from "../../lib/play";
 import { useIsAdmin } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
+import { useOffline } from "../../lib/offline";
+import { confirm } from "../../lib/confirm";
+import { friendlyError } from "../../lib/errors";
 
 export default function Me() {
   const { profile, session } = useAuth();
@@ -21,6 +24,38 @@ export default function Me() {
   useEffect(() => {
     if (session) supabase.rpc("my_sign_in_methods").then(({ data }) => setMethods(data));
   }, [session]);
+  const off = useOffline();
+  const [signOutNote, setSignOutNote] = useState("");
+
+  // This device only. Back up first; warn if something still can't be sent.
+  async function signOutHere() {
+    await off.refresh();
+    const left = off.unsynced();
+    if (left > 0) {
+      const ok = await confirm(
+        "Some progress hasn't synced",
+        "This device has letters that haven't reached the server yet (are you offline?). They'll stay saved here and sync the next time you sign in on this device.",
+        "Sign out anyway",
+      );
+      if (!ok) return;
+    }
+    // "local" signs out this device even with no connection.
+    await supabase.auth.signOut({ scope: "local" });
+  }
+
+  // Lost phone, shared computer: end every other session, stay signed in here.
+  async function signOutOthers() {
+    setSignOutNote("");
+    const ok = await confirm(
+      "Sign out of all other devices?",
+      "You'll stay signed in here. Other phones, tablets and browsers will need to sign in again (within the hour). Anything they haven't synced stays saved on them.",
+      "Sign out others",
+    );
+    if (!ok) return;
+    const { error } = await supabase.auth.signOut({ scope: "others" });
+    setSignOutNote(error ? friendlyError(error) : "Signed out of all your other devices.");
+  }
+
   const linked = (methods?.providers ?? []).filter((p) => p === "google" || p === "apple").map((p) => (p === "google" ? "Google" : "Apple"));
 
   return (
@@ -37,6 +72,8 @@ export default function Me() {
           <Button small kind="secondary" title="Two-factor authentication" onPress={() => router.push("/two-factor")} testID="open-two-factor" />
         </View>
         <Body muted style={{ fontSize: 13 }}>Each change is confirmed with a code sent to your email.</Body>
+        <Button small kind="secondary" title="Sign out of all other devices" onPress={signOutOthers} testID="sign-out-others" />
+        {signOutNote ? <Body muted style={{ fontSize: 13 }} testID="sign-out-note">{signOutNote}</Body> : null}
       </Card>
       <Card>
         <Heading>Region</Heading>
@@ -68,7 +105,7 @@ export default function Me() {
         <Button kind="secondary" title="Contact support" onPress={() => router.push("/support")} testID="contact-support" />
       </Card>
       {isAdmin && <Button title="Admin" onPress={() => router.push("/admin")} testID="open-admin" />}
-      <Button kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut()} />
+      <Button kind="secondary" title="Sign out" onPress={signOutHere} testID="sign-out" />
     </Screen>
   );
 }

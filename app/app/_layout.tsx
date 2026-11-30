@@ -56,7 +56,7 @@ function Gate() {
         <Card>
           <TwoFactorPrompt onDone={() => {}} />
         </Card>
-        <Button small kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut()} testID="two-factor-sign-out" />
+        <Button small kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut({ scope: "local" })} testID="two-factor-sign-out" />
       </Screen>
     );
   }

@@ -76,7 +76,7 @@ export default function ForgotPassword() {
           <ErrorText>{error}</ErrorText>
         </Card>
       )}
-      <Button small kind="secondary" title="Back to sign in" onPress={() => (supabase.auth.signOut(), router.replace("/sign-in"))} />
+      <Button small kind="secondary" title="Back to sign in" onPress={() => (supabase.auth.signOut({ scope: "local" }), router.replace("/sign-in"))} />
     </Screen>
   );
 }

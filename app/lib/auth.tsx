@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (data) AsyncStorage.setItem(`profile:${s.user.id}`, JSON.stringify(data)).catch(() => {});
     if (error?.message.includes("account_suspended")) {
       suspended = true;
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: "local" });
       return setProfile(null);
     }
     // Keep the server's copy of this device's time zone current. It decides the

@@ -58,6 +58,8 @@ type OfflineState = {
   start: (puzzleId: string, groupId: string | null) => string | null;
   dismissNotices: () => void;
   refresh: (force?: boolean) => Promise<void>;
+  /** Letters and offline-started games on this device not yet on the server. */
+  unsynced: () => number;
 };
 
 const Ctx = createContext<OfflineState | null>(null);
@@ -397,6 +399,11 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
 
   const dismissNotices = useCallback(() => update((s) => ({ ...s, notices: [] })), [update]);
 
+  const unsynced = useCallback(() => {
+    const s = readSaved() ?? storeRef.current;
+    return Object.values(s.pending).reduce((n, e) => n + e.length, 0) + Object.keys(s.local).length;
+  }, [readSaved]);
+
   const value: OfflineState = {
     online,
     ready,
@@ -409,6 +416,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
     start,
     dismissNotices,
     refresh,
+    unsynced,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
