@@ -706,8 +706,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         <View style={{ flex: 1, backgroundColor: t.bg, paddingHorizontal: 8, paddingTop: 6, gap: 6 }}>
           {status}
           {offlineNote}
-          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} />
-          {clueRow}
+          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} below={clueRow} />
           {actions}
           {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
