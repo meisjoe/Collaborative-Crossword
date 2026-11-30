@@ -12,7 +12,19 @@ import { UnreadProvider } from "../lib/unread";
 import { usePush } from "../lib/push";
 import { useShell } from "../lib/shell";
 import { WebShell } from "../components/WebShell";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
+import { PhoneNav } from "../components/PhoneNav";
+
+// Phone browsers: size the app to the part of the screen that's actually
+// visible (iPhone Safari's address bar otherwise covers the bottom menu), and
+// let it reach the screen edges so the menu can sit just above the home bar.
+if (Platform.OS === "web" && typeof document !== "undefined") {
+  const meta = document.querySelector('meta[name="viewport"]');
+  if (meta && !/viewport-fit/.test(meta.getAttribute("content") ?? "")) meta.setAttribute("content", `${meta.getAttribute("content")}, viewport-fit=cover`);
+  const style = document.createElement("style");
+  style.textContent = "@supports (height: 100dvh) { html, body, #root { height: 100dvh !important; min-height: 0 !important; } }";
+  document.head.appendChild(style);
+}
 
 // Web: keep the app itself cached so a closed tab can reopen without a
 // connection (the puzzles are kept by the offline store). Not in development,
@@ -107,7 +119,17 @@ function Gate() {
     <>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       {/* Wide browser windows: top bar and sidebar around every screen. */}
-      {shell ? <WebShell>{stack}</WebShell> : stack}
+      {shell ? (
+        <WebShell>{stack}</WebShell>
+      ) : session && !["sign-in", "forgot-password", "auth-callback"].includes(segments[0] as string) ? (
+        // Phones and narrow windows: the bottom menu under every page.
+        <View style={{ flex: 1 }}>
+          <View style={{ flex: 1 }}>{stack}</View>
+          <PhoneNav />
+        </View>
+      ) : (
+        stack
+      )}
     </>
   );
 }

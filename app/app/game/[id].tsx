@@ -104,6 +104,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const help = useGameHelp(initialGame.id, !!initialGame.group_id);
   const [myPoints, setMyPoints] = useState<number | null>(null);
   const [pickNext, setPickNext] = useState(false);
+  // The "Solved!" card: confetti only when finished while watching; can be put away.
+  const finishedBefore = useRef(!!initialGame.completed_at);
+  const [hideCard, setHideCard] = useState(false);
   const { allowance } = useAllowance();
   const [nextGame, setNextGame] = useState<{ id: string; started_by: string } | null>(null);
   const off = useOffline();
@@ -638,9 +641,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   // ---- finished: a "Solved!" card over the puzzle. It pops in with confetti
   // when the puzzle is finished while you watch; it can be put away to look
   // at the finished grid, and brought back.
-  const finishedBefore = useRef(!!initialGame.completed_at);
   const celebrate = done && !finishedBefore.current;
-  const [hideCard, setHideCard] = useState(false);
   const nextControls = (
     <>
       {nextGame ? (

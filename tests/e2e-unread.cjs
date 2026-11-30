@@ -63,7 +63,7 @@ const vis = (p, text) => p.getByText(text, { exact: true }).filter({ visible: tr
   out.push(`puzzle chat button shows ${await p.getByTestId('chat-unread').innerText()} unread`);
   await snap(p, 'unread-puzzle');
   await p.getByTestId('toggle-chat').click();
-  await p.getByText('NE corner is brutal').waitFor();
+  await p.getByText('NE corner is brutal').filter({ visible: true }).first().waitFor({ timeout: 15000 });
   await p.getByTestId('toggle-chat').click();
   await p.waitForTimeout(800);
   out.push(`after opening the chat: badge ${await p.getByTestId('chat-unread').count() ? 'still there' : 'gone'}`);
@@ -81,4 +81,4 @@ const vis = (p, text) => p.getByText(text, { exact: true }).filter({ visible: tr
   console.log(out.join('\n'));
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await b.close();
-})().catch((e) => { console.error('FAILED', e.message.split('\n')[0]); process.exit(1); });
+})().catch((e) => { console.error('FAILED', e.message); process.exit(1); });
