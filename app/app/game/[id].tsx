@@ -89,7 +89,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [error, setError] = useState("");
   const [now, setNow] = useState(Date.now());
   const [helpOpen, setHelpOpen] = useState(false);
-  const help = useGameHelp(initialGame.id);
+  // Solo games don't need live updates: nobody else is typing.
+  const help = useGameHelp(initialGame.id, !!initialGame.group_id);
   const [myPoints, setMyPoints] = useState<number | null>(null);
   const [pickNext, setPickNext] = useState(false);
   const { allowance } = useAllowance();
@@ -99,11 +100,16 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   offRef.current = off;
   const local = isLocalGame(initialGame.id);
   const offline = local || !off.online;
+  // Group games send each letter as it's typed so everyone sees it live. Solo
+  // games keep letters on the device and back them up about once a minute
+  // (and when the grid is full, on leaving, and before using help).
+  const queued = offline || !isGroup;
 
   // Solo: your letters use the normal text color, so revealed (blue) letters stand out.
   const colors = isGroup ? groupData.colors : {};
   const done = !!game.completed_at;
 
+  const cellsLoaded = useRef(false);
   // ---- load squares: from the server, with any letters typed offline on top;
   // or from the copy on this device when there's no connection. Reloads after
   // each sync, since a sync can hand words to whoever finished them first.
@@ -117,6 +123,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       setCells(map);
     };
     if (local) return fromDevice();
+    // Solo: after a backup only the game's status can have changed (finished?).
+    if (!isGroup && cellsLoaded.current) {
+      supabase.from("games").select("*").eq("id", game.id).maybeSingle().then(({ data }) => data && setGame(data));
+      return;
+    }
+    cellsLoaded.current = true;
     supabase
       .from("game_cells")
       .select("*")
@@ -144,9 +156,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [offline]);
 
-  // ---- live updates for squares and game status
+  // ---- live updates for squares and game status (group games)
   useEffect(() => {
-    if (local) return;
+    if (local || !isGroup) return;
     const ch = supabase
       .channel(`game-${game.id}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_cells", filter: `game_id=eq.${game.id}` }, (p) => {
@@ -167,7 +179,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     return () => {
       supabase.removeChannel(ch);
     };
-  }, [game.id, local]);
+  }, [game.id, local, isGroup]);
 
   // ---- points are hidden while solving (so they can't be used to check
   // answers) and shown once the puzzle is finished.
@@ -263,8 +275,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         else delete next[idx];
         return next;
       });
-      // Offline: keep it on the device with the time it was typed.
-      if (offline) return offRef.current.type(game.id, idx, letter);
+      // Offline, or solo: keep it on the device with the time it was typed.
+      if (queued) return offRef.current.type(game.id, idx, letter);
       const { error } = letter
         ? await supabase.from("game_cells").upsert({ game_id: game.id, idx, letter })
         : await supabase.from("game_cells").delete().eq("game_id", game.id).eq("idx", idx);
@@ -273,7 +285,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         offRef.current.type(game.id, idx, letter);
       } else if (error) setError(friendlyError(error));
     },
-    [cells, done, game.id, me, offline],
+    [cells, done, game.id, me, queued],
   );
 
   const typeLetter = useCallback(
@@ -346,9 +358,23 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
 
   // ---- help: hints, checking, clearing mistakes, revealing (each costs points)
   async function runHelp(action: HelpAction) {
+    await runHelpAction(action);
+    if (isGroup || offline) return;
+    // Solo games have no live updates: fetch what help changed (revealed or cleared squares).
+    help.reload();
+    const { data } = await supabase.from("game_cells").select("*").eq("game_id", game.id);
+    if (!data) return;
+    offRef.current.remember(game, puzzle, data);
+    const b = offRef.current.boardFor(game.id);
+    const map: Record<number, Cell> = {};
+    for (const c of b?.cells ?? data) map[c.idx] = c;
+    setCells(map);
+  }
+  async function runHelpAction(action: HelpAction) {
     setError("");
     if (!clue) return;
     if (offline) return setError("Help needs a connection. Your letters are saved and will sync when you're back online.");
+    if (!isGroup) await offRef.current.refresh(); // help works on the server's copy, so back up first
     const wordCells = a.cellsOf(clue);
     const scopeCells = (scope: "square" | "word" | "puzzle") => (scope === "square" ? [sel.idx] : scope === "word" ? wordCells : null);
     if (action.kind === "hint") {
@@ -386,6 +412,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const cellSize = Math.max(24, Math.min(72, Math.floor(Math.min(availW, availH) / a.n)));
   const gridWidth = cellSize * a.n + 2;
   const filled = Object.keys(cells).length;
+
+  // Solo: a full grid is backed up straight away, so a finish shows at once.
+  const full = filled === a.squares;
+  useEffect(() => {
+    if (full && !isGroup && !local && !done) offRef.current.refresh();
+  }, [full, isGroup, local, done]);
+  // ...and whatever's waiting goes when leaving the puzzle.
+  useEffect(() => () => void offRef.current.refresh(), []);
   const cursors: Cursor[] = Object.entries(others).map(([uid, o]) => ({ idx: o.idx, name: o.name, color: colors[uid] ?? t.muted }));
 
   const header = (

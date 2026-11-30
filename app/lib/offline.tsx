@@ -32,7 +32,8 @@ const EMPTY: Store = { packedAt: null, puzzles: [], games: {}, local: {}, pendin
 const PER_LEVEL = 5;
 const REPACK_MS = 30 * 60e3;
 const TOPUP_MS = 5 * 60e3; // when the server had too few puzzles to fill the download
-const PROBE_MS = 20e3;
+const PROBE_MS = 15e3; // only while offline, to notice the connection coming back
+const FLUSH_MS = 60e3; // solo letters wait on the device at most this long
 export const isLocalGame = (id: string) => id.startsWith("local-");
 
 /** A request that failed because there was no connection (not a server refusal). */
@@ -63,7 +64,11 @@ export function useOffline() {
   return v;
 }
 
-/** Is the server reachable? Checked every 20s, on app focus, and on browser online/offline events. */
+/**
+ * Is the server reachable? Assumed yes until a request fails or the browser
+ * says it's offline; only then is it checked (every 15s, on app focus, and on
+ * the browser's "online" event) until the connection is back.
+ */
 function useOnline(): [boolean, () => void, () => void] {
   const [online, setOnline] = useState(true);
   const probe = useCallback(async () => {
@@ -83,8 +88,12 @@ function useOnline(): [boolean, () => void, () => void] {
     }
   }, []);
   useEffect(() => {
-    probe();
+    if (online) return;
     const iv = setInterval(probe, PROBE_MS);
+    return () => clearInterval(iv);
+  }, [online, probe]);
+  useEffect(() => {
+    if (Platform.OS === "web" && typeof navigator !== "undefined" && navigator.onLine === false) setOnline(false);
     const sub = AppState.addEventListener("change", (s) => s === "active" && probe());
     const goOff = () => setOnline(false);
     if (Platform.OS === "web" && typeof window !== "undefined") {
@@ -92,7 +101,6 @@ function useOnline(): [boolean, () => void, () => void] {
       window.addEventListener("offline", goOff);
     }
     return () => {
-      clearInterval(iv);
       sub.remove();
       if (Platform.OS === "web" && typeof window !== "undefined") {
         window.removeEventListener("online", probe);
@@ -122,7 +130,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [syncedAt, setSyncedAt] = useState(0);
   const storeRef = useRef(store);
-  const busy = useRef(false);
+  const busy = useRef<Promise<void> | null>(null);
   const key = uid ? `offline:v1:${uid}` : null;
 
   const update = useCallback(
@@ -153,8 +161,12 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(
     async (force = false) => {
-      if (!uid || busy.current) return;
-      busy.current = true;
+      if (!uid) return;
+      // One at a time; a call made while one is running waits, then runs, so
+      // letters typed meanwhile still go.
+      while (busy.current) await busy.current;
+      let done = () => {};
+      busy.current = new Promise<void>((r) => (done = r));
       try {
         // 1. Send what was typed offline.
         const s = storeRef.current;
@@ -201,36 +213,53 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
         const cur = storeRef.current;
         const age = cur.packedAt ? Date.now() - Date.parse(cur.packedAt) : Infinity;
         const short = cur.puzzles.length < PER_LEVEL * 3 && age > TOPUP_MS;
-        if (force || age > REPACK_MS || short || games.length) {
-          const { data, error } = await supabase.rpc("offline_pack", { have: cur.puzzles.map((p) => p.id), per_level: PER_LEVEL });
+        let changed = games.length > 0;
+        if (force || age > REPACK_MS || short) {
+          changed = true;
+          // Only games that changed since the last download come back in full.
+          const { data, error } = await supabase.rpc("offline_pack", {
+            have: cur.puzzles.map((p) => p.id),
+            per_level: PER_LEVEL,
+            games_since: cur.packedAt,
+          });
           if (error) {
             if (isNetworkError(error)) noConnection();
             return;
           }
-          const pack = data as { packed_at: string; puzzles: Puzzle[]; drop: string[]; games: Snapshot[] };
+          const pack = data as { packed_at: string; puzzles: Puzzle[]; drop: string[]; game_ids: string[]; games: Snapshot[] };
           const { data: groups } = await supabase.from("groups").select("id, name").order("name");
           update((c) => {
             const keep = c.puzzles.filter((p) => !pack.drop.includes(p.id));
             const games: Record<string, Snapshot> = {};
+            for (const id of pack.game_ids) if (c.games[id]) games[id] = c.games[id];
             for (const g of pack.games) games[g.game.id] = g;
             return { ...c, packedAt: pack.packed_at, puzzles: [...keep, ...pack.puzzles], games, groups: groups ?? c.groups };
           });
         }
-        setSyncedAt(Date.now());
+        if (changed) setSyncedAt(Date.now());
       } finally {
-        busy.current = false;
+        busy.current = null;
+        done();
       }
     },
     [uid, update, noConnection],
   );
 
-  // Back online (or just opened): sync, then download. Also every few
-  // minutes while online, to pick up anything typed while a request failed.
+  // Back online (or just opened): sync, then download. Then once a minute,
+  // which sends nothing unless letters are waiting or the download is due.
+  // Also when the app goes to the background or the tab is hidden.
   useEffect(() => {
     if (!online || !ready || !uid) return;
     refresh();
-    const iv = setInterval(() => refresh(), TOPUP_MS);
-    return () => clearInterval(iv);
+    const iv = setInterval(() => refresh(), FLUSH_MS);
+    const sub = AppState.addEventListener("change", (st) => st !== "active" && refresh());
+    const onHide = () => document.visibilityState === "hidden" && refresh();
+    if (Platform.OS === "web" && typeof document !== "undefined") document.addEventListener("visibilitychange", onHide);
+    return () => {
+      clearInterval(iv);
+      sub.remove();
+      if (Platform.OS === "web" && typeof document !== "undefined") document.removeEventListener("visibilitychange", onHide);
+    };
   }, [online, ready, uid, refresh]);
 
   const type = useCallback(

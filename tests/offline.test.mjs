@@ -76,6 +76,14 @@ test("a download holds unplayed puzzles and the games in progress", async () => 
   assert.ok(pack.puzzles.every((p) => p.id !== ids[0] && p.id !== ids[1]));
   assert.ok(!("solution" in (pack.puzzles[0] ?? {})), "answers never leave the server");
   assert.ok(pack.puzzles.length <= 15);
+  assert.ok(pack.game_ids.includes(game.id));
+  // A later download only sends games that changed since the last one.
+  const again = await rpc(u.ann, "offline_pack", { have: [], per_level: 0, games_since: pack.packed_at });
+  assert.ok(again.game_ids.includes(game.id));
+  assert.ok(!again.games.some((x) => x.game.id === game.id), "unchanged game not re-sent");
+  await type(u.ann, game, 1, "A");
+  const third = await rpc(u.ann, "offline_pack", { have: [], per_level: 0, games_since: again.packed_at });
+  assert.ok(third.games.some((x) => x.game.id === game.id), "changed game re-sent");
 });
 
 test("whoever finished a word first gets it, even if they synced later", async () => {

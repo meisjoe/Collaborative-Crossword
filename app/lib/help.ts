@@ -18,7 +18,7 @@ const key = (dir: string, number: number) => `${dir}:${number}`;
  * What each word in a game is worth right now, and the hints shown so far.
  * Kept live: when anyone in the group uses help, everyone sees it.
  */
-export function useGameHelp(gameId: string) {
+export function useGameHelp(gameId: string, live = true) {
   const [values, setValues] = useState<Record<string, WordValue>>({});
   const [hints, setHints] = useState<Hint[]>([]);
 
@@ -35,6 +35,7 @@ export function useGameHelp(gameId: string) {
 
   useEffect(() => {
     load();
+    if (!live) return;
     const ch = supabase
       .channel(`help-${gameId}-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "game_word_help", filter: `game_id=eq.${gameId}` }, load)
@@ -43,7 +44,7 @@ export function useGameHelp(gameId: string) {
     return () => {
       supabase.removeChannel(ch);
     };
-  }, [gameId, load]);
+  }, [gameId, load, live]);
 
   const valueOf = (dir: Dir, number: number) => values[key(dir, number)];
   const hintsFor = (dir: Dir, number: number) => hints.filter((h) => h.dir === dir && h.number === number);
