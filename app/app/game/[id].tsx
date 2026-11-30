@@ -75,7 +75,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const router = useRouter();
   const { session, profile } = useAuth();
   const me = session!.user.id;
-  const { width, height } = useShell();
+  const { width, height, shell } = useShell();
   const a = useMemo(() => analyze(puzzle), [puzzle]);
   const groupData = useGroup(initialGame.group_id);
   const isGroup = !!initialGame.group_id;
@@ -468,7 +468,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
                   {!chatOpen && <Badge count={unreadChat} testID="chat-unread" style={{ position: "absolute", top: -6, right: 0 }} />}
                 </Pressable>
               )}
-              <SettingsCog groupId={game.group_id!} color={t.text} />
+              {!shell && <SettingsCog groupId={game.group_id!} color={t.text} />}
             </View>
           ) : null,
       }}

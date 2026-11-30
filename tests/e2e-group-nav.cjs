@@ -80,8 +80,15 @@ const vis = (p, text) => p.getByText(text, { exact: true }).filter({ visible: tr
   await p.getByTestId(`sidebar-group-${busy.id}`).click();
   await p.waitForURL(/\/game\//, { timeout: 20000 });
   await p.getByTestId('grid').waitFor({ timeout: 20000 });
-  out.push(`desktop: sidebar group opens its puzzle; header cog ${await p.getByTestId('group-settings').filter({ visible: true }).count() ? 'shown' : 'MISSING'}, chat beside the grid`);
+  out.push(`desktop: sidebar group opens its puzzle; cog on its sidebar row ${await p.getByTestId(`sidebar-settings-${busy.id}`).count() ? 'shown' : 'MISSING'}, header cog ${await p.getByTestId('group-settings').filter({ visible: true }).count() ? 'STILL SHOWN' : 'gone'}`);
+  await p.getByTestId(`sidebar-group-${idle.id}`).hover();
+  out.push(`desktop: pointing at another group shows its cog: ${await p.getByTestId(`sidebar-settings-${idle.id}`).count() ? 'yes' : 'NO'}`);
+  await p.getByTestId(`sidebar-group-${busy.id}`).hover();
   await snap(p, 'desktop-puzzle');
+  await p.getByTestId(`sidebar-settings-${busy.id}`).click();
+  await p.waitForURL(/\/settings$/, { timeout: 20000 });
+  await p.getByTestId('share-invite').waitFor({ timeout: 20000 });
+  out.push('desktop: sidebar cog opens group settings');
   console.log(out.join('\n'));
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await b.close();

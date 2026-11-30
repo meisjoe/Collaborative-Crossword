@@ -27,7 +27,7 @@ export default function GroupScreen() {
   const { session } = useAuth();
   const me = session?.user.id;
   const router = useRouter();
-  const { width } = useShell();
+  const { width, shell } = useShell();
   const wide = width >= 900;
   const data = useGroup(id);
   const unread = useUnread();
@@ -48,7 +48,8 @@ export default function GroupScreen() {
       <Stack.Screen
         options={{
           title: data.group.name,
-          headerRight: () => <SettingsCog groupId={id} color={t.text} />,
+          // With the desktop sidebar, the cog is on the group's row there instead.
+          headerRight: () => (shell ? null : <SettingsCog groupId={id} color={t.text} />),
         }}
       />
       {wide ? (

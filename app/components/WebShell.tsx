@@ -158,6 +158,7 @@ function Sidebar() {
   const [groups, setGroups] = useState<GroupRow[]>([]);
   const [progress, setProgress] = useState<Record<string, Progress>>({});
   const [solo, setSolo] = useState<SoloGame | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
   const last = useRef(0);
 
   const load = useCallback(async () => {
@@ -188,15 +189,33 @@ function Sidebar() {
     if (Date.now() - last.current > 3000) load();
   }, [path, load]);
 
-  const row = (key: string, active: boolean, onPress: () => void, children: ReactNode, testID?: string) => (
-    <Pressable
-      key={key}
-      onPress={onPress}
-      testID={testID}
-      style={({ hovered }: any) => ({ paddingVertical: 9, paddingHorizontal: 12, borderRadius: 10, gap: 4, backgroundColor: active ? t.selectedWord : hovered ? t.bg : "transparent" })}
-    >
-      {children}
-    </Pressable>
+  const row = (key: string, active: boolean, onPress: () => void, children: ReactNode, testID?: string, groupId?: string) => (
+    // The cog is a sibling of the row, not inside it (a button can't hold a button).
+    <View key={key} style={{ position: "relative" }}>
+      <Pressable
+        onPress={onPress}
+        testID={testID}
+        onHoverIn={() => setHover(key)}
+        onHoverOut={() => setHover((h) => (h === key ? null : h))}
+        style={({ hovered }: any) => ({ paddingVertical: 9, paddingLeft: 12, paddingRight: groupId ? 36 : 12, borderRadius: 10, gap: 4, backgroundColor: active ? t.selectedWord : hovered ? t.bg : "transparent" })}
+      >
+        {children}
+      </Pressable>
+      {/* Group settings: on the group you're in, and on any group you point at. */}
+      {groupId && (active || hover === key) && (
+        <Pressable
+          onPress={() => router.push(`/group/${groupId}/settings`)}
+          onHoverIn={() => setHover(key)}
+          accessibilityRole="button"
+          accessibilityLabel="Group settings"
+          testID={`sidebar-settings-${groupId}`}
+          hitSlop={6}
+          style={({ hovered }: any) => ({ position: "absolute", top: 6, right: 6, padding: 4, borderRadius: 6, backgroundColor: hovered ? t.line : "transparent" })}
+        >
+          <Ionicons name="settings-outline" size={17} color={t.muted} />
+        </Pressable>
+      )}
+    </View>
   );
 
   return (
@@ -240,7 +259,7 @@ function Sidebar() {
           const pct = pr && pr.squares ? Math.round((100 * pr.filled) / pr.squares) : 0;
           return row(
             g.id,
-            path === `/group/${g.id}` || (!!pr && path === `/game/${pr.game_id}`), // the group, or its puzzle
+            path === `/group/${g.id}` || path === `/group/${g.id}/settings` || (!!pr && path === `/game/${pr.game_id}`), // the group, its settings or its puzzle
             () => router.push(pr ? `/game/${pr.game_id}` : `/group/${g.id}`), // straight into its puzzle, if one's going
             <>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -259,6 +278,7 @@ function Sidebar() {
               )}
             </>,
             `sidebar-group-${g.id}`,
+            g.id,
           );
         })}
       </ScrollView>
