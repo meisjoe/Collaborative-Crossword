@@ -29,7 +29,6 @@ async function open(browser, who, viewport) {
   p.on('pageerror', (e) => errs.push(`${who.name}: ${e.message}`));
   p.on('dialog', (d) => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'load' });
-  await p.getByTestId('switch-mode').click();
   await p.getByTestId('email').fill(who.email);
   await p.getByTestId('password').fill(PASSWORD);
   return p;
@@ -79,7 +78,6 @@ const WIDTHS = [[320, 640, 'small phone'], [390, 844, 'phone'], [768, 1024, 'tab
     const t = await ctx.newPage();
     t.on('pageerror', (e) => errs.push(`${name}: ${e.message}`));
     await t.goto(BASE + '/', { waitUntil: 'load' });
-    await t.getByTestId('switch-mode').click();
     await t.getByTestId('email').fill(maya.email); await t.getByTestId('password').fill(PASSWORD);
     await t.getByTestId('submit').click();
     await t.getByTestId('choice-easy').waitFor({ timeout: 60000 });

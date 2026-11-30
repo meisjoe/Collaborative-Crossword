@@ -4,7 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AuthProvider, useAuth } from "../lib/auth";
 import { ThemeProvider, useAppearance, useTheme } from "../lib/theme";
-import { Button, Card, Loading, Screen } from "../components/ui";
+import { Body, Button, Card, Loading, Screen } from "../components/ui";
 import { TwoFactorPrompt } from "../components/TwoFactorPrompt";
 import { supabase } from "../lib/supabase";
 import { OfflineProvider } from "../lib/offline";
@@ -62,7 +62,10 @@ function Gate() {
         <Card>
           <TwoFactorPrompt onDone={() => {}} />
         </Card>
-        <Button small kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut({ scope: "local" })} testID="two-factor-sign-out" />
+        <Card>
+          <Body muted style={{ fontSize: 14 }}>Not your account, or can't get a code right now? Sign out and come back later.</Body>
+          <Button kind="secondary" title="Sign out" onPress={() => supabase.auth.signOut({ scope: "local" })} testID="two-factor-sign-out" />
+        </Card>
       </Screen>
     );
   }

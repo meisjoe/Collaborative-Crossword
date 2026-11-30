@@ -25,7 +25,7 @@ const errs = [];
   });
 
   await p.goto(BASE + '/', { waitUntil: 'load' });
-  await p.getByTestId('name').fill('Linker'); await p.getByTestId('email').fill(`link-${run}@example.com`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Linker'); await p.getByTestId('email').fill(`link-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
   await p.getByText('New puzzle').waitFor({ timeout: 30000 });
   await p.getByText('Me', { exact: true }).last().click();

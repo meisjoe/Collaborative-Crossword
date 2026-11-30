@@ -11,6 +11,7 @@ import path from "node:path";
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import { wordLengths } from "../generator/src/enumeration.js";
 
 // Service-role client: from the environment, or the local stack.
 export function serviceClient() {
@@ -38,6 +39,7 @@ function convert(ipuz) {
       number: c.number,
       clue: c.clue,
       cells: c.cells.map(([col, row]) => [row - 1, col - 1]), // ipuz is [col,row] 1-based
+      words: wordLengths(c.answer)?.length ?? 1, // shown as "(2 words)" for phrases
     }));
   // What makes each word hard, for leaderboard points.
   const editor = ipuz["org.crossword-generator:editor"] ?? {};

@@ -17,7 +17,7 @@ async function newUser(browser, name, viewport) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(`${name} ${e.message}`));
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`${name} ${run}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`${name} ${run}`);
   await p.getByTestId('email').fill(`${name.toLowerCase()}-make-${run}-${Date.now()}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery');
   await p.getByTestId('submit').click();

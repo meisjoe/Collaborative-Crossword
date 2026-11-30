@@ -15,7 +15,7 @@ async function newUser(browser, name, viewport) {
   p.on('pageerror', e => errs.push(`${name} PAGEERROR ${e.message}`));
   p.on('console', m => { if (m.type() === 'error' && !/401|Unauthorized|status of 400/.test(m.text())) errs.push(`${name}: ${m.text()}`); });
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(name);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(name);
   await p.getByTestId('email').fill(`${name.toLowerCase()}-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery');
   await p.getByTestId('submit').click();

@@ -8,7 +8,7 @@ import { PLAYER_COLORS, useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { confirm } from "../../lib/confirm";
 import { useGroup } from "../../lib/group";
-import { analyze, formatTime, stepClue, type Dir } from "../../lib/puzzle";
+import { analyze, clueText, formatTime, stepClue, type Dir } from "../../lib/puzzle";
 import type { Cell, Clue, Game, Puzzle } from "../../lib/types";
 import { Grid, type Cursor } from "../../components/Grid";
 import { ZoomGrid } from "../../components/ZoomGrid";
@@ -527,7 +527,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Pressable style={{ flex: 1, gap: 2 }} onPress={() => select(sel.idx)}>
         <Text style={{ color: t.text, fontSize: 16 }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
-          {clue.clue || "(clue coming soon)"}
+          {clueText(clue)}
         </Text>
         {help.hintsFor(dir, clue.number).map((h) => (
           <Text key={h.id} style={{ color: t.muted, fontSize: 14 }} testID="hint-text">
@@ -606,7 +606,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
             return (
               <Pressable key={c.number} onPress={() => goToClue(d, c)} style={{ flexDirection: "row", gap: 6, padding: 4, borderRadius: 4, backgroundColor: active ? t.selectedWord : "transparent" }}>
                 <Text style={{ color: t.text, fontWeight: "700", width: 22, textAlign: "right" }}>{c.number}</Text>
-                <Text style={{ color: t.text, flex: 1 }}>{c.clue || "(clue coming soon)"}</Text>
+                <Text style={{ color: t.text, flex: 1 }}>{clueText(c)}</Text>
               </Pressable>
             );
           })}

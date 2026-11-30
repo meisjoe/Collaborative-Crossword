@@ -75,6 +75,9 @@ if (!fs.existsSync(path.join(app, "node_modules"))) {
 
 say("Starting the database and sign-in server (the first time downloads a few GB and takes several minutes)…");
 run("npx supabase start");
+// The database is only set up from scratch on the first run; after that,
+// apply any changes made since (new tables, functions) on every start.
+run("npx supabase migration up --local");
 const status = JSON.parse(execSync("npx supabase status -o json", { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
 const apiPort = new URL(status.API_URL).port || "54321";
 const apiUrl = `http://${ip}:${apiPort}`;
@@ -100,6 +103,10 @@ if ((count ?? 0) < 5) {
   for (const f of files) await loadIpuzFile(db, f);
   console.log(`  ${files.length} puzzles loaded. The puzzle worker makes more in the background.`);
 }
+
+// Word counts ("(2 words)") for puzzles loaded before they existed; quick when there's nothing to do.
+const { addWordCounts } = await import("./add-word-counts.mjs");
+await addWordCounts(db);
 
 // ---------------------------------------------------------------- worker
 

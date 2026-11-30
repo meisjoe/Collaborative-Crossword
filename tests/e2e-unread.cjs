@@ -28,7 +28,6 @@ async function open(browser, who, viewport) {
   p.on('pageerror', (e) => errs.push(`${who.name}: ${e.message}`));
   p.on('dialog', (d) => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'load' });
-  await p.getByTestId('switch-mode').click();
   await p.getByTestId('email').fill(who.email);
   await p.getByTestId('password').fill(PASSWORD);
   return p;

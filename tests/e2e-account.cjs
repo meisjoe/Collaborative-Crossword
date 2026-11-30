@@ -40,7 +40,7 @@ const newEmail = `acct-new-${run}@example.com`;
   }
 
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`Sam ${run}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`Sam ${run}`);
   await p.getByTestId('email').fill(email);
   await p.getByTestId('password').fill('first-password-1');
   await p.getByTestId('submit').click();

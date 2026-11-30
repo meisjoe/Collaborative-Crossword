@@ -17,7 +17,7 @@ async function newUser(browser, name, viewport) {
   p.on('pageerror', (e) => errs.push(`${name} ${e.message}`));
   p.on('dialog', (d) => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`${name} ${run.slice(-4)}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`${name} ${run.slice(-4)}`);
   await p.getByTestId('email').fill(`${name.toLowerCase()}-next-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery');
   await p.getByTestId('submit').click();

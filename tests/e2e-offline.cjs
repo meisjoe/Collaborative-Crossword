@@ -16,7 +16,7 @@ const sql = (q) => execSync(`psql "${status.DB_URL}" -tA -v ON_ERROR_STOP=1`, { 
   const out = [];
 
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill('Flyer'); await p.getByTestId('email').fill(`flyer-${run}@example.com`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Flyer'); await p.getByTestId('email').fill(`flyer-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
   // Wait for the download to land on the device.
   await p.waitForFunction(() => Object.keys(localStorage).some((k) => k.startsWith('offline:v1:') && JSON.parse(localStorage.getItem(k)).puzzles.length > 0), null, { timeout: 30000 });

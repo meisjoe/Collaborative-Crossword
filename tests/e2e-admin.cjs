@@ -18,7 +18,7 @@ async function newUser(browser, name, viewport) {
   p.on('pageerror', (e) => errs.push(`${name} ${e.message}`));
   p.on('dialog', (d) => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`${name} ${run}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`${name} ${run}`);
   await p.getByTestId('email').fill(email(name));
   await p.getByTestId('password').fill(PASSWORD);
   await p.getByTestId('submit').click();

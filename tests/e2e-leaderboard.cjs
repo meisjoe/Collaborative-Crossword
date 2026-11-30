@@ -14,7 +14,7 @@ async function newUser(browser, name, viewport, colorScheme = 'light', timezoneI
   p.on('response', r => { if (r.status() >= 400 && r.status() !== 401) errs.push(`${name} HTTP ${r.status()} ${r.url().replace(/\?.*/, '')}`); });
   p.on('dialog', d => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`${name} ${run.slice(-3)}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`${name} ${run.slice(-3)}`);
   await p.getByTestId('email').fill(`${name.toLowerCase()}-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery');
   await p.getByTestId('submit').click();

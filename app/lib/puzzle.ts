@@ -38,3 +38,9 @@ export function formatTime(seconds: number) {
   const pad = (x: number) => String(x).padStart(2, "0");
   return h ? `${h}:${pad(m % 60)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
 }
+
+/** A clue as shown: its text, plus "(2 words)" when the answer is a phrase. */
+export function clueText(c: { clue: string; words?: number }) {
+  const text = c.clue || "(clue coming soon)";
+  return c.words && c.words > 1 ? `${text} (${c.words} words)` : text;
+}

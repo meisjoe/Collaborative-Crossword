@@ -16,7 +16,7 @@ const stock = async () => {
   return Object.fromEntries(data.map((s) => [s.level, s]));
 };
 const before = sql(`select max(id) from puzzle_requests`) || "0";
-const config = sql(`select string_agg(key || '=' || value, ',') from app_config where key in ('pool_min_unseen', 'pool_max_queued')`);
+const config = sql(`select string_agg(key || '=' || value, ',') from app_config where key in ('pool_min_unseen', 'pool_min_unseen_expert', 'pool_max_queued')`);
 
 after(() => {
   sql(`delete from puzzle_requests where id > ${before}`);
@@ -29,11 +29,11 @@ after(() => {
 test("levels below the target get stock requests, a few at a time, without repeating", async () => {
   const s0 = await stock();
   const target = Math.max(...Object.values(s0).map((s) => s.unseen_for_busiest)) + 3;
-  sql(`update app_config set value = '${target}' where key = 'pool_min_unseen'; update app_config set value = '2' where key = 'pool_max_queued'`);
+  sql(`update app_config set value = '${target}' where key in ('pool_min_unseen', 'pool_min_unseen_expert'); update app_config set value = '2' where key = 'pool_max_queued'`);
   const { data: added, error } = await service.rpc("stock_puzzle_requests");
   assert.equal(error, null);
   const s1 = await stock();
-  for (const level of ["easy", "medium", "hard"]) {
+  for (const level of ["easy", "medium", "hard", "expert"]) {
     const want = Math.max(s0[level].queued, Math.min(target - s0[level].unseen_for_busiest, 2));
     assert.equal(s1[level].queued, want, level);
   }

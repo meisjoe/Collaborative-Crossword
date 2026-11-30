@@ -2,7 +2,7 @@ export type Profile = { id: string; display_name: string; friend_code: string; t
 export type Group = { id: string; name: string; owner_id: string; invite_code: string | null; created_at: string };
 export type Member = { group_id: string; user_id: string; joined_at: string };
 export type Difficulty = "easy" | "medium" | "hard" | "expert";
-export type Clue = { number: number; clue: string; cells: [number, number][] };
+export type Clue = { number: number; clue: string; cells: [number, number][]; words?: number };
 export type Puzzle = {
   id: string;
   title: string;

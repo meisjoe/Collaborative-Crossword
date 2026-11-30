@@ -20,7 +20,6 @@ async function account(name) {
 }
 async function signIn(page, who) {
   await page.goto(BASE + '/', { waitUntil: 'load' });
-  await page.getByTestId('switch-mode').click();
   await page.getByTestId('email').fill(who.email);
   await page.getByTestId('password').fill(PASSWORD);
   await page.getByTestId('submit').click();

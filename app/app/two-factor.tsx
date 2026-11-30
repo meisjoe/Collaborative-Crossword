@@ -8,6 +8,8 @@ import { friendlyError } from "../lib/errors";
 import { confirm } from "../lib/confirm";
 import { securityStatus, type SecurityStatus } from "../lib/twoFactor";
 import { Body, Button, Card, ErrorText, Field, Heading, Loading, Screen } from "../components/ui";
+import { useRouter } from "expo-router";
+import { useSignOutHere } from "../lib/signout";
 
 type Setup = { factorId: string; qr: string; secret: string };
 
@@ -24,6 +26,9 @@ export default function TwoFactor() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
+  const [justOn, setJustOn] = useState(false);
+  const router = useRouter();
+  const signOutHere = useSignOutHere();
 
   const load = useCallback(async () => {
     try {
@@ -66,6 +71,10 @@ export default function TwoFactor() {
       setCodes(data as string[]);
       setSetup(null);
       setCode("");
+      // Every other device was signed in without the second step: sign them
+      // out, so from now on every sign-in needs a code.
+      await supabase.auth.signOut({ scope: "others" }).catch(() => {});
+      setJustOn(true);
       await load();
     });
 
@@ -97,7 +106,12 @@ export default function TwoFactor() {
   }
 
   if (!status) return error ? <Screen><ErrorText>{error}</ErrorText></Screen> : <Loading />;
-  const svg = setup ? decodeURIComponent(setup.qr.slice(setup.qr.indexOf(",") + 1)) : "";
+  // The server's QR image has a size but no viewBox, so drawn smaller it got
+  // cropped (the right and bottom edges cut off). With a viewBox it scales.
+  const rawSvg = setup ? decodeURIComponent(setup.qr.slice(setup.qr.indexOf(",") + 1)) : "";
+  const svg = /viewBox/.test(rawSvg)
+    ? rawSvg
+    : rawSvg.replace(/<svg([^>]*?)width="(\d+)"\s+height="(\d+)"/, '<svg$1width="$2" height="$3" viewBox="0 0 $2 $3"');
 
   return (
     <Screen>
@@ -149,6 +163,18 @@ export default function TwoFactor() {
             Signing in needs your password (or an emailed code) and then a code from your authenticator app. {status.recovery_codes_left} recovery code
             {status.recovery_codes_left === 1 ? "" : "s"} left.
           </Body>
+          {justOn && (
+            <View style={{ gap: 8, padding: 12, borderRadius: 10, backgroundColor: t.selectedWord }} testID="two-factor-done">
+              <Body style={{ fontWeight: "600" }}>You're all set.</Body>
+              <Body style={{ fontSize: 14 }}>
+                We signed you out on your other phones and browsers. Signing in on them now needs your password and a code from your authenticator app. You can stay signed in here, or sign out to try it.
+              </Body>
+              <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+                <Button small title="Done" onPress={() => router.back()} testID="two-factor-done-ok" />
+                <Button small kind="secondary" title="Sign out to try it" onPress={signOutHere} testID="two-factor-sign-out-try" />
+              </View>
+            </View>
+          )}
           <Button kind="secondary" title="Make new recovery codes" onPress={newCodes} busy={busy} testID="new-recovery-codes" />
           {status.is_admin ? (
             <Body muted style={{ fontSize: 14 }}>Admin accounts must keep two-factor on.</Body>

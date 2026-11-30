@@ -7,10 +7,23 @@ import { friendlyError } from "../../lib/errors";
 import { confirm } from "../../lib/confirm";
 import { timeAgo } from "../../lib/play";
 import { useAdminAccess } from "../../lib/admin";
-import { Body, Button, Card, ErrorText, Field, Heading, Screen } from "../../components/ui";
+import { Body, Button, Card, Chips, ErrorText, Field, Heading, Screen } from "../../components/ui";
 import { adminGate } from "../../components/AdminBits";
 
 type Row = { word: string; reason: string | null; added_by_name: string | null; added_at: string; live_puzzles: number };
+type Sort = "newest" | "oldest" | "az" | "za";
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "newest", label: "Newest" },
+  { value: "oldest", label: "Oldest" },
+  { value: "az", label: "A–Z" },
+  { value: "za", label: "Z–A" },
+];
+function sorted(rows: Row[], sort: Sort) {
+  const byTime = (a: Row, b: Row) => a.added_at.localeCompare(b.added_at) || a.word.localeCompare(b.word);
+  const byWord = (a: Row, b: Row) => a.word.localeCompare(b.word);
+  const cmp = { newest: (a: Row, b: Row) => byTime(b, a), oldest: byTime, az: byWord, za: (a: Row, b: Row) => byWord(b, a) }[sort];
+  return [...rows].sort(cmp);
+}
 const clean = (w: string) => w.toUpperCase().replace(/[^A-Z]/g, "");
 
 /** Words kept out of new puzzles. */
@@ -26,6 +39,7 @@ export default function AdminWords() {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState("");
+  const [sort, setSort] = useState<Sort>("newest");
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc("admin_excluded_words", { search });
@@ -109,12 +123,16 @@ export default function AdminWords() {
       <Card>
         <Heading>Excluded words{rows ? ` (${rows.length})` : ""}</Heading>
         <Field label="Search" value={search} onChangeText={setSearch} autoCapitalize="characters" autoCorrect={false} testID="exclude-search" />
+        <View style={{ gap: 4 }} testID="exclude-sort">
+          <Body muted style={{ fontSize: 13 }}>Sort by</Body>
+          <Chips<Sort> options={SORTS} value={sort} onChange={setSort} />
+        </View>
         {rows === null ? (
           <Body muted>Loading…</Body>
         ) : rows.length === 0 ? (
           <Body muted>No matches.</Body>
         ) : (
-          rows.map((r) => (
+          sorted(rows, sort).map((r) => (
             <View key={r.word} style={{ flexDirection: "row", alignItems: "center", gap: 10, borderTopWidth: 1, borderTopColor: t.line, paddingVertical: 8 }} testID={`excluded-${r.word}`}>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: t.text, fontWeight: "700", letterSpacing: 1 }}>{r.word}</Text>

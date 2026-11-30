@@ -11,7 +11,7 @@ const errs = [];
     const p = await ctx.newPage();
     p.on('pageerror', (e) => errs.push(`${label}: ${e.message}`));
     await p.goto(BASE + '/', { waitUntil: 'load' });
-    await p.getByTestId('name').fill('Ace ' + label); await p.getByTestId('email').fill(`ace-${label}-${run}@example.com`);
+    await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Ace ' + label); await p.getByTestId('email').fill(`ace-${label}-${run}@example.com`);
     await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
     await p.getByTestId('choice-expert').waitFor({ timeout: 30000 });
     out.push(`${label} picker expert card: ${(await p.getByTestId('choice-expert').innerText()).replace(/\n/g, ' | ')}`);

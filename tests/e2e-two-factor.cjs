@@ -27,7 +27,7 @@ const PASSWORD = 'correct-horse-battery';
   };
 
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill(`Tess ${run}`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`Tess ${run}`);
   await p.getByTestId('email').fill(email);
   await p.getByTestId('password').fill(PASSWORD);
   await p.getByTestId('submit').click();
@@ -51,7 +51,6 @@ const PASSWORD = 'correct-horse-battery';
 
   // Password sign-in now asks for the app code.
   await signOut();
-  await p.getByTestId('switch-mode').click();
   await p.getByTestId('email').fill(email);
   await p.getByTestId('password').fill(PASSWORD);
   await p.getByTestId('submit').click();
@@ -67,7 +66,6 @@ const PASSWORD = 'correct-horse-battery';
 
   // Emailed-code sign-in, then a recovery code for a "lost phone".
   await signOut();
-  await p.getByTestId('switch-mode').click();
   await p.getByTestId('email').fill(email);
   await vis(p.getByTestId('email-code-instead')).click();
   await clearMail(email);

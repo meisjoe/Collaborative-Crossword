@@ -12,7 +12,7 @@ const step = (s) => console.log('✓', s);
   p.on('pageerror', e => errs.push(e.message));
   p.on('dialog', d => d.accept());
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('name').fill('Helper'); await p.getByTestId('email').fill(`helper-${run}@example.com`);
+  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Helper'); await p.getByTestId('email').fill(`helper-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
   await p.getByTestId('choice-easy').click();
   await p.getByTestId('grid').waitFor({ timeout: 20000 });

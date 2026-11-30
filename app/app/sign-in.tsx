@@ -12,7 +12,7 @@ import { confirmCode, sendCode } from "../lib/account";
 
 export default function SignIn() {
   const router = useRouter();
-  const [mode, setMode] = useState<"sign-in" | "sign-up" | "email-code">("sign-up");
+  const [mode, setMode] = useState<"sign-in" | "sign-up" | "email-code">("sign-in"); // returning players are the common case
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

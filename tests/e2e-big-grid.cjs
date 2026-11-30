@@ -10,7 +10,7 @@ const errs = [];
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push(`${label} ${e.message}`));
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-    await p.getByTestId('name').fill('Big ' + label); await p.getByTestId('email').fill(`big-${label}-${run}@example.com`);
+    await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Big ' + label); await p.getByTestId('email').fill(`big-${label}-${run}@example.com`);
     await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
     await p.getByText('New puzzle').waitFor({ timeout: 20000 });
     await p.screenshot({ path: `${OUT}/big-${label}-home.png` });
