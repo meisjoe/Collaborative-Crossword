@@ -21,6 +21,7 @@ import { toPuz } from "./src/puz.js";
 import { Lexicon } from "./src/lexicon.js";
 import { ClueBank } from "./src/cluebank.js";
 import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS, TARGET_SCORE } from "./src/difficulty.js";
+import { fileURLToPath } from "node:url";
 
 const HELP = `Usage: node generate.mjs [options]
 
@@ -86,7 +87,8 @@ if (opt.help) {
   process.exit(0);
 }
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+// fileURLToPath, not URL.pathname: on Windows .pathname gives "/C:/...", which can't be opened.
+const here = path.dirname(fileURLToPath(import.meta.url));
 const EXCLUDE_FILE = path.join(here, "data", "exclude.txt");
 const ADULT_FILE = path.join(here, "data", "adult-words.txt"); // family-friendly: never in grids
 // Answers Claude found offensive or not real words when writing clues: never in grids.

@@ -60,7 +60,10 @@ async function generate(size, level) {
     child.on("close", (code) => {
       clearTimeout(timer);
       const file = code === 0 ? findIpuz(out)[0] : null;
-      file ? resolve({ file, out }) : reject(new Error(err.trim().split("\n").pop() || `generator exited ${code}`));
+      // Report the actual error line, not the trailing "Node.js vNN" footer of a crash.
+      const lines = err.trim().split("\n").map((l) => l.trim()).filter(Boolean);
+      const why = lines.find((l) => /Error|error:|Couldn't/.test(l)) ?? lines.filter((l) => !/^Node\.js v/.test(l)).pop();
+      file ? resolve({ file, out }) : reject(new Error(why || `generator exited ${code}`));
     });
   });
 }
