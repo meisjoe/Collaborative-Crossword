@@ -23,6 +23,7 @@ import { PuzzlePicker } from "../../components/PuzzlePicker";
 import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
+import { SettingsCog } from "../../components/SettingsCog";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
 
@@ -452,12 +453,23 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     <Stack.Screen
       options={{
         title: gameTitle(puzzle, game.started_at),
+        // Long titles end in "…" rather than running under the chat and settings icons.
+        headerTitle: () => (
+          <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (isGroup && !offline ? (wide ? 140 : 180) : 110)) }}>
+            {gameTitle(puzzle, game.started_at)}
+          </Text>
+        ),
         headerRight: () =>
-          isGroup && !wide && !offline ? (
-            <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 12 }} accessibilityLabel="Chat" testID="toggle-chat">
-              <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
-              {!chatOpen && <Badge count={unreadChat} testID="chat-unread" style={{ position: "absolute", top: -6, right: 2 }} />}
-            </Pressable>
+          isGroup && !offline ? (
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              {!wide && (
+                <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 10 }} accessibilityLabel="Chat" testID="toggle-chat">
+                  <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
+                  {!chatOpen && <Badge count={unreadChat} testID="chat-unread" style={{ position: "absolute", top: -6, right: 0 }} />}
+                </Pressable>
+              )}
+              <SettingsCog groupId={game.group_id!} color={t.text} />
+            </View>
           ) : null,
       }}
     />

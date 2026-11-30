@@ -32,7 +32,7 @@ const vis = (loc) => loc.filter({ visible: true }).first();
   step('Bob signed up (phone-size screen)');
 
   // Alice's friend link
-  await alice.getByText('Friends', { exact: true }).last().click();
+  await alice.getByText('Friends', { exact: true }).filter({ visible: true }).first().click();
   const link = await alice.getByText(/\/f\/[A-Z0-9]{8}/).textContent();
   step('Alice friend link: ' + link);
   await alice.screenshot({ path: `${OUT}/1-friends.png` });
@@ -104,7 +104,7 @@ const vis = (loc) => loc.filter({ visible: true }).first();
   await bob.screenshot({ path: `${OUT}/5-paywall.png` });
 
   // Ownership: Alice hands the group to Bob
-  await alice.goto(groupUrl, { waitUntil: 'networkidle' });
+  await alice.goto(groupUrl + '/settings', { waitUntil: 'networkidle' }); // members live in group settings now
   alice.on('dialog', d => d.accept());
   await alice.getByText('Make owner').click();
   await alice.getByText(/Bob manages this group/).waitFor({ timeout: 10000 });

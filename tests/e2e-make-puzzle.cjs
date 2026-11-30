@@ -38,11 +38,12 @@ const restore = () => hidden.length && sql(`update puzzles set published = true 
   await alice.goto(BASE + '/new-group', { waitUntil: 'networkidle' });
   await alice.getByTestId('group-name').fill(`Makers ${run}`);
   await alice.getByTestId('create-group').click();
+  await vis(alice.getByTestId('group-settings')).click(); // invite link lives in group settings now
   await vis(alice.getByTestId('share-invite')).click();
   const invite = await vis(alice.getByText(/\/join\/[A-Z0-9]{10}/)).textContent();
   await bob.goto(invite, { waitUntil: 'networkidle' });
   await vis(bob.getByText('Puzzles', { exact: true })).click();
-  await alice.goto(alice.url(), { waitUntil: 'networkidle' });
+  await alice.goto(alice.url().replace(/\/settings$/, ''), { waitUntil: 'networkidle' });
 
   await vis(bob.getByTestId('make-easy')).waitFor({ timeout: 15000 });
   await vis(alice.getByTestId('make-easy')).waitFor({ timeout: 15000 });

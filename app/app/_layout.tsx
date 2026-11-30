@@ -87,7 +87,8 @@ function Gate() {
       <Stack.Screen name="two-factor" options={{ title: "Two-factor authentication" }} />
       <Stack.Screen name="notifications" options={{ title: "Notifications" }} />
       <Stack.Screen name="game/[id]" options={{ title: "" }} />
-      <Stack.Screen name="group/[id]" options={{ title: "Group" }} />
+      <Stack.Screen name="group/[id]/index" options={{ title: "Group" }} />
+      <Stack.Screen name="group/[id]/settings" options={{ title: "Group settings" }} />
       <Stack.Screen name="new-group" options={{ title: "New group", presentation: "modal" }} />
       <Stack.Screen name="paywall" options={{ title: "Keep solving", presentation: "modal" }} />
       <Stack.Screen name="region" options={{ title: "Your region", presentation: "modal" }} />

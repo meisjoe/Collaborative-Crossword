@@ -33,7 +33,7 @@ const freeUsed = (name) =>
   const bob = await newUser(browser, 'Bob', { width: 390, height: 844 });
 
   // Friends, a group, and a first group puzzle started by Bob.
-  await alice.getByText('Friends', { exact: true }).last().click();
+  await alice.getByText('Friends', { exact: true }).filter({ visible: true }).first().click();
   const link = await alice.getByText(/\/f\/[A-Z0-9]{8}/).textContent();
   await bob.goto(link, { waitUntil: 'networkidle' });
   await bob.getByText(/You and Alice .* are friends/).waitFor();

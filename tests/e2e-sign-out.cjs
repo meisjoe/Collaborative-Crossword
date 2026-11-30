@@ -36,12 +36,12 @@ const PASSWORD = 'correct-horse-battery';
   const phone = await device('phone'), laptop = await device('laptop'), tablet = await device('tablet');
   out.push(`signed in on 3 devices: ${sessions()} active sessions`);
 
-  await tablet.getByText('Me', { exact: true }).last().click();
+  await tablet.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
   await tablet.getByTestId('sign-out').click();
   await tablet.getByTestId('submit').waitFor({ timeout: 20000 });
   out.push(`after "Sign out" on the tablet: ${sessions()} active sessions (tablet is on the sign-in screen)`);
 
-  await phone.getByText('Me', { exact: true }).last().click();
+  await phone.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
   await phone.getByTestId('sign-out-others').click();
   await phone.getByTestId('sign-out-note').waitFor({ timeout: 20000 });
   out.push(`after "Sign out of all other devices" on the phone: ${sessions()} active session; phone says "${await phone.getByTestId('sign-out-note').innerText()}"`);

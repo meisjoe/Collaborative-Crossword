@@ -241,7 +241,7 @@ function Sidebar() {
           return row(
             g.id,
             path === `/group/${g.id}` || (!!pr && path === `/game/${pr.game_id}`), // the group, or its puzzle
-            () => router.push(`/group/${g.id}`),
+            () => router.push(pr ? `/game/${pr.game_id}` : `/group/${g.id}`), // straight into its puzzle, if one's going
             <>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <Text style={{ color: t.text, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>

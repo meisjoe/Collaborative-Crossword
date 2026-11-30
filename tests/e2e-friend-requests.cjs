@@ -29,6 +29,7 @@ async function newUser(browser, name, viewport) {
   await alice.goto(BASE + '/new-group', { waitUntil: 'networkidle' });
   await alice.getByTestId('group-name').fill(`Book Club ${run}`);
   await alice.getByTestId('create-group').click();
+  await vis(alice.getByTestId('group-settings')).click(); // invite link lives in group settings now
   await vis(alice.getByTestId('share-invite')).click();
   const invite = await vis(alice.getByText(/\/join\/[A-Z0-9]{10}/)).textContent();
   await bob.goto(invite, { waitUntil: 'networkidle' });

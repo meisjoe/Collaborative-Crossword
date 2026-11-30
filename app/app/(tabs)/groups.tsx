@@ -47,7 +47,13 @@ export default function Groups() {
       {groups.map((g) => (
         // The name opens the group; "Join" (a separate button, not inside it) opens its puzzle.
         <Card key={g.id}>
-          <Pressable onPress={() => router.push(`/group/${g.id}`)} accessibilityRole="button" testID={`group-${g.id}`} style={{ gap: 4 }}>
+          <Pressable
+            // Straight into the group's puzzle if one's going, else the group page to start one.
+            onPress={() => router.push(progress[g.id] ? `/game/${progress[g.id].game_id}` : `/group/${g.id}`)}
+            accessibilityRole="button"
+            testID={`group-${g.id}`}
+            style={{ gap: 4 }}
+          >
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
                 <Body style={{ fontWeight: "600" }}>{g.name}</Body>
@@ -58,29 +64,26 @@ export default function Groups() {
             <Body muted style={{ fontSize: 14 }}>
               {g.group_members[0]?.count ?? 0} member{g.group_members[0]?.count === 1 ? "" : "s"}
             </Body>
+            {progress[g.id] && <ActivePuzzle p={progress[g.id]} color={levelColor(progress[g.id].level, t)} />}
           </Pressable>
-          {progress[g.id] && <ActivePuzzle p={progress[g.id]} color={levelColor(progress[g.id].level, t)} onJoin={() => router.push(`/game/${progress[g.id].game_id}`)} />}
         </Card>
       ))}
     </Screen>
   );
 }
 
-/** The group's puzzle in progress: how much is filled in (not how much is right), and a way straight in. */
-function ActivePuzzle({ p, color, onJoin }: { p: Progress; color: string; onJoin: () => void }) {
+/** The group's puzzle in progress: how much is filled in (not how much is right). */
+function ActivePuzzle({ p, color }: { p: Progress; color: string }) {
   const t = useTheme();
   const pct = p.squares ? Math.round((100 * p.filled) / p.squares) : 0;
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 }} testID={`progress-${p.group_id}`}>
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ color: t.text, fontSize: 14 }}>
-          <Text style={{ color, fontWeight: "700" }}>{LEVEL_NAME[p.level] ?? p.level}</Text> {p.size}×{p.size} in progress · {pct}% filled
-        </Text>
-        <View style={{ height: 6, borderRadius: 3, backgroundColor: t.line, overflow: "hidden" }}>
-          <View style={{ width: `${pct}%`, height: 6, backgroundColor: color }} />
-        </View>
+    <View style={{ gap: 4, marginTop: 4 }} testID={`progress-${p.group_id}`}>
+      <Text style={{ color: t.text, fontSize: 14 }}>
+        <Text style={{ color, fontWeight: "700" }}>{LEVEL_NAME[p.level] ?? p.level}</Text> {p.size}×{p.size} in progress · {pct}% filled
+      </Text>
+      <View style={{ height: 6, borderRadius: 3, backgroundColor: t.line, overflow: "hidden" }}>
+        <View style={{ width: `${pct}%`, height: 6, backgroundColor: color }} />
       </View>
-      <Button small kind="secondary" title="Join" onPress={onJoin} testID={`join-${p.group_id}`} />
     </View>
   );
 }

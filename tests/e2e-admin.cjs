@@ -41,7 +41,7 @@ async function signIn(p, name) {
   step('Boss made an admin from the command line');
 
   // Pat has no Admin button; plays a puzzle, then writes to support.
-  await pat.getByText('Me', { exact: true }).last().click();
+  await pat.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
   await vis(pat.getByTestId('contact-support')).waitFor();
   if (await pat.getByTestId('open-admin').count()) throw new Error('Pat should not see Admin');
   await pat.goto(BASE + '/', { waitUntil: 'networkidle' });
@@ -57,7 +57,7 @@ async function signIn(p, name) {
   // Boss: Admin from the Me tab. Admin tools need two-factor first.
   const { totp } = await import('./totp.mjs');
   await boss.reload({ waitUntil: 'networkidle' });
-  await boss.getByText('Me', { exact: true }).last().click();
+  await boss.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
   await vis(boss.getByTestId('open-admin')).click();
   await vis(boss.getByTestId('admin-setup-two-factor')).click();
   await vis(boss.getByTestId('setup-two-factor')).click();

@@ -34,7 +34,7 @@ const letterColor = (page, idx) =>
   const alice = await newUser(browser, 'Alice', { width: 1280, height: 860 });
   const bob = await newUser(browser, 'Bob', { width: 390, height: 844 });
 
-  await alice.getByText('Friends', { exact: true }).last().click();
+  await alice.getByText('Friends', { exact: true }).filter({ visible: true }).first().click();
   const link = await alice.getByText(/\/f\/[A-Z0-9]{8}/).textContent();
   await bob.goto(link, { waitUntil: 'networkidle' });
   await bob.getByText(/are friends/).waitFor();
@@ -45,20 +45,20 @@ const letterColor = (page, idx) =>
   await vis(bob.getByTestId('choice-easy')).waitFor();
   const groupUrl = bob.url();
 
-  // Bob picks purple on the Members tab.
-  await vis(bob.getByText('Members', { exact: true })).click();
+  // Bob picks purple in the group's settings.
+  await vis(bob.getByTestId('group-settings')).click(); // colors live in group settings now
   await vis(bob.getByTestId(`color-${PURPLE}`)).click();
   await vis(bob.getByLabel('Your color')).waitFor({ timeout: 10000 });
   step('Bob picked purple');
   await bob.screenshot({ path: `${OUT}/colors-bob-picker.png` });
 
   // Alice sees purple as taken.
-  await alice.goto(groupUrl, { waitUntil: 'networkidle' });
+  await alice.goto(groupUrl + '/settings', { waitUntil: 'networkidle' });
   await vis(alice.getByLabel(`Color taken by Bob ${run}`)).waitFor({ timeout: 10000 });
   step('Alice sees purple marked as taken by Bob');
 
   // Group puzzle: Bob types; Alice sees his letter in purple, then pink after he switches.
-  await vis(bob.getByText('Puzzles', { exact: true })).click();
+  await bob.goto(groupUrl, { waitUntil: 'networkidle' }); // back from settings to the group's puzzles
   await vis(bob.getByTestId('choice-easy')).click();
   await bob.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   const gameUrl = bob.url();
@@ -76,7 +76,7 @@ const letterColor = (page, idx) =>
   step('Alice sees Bob\'s letter in purple');
 
   await bob.goto(groupUrl, { waitUntil: 'networkidle' });
-  await vis(bob.getByText('Members', { exact: true })).click();
+  await vis(bob.getByTestId('group-settings')).click(); // colors live in group settings now
   await vis(bob.getByTestId(`color-${PINK}`)).click();
   await alice.waitForFunction(
     ([i, want]) => {

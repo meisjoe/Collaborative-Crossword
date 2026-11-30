@@ -28,7 +28,7 @@ const errs = [];
   await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill('Linker'); await p.getByTestId('email').fill(`link-${run}@example.com`);
   await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
   await p.getByText('New puzzle').waitFor({ timeout: 30000 });
-  await p.getByText('Me', { exact: true }).last().click();
+  await p.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
   await p.getByTestId('link-google').waitFor({ timeout: 20000 });
   out.push(`Me shows: ${await p.getByTestId('sign-in-methods').innerText()}`.replace(/\n/g, ' | '));
   await p.getByTestId('sign-in-methods').screenshot({ path: `${OUT}/link-methods.png` });
