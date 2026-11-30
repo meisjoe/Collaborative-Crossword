@@ -102,7 +102,13 @@ test("leaving the group ends the suggestion", async () => {
   await assert.rejects(rpc(u.tia, "send_friend_request", { to_user: u.sam.id }), /no_shared_group/);
 });
 
-test("requests aren't readable directly", async () => {
+test("only requests sent to you are readable directly (for the badge); senders never see theirs", async () => {
   const { data, error } = await u.owen.client.from("friend_requests").select("*");
-  assert.ok(error || data.length === 0);
+  assert.equal(error, null);
+  assert.ok(data.every((r) => r.to_user === u.owen.id), "only requests to you");
+  // Whoever sent a request can't read it back, so they never learn it was declined.
+  for (const who of Object.values(u)) {
+    const { data: mine } = await who.client.from("friend_requests").select("*").eq("from_user", who.id);
+    assert.deepEqual(mine ?? [], []);
+  }
 });
