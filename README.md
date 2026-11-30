@@ -124,6 +124,33 @@ cp .env.example .env.local              # put in the URL and publishable key fro
 npx expo start                          # press w for web, or scan the QR code with Expo Go on a phone
 ```
 
+## Testing on your home network
+
+Run the whole thing on your own computer and use it from any phone, tablet or laptop on the same Wi-Fi.
+
+**One-time setup:**
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. (On Windows it asks to set up WSL 2; say yes and restart if it asks.)
+2. Install [Node.js](https://nodejs.org) 20 or newer (the "LTS" download).
+3. Download the project (`git clone …`, or GitHub's "Download ZIP") and open a terminal in its folder.
+
+**Then, each time:**
+
+```
+npm run local
+```
+
+The first run takes a while (it downloads the database images and installs packages). When it's ready it prints a link like `http://192.168.1.20:8080`: open that on any device on your Wi-Fi. It also prints where to read emails (sign-in codes and password resets don't really get sent; they land in a mail viewer on your computer).
+
+What it does: starts the database and sign-in server in Docker, points the app at your computer's network address (so phones can reach the database, not just the computer itself), loads the starter puzzles from `data/starter-puzzles/` (5 each of Easy, Medium and Hard, 3 Expert), keeps the puzzle worker making more in the background, and serves the web app.
+
+- Wrong address (say you're on a VPN)? `npm run local -- --ip 192.168.1.20`
+- Working on the app? `npm run local -- --dev` serves a live-reloading version instead (slower to load on phones).
+- Phones can't connect? Allow incoming connections for Node and Docker when your computer asks, or in its firewall settings. Both devices must be on the same network (guest Wi-Fi often isolates devices).
+- Make yourself an admin: `node scripts/make-admin.mjs you@example.com`
+- Stop: Ctrl-C stops the app and the worker; `npx supabase stop` stops the database. Your accounts and games are kept for next time.
+
+Not available this way: Google/Apple sign-in, push notifications and payments (they need real accounts and a public address), offline reopening of a closed tab (browsers only allow that on https or localhost), and the installed phone app (phones use the web app in their browser).
+
 ## Going live (what you'll need)
 
 | What | Why | Cost |
