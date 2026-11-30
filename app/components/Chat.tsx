@@ -131,5 +131,5 @@ export function Chat({
 const styles = StyleSheet.create({
   bubble: { maxWidth: "85%", borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6, gap: 2 },
   row: { flexDirection: "row", gap: 8, padding: 8, borderTopWidth: 1, alignItems: "center" },
-  input: { flex: 1, borderWidth: 1, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8, fontSize: 15 },
+  input: { flex: 1, minWidth: 0, borderWidth: 1, borderRadius: 18, paddingHorizontal: 12, paddingVertical: 8, fontSize: 15 },
 });

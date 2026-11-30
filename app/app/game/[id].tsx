@@ -78,7 +78,11 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const groupData = useGroup(initialGame.group_id);
   const isGroup = !!initialGame.group_id;
   const wide = width >= 900;
-  const showKeyboard = Platform.OS !== "web" || width < 700;
+  // On-screen keyboard: phones and narrow windows, and touch-only browsers at
+  // any size (tablets), which have no keys to type with.
+  const touchOnly =
+    Platform.OS === "web" && typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches && !window.matchMedia?.("(any-pointer: fine)").matches;
+  const showKeyboard = Platform.OS !== "web" || width < 700 || touchOnly;
 
   const [game, setGame] = useState(initialGame);
   const [cells, setCells] = useState<Record<number, Cell>>({});
@@ -424,10 +428,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   }
 
   // ---- layout
-  const sidePanel = wide && isGroup && !offline ? 380 : 0;
-  const clueColumns = wide ? 300 : 0;
-  const availW = Math.min(width - 32 - sidePanel - clueColumns, 560);
-  const availH = height - (showKeyboard ? 300 : 160);
+  // Wide screens: chat beside the grid (narrower on smaller laptops), and the
+  // clue list only when there's room for it without shrinking the grid.
+  const sidePanel = wide && isGroup && !offline ? (width >= 1280 ? 380 : 300) : 0;
+  const clueColumns = wide && width - sidePanel >= 1000 ? 300 : 0;
+  const availW = Math.min(width - 32 - sidePanel - clueColumns, 760);
+  const availH = height - (showKeyboard ? 300 : 200);
   const cellSize = Math.max(24, Math.min(72, Math.floor(Math.min(availW, availH) / a.n)));
   const gridWidth = cellSize * a.n + 2;
   const filled = Object.keys(cells).length;
@@ -589,7 +595,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     helpButton
   );
 
-  const clueLists = wide && (
+  const clueLists = clueColumns > 0 && (
     <ScrollView style={{ width: clueColumns, maxHeight: cellSize * a.n + 120 }} contentContainerStyle={{ gap: 12 }}>
       {(["across", "down"] as Dir[]).map((d) => (
         <View key={d} style={{ gap: 2 }}>
