@@ -9,12 +9,13 @@ import { confirm } from "../../lib/confirm";
 import { shareLink, shareableLink } from "../../lib/links";
 import { useGroup } from "../../lib/group";
 import { useFriends } from "../../lib/friends";
-import { PUZZLE_SIZE, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
+import { PUZZLE_SIZE, describeAllowance, useAllowance } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import type { Difficulty } from "../../lib/types";
 import { Chat } from "../../components/Chat";
 import { ColorPicker } from "../../components/ColorPicker";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
+import { gameTitle } from "../../lib/title";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -112,10 +113,10 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
         <Pressable key={g.id} onPress={() => router.push(`/game/${g.id}`)} accessibilityRole="button">
           <Card style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ flex: 1 }}>
-              <Body style={{ fontWeight: "600" }}>{g.puzzles?.title}</Body>
+              <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>
               <Body muted style={{ fontSize: 14 }}>
                 Started by {names[g.started_by] ?? "a former member"}
-                {g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""} · {timeAgo(g.started_at)}
+                {g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""}
               </Body>
             </View>
             <Body style={{ color: g.completed_at ? t.success : t.accent, fontWeight: "600" }}>{g.completed_at ? "Solved" : "Join in"}</Body>

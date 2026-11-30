@@ -3,12 +3,13 @@ import { Pressable, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
-import { PUZZLE_SIZE, describeAllowance, timeAgo, useAllowance } from "../../lib/play";
+import { PUZZLE_SIZE, describeAllowance, useAllowance } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import { OfflinePuzzles, OfflineStatus } from "../../components/OfflinePuzzles";
 import { useOffline } from "../../lib/offline";
 import type { Difficulty } from "../../lib/types";
 import { Body, Button, Card, ErrorText, Heading, Screen } from "../../components/ui";
+import { gameTitle } from "../../lib/title";
 
 type GameRow = {
   id: string;
@@ -78,9 +79,9 @@ function GameItem({ g, onPress }: { g: GameRow; onPress: () => void }) {
     <Pressable onPress={onPress} accessibilityRole="button">
       <Card style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Body style={{ fontWeight: "600" }}>{g.puzzles?.title ?? "Puzzle"}</Body>
+          <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>
           <Body muted style={{ fontSize: 14 }}>
-            {g.groups ? `With ${g.groups.name}` : "Solo"} · {g.puzzles?.size}×{g.puzzles?.size}{g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""} · {timeAgo(g.started_at)}
+            {g.groups ? `With ${g.groups.name}` : "Solo"}{g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""}
           </Body>
         </View>
         <Body style={{ color: g.completed_at ? t.success : t.accent, fontWeight: "600" }}>{g.completed_at ? "Solved" : "Continue"}</Body>

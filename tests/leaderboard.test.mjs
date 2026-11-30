@@ -1,5 +1,5 @@
 // Leaderboards, word points, regions and weekly prizes, against the local stack.
-import { test, before } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 import { execSync } from "node:child_process";
@@ -89,6 +89,9 @@ before(async () => {
   assert.equal(game.puzzle_id, puzzleId);
   await admin.from("puzzles").update({ published: true }).in("id", lbIds);
 });
+
+// Leave no test puzzles in the library (they'd be offered to real players locally).
+after(() => sql(`update puzzles set published = false where id in (${[puzzleId, ...lbIds].map((i) => `'${i}'`).join(",")})`));
 
 test("points formula: letters x rarity x clue difficulty", () => {
   assert.equal(sql("select word_points(7, 3.5, false, 2::smallint)"), "13"); // LETTUCE-like

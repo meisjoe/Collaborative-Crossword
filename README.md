@@ -17,6 +17,7 @@ tests/        Backend tests (run against a local Supabase)
 - **Accounts:** email and password sign-up and sign-in.
 - **Friend links:** everyone has a personal link (`/f/CODE`). Opening it makes you friends.
 - **Friend suggestions and requests:** the Friends tab lists "People from your groups": members of groups you're in right now who aren't your friends, with the groups you share and puzzles you've solved together. Never friends of friends. "Add" sends a request, which the server only allows when you share a group. The other person can accept or decline; a decline is never shown to the sender and can't be resent. Two people asking each other become friends. Suggestions can be hidden.
+- **Puzzle names:** generated puzzles show as their level and size plus when that game was started, in the player's own time ("Medium 15×15 · Today 3:42 PM", "Yesterday 9:05 AM", "Sat, Nov 29, 3:42 PM"), instead of the generator's "15x15 Medium #359856284". Puzzles with a real title (a theme) keep it, with the start time after it. See `app/lib/title.ts`.
 - **Groups:** create one from your friends, or share an invite link (`/join/CODE`). The Groups tab shows each group's puzzle in progress (level, size, and how much is filled in, not how much is right, so it gives nothing away) with a Join button straight into it.
 - **Group ownership:**
   - The creator owns the group.

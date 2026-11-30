@@ -4,7 +4,7 @@
 //   npx supabase start        (once)
 //   npm test
 
-import { test, before } from "node:test";
+import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 import { execSync } from "node:child_process";
@@ -121,6 +121,11 @@ test("answers are never readable by players", async () => {
   assert.ok(error || data.length === 0);
   const { data: pz } = await users.alice.client.from("puzzles").select("*").eq("id", puzzleId).single();
   assert.ok(pz === null || !JSON.stringify(pz).includes("CAT"));
+});
+
+// Leave no test puzzles in the library (they'd be offered to real players locally).
+after(async () => {
+  await admin.from("puzzles").update({ published: false }).in("id", [puzzleId, ...spares]);
 });
 
 let game;

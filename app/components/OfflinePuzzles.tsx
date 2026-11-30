@@ -5,6 +5,7 @@ import { useTheme } from "../lib/theme";
 import { puzzlesByLevel, useOffline } from "../lib/offline";
 import { levelColor } from "./PuzzlePicker";
 import { Body, Button, Card, Heading } from "./ui";
+import { gameTitle } from "../lib/title";
 
 const LEVELS = [
   { key: "easy", label: "Easy" },
@@ -47,8 +48,8 @@ export function OfflinePuzzles() {
   const [groupId, setGroupId] = useState<string | null>(null);
   const levels = puzzlesByLevel(off.store.puzzles);
   const saved = [
-    ...Object.values(off.store.local).map((g) => ({ id: g.local_id, title: g.puzzle.title, group: g.group_id, started: g.started_at })),
-    ...Object.values(off.store.games).map((g) => ({ id: g.game.id, title: g.puzzle.title, group: g.game.group_id, started: g.game.started_at })),
+    ...Object.values(off.store.local).map((g) => ({ id: g.local_id, title: gameTitle(g.puzzle, g.started_at), group: g.group_id, started: g.started_at })),
+    ...Object.values(off.store.games).map((g) => ({ id: g.game.id, title: gameTitle(g.puzzle, g.game.started_at), group: g.game.group_id, started: g.game.started_at })),
   ].sort((a, b) => b.started.localeCompare(a.started));
   const groupName = (id: string | null) => (id ? off.store.groups.find((g) => g.id === id)?.name ?? "your group" : null);
 

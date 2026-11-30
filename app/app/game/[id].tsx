@@ -21,6 +21,7 @@ import { describeAllowance, useAllowance } from "../../lib/play";
 import { PUZZLE_SIZE } from "../../lib/play";
 import { PuzzlePicker } from "../../components/PuzzlePicker";
 import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
+import { gameTitle } from "../../lib/title";
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -440,7 +441,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const header = (
     <Stack.Screen
       options={{
-        title: puzzle.title,
+        title: gameTitle(puzzle, game.started_at),
         headerRight: () =>
           isGroup && !wide && !offline ? (
             <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 12 }} accessibilityLabel="Chat" testID="toggle-chat">

@@ -12,6 +12,7 @@ import { AppState, Platform } from "react-native";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth";
 import type { Cell, Game, Puzzle } from "./types";
+import { gameTitle } from "./title";
 
 export type Entry = { i: number; l: string; t: string }; // l = "" clears the square
 export type Snapshot = { game: Game; puzzle: Puzzle; cells: Cell[] };
@@ -252,7 +253,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
               if (r.game_id && r.latest) next.known[r.game_id] = r.latest;
               if (r.game_id && r.others) next.othersAt[r.game_id] = Date.now();
               const lg = cur.local[r.local_id];
-              const title = lg?.puzzle.title ?? cur.games[r.local_id]?.puzzle.title ?? "A puzzle";
+              const title = lg ? gameTitle(lg.puzzle, lg.started_at) : cur.games[r.local_id] ? gameTitle(cur.games[r.local_id].puzzle, cur.games[r.local_id].game.started_at) : "A puzzle";
               // Letters typed while this sync was under way go next time.
               const rest = (next.pending[r.local_id] ?? []).slice(sent[r.local_id] ?? 0);
               delete next.pending[r.local_id];
