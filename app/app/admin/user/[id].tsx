@@ -33,6 +33,7 @@ export default function AdminUser() {
   const [user, setUser] = useState<AdminUserDetail | null>(null);
   const [period, setPeriod] = useState<Period>("day");
   const [usage, setUsage] = useState<UsageRow[] | null>(null);
+  const [newName, setNewName] = useState("");
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [length, setLength] = useState<Length>("30");
   const [customDays, setCustomDays] = useState("");
@@ -88,6 +89,12 @@ export default function AdminUser() {
     act("access", "admin_give_access", { days, note: note.trim() || null }, days === null ? "Free access given, with no end date." : `${days} days of free access given.`);
     setNote("");
   }
+  async function rename() {
+    const to = newName.trim();
+    if (!(await confirm("Change name?", `“${user!.display_name}” will show as “${to}” everywhere: groups, chat, leaderboards and friends.`, "Change"))) return;
+    act("rename", "admin_rename_user", { new_name: to }, `Name changed to “${to}”.`);
+    setNewName("");
+  }
   async function ban() {
     if (!(await confirm("Ban this account?", `${user!.display_name} will be signed out everywhere, can't sign in, and is removed from their groups.`, "Ban"))) return;
     act("ban", "admin_ban", { reason: reason.trim() }, "Account banned.");
@@ -127,6 +134,12 @@ export default function AdminUser() {
           {"\n"}In {user.groups} group{user.groups === 1 ? "" : "s"} · {user.friends} friend{user.friends === 1 ? "" : "s"}
           {"\n"}Two-factor: <Text testID="admin-two-factor">{user.two_factor ? "on" : "off"}</Text>
         </Body>
+        <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-end" }}>
+          <View style={{ flex: 1 }}>
+            <Field label="Change name" value={newName} onChangeText={setNewName} placeholder={user.display_name} maxLength={40} testID="admin-new-name" />
+          </View>
+          <Button title="Change" busy={busy === "rename"} disabled={!newName.trim() || newName.trim() === user.display_name} onPress={rename} testID="admin-rename" />
+        </View>
         {user.two_factor && !user.is_admin && (
           <Button
             small

@@ -114,5 +114,6 @@ const ACTION_WORDS: Record<string, (d: any) => string> = {
   unban: () => "Unbanned",
   support_reply: () => "Replied to support",
   reset_two_factor: () => "Reset two-factor",
+  rename: (d) => `Changed name from “${d.from}” to “${d.to}”`,
 };
 export const describeAction = (a: AdminUserDetail["actions"][number]) => (ACTION_WORDS[a.action]?.(a.details) ?? a.action);

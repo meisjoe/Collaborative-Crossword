@@ -36,6 +36,7 @@ export default function Account() {
   useEffect(() => {
     supabase.rpc("my_sign_in_methods").then(({ data }) => data && setHasPassword(data.has_password));
   }, []);
+  const [saving, setSaving] = useState(false);
   const [everyDays, setEveryDays] = useState(0); // 0 = no waiting period between name changes
 
   useEffect(() => {
@@ -49,12 +50,22 @@ export default function Account() {
   // (The profile reloads after the code, so it may be briefly missing mid-change.)
   if (!session || nextNameChange === undefined || (!profile && step === "edit")) return <Loading />;
 
-  function next() {
+  async function next() {
     setError("");
     if (change === "name") {
       if (!value.trim()) return setError("Enter a name.");
       if (value.trim() === profile?.display_name) return setError("That's your name already.");
       if (containsLink(value)) return setError(NO_LINKS_IN_NAMES);
+      // A name change needs no emailed code: it's saved straight away.
+      setSaving(true);
+      try {
+        await apply();
+      } catch (e) {
+        setError(friendlyError(e));
+      } finally {
+        setSaving(false);
+      }
+      return;
     } else if (change === "email") {
       if (!/^\S+@\S+\.\S+$/.test(value.trim())) return setError("Enter a valid email address.");
       if (value.trim().toLowerCase() === email.toLowerCase()) return setError("That's your email already.");
@@ -186,7 +197,7 @@ export default function Account() {
               <Body muted style={{ fontSize: 14 }}>At least {MIN_PASSWORD} characters. We'll email a code to confirm it's you.</Body>
             </>
           )}
-          {!(change === "name" && nextNameChange) && <Button title="Continue" onPress={next} disabled={!value} testID="account-continue" />}
+          {!(change === "name" && nextNameChange) && <Button title={change === "name" ? "Save" : "Continue"} onPress={next} disabled={!value} busy={saving} testID="account-continue" />}
           <ErrorText>{error}</ErrorText>
         </Card>
       )}

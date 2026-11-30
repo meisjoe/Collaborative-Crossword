@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
 import { execSync } from "node:child_process";
 import { latestCode, clearMail } from "./mail.mjs";
+import { enableTwoFactor } from "./totp.mjs";
 
 const status = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
 const DB = "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
@@ -93,19 +94,16 @@ test("changing email: a code to the current address, then one to the new address
   assert.ok(e4, "the old email no longer signs in");
 });
 
-test("display names: not unique, need a code, no waiting period (unless one is set)", async () => {
+test("display names: not unique, no emailed code needed, no waiting period (unless one is set)", async () => {
   const a = await signUp("namea");
   const b = await signUp("nameb");
   const direct = await a.c.from("profiles").update({ display_name: "Sneaky" }).eq("id", a.id);
   assert.match(direct.error?.message ?? "", /use_change_display_name/);
-  await assert.rejects(rpc(a, "change_display_name", { new_name: "Jordan" }), /confirm_email_first/);
-  await confirmByEmail(a);
   await assert.rejects(rpc(a, "change_display_name", { new_name: "Jordan (jordan.com)" }), /links_not_allowed_in_name/);
   await assert.rejects(rpc(a, "change_display_name", { new_name: "   " }), /bad_name_length/);
   const p = await rpc(a, "change_display_name", { new_name: "  Jordan  " });
   assert.equal(p.display_name, "Jordan");
   // Another person can use the same name.
-  await confirmByEmail(b);
   assert.equal((await rpc(b, "change_display_name", { new_name: "Jordan" })).display_name, "Jordan");
   // No waiting period by default: change again straight away.
   assert.equal((await rpc(a, "my_name_change_info")).next_change_at, null);
@@ -131,4 +129,19 @@ test("a code is only good for 10 minutes of changes", async () => {
   assert.ok(otp && Math.abs(otp.timestamp - Date.now() / 1000) < 60, "fresh code confirmation is in the token");
   const stale = sql(`select set_config('request.jwt.claims', '${JSON.stringify({ ...claims, amr: [{ method: "otp", timestamp: otp.timestamp - 660 }] })}', false); select identity_confirmed()`);
   assert.match(stale, /f$/);
+});
+
+test("admins can change someone's name; it's in the admin history and doesn't use up theirs", async () => {
+  const boss = await signUp("renameboss");
+  const who = await signUp("renamee");
+  sql(`insert into admins (user_id) values ('${boss.id}')`);
+  await enableTwoFactor(boss.c);
+  await assert.rejects(rpc(who, "admin_rename_user", { u: boss.id, new_name: "Nope" }), /not_admin/);
+  await assert.rejects(rpc(boss, "admin_rename_user", { u: who.id, new_name: "See site.com" }), /links_not_allowed_in_name/);
+  const p = await rpc(boss, "admin_rename_user", { u: who.id, new_name: "  Friendly Name " });
+  assert.equal(p.display_name, "Friendly Name");
+  assert.equal(p.name_changed_at, null, "their own name change isn't used up");
+  const detail = await rpc(boss, "admin_user_detail", { u: who.id });
+  assert.deepEqual(detail.actions[0].details.to, "Friendly Name");
+  assert.equal(detail.actions[0].action, "rename");
 });

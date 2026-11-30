@@ -27,7 +27,6 @@ async function newUser(browser, name, viewport) {
 }
 async function signIn(p, name) {
   await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByText('I already have an account').click();
   await p.getByTestId('email').fill(email(name));
   await p.getByTestId('password').fill(PASSWORD);
   await p.getByTestId('submit').click();
@@ -57,7 +56,7 @@ async function signIn(p, name) {
   // Boss: Admin from the Me tab. Admin tools need two-factor first.
   const { totp } = await import('./totp.mjs');
   await boss.reload({ waitUntil: 'networkidle' });
-  await boss.getByText('Me', { exact: true }).filter({ visible: true }).first().click();
+  await boss.goto(BASE + '/me', { waitUntil: 'networkidle' }); // (wide windows have no Me tab: it's in the account menu)
   await vis(boss.getByTestId('open-admin')).click();
   await vis(boss.getByTestId('admin-setup-two-factor')).click();
   await vis(boss.getByTestId('setup-two-factor')).click();
@@ -68,6 +67,7 @@ async function signIn(p, name) {
   step('Admin had to turn on two-factor before using admin tools');
   await boss.goto(BASE + '/admin', { waitUntil: 'networkidle' });
   await vis(boss.getByTestId('stat-started')).waitFor({ timeout: 15000 });
+  await vis(boss.getByTestId('admin-search')).fill(email('Pat')); // (lots of test accounts: search)
   await vis(boss.getByTestId(`admin-user-${email('Pat')}`)).waitFor({ timeout: 10000 });
   step('Boss sees totals and Pat in the account list');
   await boss.screenshot({ path: `${OUT}/admin-home.png`, fullPage: true });
@@ -88,6 +88,14 @@ async function signIn(p, name) {
   const today = await vis(boss.getByTestId('usage-0')).textContent();
   if (!/^Today1/.test(today.replace(/\s/g, ''))) throw new Error(`expected 1 started today, got "${today}"`);
   step('Usage shows Pat started 1 puzzle today');
+  // Change Pat's name.
+  await vis(boss.getByTestId('admin-new-name')).fill('Pat the Puzzler');
+  await vis(boss.getByTestId('admin-rename')).click();
+  await vis(boss.getByText('Changed name from', { exact: false })).waitFor({ timeout: 10000 });
+  await boss.screenshot({ path: `${OUT}/admin-rename.png` });
+  await pat.goto(BASE + '/me', { waitUntil: 'networkidle' });
+  await vis(pat.getByTestId('me-name').getByText('Pat the Puzzler')).waitFor({ timeout: 10000 });
+  step(`Boss renamed Pat; history says "${(await vis(boss.getByText('Changed name from', { exact: false })).textContent()).trim()}"`);
   await vis(boss.getByTestId('access-note')).fill('Grid saving bug');
   await vis(boss.getByTestId('give-access')).click();
   await vis(boss.getByText(/Free access until/)).waitFor({ timeout: 10000 });
@@ -132,7 +140,7 @@ async function signIn(p, name) {
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await browser.close();
 })().catch((e) => {
-  console.error('FAILED:', e.message.split('\n')[0]);
+  console.error('FAILED:', e.message.split('\n').slice(0, 4).join(' / '));
   console.log(errs.join('\n'));
   process.exit(1);
 });

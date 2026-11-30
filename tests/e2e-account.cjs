@@ -1,5 +1,5 @@
-// Browser test: change display name (twice in a row), password and
-// email, and reset a forgotten password. Every step uses a code read from the
+// Browser test: change display name (twice in a row, no code needed), password
+// and email, and reset a forgotten password. Those use a code read from the
 // local test mailbox.
 //   node tests/e2e-account.cjs <screenshot folder>     (app on http://localhost:8081)
 const { chromium } = require('playwright');
@@ -27,7 +27,6 @@ const newEmail = `acct-new-${run}@example.com`;
   }
   async function signIn(addr, password) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-    await p.getByText('I already have an account').click();
     await p.getByTestId('email').fill(addr);
     await p.getByTestId('password').fill(password);
     await p.getByTestId('submit').click();
@@ -51,16 +50,13 @@ const newEmail = `acct-new-${run}@example.com`;
   await vis(p.getByTestId('change-name')).click();
   await vis(p.getByTestId('new-name')).fill('Sam Rivera');
   await vis(p.getByTestId('account-continue')).click();
-  await p.screenshot({ path: `${OUT}/account-confirm.png` });
-  await enterCode('confirm-code', email);
   await vis(p.getByTestId('account-done')).waitFor({ timeout: 10000 });
   await p.goto(BASE + '/me', { waitUntil: 'networkidle' });
   await vis(p.getByTestId('me-name').getByText('Sam Rivera')).waitFor({ timeout: 10000 });
-  step('Name changed after confirming an emailed code');
+  step('Name changed straight away, no emailed code');
   await vis(p.getByTestId('change-name')).click();
   await vis(p.getByTestId('new-name')).fill('Sam R.');
   await vis(p.getByTestId('account-continue')).click();
-  await enterCode('confirm-code', email);
   await vis(p.getByTestId('account-done')).waitFor({ timeout: 10000 });
   step('Changed the name again straight away (no waiting period)');
 
@@ -77,7 +73,6 @@ const newEmail = `acct-new-${run}@example.com`;
 
   // Forgot password.
   await signOut();
-  await p.getByText('I already have an account').click();
   await vis(p.getByTestId('forgot-password')).click();
   await vis(p.getByTestId('reset-email')).fill(email);
   await vis(p.getByTestId('reset-continue')).click();
@@ -112,7 +107,7 @@ const newEmail = `acct-new-${run}@example.com`;
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await browser.close();
 })().catch((e) => {
-  console.error('FAILED:', e.message.split('\n')[0]);
+  console.error('FAILED:', e.message.split('\n').slice(0, 4).join(' / '));
   console.log(errs.join('\n'));
   process.exit(1);
 });
