@@ -571,6 +571,8 @@ ABSENT	3	wordnet-synonym	Lacking
 ABSENT	1	wordnet-definition	Not being in a specified place
 ABSENT	1	wordnet-definition	Stay away or leave
 ABSENTED	1	wordnet-synonym	Removed
+ABSENTEE	1	claude	Voter who mails in a ballot
+ABSENTEE	2	claude	Someone missing from roll call
 ABSENTEE	2	wordnet-category	Kind of traveler
 ABSENTEES	2	wordnet-category	Kinds of travelers
 ABSENTING	1	wordnet-synonym	Removing
@@ -3261,6 +3263,8 @@ AFFIX	1	wordnet-definition	Linguistic element added to a word to produce an infl
 AFFIX	1	wordnet-definition	Stick or fasten to
 AFFIXATION	3	wordnet-synonym	Attachment
 AFFIXATION	2	wordnet-category	Kind of morphology
+AFFIXED	1	claude	Stuck on
+AFFIXED	2	claude	Attached, as a stamp
 AFFIXED	1	wordnet-definition	Firmly attached
 AFFIXES	3	wordnet-synonym	Supplements
 AFFIXING	3	wordnet-synonym	Supplementing
@@ -4291,6 +4295,8 @@ ALASKA	1	claude	Juneau's state
 ALASKA	2	claude	Largest US state
 ALASKA	3	claude	Last Frontier
 ALASKA	1	wordnet-definition	State in northwestern North America
+ALASKAN	1	claude	From Juneau or Anchorage
+ALASKAN	2	claude	Like a malamute sled dog
 ALASKAN	2	wordnet-category	Kind of American
 ALASKANS	2	wordnet-category	Kinds of Americans
 ALATE	1	wordnet-definition	Having winglike extensions
@@ -6045,6 +6051,8 @@ ANALECTA	2	wordnet-category	Kind of excerpt
 ANALECTS	1	wordnet-definition	Collection of excerpts from a literary work
 ANALECTS	2	wordnet-category	Kind of excerpt
 ANALEPTIC	1	wordnet-definition	Stimulating the central nervous system
+ANALGESIA	1	claude	Pain relief
+ANALGESIA	2	claude	What aspirin provides
 ANALGESIA	1	wordnet-definition	Absence of the sense of pain without loss of consciousness
 ANALGESIC	1	wordnet-definition	Capable of relieving pain
 ANALGESIC	1	wordnet-definition	Medicine used to relieve pain
@@ -6124,6 +6132,8 @@ ANARCHIC	2	wordnet-synonym	Lawless
 ANARCHIC	1	wordnet-definition	Without law or control
 ANARCHICAL	2	wordnet-synonym	Lawless
 ANARCHICAL	1	wordnet-definition	Without law or control
+ANARCHISM	1	claude	Philosophy against all government
+ANARCHISM	2	claude	No-rulers belief
 ANARCHISM	1	wordnet-definition	Political theory favoring the abolition of governments
 ANARCHIST	2	wordnet-category	Kind of radical
 ANARCHISTS	2	wordnet-category	Kinds of radicals
@@ -6310,6 +6320,8 @@ ANERGY	1	wordnet-definition	Reduction or lack of an immune response to a specifi
 ANERGY	2	wordnet-definition	Inactivity and lack of energy
 ANEROID	1	wordnet-definition	Containing no liquid or actuated without the use of liquid
 ANEROID	1	wordnet-definition	Barometer that measures pressure without using fluids
+ANESTHESIA	1	claude	It puts you under before surgery
+ANESTHESIA	2	claude	Dentist's numbing shot
 ANESTHESIA	2	wordnet-synonym	Anaesthesia
 ANESTHESIA	1	wordnet-definition	Loss of bodily sensation with or without loss of consciousness
 ANESTHESIOLOGY	2	wordnet-category	Kind of medicine
@@ -7571,6 +7583,8 @@ APIS	1	wordnet-definition	Type genus of the Apidae: honeybees
 APISMELLIFERA	2	wordnet-synonym	Honeybee
 APISMELLIFERA	1	wordnet-definition	Social bee often domesticated for the honey it produces
 APISMELLIFERA	2	wordnet-category	Kind of bee
+APLASIA	1	claude	Failure of a body part to develop
+APLASIA	2	claude	Missing growth of an organ, medically
 APLASIA	1	wordnet-definition	Failure of some tissue or organ to develop
 APLASIA	2	wordnet-category	Kind of dysplasia
 APLOMB	1	claude	Cool confidence
@@ -7863,6 +7877,8 @@ APPLAUD	1	wordnet-definition	Clap one's hands or shout after performances to ind
 APPLAUD	2	wordnet-definition	Express that something is worthy of praise
 APPLAUDED	2	wordnet-synonym	Acclaimed
 APPLAUDS	2	derived	Spats
+APPLAUSE	1	claude	Clapping at a curtain call
+APPLAUSE	2	claude	Clapping after a performance
 APPLAUSE	2	wordnet-synonym	Clapping
 APPLAUSE	1	wordnet-definition	Demonstration of approval by clapping the hands together
 APPLAUSE	2	wordnet-category	Kind of approval
@@ -8443,6 +8459,8 @@ ARCADE	1	wordnet-definition	Covered passageway with shops and stalls on either s
 ARCADE	2	wordnet-category	Kind of passageway
 ARCADE	2	wordnet-definition	Structure composed of a series of arches supported by columns
 ARCADES	2	wordnet-category	Kinds of passageways
+ARCADIA	1	claude	Idyllic countryside of Greek poetry
+ARCADIA	2	claude	California city near Pasadena
 ARCADIA	1	wordnet-definition	Department of Greece in the central Peloponnese
 ARCADIAN	1	claude	Rustic and idyllic
 ARCADIAN	2	claude	Pastoral and peaceful
@@ -9275,6 +9293,8 @@ ARSENAL	2	wordnet-definition	Military structure where arms and ammunition
 ARSENALS	2	wordnet-category	Kinds of armaments
 ARSENATE	2	wordnet-category	Kind of salt
 ARSENATES	2	wordnet-category	Kinds of salts
+ARSENIC	1	claude	"___ and Old Lace"
+ARSENIC	2	claude	Poison in many mystery novels
 ARSENIC	1	wordnet-definition	Used in manufacturing glass and as a pesticide and weed killer
 ARSENIC	2	wordnet-definition	Very poisonous metallic element that has three allotropic forms
 ARSENICAL	2	wordnet-category	Kind of pesticide
@@ -9577,6 +9597,8 @@ ASCH	2	wordnet-category	Kind of writer
 ASCI	1	claude	Fungal spore sacs
 ASCI	2	claude	Sac fungi structures
 ASCI	3	claude	Spore-bearing cells
+ASCII	1	claude	Text encoding for computers (Abbr.)
+ASCII	2	claude	Basic code for text characters (Abbr.)
 ASCII	1	wordnet-abbreviation	American Standard Code for Information Interchange, for short
 ASCITES	1	wordnet-definition	Accumulation of serous fluid in peritoneal cavity
 ASCITES	2	wordnet-category	Kind of pathology
@@ -11042,6 +11064,8 @@ ATTILA	2	wordnet-category	Kind of king
 ATTIMES	1	wordnet-synonym	Occasionally
 ATTIMES	2	wordnet-synonym	On occasion
 ATTIMES	1	wordnet-definition	Sporadically and infrequently
+ATTIRE	1	claude	Formal clothing
+ATTIRE	2	claude	Dress code word
 ATTIRE	1	wordnet-synonym	Dress
 ATTIRE	2	wordnet-synonym	Garb
 ATTIRE	2	wordnet-synonym	Dress up
@@ -11743,9 +11767,8 @@ AVERAGE	2	wordnet-synonym	Norm
 AVERAGE	2	wordnet-synonym	Ordinary
 AVERAGE	1	wordnet-definition	Statistic describing the location of a distribution
 AVERAGE	2	wordnet-definition	Lacking special distinction, rank, or status
-AVERAGED	2	derived	Normed
-AVERAGED	3	derived	Faired
-AVERAGED	3	derived	Intermediated
+AVERAGED	1	claude	Came out to, on the whole
+AVERAGED	2	claude	Found the mean of
 AVERAGEREVENUE	2	wordnet-category	Kind of gross
 AVERAGES	1	wordnet-synonym	Norms
 AVERAGES	2	wordnet-category	Kinds of statistics
@@ -15415,6 +15438,8 @@ BENEATH	2	claude	Underneath the floorboards
 BENEATH	3	claude	Not worthy of
 BENEATH	1	wordnet-synonym	Below
 BENEATH	1	wordnet-definition	In or to a place that is lower
+BENEDICT	1	claude	Brunch eggs with hollandaise, eggs ___
+BENEDICT	2	claude	Cumberbatch of "Sherlock"
 BENEDICT	1	wordnet-definition	United States anthropologist
 BENEDICT	1	wordnet-definition	Newly married man
 BENEDICT	2	wordnet-category	Kind of anthropologist
@@ -18361,6 +18386,8 @@ BOHEMIAN	2	wordnet-category	Kind of Indian
 BOHEMIANISM	2	wordnet-category	Kind of behavior
 BOHEMIANS	2	wordnet-synonym	Gypsies
 BOHEMIANS	2	wordnet-category	Kinds of Indians
+BOHR	1	claude	Danish atom-model physicist
+BOHR	2	claude	Niels of physics
 BOHR	1	wordnet-definition	Danish physicist who studied atomic structure and radiations
 BOIL	1	claude	Heat water until it bubbles
 BOIL	2	claude	Cook pasta, say
@@ -18974,6 +19001,8 @@ BOOTS	3	wordnet-synonym	Trunks
 BOOTS	3	wordnet-synonym	Charges
 BOOTS	3	wordnet-synonym	Kicks
 BOOTS	2	wordnet-category	Kinds of footwears
+BOOTSTRAP	1	claude	Start a business with no outside money
+BOOTSTRAP	2	claude	Loop for pulling on a boot
 BOOTSTRAP	1	wordnet-definition	Help oneself, often through improvised means
 BOOTY	1	wordnet-synonym	Prize
 BOOTY	2	wordnet-synonym	Plunder
@@ -21201,11 +21230,11 @@ BRUTALIZATION	2	wordnet-definition	Activity of treating someone savagely or vici
 BRUTALLY	2	wordnet-synonym	Savagely
 BRUTALLY	2	wordnet-synonym	Viciously
 BRUTALLY	1	wordnet-definition	In a vicious manner
+BRUTE	1	claude	Big bully
+BRUTE	2	claude	Strength with no finesse, ___ force
 BRUTE	1	wordnet-synonym	Wolf
 BRUTE	2	wordnet-synonym	Beast
 BRUTE	2	wordnet-synonym	Beastly
-BRUTE	2	wordnet-synonym	Bestial
-BRUTE	2	wordnet-synonym	Animal
 BRUTE	3	wordnet-synonym	Creature
 BRUTE	1	wordnet-definition	Resembling a beast
 BRUTE	1	wordnet-definition	Cruelly rapacious person
@@ -22923,6 +22952,8 @@ CADET	2	claude	Space ___
 CADET	3	claude	West Point trainee
 CADET	1	wordnet-definition	Military trainee
 CADET	2	wordnet-category	Kind of trainee
+CADETS	1	claude	Students at West Point
+CADETS	2	claude	Young officers in training
 CADETS	2	wordnet-category	Kinds of trainees
 CADGE	2	wordnet-synonym	Sponge
 CADGE	2	wordnet-synonym	Bum
@@ -24578,6 +24609,8 @@ CARIES	1	wordnet-definition	Soft decayed area in a tooth
 CARIES	2	wordnet-category	Kind of decay
 CARILLON	1	wordnet-definition	Set of bells hung in a bell tower
 CARILLON	2	wordnet-definition	Playing a set of bells that are hung in a tower
+CARINA	1	claude	Southern constellation, the Keel
+CARINA	2	claude	Keel of the old ship Argo, in the sky
 CARINA	1	wordnet-definition	Keel-shaped constellation in the Southern Hemisphere
 CARINA	1	wordnet-definition	Any of various keel-shaped structures or ridges such as
 CARINA	2	wordnet-category	Kind of constellation
@@ -24710,6 +24743,8 @@ CAROUSED	2	derived	Tooted
 CAROUSEL	3	wordnet-synonym	Roundabout
 CAROUSEL	1	wordnet-definition	Conveyer belt that carries luggage to be claimed by air travelers
 CAROUSELS	3	derived	Roundabouts
+CARP	1	claude	Pond fish often kept in Japan
+CARP	2	claude	Complain about little things
 CARP	1	wordnet-definition	Lean flesh of a fish that is often farmed
 CARP	1	wordnet-definition	Raise trivial objections
 CARPAL	1	wordnet-definition	Of or relating to the wrist
@@ -26511,6 +26546,8 @@ CHALKY	2	wordnet-synonym	Calcareous
 CHALKY	1	wordnet-definition	Composed of or containing or resembling calcium carbonate or calcite
 CHALLAH	1	wordnet-definition	Loaf of white bread containing eggs and leavened with yeast
 CHALLAH	2	wordnet-category	Kind of bread
+CHALLENGE	1	claude	Throw down the gauntlet
+CHALLENGE	2	claude	Tough task to take on
 CHALLENGE	1	wordnet-synonym	Dispute
 CHALLENGE	1	wordnet-definition	Demanding or stimulating situation
 CHALLENGE	1	wordnet-definition	Take exception to
@@ -28579,6 +28616,8 @@ CIRCASSIAN	1	wordnet-definition	Member of the Sunni Muslim people living in nort
 CIRCASSIAN	2	wordnet-category	Kind of White
 CIRCASSIAN	2	wordnet-definition	Mostly Sunni Muslim community living in northwestern Caucasia
 CIRCASSIANS	2	wordnet-category	Kinds of Whites
+CIRCE	1	claude	Sorceress who turned men into pigs
+CIRCE	2	claude	Enchantress in the "Odyssey"
 CIRCE	1	wordnet-definition	Sorceress who detained Odysseus on her island
 CIRCINATE	2	wordnet-synonym	Annular
 CIRCINATE	2	wordnet-synonym	Ringed
@@ -29287,6 +29326,8 @@ CLEANED	3	wordnet-synonym	Picked
 CLEANER	1	claude	Product for wiping counters
 CLEANER	2	claude	More spotless
 CLEANER	2	wordnet-category	Kind of formulation
+CLEANERS	1	claude	Where suits get pressed
+CLEANERS	2	claude	Spray bottles under the sink
 CLEANERS	2	wordnet-category	Kind of shop
 CLEANING	2	wordnet-category	Kind of improvement
 CLEANINGS	2	wordnet-category	Kinds of improvements
@@ -37475,6 +37516,8 @@ CREATOR	1	wordnet-definition	Terms referring to the Judeo-Christian God
 CREATOR	1	wordnet-definition	Person who grows or makes or invents things
 CREATOR	2	wordnet-category	Kind of God
 CREATOR	2	wordnet-category	Kind of actor
+CREATORS	1	claude	People who dream up new things
+CREATORS	2	claude	People behind a TV show
 CREATORS	1	wordnet-synonym	Makers
 CREATORS	2	wordnet-synonym	Lords
 CREATORS	2	wordnet-category	Kinds of Gods
@@ -37540,6 +37583,8 @@ CREDITED	2	claude	Named in the acknowledgments
 CREDITED	3	claude	Added to an account
 CREDITOR	1	wordnet-definition	Person to whom money is owed by a debtor
 CREDITOR	2	wordnet-category	Kind of actor
+CREDITORS	1	claude	People who are owed money
+CREDITORS	2	claude	Lenders waiting to be repaid
 CREDITORS	2	wordnet-category	Kinds of actors
 CREDITRATING	1	wordnet-definition	Estimate, based on previous dealings, of a person's
 CREDITRATING	2	wordnet-category	Kind of estimate
@@ -37842,11 +37887,11 @@ CRIMPER	2	wordnet-definition	Mechanical device consisting of a cylindrical tube 
 CRIMPING	2	wordnet-synonym	Pinching
 CRIMPS	2	wordnet-synonym	Folds
 CRIMPS	2	wordnet-synonym	Bends
+CRIMSON	1	claude	Deep red
+CRIMSON	2	claude	Harvard's team color
 CRIMSON	1	wordnet-synonym	Red
 CRIMSON	2	wordnet-synonym	Cherry
 CRIMSON	2	wordnet-synonym	Ruby
-CRIMSON	2	wordnet-synonym	Flush
-CRIMSON	2	wordnet-synonym	Blush
 CRIMSON	3	wordnet-synonym	Violent
 CRIMSON	1	wordnet-definition	Of a color at the end of the color spectrum
 CRIMSON	1	wordnet-definition	Deep and vivid red color
@@ -39354,13 +39399,16 @@ CUSPIDATE	1	wordnet-definition	Having cusps or points
 CUSPIDOR	1	wordnet-definition	Receptacle for spit
 CUSPIDOR	2	wordnet-category	Kind of receptacle
 CUSPIDS	2	wordnet-category	Kinds of tooths
+CUSPS	1	claude	Pointy tops of teeth
+CUSPS	2	claude	Points where two curves meet
 CUSPS	3	wordnet-synonym	Leaflets
 CUSPS	2	wordnet-category	Kinds of points
+CUSS	1	claude	Swear, informally
+CUSS	2	claude	Ornery old fellow
 CUSS	2	wordnet-synonym	Pest
 CUSS	2	wordnet-synonym	Curse
 CUSS	2	wordnet-synonym	Swear
 CUSS	3	wordnet-synonym	Fellow
-CUSS	3	wordnet-synonym	Chap
 CUSS	1	wordnet-definition	Persistently annoying person
 CUSS	1	wordnet-definition	Utter obscenities or profanities
 CUSSED	2	wordnet-synonym	Obstinate
@@ -42639,14 +42687,14 @@ DELUDE	1	wordnet-definition	Be false to
 DELUDED	2	wordnet-synonym	Deceived
 DELUDES	2	derived	Deceives
 DELUDING	2	wordnet-synonym	Deceiving
+DELUGE	1	claude	Downpour of biblical size
+DELUGE	2	claude	Flood of emails, say
 DELUGE	1	wordnet-synonym	Flood
 DELUGE	2	wordnet-synonym	Swamp
 DELUGE	2	wordnet-synonym	Torrent
 DELUGE	3	wordnet-synonym	Overwhelm
-DELUGE	3	wordnet-synonym	Downpour
 DELUGE	1	wordnet-definition	Overwhelming number or amount
 DELUGE	1	wordnet-definition	Fill quickly beyond capacity
-DELUGE	3	wordnet-synonym	Inundation
 DELUGED	2	wordnet-synonym	Flooded
 DELUGED	2	wordnet-synonym	Inundated
 DELUGED	3	wordnet-synonym	Overwhelmed
@@ -45010,6 +45058,8 @@ DICHROISM	1	wordnet-definition	Pleochroism of a crystal so
 DICHROMATE	2	wordnet-category	Kind of salt
 DICHROMATIC	2	wordnet-definition	Having two colors
 DICING	2	derived	Cubing
+DICKENS	1	claude	"Oliver Twist" author
+DICKENS	2	claude	"Great Expectations" novelist Charles
 DICKENS	1	wordnet-synonym	Devil
 DICKENS	2	wordnet-synonym	Deuce
 DICKENS	1	wordnet-definition	English writer whose novels depicted and criticized social injustice
@@ -45750,6 +45800,8 @@ DIRECT	1	wordnet-definition	Without deviation
 DIRECTACTION	2	wordnet-category	Kind of protest
 DIRECTCONTRAST	1	wordnet-definition	Opposition or dissimilarity of things that are compared
 DIRECTCONTRAST	2	wordnet-category	Kind of opposition
+DIRECTCOST	1	claude	Expense tied to making a product
+DIRECTCOST	2	claude	Material or labor expense
 DIRECTCURRENT	2	wordnet-category	Kind of electricity
 DIRECTED	2	wordnet-definition	Manageable by a supervising agent
 DIRECTING	2	wordnet-synonym	Guiding
@@ -47522,6 +47574,8 @@ DISTANCE	2	wordnet-category	Kind of spacing
 DISTANCE	2	wordnet-definition	Go far ahead of
 DISTANCES	3	wordnet-synonym	Lengths
 DISTANCES	2	wordnet-category	Kinds of spacings
+DISTANT	1	claude	Far away
+DISTANT	2	claude	Cool and aloof
 DISTANT	3	wordnet-synonym	Remote
 DISTANT	3	wordnet-synonym	Aloof
 DISTANT	2	wordnet-definition	Far apart in relevance or relationship or kinship
@@ -49882,6 +49936,8 @@ DRONE	3	wordnet-synonym	Trailer
 DRONE	3	wordnet-synonym	Poke
 DRONE	2	wordnet-definition	Unchanging intonation
 DRONED	3	derived	Poked
+DRONES	1	claude	Male bees
+DRONES	2	claude	Flying camera gadgets
 DRONES	3	wordnet-synonym	Trailers
 DRONES	2	wordnet-category	Kinds of bees
 DRONING	2	wordnet-synonym	Drone
@@ -50886,6 +50942,8 @@ DYSFUNCTIONAL	2	wordnet-definition	Failing to serve an adjustive purpose
 DYSFUNCTIONS	2	wordnet-category	Kinds of pathologies
 DYSGENIC	1	wordnet-definition	Pertaining to or causing degeneration in the offspring produced
 DYSGRAPHIA	1	wordnet-definition	Impaired ability to learn to write
+DYSLEXIA	1	claude	Reading difficulty
+DYSLEXIA	2	claude	Condition that can swap letters when reading
 DYSLEXIA	1	wordnet-definition	Impaired ability to learn to read
 DYSLEXIC	2	wordnet-category	Kind of person
 DYSLEXICS	2	wordnet-category	Kinds of persons
@@ -50947,6 +51005,8 @@ EAR	2	curated	Corn unit
 EAR	3	curated	Musical ability
 EARDRUM	2	wordnet-category	Kind of membrane
 EARDRUMS	2	wordnet-category	Kinds of membranes
+EARED	1	claude	Having ears, like a long-___ rabbit
+EARED	2	claude	Like some seals and owls
 EARED	1	wordnet-definition	Worn or shabby from overuse or from having corners turned down
 EARED	2	wordnet-definition	Having ears or having ears of a specified kind
 EARFUL	1	wordnet-definition	Outpouring of gossip
@@ -51110,6 +51170,8 @@ EASED	3	claude	Slipped gently, as into a seat
 EASED	2	wordnet-synonym	Relieved
 EASED	2	wordnet-synonym	Alleviated
 EASED	1	wordnet-definition	Made easier to bear
+EASEL	1	claude	Painter's stand
+EASEL	2	claude	Stand for a canvas
 EASEL	1	wordnet-definition	Upright tripod for displaying something
 EASEL	2	wordnet-category	Kind of tripod
 EASELS	2	wordnet-category	Kinds of tripods
@@ -52137,6 +52199,8 @@ EIRE	2	claude	Emerald Isle name
 EIRE	3	claude	Dublin's land
 EIRE	1	wordnet-synonym	Ireland
 EIRE	1	wordnet-definition	Achieved independence from the United Kingdom in 1921
+EISENSTEIN	1	claude	"Battleship Potemkin" director
+EISENSTEIN	2	claude	Soviet film pioneer Sergei
 EISENSTEIN	1	wordnet-definition	Russian film maker who pioneered the use of montage
 EISENSTEIN	2	wordnet-category	Kind of film maker
 EISTEDDFOD	1	wordnet-definition	Any of several annual Welsh festivals involving artistic competitions
@@ -53545,6 +53609,8 @@ ENCAPSULATION	1	wordnet-definition	Condition of being enclosed
 ENCAPSULATION	2	wordnet-category	Kind of condition
 ENCAPSULATION	2	wordnet-definition	Process of enclosing
 ENCAPSULATIONS	2	wordnet-category	Kinds of conditions
+ENCASED	1	claude	Wrapped completely
+ENCASED	2	claude	Sealed inside, like a fossil in amber
 ENCASEMENT	2	wordnet-category	Kind of enclosure
 ENCAUSTIC	1	wordnet-definition	Paint consisting of pigment mixed with melted beeswax
 ENCAUSTIC	2	wordnet-category	Kind of paint
@@ -55625,6 +55691,8 @@ ERIE	2	claude	Canal through upstate New York
 ERIE	3	claude	Pennsylvania port city
 ERIE	2	wordnet-category	Kind of Iroquois
 ERIE	2	wordnet-definition	4th largest of the Great Lakes
+ERIECANAL	1	claude	Waterway linking Albany and Buffalo
+ERIECANAL	2	claude	"Fifteen miles on the ___"
 ERIECANAL	1	wordnet-definition	Built in the 19th century
 ERIGERON	1	wordnet-definition	Cosmopolitan genus of usually perennial herbs with flowers
 ERIN	1	claude	Ireland, poetically
@@ -55761,6 +55829,8 @@ ERSE	2	wordnet-category	Kind of Celtic
 ERST	1	wordnet-synonym	Once
 ERST	1	wordnet-synonym	Formerly
 ERST	1	wordnet-definition	At a previous time
+ERSTWHILE	1	claude	Former, as a rival
+ERSTWHILE	2	claude	Once, but no longer
 ERSTWHILE	1	wordnet-synonym	Old
 ERSTWHILE	1	wordnet-synonym	Once
 ERSTWHILE	1	wordnet-synonym	Former
@@ -55981,6 +56051,8 @@ ESPOUSE	3	wordnet-synonym	Wed
 ESPOUSE	1	wordnet-definition	Choose and follow
 ESPOUSE	3	wordnet-synonym	Embrace
 ESPOUSE	2	wordnet-definition	Take in marriage
+ESPOUSED	1	claude	Took up, as a cause
+ESPOUSED	2	claude	Supported publicly
 ESPOUSED	1	wordnet-synonym	Followed
 ESPOUSED	1	wordnet-synonym	Adopted
 ESPOUSED	2	wordnet-synonym	Married
@@ -56343,6 +56415,8 @@ ETHICS	2	wordnet-definition	Philosophical study of moral values and rules
 ETHIOPIA	1	claude	Home of Addis Ababa
 ETHIOPIA	2	claude	East African country
 ETHIOPIA	1	wordnet-definition	Formerly called Abyssinia
+ETHIOPIAN	1	claude	From Addis Ababa
+ETHIOPIAN	2	claude	Like coffee from the land of its legend
 ETHIOPIAN	2	wordnet-category	Kind of African
 ETHIOPIANS	2	wordnet-category	Kinds of Africans
 ETHMOID	1	wordnet-definition	One of the eight bones of the cranium
@@ -56476,6 +56550,8 @@ EURASIAN	2	claude	Of Europe and Asia
 EURASIAN	3	claude	___ plate (geology)
 EURASIAN	2	wordnet-category	Kind of European
 EURASIANS	2	wordnet-category	Kinds of Europeans
+EUREKA	1	claude	"I've found it!"
+EUREKA	2	claude	Archimedes's bathtub cry
 EUREKA	1	wordnet-definition	Alloy of copper and nickel with high electrical resistance
 EUREKA	2	wordnet-definition	Town in northwest California on an arm of the Pacific Ocean
 EURIPIDES	1	wordnet-definition	One of the greatest tragic dramatists of ancient Greece
@@ -57834,6 +57910,8 @@ EXIT	1	wordnet-synonym	Leave
 EXIT	1	wordnet-synonym	Go out
 EXIT	1	wordnet-definition	Opening that permits escape or release
 EXIT	1	wordnet-definition	Move out of or depart from
+EXITED	1	claude	Left the building
+EXITED	2	claude	Closed, as a program
 EXITED	3	wordnet-synonym	Passed
 EXITED	3	wordnet-synonym	Died
 EXITING	1	wordnet-synonym	Leaving
@@ -61501,6 +61579,8 @@ FILED	3	claude	Walked in a line
 FILED	1	wordnet-synonym	Registered
 FILED	3	wordnet-synonym	Charged
 FILED	3	wordnet-synonym	Lodged
+FILENAME	1	claude	What you type when saving
+FILENAME	2	claude	Label for a saved document
 FILER	2	wordnet-category	Kind of litigant
 FILERS	2	wordnet-category	Kinds of litigants
 FILES	1	claude	Manila folders
@@ -65718,6 +65798,8 @@ FREELUNCH	2	wordnet-category	Kind of gift
 FREELY	1	claude	Without restriction
 FREELY	2	claude	Openly, as speaking
 FREELY	3	claude	Generously, as giving
+FREEMAN	1	claude	Actor Morgan with a famous voice
+FREEMAN	2	claude	Martin who played Bilbo Baggins
 FREEMAN	1	wordnet-definition	Male person who is not a serf or a slave
 FREEMASON	2	wordnet-category	Kind of brother
 FREEMASONRY	1	wordnet-definition	Natural or instinctive fellowship between people of similar interests
@@ -67296,6 +67378,8 @@ GALLEON	2	claude	Wizard gold coin
 GALLEON	3	claude	Three-masted sailing vessel
 GALLEON	1	wordnet-definition	Large square-rigged sailing ship with three or more masts
 GALLERIA	2	wordnet-definition	Genus of Pyralidae, containing the greater wax moth or honeycomb moth (Abbr.)
+GALLERIES	1	claude	Art museum rooms
+GALLERIES	2	claude	Golf spectators
 GALLERIES	2	wordnet-category	Kinds of audiences
 GALLERY	3	wordnet-synonym	Veranda
 GALLERY	3	wordnet-synonym	Verandah
@@ -68559,6 +68643,8 @@ GEORGETOWN	1	wordnet-definition	Capital of the Cayman Islands
 GEORGETOWN	1	wordnet-definition	Section of northwestern Washington, D.C.
 GEORGETTE	1	wordnet-definition	Thin silk dress material
 GEORGETTE	2	wordnet-category	Kind of fabric
+GEORGEV	1	claude	British king before Edward VIII
+GEORGEV	2	claude	Grandfather of Elizabeth II
 GEORGEV	1	wordnet-definition	King of Great Britain and Ireland
 GEORGIA	1	claude	Peach State
 GEORGIA	2	claude	Home of Atlanta
@@ -71203,6 +71289,8 @@ GRANDIOSITY	1	wordnet-synonym	Rhetoric
 GRANDIOSITY	1	wordnet-definition	High-flown style
 GRANDISLAND	1	wordnet-definition	Town in south central Nebraska
 GRANDISLAND	2	wordnet-category	Kind of town
+GRANDLY	1	claude	In a showy, impressive way
+GRANDLY	2	claude	With great ceremony
 GRANDMA	2	wordnet-synonym	Nan
 GRANDMA	2	wordnet-synonym	Granny
 GRANDMA	1	wordnet-definition	Mother of your father or mother
@@ -71433,6 +71521,8 @@ GRASSLANDS	2	wordnet-category	Kinds of tracts
 GRASSROOTS	1	wordnet-definition	Essential foundation or source
 GRASSROOTS	1	wordnet-definition	Fundamental
 GRASSROOTS	2	wordnet-category	Kind of foundation
+GRASSY	1	claude	Covered with lawn
+GRASSY	2	claude	Like a meadow
 GRATE	1	claude	Shred cheese
 GRATE	2	claude	Fireplace frame
 GRATE	3	claude	Irritate, as a sound
@@ -71669,6 +71759,8 @@ GREATDEAL	1	wordnet-synonym	Mass
 GREATDEAL	1	wordnet-definition	Large number or amount or extent
 GREATDEPRESSION	1	wordnet-definition	Economic crisis beginning with the stock market crash in 1929
 GREATDIVIDE	2	wordnet-category	Kind of watershed
+GREATER	1	claude	Larger in size
+GREATER	2	claude	___ than sign
 GREATERLONDON	1	wordnet-definition	Capital and largest city of England
 GREATEST	2	wordnet-synonym	Sterling
 GREATEST	2	wordnet-synonym	Superlative
@@ -71761,6 +71853,8 @@ GREENED	2	derived	Parked
 GREENER	1	claude	More like grass in color
 GREENER	2	claude	"The grass is always ___..."
 GREENER	3	claude	More eco-friendly
+GREENERY	1	claude	Leafy plants
+GREENERY	2	claude	Lush foliage
 GREENERY	2	wordnet-category	Kind of leaf
 GREENHORN	2	wordnet-synonym	Rookie
 GREENHORN	2	wordnet-synonym	Cub
@@ -74788,13 +74882,14 @@ HAVEWORDS	1	wordnet-synonym	Lecture
 HAVEWORDS	2	wordnet-synonym	Jaw
 HAVEWORDS	1	wordnet-definition	Censure severely or angrily
 HAVEYOUNG	1	wordnet-definition	Give birth to
-HAVING	1	curated	Owning
+HAVING	1	curated	Owning, as a pet
 HAVING	2	curated	Eating
+HAVING	1	claude	___ a ball (enjoying oneself)
+HAVING	2	claude	Eating, as lunch
 HAVING	1	wordnet-synonym	Holding
 HAVING	3	wordnet-synonym	Featuring
 HAVING	3	wordnet-synonym	Receiving
 HAVING	3	wordnet-synonym	Experiencing
-HAVING	3	wordnet-synonym	Possessing
 HAVOC	1	claude	Total chaos
 HAVOC	2	claude	What a toddler wreaks
 HAVOC	2	wordnet-synonym	Mayhem
@@ -74874,6 +74969,8 @@ HAYES	2	claude	Isaac of "Shaft" fame
 HAYES	3	claude	Helen of Broadway
 HAYES	2	wordnet-definition	Acclaimed actress of stage and screen (Abbr.)
 HAYES	2	wordnet-definition	19th President of the United States
+HAYFEVER	1	claude	Spring sneezing cause
+HAYFEVER	2	claude	Pollen allergy
 HAYFEVER	1	wordnet-definition	Seasonal rhinitis resulting from an allergic reaction to pollen
 HAYFIELD	2	wordnet-synonym	Meadow
 HAYFIELD	1	wordnet-definition	Piece of land covered or mostly covered with grass
@@ -75470,6 +75567,8 @@ HEBRIDES	2	wordnet-definition	Group of more than 500 islands off the western coa
 HECKLE	1	wordnet-definition	Comb for separating flax fibers
 HECKLE	2	wordnet-category	Kind of comb
 HECKLE	2	wordnet-definition	Challenge aggressively
+HECKLER	1	claude	Comedy-club interrupter
+HECKLER	2	claude	Rude shouter at a show
 HECKLER	1	wordnet-definition	Someone who tries to embarrass you with gibes and questions
 HECKLING	1	wordnet-definition	Shouting to interrupt a speech with which you disagree
 HECKLING	2	wordnet-category	Kind of break
@@ -77056,6 +77155,8 @@ HOARDS	2	wordnet-category	Kinds of stores
 HOARFROST	2	wordnet-synonym	Rime
 HOARFROST	1	wordnet-definition	Ice crystals forming a white deposit
 HOARFROST	2	wordnet-category	Kind of ice
+HOARSE	1	claude	Raspy after a night of cheering
+HOARSE	2	claude	Croaky, as a voice with a cold
 HOARSE	2	wordnet-synonym	Husky
 HOARSE	2	wordnet-synonym	Gruff
 HOARSE	1	wordnet-definition	Deep and harsh sounding as if from shouting or illness or emotion
@@ -77935,6 +78036,8 @@ HOOPLA	2	wordnet-synonym	Plug
 HOOPLA	2	wordnet-synonym	Hype
 HOOPLA	1	wordnet-definition	Blatant or sensational promotion
 HOOPLA	2	wordnet-category	Kind of promotion
+HOOPS	1	claude	Basketball, informally
+HOOPS	2	claude	Rings for a hula dancer
 HOOPS	2	wordnet-synonym	Basketball
 HOOPS	1	wordnet-definition	Game played on a court by two opposing teams of 5 players
 HOORAY	1	claude	"We won!"
@@ -78450,6 +78553,8 @@ HOUSEWARMING	1	wordnet-definition	Party of people assembled to celebrate moving 
 HOUSEWARMING	2	wordnet-category	Kind of party
 HOUSEWIFE	2	wordnet-synonym	Homemaker
 HOUSEWIFERY	2	wordnet-category	Kind of work
+HOUSEWIVES	1	claude	Homemakers of old sitcoms
+HOUSEWIVES	2	claude	Stay-at-home spouses of old ads
 HOUSEWIVES	2	wordnet-synonym	Homemakers
 HOUSEWIVES	2	wordnet-category	Kinds of wifes
 HOUSING	2	wordnet-synonym	Lodging
@@ -78808,6 +78913,8 @@ HUMDRUM	2	wordnet-synonym	Prosaic
 HUMDRUM	3	wordnet-synonym	Monotonous
 HUMDRUM	1	wordnet-definition	Not challenging
 HUMDRUM	1	wordnet-definition	Quality of wearisome constancy, routine, and lack of variety
+HUME	1	claude	Scottish philosopher David
+HUME	2	claude	Philosopher who wrote on human understanding
 HUME	2	wordnet-category	Kind of philosopher
 HUMECTANT	1	wordnet-definition	Any substance that is added to another substance to keep it moist
 HUMECTANT	2	wordnet-category	Kind of substance
@@ -79188,6 +79295,8 @@ HUSSEIN	2	wordnet-synonym	Husayn
 HUSSEIN	1	wordnet-definition	Iraqi leader who waged war against Iran
 HUSSEIN	2	wordnet-category	Kind of leader
 HUSSEIN	2	wordnet-definition	King of Jordan credited with creating stability at home
+HUSSERL	1	claude	Founder of phenomenology
+HUSSERL	2	claude	German philosopher Edmund
 HUSSERL	1	wordnet-definition	German philosopher who developed phenomenology
 HUSSERL	2	wordnet-category	Kind of philosopher
 HUSSITE	2	wordnet-category	Kind of disciple
@@ -79731,6 +79840,8 @@ ICON	2	wordnet-synonym	Picture
 ICON	1	wordnet-definition	Graphic symbol that denotes a program or a command or a data file
 ICON	2	wordnet-category	Kind of symbol
 ICON	2	wordnet-definition	Visual representation produced on a surface
+ICONIC	1	claude	Instantly recognizable
+ICONIC	2	claude	Like the Eiffel Tower
 ICONOCLAST	1	wordnet-definition	Destroyer of images used in religious worship
 ICONOCLAST	2	wordnet-category	Kind of destroyer
 ICONOCLAST	2	wordnet-definition	Someone who attacks cherished ideas or traditional institutions
@@ -82201,6 +82312,8 @@ INDEMNIFY	2	wordnet-definition	Make amends for
 INDEMNIFYING	3	wordnet-synonym	Repairing
 INDEMNIFYING	3	wordnet-synonym	Compensating
 INDEMNITIES	2	wordnet-category	Kinds of protections
+INDEMNITY	1	claude	Protection against loss
+INDEMNITY	2	claude	Insurance against damages
 INDEMNITY	1	wordnet-synonym	Insurance
 INDEMNITY	1	wordnet-definition	Protection against future loss
 INDEMNITY	3	wordnet-synonym	Damages
@@ -84328,9 +84441,8 @@ INSTILLED	3	wordnet-synonym	Impressed
 INSTILLED	3	wordnet-synonym	Ingrained
 INSTILLED	3	wordnet-synonym	Infused
 INSTILLING	1	wordnet-definition	Teaching or impressing upon the mind by frequent instruction
-INSTILLS	3	derived	Impresses
-INSTILLS	3	derived	Infuses
-INSTILLS	3	derived	Inculcates
+INSTILLS	1	claude	Gradually teaches, as good habits
+INSTILLS	2	claude	Builds up in someone, as confidence
 INSTINCT	2	wordnet-synonym	Replete
 INSTINCT	2	wordnet-synonym	Imbued
 INSTINCT	1	wordnet-definition	Deeply filled or permeated
@@ -85394,6 +85506,8 @@ INTRICACY	2	wordnet-category	Kind of complexity
 INTRICATE	1	wordnet-definition	Having many complexly arranged elements
 INTRICATELY	2	wordnet-synonym	Elaborately
 INTRICATELY	1	wordnet-definition	With elaboration
+INTRIGUE	1	claude	Pique the curiosity of
+INTRIGUE	2	claude	Secret scheming
 INTRIGUE	2	wordnet-synonym	Scheme
 INTRIGUE	1	wordnet-definition	Crafty and involved plot to achieve your ends
 INTRIGUE	1	wordnet-definition	Cause to be interested or curious
@@ -87713,6 +87827,8 @@ JOHNS	2	wordnet-definition	United States artist and proponent of pop art (Abbr.)
 JOHNSHOPKINS	1	wordnet-definition	United States financier
 JOHNSMITH	1	wordnet-definition	English explorer who helped found the colony at Jamestown, Virginia
 JOHNSMITH	2	wordnet-category	Kind of explorer
+JOHNSON	1	claude	President after Kennedy
+JOHNSON	2	claude	Dictionary maker Samuel
 JOHNSON	3	wordnet-synonym	LBJ
 JOHNSON	1	wordnet-definition	English writer and lexicographer
 JOHNSON	2	wordnet-category	Kind of writer
@@ -89326,6 +89442,8 @@ KINGS	3	claude	Royal rulers
 KINGS	2	wordnet-category	Kind of book
 KINGSALMON	2	wordnet-synonym	Chinook
 KINGSHIP	2	wordnet-category	Kind of rank
+KINGSTON	1	claude	Capital of Jamaica
+KINGSTON	2	claude	Jamaica's harbor capital
 KINGSTON	1	wordnet-definition	Town on the Hudson River in New York
 KINGSTON	2	wordnet-category	Kind of town
 KINGSTOWN	1	wordnet-definition	Capital of Saint Vincent and the Grenadines
@@ -89483,6 +89601,8 @@ KITTY	3	wordnet-synonym	Pot
 KITTY	3	wordnet-synonym	Jackpot
 KITTY	1	wordnet-definition	Combined stakes of the betters
 KITTY	2	wordnet-definition	Cumulative amount involved in a game
+KIWI	1	claude	Fuzzy brown fruit
+KIWI	2	claude	Flightless New Zealand bird
 KIWI	1	wordnet-definition	Native or inhabitant of New Zealand
 KIWI	1	wordnet-definition	Climbing vine native to China
 KIWI	2	wordnet-category	Kind of vine
@@ -89556,6 +89676,8 @@ KNAVES	2	wordnet-category	Kinds of villains
 KNAVISH	2	wordnet-synonym	Slick
 KNAVISH	2	wordnet-synonym	Tricky
 KNAVISH	1	wordnet-definition	Marked by skill in deception
+KNEAD	1	claude	Work bread dough
+KNEAD	2	claude	Massage like a cat on a blanket
 KNEAD	1	wordnet-synonym	Work
 KNEAD	3	wordnet-synonym	Massage
 KNEAD	1	wordnet-definition	To mix into a homogeneous mass
@@ -90526,14 +90648,14 @@ LAMENESS	2	wordnet-synonym	Limping
 LAMENESS	2	wordnet-synonym	Claudication
 LAMENESS	1	wordnet-definition	Disability of walking due to crippling of the legs or feet
 LAMENESS	2	wordnet-definition	Imperfection or defectiveness
+LAMENT	1	claude	Sad song of loss
+LAMENT	2	claude	Mourn aloud
 LAMENT	2	wordnet-synonym	Keen
 LAMENT	2	wordnet-synonym	Wail
 LAMENT	3	wordnet-synonym	Requiem
 LAMENT	3	wordnet-synonym	Deplore
 LAMENT	1	wordnet-definition	Cry of sorrow and grief
 LAMENT	1	wordnet-definition	Express grief verbally
-LAMENT	3	wordnet-synonym	Elegy
-LAMENT	2	wordnet-category	Kind of complaint
 LAMENTABLE	1	claude	Deserving regret
 LAMENTABLE	2	claude	Very sad
 LAMENTABLE	1	wordnet-synonym	Sorry
@@ -92079,6 +92201,8 @@ LEAVENS	1	wordnet-synonym	Raises
 LEAVENS	2	wordnet-synonym	Proves
 LEAVENS	2	wordnet-category	Kinds of substances
 LEAVER	2	wordnet-category	Kind of migrant
+LEAVERS	1	claude	People heading out the door
+LEAVERS	2	claude	Graduates, in British schools
 LEAVERS	2	wordnet-category	Kinds of migrants
 LEAVES	1	claude	Autumn rakings
 LEAVES	2	claude	Heads out the door
@@ -92775,6 +92899,8 @@ LESSON	1	wordnet-definition	Unit of instruction
 LESSON	3	wordnet-synonym	Moral
 LESSON	2	wordnet-category	Kind of teaching
 LESSON	2	wordnet-definition	Punishment intended as a warning to others
+LESSONS	1	claude	Piano teacher's offerings
+LESSONS	2	claude	What we learn from mistakes
 LESSONS	2	wordnet-synonym	Examples
 LESSONS	3	wordnet-synonym	Morals
 LESSONS	2	wordnet-category	Kinds of teachings
@@ -92983,6 +93109,8 @@ LEVI	3	claude	Biblical brother of Judah
 LEVI	1	wordnet-synonym	Matthew
 LEVI	1	wordnet-definition	Disciple of Jesus
 LEVI	2	wordnet-category	Kind of Apostle
+LEVIATHAN	1	claude	Sea monster of the Bible
+LEVIATHAN	2	claude	Anything huge
 LEVIATHAN	1	wordnet-definition	Largest or most massive thing of its kind
 LEVIATHAN	2	wordnet-category	Kind of giant
 LEVIATHAN	2	wordnet-definition	Monstrous sea creature symbolizing evil in the Old Testament
@@ -95029,13 +95157,14 @@ LOGIC	3	claude	Puzzle type
 LOGIC	1	wordnet-definition	Branch of philosophy that analyzes inference
 LOGIC	2	wordnet-category	Kind of philosophy
 LOGIC	2	wordnet-definition	Reasoned and reasonable judgment
+LOGICAL	1	claude	Making good sense
+LOGICAL	2	claude	Like Mr. Spock's thinking
 LOGICAL	3	wordnet-synonym	Legitimate
 LOGICAL	1	wordnet-definition	Capable of or reflecting the capability for correct
 LOGICAL	3	wordnet-synonym	Consistent
 LOGICAL	3	wordnet-synonym	Ordered
 LOGICAL	2	wordnet-definition	Based on known statements or events or conditions
 LOGICAL	3	wordnet-synonym	Coherent
-LOGICAL	3	wordnet-synonym	Lucid
 LOGICALTHINKING	1	wordnet-synonym	Reasoning
 LOGICGATE	1	wordnet-definition	Computer circuit with several inputs but only one output
 LOGICIAN	2	wordnet-category	Kind of expert
@@ -95291,6 +95420,8 @@ LOOKINGFOR	1	wordnet-definition	Act of searching visually
 LOOKINGFOR	2	wordnet-category	Kind of search
 LOOKINGGLASS	1	wordnet-definition	Mirror
 LOOKINGGLASS	2	wordnet-category	Kind of mirror
+LOOKINTO	1	claude	Dig deeper on
+LOOKINTO	2	claude	Check out further
 LOOKINTO	1	wordnet-synonym	Investigate
 LOOKINTO	2	wordnet-synonym	Check
 LOOKINTO	3	wordnet-synonym	Go over
@@ -99827,6 +99958,7 @@ MEDICINEMAN	1	wordnet-definition	Native American shaman
 MEDICINEMAN	2	wordnet-category	Kind of shaman
 MEDICINES	3	derived	Musics
 MEDICK	2	wordnet-category	Kind of herb
+MEDICO	1	claude	Doctor, informally
 MEDICO	2	wordnet-synonym	Doctor
 MEDICO	2	wordnet-synonym	Physician
 MEDICO	2	wordnet-category	Kind of student
@@ -99905,6 +100037,8 @@ MEDULLA	1	wordnet-definition	White fatty substance
 MEDULLA	2	wordnet-category	Kind of fat
 MEDULLA	2	wordnet-definition	Lower or hindmost part of the brain
 MEDULLARY	1	wordnet-definition	Containing or consisting of or resembling bone marrow
+MEDUSA	1	claude	Snake-haired Gorgon
+MEDUSA	2	claude	Monster slain by Perseus
 MEDUSA	1	wordnet-definition	Woman transformed into a Gorgon by Athena
 MEED	1	claude	Deserved reward, poetically
 MEED	2	claude	Fitting tribute
@@ -103853,6 +103987,8 @@ MORALE	1	claude	Team spirit
 MORALE	2	claude	Mood of a group
 MORALE	3	claude	Confidence level of the troops
 MORALE	2	wordnet-definition	Spirit of a group that makes the members want the group to succeed
+MORALES	1	claude	Spider-Man Miles
+MORALES	2	claude	Bolivian president Evo
 MORALES	1	wordnet-synonym	Lessons
 MORALES	2	wordnet-category	Kinds of meanings
 MORALFORCE	1	wordnet-synonym	Dynamic
@@ -103933,6 +104069,8 @@ MORELLO	2	wordnet-definition	Cultivated sour cherry with dark-colored skin and j
 MORELS	2	wordnet-category	Kinds of mushrooms
 MOREOVER	1	wordnet-synonym	Furthermore
 MOREOVER	1	wordnet-definition	Denoting additional information
+MORES	1	claude	Customs of a society
+MORES	2	claude	Unwritten social norms
 MORES	1	wordnet-definition	Conventions that embody the fundamental values of a group
 MORES	2	wordnet-category	Kind of convention
 MORETHAN	1	wordnet-definition	Quantifier meaning greater in size or amount or extent or degree
@@ -106247,6 +106385,8 @@ NAUGHT	2	wordnet-definition	Complete failure
 NAUGHTINESS	1	wordnet-definition	Attribute of mischievous children
 NAUGHTINESS	2	wordnet-category	Kind of disobedience
 NAUGHTY	2	wordnet-definition	Badly behaved
+NAURU	1	claude	Tiny island nation in the Pacific
+NAURU	2	claude	World's smallest island republic
 NAURU	1	wordnet-definition	Phosphate exports support the economy
 NAURU	2	wordnet-category	Kind of country
 NAURU	2	wordnet-definition	In Micronesia to the west of the Gilbert Islands
@@ -108005,6 +108145,8 @@ NOMADIC	2	wordnet-synonym	Wandering
 NOMADIC	1	wordnet-definition	Migratory
 NOMADISM	1	wordnet-definition	Way of life of people who, having no fixed home
 NOMADISM	2	wordnet-category	Kind of life style
+NOMADS	1	claude	Wanderers with no fixed home
+NOMADS	2	claude	Desert tent dwellers
 NOMATTER	1	wordnet-synonym	Regardless
 NOMATTER	2	wordnet-synonym	Irrespective
 NOMATTER	1	wordnet-definition	In spite of everything
@@ -108293,6 +108435,8 @@ NONSTOP	2	wordnet-category	Kind of flight
 NONTAXABLE	1	wordnet-synonym	Exempt
 NONTAXABLE	1	wordnet-definition	Not subject to taxation
 NONTECHNICAL	1	wordnet-definition	Not characteristic of or skilled in applied arts and sciences
+NONTOXIC	1	claude	Safe to eat, like some crayons
+NONTOXIC	2	claude	Not poisonous
 NONTOXIC	1	wordnet-definition	Not producing or resulting from poison
 NONTOXIC	2	wordnet-definition	Safe to eat
 NONTRANSFERABLE	1	wordnet-definition	Incapable of being transferred
@@ -108854,6 +108998,8 @@ NOX	3	claude	Night, in Latin
 NOX	1	wordnet-synonym	Night
 NOX	1	wordnet-definition	Roman goddess of night
 NOXIOUS	1	wordnet-definition	Injurious to physical or mental health
+NOYES	1	claude	"The Highwayman" poet Alfred
+NOYES	2	claude	English poet Alfred
 NOYES	1	wordnet-definition	English poet
 NOYES	2	wordnet-category	Kind of poet
 NOZZLE	1	claude	Hose end
@@ -108936,6 +109082,8 @@ NUGGET	1	wordnet-definition	Solid lump of a precious metal as found in the earth
 NUGGETS	1	claude	Chicken bites
 NUGGETS	2	claude	Lumps of gold
 NUGGETS	3	claude	Gems of wisdom
+NUISANCE	1	claude	Pesky annoyance
+NUISANCE	2	claude	Mosquito at a picnic, say
 NUISANCE	2	wordnet-synonym	Pain
 NUISANCE	3	wordnet-synonym	Bother
 NUISANCE	2	wordnet-definition	Something or someone that causes trouble
@@ -109314,6 +109462,8 @@ OAT	1	wordnet-definition	Annual grass of Europe and North Africa
 OAT	2	wordnet-category	Kind of cereal
 OAT	2	wordnet-definition	Seed of the annual grass Avena sativa
 OATEN	1	wordnet-definition	Of or related to or derived from oats
+OATES	1	claude	Novelist Joyce Carol ___
+OATES	2	claude	Hall's musical partner
 OATES	1	wordnet-definition	English conspirator who claimed
 OATES	2	wordnet-definition	United States writer
 OATMEAL	1	claude	Hot breakfast cereal
@@ -109580,6 +109730,8 @@ OBSEQUIOUS	1	wordnet-definition	Attempting to win favor from influential people 
 OBSEQUIOUS	2	wordnet-definition	Attentive in an ingratiating or servile manner
 OBSEQUIOUSNESS	2	wordnet-synonym	Subservience
 OBSEQUIOUSNESS	1	wordnet-definition	Abject or cringing submissiveness
+OBSERVABLE	1	claude	Able to be seen or noticed
+OBSERVABLE	2	claude	Like the visible universe
 OBSERVABLE	1	wordnet-synonym	Evident
 OBSERVABLE	2	wordnet-synonym	Discernible
 OBSERVABLE	1	wordnet-definition	Capable of being seen or noticed
@@ -110564,6 +110716,8 @@ OLDTIMES	2	claude	Days gone by
 OLDTIMES	3	claude	Nostalgic era
 OLDTIMES	2	wordnet-category	Kind of past
 OLDWOMAN	2	wordnet-definition	Herb with greyish leaves found along the east coast of North America
+OLDWORLD	1	claude	Europe, Asia and Africa, collectively
+OLDWORLD	2	claude	Charming in a quaint, traditional way
 OLDWORLD	1	wordnet-definition	Characteristic of former times especially in Europe
 OLDWORLD	2	wordnet-category	Kind of region
 OLEAGINOUS	2	wordnet-synonym	Oily
@@ -110951,9 +111105,13 @@ ONWARD	1	wordnet-synonym	Forth
 ONWARD	2	wordnet-synonym	Ahead
 ONWARD	1	wordnet-definition	Forward in time or order or degree
 ONWARD	2	wordnet-definition	In a forward direction
+ONYX	1	claude	Black gemstone
+ONYX	2	claude	Banded stone for cameos
 ONYX	1	wordnet-definition	Chalcedony with alternating black and white bands
 OOCYTE	1	claude	Immature egg cell
 OOCYTE	2	claude	Cell in an ovary
+OOCYTES	1	claude	Developing egg cells
+OOCYTES	2	claude	Egg cells before maturity
 OODLES	1	wordnet-synonym	Scores
 OODLES	1	wordnet-synonym	Tons
 OODLES	1	wordnet-definition	Large number or amount
@@ -113662,6 +113820,8 @@ PACT	3	claude	Formal deal
 PACT	1	wordnet-synonym	Treaty
 PACT	1	wordnet-synonym	Accord
 PACT	1	wordnet-definition	Written agreement between two states or sovereigns
+PACTS	1	claude	Agreements between nations
+PACTS	2	claude	Deals made with a handshake
 PACTS	2	wordnet-synonym	Treaties
 PACTS	2	wordnet-synonym	Accords
 PAD	1	claude	Pages for jotting notes
@@ -114617,6 +114777,8 @@ PARAMAGNETISM	1	wordnet-definition	Materials like aluminum
 PARAMARIBO	1	wordnet-definition	Capital and largest city and major port of Surinam
 PARAMEDIC	1	wordnet-definition	Person trained to assist medical professionals
 PARAMEDICAL	1	wordnet-definition	Of or denoting a person who is trained to assist physicians
+PARAMEDICS	1	claude	Ambulance crew
+PARAMEDICS	2	claude	EMTs with advanced training
 PARAMETER	1	wordnet-definition	Constant in the equation of a curve
 PARAMETER	3	wordnet-synonym	Argument
 PARAMETER	2	wordnet-category	Kind of constant
@@ -119423,13 +119585,14 @@ PIOUS	1	claude	Deeply devout
 PIOUS	2	claude	Religious in practice
 PIOUS	3	claude	Holier-than-thou in tone
 PIOUS	1	wordnet-definition	Having or showing or expressing reverence for a deity
+PIP	1	claude	Apple seed
+PIP	2	claude	Hero of "Great Expectations"
 PIP	1	wordnet-synonym	Shoot
 PIP	2	wordnet-synonym	Hit
 PIP	1	wordnet-definition	Disease of poultry
 PIP	1	wordnet-definition	Kill by firing a missile
 PIP	3	wordnet-synonym	Worst
 PIP	3	wordnet-synonym	Whip
-PIP	3	wordnet-synonym	Spot
 PIPE	1	claude	Plumbing tube
 PIPE	2	claude	Sherlock's smoking item
 PIPE	3	claude	Organ part
@@ -121880,6 +122043,8 @@ PORTABLE	1	wordnet-definition	Easily or conveniently transported
 PORTABLE	1	wordnet-definition	Small light typewriter
 PORTABLE	2	wordnet-category	Kind of typewriter
 PORTABLES	2	wordnet-category	Kinds of typewriters
+PORTAGE	1	claude	Carrying a canoe between lakes
+PORTAGE	2	claude	Overland canoe route
 PORTAGE	1	wordnet-definition	Cost of carrying or transporting
 PORTAGE	2	wordnet-category	Kind of cost
 PORTAGE	2	wordnet-definition	Overland track between navigable waterways
@@ -121897,6 +122062,8 @@ PORTARTHUR	2	wordnet-category	Kind of city
 PORTARTHUR	2	wordnet-definition	Battle in the Chino-Japanese War
 PORTCULLIS	1	wordnet-definition	Gate consisting of an iron or wooden grating
 PORTCULLIS	2	wordnet-category	Kind of gate
+PORTE	1	claude	Ottoman government, with "Sublime"
+PORTE	2	claude	Ottoman court, the Sublime ___
 PORTE	1	wordnet-definition	Ottoman court in Constantinople
 PORTE	2	wordnet-category	Kind of court
 PORTED	1	claude	Carried, as a rifle
@@ -125486,6 +125653,8 @@ PROPORTIONS	3	wordnet-synonym	Dimensions
 PROPORTIONS	3	wordnet-synonym	Symmetries
 PROPORTIONS	2	wordnet-category	Kinds of quotients
 PROPORTIONS	3	wordnet-synonym	Ratios
+PROPOSAL	1	claude	Question on bended knee
+PROPOSAL	2	claude	Plan put forward
 PROPOSAL	2	wordnet-category	Kind of message
 PROPOSAL	2	wordnet-definition	Offer of marriage
 PROPOSALS	2	wordnet-category	Kinds of messages
@@ -126597,6 +126766,8 @@ PULPIT	2	wordnet-category	Kind of platform
 PULPITS	2	wordnet-synonym	Stumps
 PULPITS	2	wordnet-category	Kinds of platforms
 PULPS	2	wordnet-category	Kinds of masses
+PULPWOOD	1	claude	Wood ground for paper
+PULPWOOD	2	claude	Paper-mill timber
 PULPWOOD	1	wordnet-definition	Softwood used to make paper
 PULPWOOD	2	wordnet-category	Kind of softwood
 PULPY	1	wordnet-definition	Not having stiffness
@@ -129449,6 +129620,8 @@ RARITY	1	wordnet-definition	Noteworthy scarcity
 RARITY	3	wordnet-synonym	Curiosity
 RARITY	3	wordnet-synonym	Peculiarity
 RARITY	2	wordnet-category	Kind of scarcity
+RASCAL	1	claude	Little scamp
+RASCAL	2	claude	Mischievous kid
 RASCAL	2	wordnet-synonym	Rogue
 RASCAL	3	wordnet-synonym	Monkey
 RASCAL	3	wordnet-synonym	Imp
@@ -132030,6 +132203,8 @@ REGIMENT	1	wordnet-definition	Subject to rigid discipline, order, and systematiz
 REGIMENTATION	1	wordnet-definition	Imposition of order or discipline
 REGIMENTATION	2	wordnet-category	Kind of imposition
 REGIMENTED	1	wordnet-definition	Strictly controlled
+REGIMES	1	claude	Governments in power
+REGIMES	2	claude	Strict diet plans
 REGIMES	1	wordnet-synonym	Governments
 REGIMES	2	wordnet-category	Kinds of polities
 REGINA	1	claude	Saskatchewan capital
@@ -134628,6 +134803,8 @@ RESTLESSNESS	1	wordnet-definition	Quality of being ceaselessly moving or active
 RESTLESSNESS	2	wordnet-category	Kind of mobility
 RESTLESSNESS	2	wordnet-definition	Lack of patience
 RESTLESSNESS	3	wordnet-synonym	Uneasiness
+RESTON	1	claude	Virginia town near Dulles
+RESTON	2	claude	Northern Virginia planned community
 RESTON	2	wordnet-synonym	Lean on
 RESTON	3	wordnet-synonym	Build on
 RESTON	3	wordnet-synonym	Build upon
@@ -135024,6 +135201,8 @@ RETIRING	3	wordnet-synonym	Preceding
 RETIRING	1	wordnet-definition	Not arrogant or presuming
 RETIRING	3	wordnet-synonym	Reticent
 RETIRING	2	wordnet-definition	Of a person who has held and relinquished a position or office
+RETOLD	1	claude	Told again
+RETOLD	2	claude	Like a fairy tale in a new film
 RETOOL	2	wordnet-synonym	Revise
 RETOOL	1	wordnet-definition	Revise or reorganize, especially for the purpose of updating
 RETOOL	2	wordnet-definition	Provide with new tools
@@ -135844,6 +136023,8 @@ RIAL	2	claude	Currency of Oman
 RIAL	3	claude	Coin in Tehran
 RIAL	1	wordnet-definition	Basic unit of money in Yemen
 RIAL	2	wordnet-definition	Basic unit of money in Oman
+RIALS	1	claude	Money in Iran or Oman
+RIALS	2	claude	Middle Eastern coins
 RIANT	1	wordnet-synonym	Laughing
 RIANT	1	wordnet-definition	Showing or feeling mirth or pleasure or happiness
 RIATA	2	wordnet-synonym	Lasso
@@ -136160,6 +136341,8 @@ RIFT	2	wordnet-definition	Narrow fissure in rock
 RIFTS	3	wordnet-synonym	Breaks
 RIFTS	3	wordnet-synonym	Breaches
 RIFTS	2	wordnet-category	Kinds of openings
+RIFTVALLEY	1	claude	Great ___ of East Africa
+RIFTVALLEY	2	claude	Trough formed where land pulls apart
 RIG	1	claude	Big truck
 RIG	2	claude	Oil drilling platform
 RIG	3	claude	Fix, as an election
@@ -139289,6 +139472,8 @@ SALINITY	1	wordnet-synonym	Salt
 SALINITY	1	wordnet-definition	Taste experience when common salt is taken into the mouth
 SALINITY	2	wordnet-category	Kind of taste
 SALINITY	2	wordnet-definition	Relative proportion of salt in a solution
+SALISBURY	1	claude	English city near Stonehenge
+SALISBURY	2	claude	Ground-beef patty in brown gravy, ___ steak
 SALISBURY	2	wordnet-synonym	Harare
 SALISBURY	1	wordnet-definition	Capital and largest city of Zimbabwe
 SALISH	2	wordnet-definition	Family of Mosan language spoken in northwestern United States (Abbr.)
@@ -139935,6 +140120,8 @@ SARCOPHAGUS	2	wordnet-category	Kind of coffin
 SARD	1	wordnet-definition	Deep orange-red variety of chalcedony
 SARDINE	1	wordnet-definition	Small fatty fish usually canned
 SARDINE	2	wordnet-definition	Any of various small edible herring
+SARDINES	1	claude	Fish packed in tins
+SARDINES	2	claude	Hide-and-seek variation
 SARDINIA	2	wordnet-definition	Island in the Mediterranean to the west of Italy
 SARDINIAN	2	wordnet-category	Kind of Italian
 SARDIS	1	wordnet-definition	As the capital of Lydia it was the cultural center of Asia Minor
@@ -140034,6 +140221,8 @@ SATED	3	claude	Stuffed after Thanksgiving
 SATED	1	wordnet-synonym	Filled
 SATEEN	1	wordnet-definition	Cotton fabric with a satiny finish
 SATEEN	2	wordnet-category	Kind of fabric
+SATELLITE	1	claude	Moon or space station, e.g.
+SATELLITE	2	claude	Orbiting TV signal source
 SATELLITE	2	wordnet-synonym	Orbiter
 SATELLITE	3	wordnet-synonym	Planet
 SATELLITE	1	wordnet-definition	Surrounding and dominated by a central authority or power
@@ -140126,6 +140315,8 @@ SATURATED	1	wordnet-synonym	Concentrated
 SATURATED	1	wordnet-definition	Being the most concentrated solution possible at a given temperature
 SATURATED	3	wordnet-synonym	Pure
 SATURATED	2	wordnet-definition	Used especially of organic compounds
+SATURATION	1	claude	Point where no more can soak in
+SATURATION	2	claude	Intensity of a color
 SATURATION	2	wordnet-synonym	Impregnation
 SATURATION	2	wordnet-category	Kind of permeation
 SATURATION	2	wordnet-definition	Act of soaking thoroughly with a liquid
@@ -140525,6 +140716,8 @@ SCALP	3	claude	Sell tickets illegally
 SCALP	1	wordnet-definition	Skin that covers the top of the head
 SCALP	1	wordnet-definition	Sell illegally, as on the black market
 SCALP	2	wordnet-category	Kind of skin
+SCALPEL	1	claude	Surgeon's blade
+SCALPEL	2	claude	Sharp tool in an operating room
 SCALPEL	1	wordnet-definition	Thin straight surgical knife used in dissection and surgery
 SCALPER	1	wordnet-definition	Someone who buys something
 SCALPS	2	wordnet-category	Kinds of skins
@@ -140917,6 +141110,8 @@ SCHIAPARELLI	2	wordnet-category	Kind of astronomer
 SCHILLER	1	wordnet-definition	German romantic writer
 SCHILLER	2	wordnet-category	Kind of writer
 SCHILLING	1	wordnet-definition	Formerly the basic unit of money in Austria
+SCHISM	1	claude	Split in a group
+SCHISM	2	claude	Church split
 SCHISM	1	wordnet-synonym	Split
 SCHISM	1	wordnet-definition	Division of a group into opposing factions
 SCHISM	2	wordnet-category	Kind of division
@@ -141301,6 +141496,8 @@ SCOUNDRELS	1	claude	Lovable rascals, maybe
 SCOUNDRELS	2	claude	"Dirty Rotten ___"
 SCOUNDRELS	3	claude	Rogues and villains
 SCOUNDRELS	2	wordnet-synonym	Villains
+SCOUR	1	claude	Scrub hard, as a pot
+SCOUR	2	claude	Search thoroughly
 SCOUR	3	wordnet-synonym	Scrub
 SCOUR	1	wordnet-definition	Examine minutely
 SCOUR	2	wordnet-definition	Clean with hard rubbing
@@ -144389,6 +144586,8 @@ SHANKS	3	claude	Lower legs
 SHANKS	3	wordnet-synonym	Stems
 SHANKS	2	wordnet-category	Kinds of cuts
 SHANNON	2	wordnet-category	Kind of engineer
+SHANTIES	1	claude	Sea songs sung by sailors
+SHANTIES	2	claude	Ramshackle huts
 SHANTIES	2	wordnet-synonym	Huts
 SHANTIES	2	wordnet-category	Kinds of shelters
 SHANTUNG	1	wordnet-definition	Heavy silk fabric with a rough surface
@@ -146101,6 +146300,8 @@ SIEVING	1	wordnet-synonym	Screening
 SIEVING	2	wordnet-synonym	Sorting
 SIEVING	3	wordnet-synonym	Sifting
 SIEVING	3	wordnet-synonym	Straining
+SIFT	1	claude	Shake through a strainer, as flour
+SIFT	2	claude	Sort through, as evidence
 SIFT	3	wordnet-synonym	Strain
 SIFT	3	wordnet-synonym	Sieve
 SIFT	2	wordnet-definition	Separate by passing through a sieve
@@ -146580,6 +146781,8 @@ SIN	2	wordnet-synonym	Wickedness
 SIN	2	wordnet-synonym	Transgress
 SIN	1	wordnet-definition	God of the Moon
 SIN	1	wordnet-definition	Estrangement from god
+SINAI	1	claude	Mount of the Ten Commandments
+SINAI	2	claude	Egyptian peninsula
 SINAI	1	wordnet-definition	It is believed to be the peak on
 SINATRA	1	claude	Ol' Blue Eyes
 SINATRA	2	claude	"My Way" crooner
@@ -148926,6 +149129,8 @@ SNEAKS	2	wordnet-synonym	Creeps
 SNEAKS	3	wordnet-synonym	Abstracts
 SNEAKS	3	wordnet-synonym	Hooks
 SNEAKS	3	wordnet-synonym	Slips
+SNEAKY	1	claude	Sly and secretive
+SNEAKY	2	claude	Like a cat stalking a mouse
 SNEAKY	3	wordnet-synonym	Furtive
 SNEAKY	3	wordnet-synonym	Surreptitious
 SNEAKY	1	wordnet-definition	Marked by deception
@@ -150009,6 +150214,8 @@ SOMEONE	2	wordnet-category	Kind of organism
 SOMEONES	1	wordnet-synonym	Persons
 SOMEONES	1	wordnet-synonym	Individuals
 SOMEONES	2	wordnet-category	Kinds of organisms
+SOMEOTHER	1	claude	"Maybe ___ time" (not now)
+SOMEOTHER	2	claude	Different, unspecified
 SOMEOTHER	1	wordnet-synonym	Another
 SOMEOTHER	1	wordnet-definition	Any of various alternatives
 SOMEPLACE	1	wordnet-synonym	Somewhere
@@ -153832,6 +154039,8 @@ STEEP	2	wordnet-synonym	Plunge
 STEEP	3	wordnet-synonym	Outrageous
 STEEP	1	wordnet-definition	Having a sharp inclination
 STEEP	1	wordnet-definition	Devote fully to
+STEEPED	1	claude	Soaked, as tea leaves
+STEEPED	2	claude	Deeply immersed, as in tradition
 STEEPED	1	wordnet-synonym	Absorbed
 STEEPED	2	wordnet-synonym	Immersed
 STEEPED	3	wordnet-synonym	Infused
@@ -153846,6 +154055,8 @@ STEEPLE	1	wordnet-definition	Tall tower that forms the superstructure of a build
 STEEPLE	2	wordnet-category	Kind of tower
 STEEPLECHASE	1	wordnet-definition	Footrace of usually 3000 meters over a closed track with hurdles
 STEEPLECHASE	2	wordnet-definition	Horse race over an obstructed course
+STEEPLES	1	claude	Church spires
+STEEPLES	2	claude	Pointy towers in a village skyline
 STEEPLES	2	wordnet-synonym	Spires
 STEEPLES	2	wordnet-category	Kinds of towers
 STEEPNESS	2	wordnet-category	Kind of gradient
@@ -153949,6 +154160,8 @@ STENCH	2	wordnet-synonym	Stink
 STENCH	2	wordnet-synonym	Reek
 STENCH	1	wordnet-definition	Distinctive odor that is offensively unpleasant
 STENCH	2	wordnet-category	Kind of smell
+STENCIL	1	claude	Cutout for painting letters
+STENCIL	2	claude	Template for spray-painted designs
 STENCIL	1	wordnet-definition	Sheet of material that has been perforated with a pattern
 STENCIL	2	wordnet-category	Kind of sheet
 STENCILING	1	claude	Painting through cutouts
@@ -154114,6 +154327,8 @@ STERNS	2	wordnet-category	Kinds of rears
 STERNUM	1	wordnet-definition	Flat bone that articulates with the clavicles
 STERNUM	2	wordnet-category	Kind of bone
 STEROID	1	wordnet-definition	Many have important physiological effects
+STEROIDS	1	claude	Banned sports drugs
+STEROIDS	2	claude	Anti-inflammatory medicines
 STEROL	2	claude	Steroid alcohol
 STEROL	3	claude	Waxy plant compound
 STEROL	1	wordnet-definition	They are waxy insoluble substances
@@ -155675,6 +155890,8 @@ STROKE	1	wordnet-definition	Act of swinging or striking at a ball with a club or
 STROKE	1	wordnet-definition	Touch lightly and repeatedly, as with brushing motions
 STROKE	3	wordnet-synonym	CVA
 STROKED	3	derived	Throwed
+STROKES	1	claude	Swimming styles
+STROKES	2	claude	Brush movements
 STROKES	2	wordnet-synonym	Shots
 STROKES	3	wordnet-synonym	Throws
 STROKES	2	wordnet-category	Kinds of maneuvers
@@ -158007,6 +158224,8 @@ SURENESS	1	wordnet-synonym	Confidence
 SURENESS	1	wordnet-definition	Freedom from doubt
 SURENESS	2	wordnet-category	Kind of certainty
 SURENESS	2	wordnet-definition	Quality of being steady and unfailing
+SURER	1	claude	More confident
+SURER	2	claude	Less doubtful
 SURETHING	1	wordnet-synonym	Certainty
 SURETHING	1	wordnet-definition	Something that is certain
 SURETHING	2	wordnet-category	Kind of quality
@@ -158314,9 +158533,8 @@ SUSPECT	3	wordnet-synonym	Mistrust
 SUSPECT	1	wordnet-definition	Not as expected
 SUSPECT	1	wordnet-definition	Someone who is under suspicion
 SUSPECTED	1	wordnet-definition	Believed likely
-SUSPECTING	2	derived	Surmising
-SUSPECTING	3	derived	Distrusting
-SUSPECTING	3	derived	Mistrusting
+SUSPECTING	1	claude	Having a hunch about
+SUSPECTING	2	claude	Thinking someone guilty
 SUSPECTS	3	wordnet-synonym	Defendants
 SUSPECTS	2	wordnet-category	Kinds of actors
 SUSPEND	1	claude	Hang from above
@@ -159395,6 +159613,8 @@ SYSTEMCALL	2	claude	Kernel request in programming
 SYSTEMCALL	3	claude	fork() or exec(), e.g.
 SYSTEMCALL	1	wordnet-definition	Instruction that interrupts the program being executed
 SYSTEMCLOCK	2	wordnet-definition	Electronic device in a computer
+SYSTEMIC	1	claude	Affecting the whole body or system
+SYSTEMIC	2	claude	Built into an organization
 SYSTEMS	3	wordnet-synonym	Schemes
 SYSTEMS	2	wordnet-category	Kinds of instrumentalities
 SYSTEMSSOFTWARE	1	wordnet-definition	Program that controls some aspect of the operation of a computer
@@ -160144,6 +160364,8 @@ TALON	1	wordnet-definition	Sharp hooked claw especially on a bird of prey
 TALON	2	wordnet-category	Kind of claw
 TALONED	2	wordnet-synonym	Clawed
 TALONS	2	wordnet-category	Kinds of claws
+TALUS	1	claude	Ankle bone
+TALUS	2	claude	Rock slope at a cliff's base
 TALUS	1	wordnet-definition	Sloping mass of loose rocks at the base of a cliff
 TAM	1	claude	Scottish cap
 TAM	2	claude	Woolen beret
@@ -160215,6 +160437,8 @@ TAMPA	1	wordnet-definition	Resort city in western Florida
 TAMPA	2	wordnet-category	Kind of city
 TAMPABAY	1	wordnet-definition	Arm of the Gulf of Mexico in west central Florida
 TAMPED	1	wordnet-synonym	Packed
+TAMPER	1	claude	Mess (with)
+TAMPER	2	claude	Meddle, as with evidence
 TAMPER	2	wordnet-synonym	Monkey
 TAMPER	2	wordnet-synonym	Fiddle
 TAMPER	3	wordnet-synonym	Meddle
@@ -160432,6 +160656,8 @@ TAPEDRIVE	1	wordnet-synonym	Transport
 TAPEDRIVE	2	wordnet-category	Kind of mechanism
 TAPEMEASURE	1	wordnet-definition	Measuring instrument consisting of a narrow strip marked in inches
 TAPEPLAYER	1	wordnet-definition	Electronic equipment for playing back magnetic tapes
+TAPER	1	claude	Thin candle for lighting others
+TAPER	2	claude	Narrow gradually toward the end
 TAPER	2	wordnet-synonym	Point
 TAPER	3	wordnet-synonym	Sharpen
 TAPER	1	wordnet-definition	Convex shape that narrows toward a point
@@ -160488,6 +160714,8 @@ TAPPINGS	2	wordnet-category	Kinds of sounds
 TAPROOM	1	wordnet-synonym	Bar
 TAPROOM	2	wordnet-synonym	Saloon
 TAPROOT	2	wordnet-definition	Something that provides an important central source for growth
+TAPS	1	claude	Bugle call at day's end
+TAPS	2	claude	Kitchen and bathroom faucets
 TAPS	1	wordnet-definition	Signal to turn the lights out
 TAR	1	curated	Road goo
 TAR	2	curated	Pitch
@@ -161135,6 +161363,7 @@ TEASING	1	wordnet-definition	Act of harassing someone playfully or maliciously
 TEASING	3	wordnet-synonym	Annoying
 TEASING	3	wordnet-synonym	Irritating
 TEASING	2	wordnet-category	Kind of harassment
+TEAT	1	claude	Udder part
 TEAT	1	wordnet-definition	Small projection of a mammary gland
 TEATIME	2	wordnet-category	Kind of meal
 TEATS	2	wordnet-synonym	Tits
@@ -161550,14 +161779,14 @@ TEMPORARY	2	wordnet-definition	Lacking continuity or regularity
 TEMPORIZE	1	wordnet-definition	Draw out a discussion or process in order to gain time
 TEMPOS	3	wordnet-synonym	Paces
 TEMPS	2	wordnet-category	Kinds of workers
+TEMPT	1	claude	Lure with a treat
+TEMPT	2	claude	Make hard to resist
 TEMPT	2	wordnet-synonym	Allure
 TEMPT	3	wordnet-synonym	Lure
 TEMPT	3	wordnet-synonym	Entice
 TEMPT	1	wordnet-definition	Dispose or incline or entice to
 TEMPT	3	wordnet-synonym	Invite
 TEMPT	2	wordnet-definition	Provoke someone to do something through promises or persuasion
-TEMPT	3	wordnet-synonym	Influence
-TEMPT	3	wordnet-synonym	Charm
 TEMPTATION	1	wordnet-definition	Something that seduces or has the quality to seduce
 TEMPTATION	2	wordnet-category	Kind of influence
 TEMPTATION	2	wordnet-definition	Desire to have or do something that you know you should avoid
@@ -161663,6 +161892,8 @@ TENDER	2	wordnet-synonym	Offer
 TENDER	2	wordnet-synonym	Sensitive
 TENDER	1	wordnet-definition	Given to sympathy or gentleness or sentimentality
 TENDER	1	wordnet-definition	Something that can be used as an official medium of payment
+TENDERED	1	claude	Offered, as a resignation
+TENDERED	2	claude	Paid, as money
 TENDERED	2	wordnet-synonym	Offered
 TENDERFOOT	1	wordnet-definition	Inexperienced person
 TENDERFOOT	2	wordnet-category	Kind of novice
@@ -161774,6 +162005,8 @@ TENSION	1	wordnet-synonym	Stress
 TENSION	1	wordnet-definition	State of mental or emotional strain or suspense
 TENSION	2	wordnet-category	Kind of strain
 TENSION	2	wordnet-definition	Physical condition of being stretched or strained
+TENSIONS	1	claude	Strains between rivals
+TENSIONS	2	claude	Tightness in a stretched rope
 TENSIONS	1	wordnet-synonym	Stresses
 TENSIONS	2	wordnet-category	Kinds of strains
 TENSITY	1	wordnet-definition	Physical condition of being stretched or strained
@@ -163690,6 +163923,8 @@ TIDAL	1	wordnet-definition	Of or relating to or caused by tides
 TIDALWAVE	1	wordnet-definition	Overwhelming manifestation of some emotion or phenomenon
 TIDALWAVE	2	wordnet-category	Kind of manifestation
 TIDALWAVE	2	wordnet-definition	Unusual rise of water along the seashore caused by a storm
+TIDBIT	1	claude	Small tasty morsel
+TIDBIT	2	claude	Juicy bit of gossip
 TIDE	1	curated	Ocean's rise and fall
 TIDE	2	curated	Current
 TIDE	3	curated	Trend
@@ -164796,6 +165031,8 @@ TONED	2	claude	Adjusted, as color
 TONED	3	claude	___ down (softened)
 TONED	1	wordnet-definition	Often used in combination
 TONELESSLY	1	wordnet-definition	In a monotone
+TONER	1	claude	Printer cartridge powder
+TONER	2	claude	Skin-care step after washing
 TONER	1	wordnet-definition	Solution containing chemicals
 TONER	2	wordnet-category	Kind of solution
 TONERS	2	wordnet-category	Kinds of solutions
@@ -167332,6 +167569,8 @@ TRIP	1	wordnet-definition	Journey for some purpose
 TRIP	1	wordnet-definition	Miss a step and fall or nearly fall
 TRIP	3	wordnet-synonym	Travel
 TRIP	3	wordnet-synonym	Slip
+TRIPARTITE	1	claude	In three parts
+TRIPARTITE	2	claude	Involving three sides, as a treaty
 TRIPARTITE	1	wordnet-definition	Involving three parties or elements
 TRIPE	2	claude	Stomach meat
 TRIPE	2	claude	Nonsense, as a bad movie
@@ -167413,6 +167652,8 @@ TRIREMES	2	wordnet-category	Kinds of galleys
 TRISACCHARIDE	1	wordnet-definition	Any of a variety of carbohydrates
 TRISMUS	1	wordnet-definition	Prolonged spasm of the jaw muscles
 TRISMUS	2	wordnet-category	Kind of spasm
+TRISTAN	1	claude	Isolde's love
+TRISTAN	2	claude	Knight of Arthurian legend
 TRITE	1	wordnet-synonym	Stock
 TRITE	1	wordnet-synonym	Tired
 TRITE	1	wordnet-definition	Repeated too often
@@ -167895,6 +168136,8 @@ TRUSTTERRITORY	1	wordnet-definition	Dependent country
 TRUSTTERRITORY	2	wordnet-category	Kind of district
 TRUSTWORTHINESS	2	wordnet-category	Kind of trait
 TRUSTWORTHY	2	wordnet-definition	Taking responsibility for one's conduct and obligations
+TRUSTY	1	claude	Reliable, like an old dog
+TRUSTY	2	claude	Always there when needed
 TRUSTY	2	wordnet-category	Kind of convict
 TRUTH	1	claude	What a witness swears to tell
 TRUTH	2	claude	Honest fact
@@ -167945,6 +168188,8 @@ TRYPSIN	2	claude	Protein-cutting enzyme
 TRYPSIN	3	claude	Pancreatic enzyme
 TRYPSIN	1	wordnet-definition	Enzyme of pancreatic origin
 TRYPSIN	2	wordnet-category	Kind of enzyme
+TRYPTOPHAN	1	claude	Turkey compound said to cause naps
+TRYPTOPHAN	2	claude	Amino acid in turkey
 TRYPTOPHAN	1	wordnet-definition	Amino acid that occurs in proteins
 TRYST	1	claude	Secret meeting
 TRYST	2	claude	Lovers' rendezvous
@@ -168812,6 +169057,8 @@ TWINGE	3	wordnet-synonym	Pinch
 TWINGE	2	wordnet-category	Kind of feeling
 TWINGES	2	wordnet-synonym	Stings
 TWINGES	2	wordnet-category	Kinds of feelings
+TWINING	1	claude	Winding around, as ivy
+TWINING	2	claude	Coiling like a vine
 TWINING	2	wordnet-synonym	Duplicating
 TWINING	2	wordnet-synonym	Paralleling
 TWINING	3	wordnet-synonym	Matching
@@ -168876,6 +169123,8 @@ TWIST	2	wordnet-definition	Interpretation of a text or action
 TWISTED	2	wordnet-synonym	Distorted
 TWISTED	2	wordnet-synonym	Misrepresented
 TWISTED	1	wordnet-definition	Having an intended meaning altered or misrepresented
+TWISTER	1	claude	Tornado in Kansas
+TWISTER	2	claude	Party game with a spinner and colored dots
 TWISTER	2	wordnet-synonym	Tornado
 TWISTER	2	wordnet-category	Kind of cyclone
 TWISTER	2	wordnet-definition	Richer than doughnuts
@@ -169296,6 +169545,8 @@ UMBRAGE	2	wordnet-category	Kind of anger
 UMBRELLA	1	wordnet-definition	Covering or applying simultaneously to a number of similar items
 UMBRELLA	1	wordnet-definition	Lightweight handheld collapsible canopy
 UMBRELLA	2	wordnet-category	Kind of canopy
+UMBRELLAS	1	claude	Things opened on rainy days
+UMBRELLAS	2	claude	Mary Poppins's flying gear
 UMBRELLAS	2	wordnet-category	Kinds of canopies
 UMBRIA	1	wordnet-definition	Mountainous region in central Italy
 UMP	1	claude	Baseball official, for short
@@ -170807,6 +171058,8 @@ UNIQUELY	2	wordnet-synonym	Unambiguously
 UNIQUENESS	2	wordnet-synonym	Singularity
 UNIQUENESS	1	wordnet-definition	Quality of being one of a kind
 UNIQUENESS	2	wordnet-category	Kind of individuality
+UNISON	1	claude	All together, in music
+UNISON	2	claude	Singing the same note
 UNISON	1	wordnet-definition	Corresponding exactly
 UNISON	2	wordnet-category	Kind of agreement
 UNISON	2	wordnet-definition	Occurring together or simultaneously
@@ -171821,6 +172074,8 @@ UNVARYING	1	wordnet-synonym	Constant
 UNVARYING	2	wordnet-synonym	Invariant
 UNVARYING	3	wordnet-synonym	Uniform
 UNVARYING	2	wordnet-definition	Lacking variety
+UNVEIL	1	claude	Reveal, as a new statue
+UNVEIL	2	claude	Show off for the first time
 UNVEIL	3	wordnet-synonym	Reveal
 UNVEIL	3	wordnet-synonym	Bring out
 UNVEIL	2	wordnet-definition	Make manifest
@@ -172357,6 +172612,8 @@ URGING	2	wordnet-definition	Act of earnestly supporting or encouraging
 URGINGS	2	wordnet-synonym	Spurs
 URGINGS	2	wordnet-synonym	Prods
 URGINGS	2	wordnet-category	Kinds of encouragements
+URIAH	1	claude	Dickens's Heep
+URIAH	2	claude	Scheming clerk in "David Copperfield"
 URIAH	1	wordnet-definition	Husband of Bathsheba and a soldier who was sent to die in battle so
 URIAH	2	wordnet-category	Kind of soldier
 URINE	1	wordnet-synonym	Water
@@ -172937,6 +173194,8 @@ VALIDATIONS	2	wordnet-category	Kinds of determinations
 VALIDITY	2	wordnet-synonym	Rigor
 VALIDITY	2	wordnet-category	Kind of credibility
 VALIDITY	2	wordnet-definition	Quality of having legal force or effectiveness
+VALINE	1	claude	Amino acid in proteins
+VALINE	2	claude	Essential amino acid
 VALINE	1	wordnet-definition	Essential amino acid found in proteins
 VALISE	1	wordnet-definition	Small overnight bag for short trips
 VALIUM	2	wordnet-synonym	Diazepam
@@ -173160,6 +173419,8 @@ VARA	2	claude	Spanish length unit
 VARA	3	claude	Texas land measure
 VARA	1	wordnet-definition	Spanish unit of length having different values in different localities
 VARESE	2	wordnet-category	Kind of composer
+VARGAS	1	claude	Pin-up artist Alberto
+VARGAS	2	claude	Brazilian president Getulio
 VARGAS	1	wordnet-definition	Brazilian statesman who ruled Brazil as a virtual dictator
 VARGASLLOSA	1	wordnet-definition	Peruvian writer
 VARGASLLOSA	2	wordnet-category	Kind of writer
@@ -174234,6 +174495,8 @@ VETOES	3	wordnet-synonym	Prohibits
 VETOES	3	wordnet-synonym	Forbids
 VETOES	2	wordnet-category	Kinds of votes
 VETOING	3	wordnet-synonym	Prohibiting
+VETS	1	claude	Animal doctors
+VETS	2	claude	Checks out carefully, as a job applicant
 VETS	2	wordnet-category	Kinds of doctors
 VEX	1	wordnet-synonym	Devil
 VEX	2	wordnet-synonym	Gravel
@@ -175157,6 +175420,8 @@ VITUPERATIVE	2	wordnet-synonym	Scathing
 VITUPERATIVE	1	wordnet-definition	Marked by harshly abusive criticism
 VITUS	1	wordnet-definition	Christian martyr and patron of those who suffer from epilepsy
 VITUS	2	wordnet-category	Kind of martyr
+VIVA	1	claude	"Long live ...!"
+VIVA	2	claude	___ Las Vegas
 VIVA	1	wordnet-synonym	Oral
 VIVA	2	wordnet-synonym	Oral examination
 VIVA	1	wordnet-definition	Examination conducted by spoken communication
@@ -176054,6 +176319,8 @@ WALL	2	wordnet-synonym	Surround
 WALL	1	wordnet-definition	Architectural partition with a height
 WALL	2	wordnet-category	Kind of partition
 WALLABY	1	wordnet-definition	Any of various small or medium-sized kangaroos
+WALLACE	1	claude	Gromit's cheese-loving pal
+WALLACE	2	claude	Scottish hero of "Braveheart"
 WALLACE	1	wordnet-definition	Scottish insurgent who led the resistance to Edward I
 WALLACE	2	wordnet-category	Kind of insurgent
 WALLACE	2	wordnet-definition	English writer noted for his crime novels
@@ -176771,6 +177038,8 @@ WATERLESS	2	wordnet-synonym	Arid
 WATERLEVEL	2	wordnet-category	Kind of elevation
 WATERLEVEL	2	wordnet-definition	Underground surface below
 WATERLILY	1	wordnet-definition	Aquatic plant of the family Nymphaeaceae
+WATERLINE	1	claude	Where a hull meets the sea
+WATERLINE	2	claude	Mark on a ship's side
 WATERLINE	1	wordnet-definition	Often painted on the hull of a ship
 WATERLOGGED	2	wordnet-synonym	Muddy
 WATERLOGGED	2	wordnet-synonym	Sloppy
@@ -178404,6 +178673,8 @@ WIFE	1	claude	Married partner
 WIFE	2	claude	Married woman
 WIFE	3	claude	Husband's partner
 WIFE	2	wordnet-category	Kind of woman
+WIG	1	claude	False hair
+WIG	2	claude	Judge's hairpiece in Britain
 WIG	1	wordnet-definition	Hairpiece covering the head and made of real or synthetic hair
 WIGEON	1	wordnet-definition	Freshwater duck of Eurasia and northern Africa related to mallards
 WIGEON	2	wordnet-category	Kind of duck
@@ -178997,6 +179268,8 @@ WISEMEN	2	wordnet-category	Kind of collection
 WISER	1	claude	More sage
 WISER	2	claude	Older and ___
 WISER	3	claude	None the ___
+WISETO	1	claude	Onto, as a scheme
+WISETO	2	claude	Aware of, as a trick
 WISETO	1	wordnet-synonym	Knowing
 WISETO	1	wordnet-definition	Evidencing the possession of inside information
 WISEWOMAN	2	wordnet-category	Kind of mentor
@@ -179047,12 +179320,12 @@ WISTFUL	2	wordnet-synonym	Pensive
 WISTFUL	1	wordnet-definition	Showing pensive sadness
 WISTFULNESS	1	wordnet-definition	Sadly pensive longing
 WISTFULNESS	2	wordnet-category	Kind of longing
-WIT	1	curated	Humor
+WIT	1	curated	Quick, clever humor
 WIT	2	curated	Cleverness
 WIT	3	curated	Joker
-WIT	2	wordnet-synonym	Humour
-WIT	2	wordnet-synonym	Brain
-WIT	3	wordnet-synonym	Mentality
+WIT	1	claude	Knack for clever remarks
+WIT	2	claude	Sharp sense of humor
+WIT	1	wordnet-synonym	Humor
 WIT	1	wordnet-definition	Message whose ingenuity or verbal skill
 WIT	2	wordnet-definition	Mental ability
 WITCH	1	claude	Halloween character on a broom
@@ -179326,7 +179599,9 @@ WOMANLY	2	wordnet-synonym	Feminine
 WOMB	2	wordnet-synonym	Uterus
 WOMB	1	wordnet-definition	Hollow muscular organ in the pelvic cavity of females
 WOMBAT	1	wordnet-definition	Burrowing herbivorous Australian marsupials about the size of a badger
-WOMEN	1	curated	Ladies
+WOMEN	1	curated	Ladies at a luncheon
+WOMEN	2	claude	Mothers, sisters and aunts
+WOMEN	1	claude	Alcott's "Little ___"
 WON	1	claude	Came out ahead
 WON	2	claude	Korean money
 WON	3	claude	Took the prize
@@ -180772,6 +181047,8 @@ YOGI	2	wordnet-category	Kind of philosopher
 YOGIBERRA	1	wordnet-definition	United States baseball player
 YOGIC	1	wordnet-definition	Of or relating to yoga
 YOGIS	2	wordnet-category	Kinds of philosophers
+YOGURT	1	claude	Cultured dairy snack
+YOGURT	2	claude	Parfait base
 YOGURT	1	wordnet-definition	Custard-like food made from curdled milk
 YOKE	2	wordnet-synonym	Link
 YOKE	1	wordnet-definition	Fabric comprising a fitted part at the top of a garment
