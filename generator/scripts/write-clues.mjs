@@ -1,6 +1,6 @@
 // Has Claude write original, descriptive crossword clues for the word list,
-// once, into data/claude-clues.tsv (then rebuild the clue bank). Three clues per
-// answer: easy, medium, hard. Uses the Message Batches API (half price, results
+// once, into data/claude-clues.tsv (then rebuild the clue bank). Six clues per
+// answer, two each easy, medium, hard, so a word that comes back can get a fresh one. Uses the Message Batches API (half price, results
 // usually within the hour).
 //
 //   node scripts/write-clues.mjs --sample 300     # try a few hundred, see clues + cost
@@ -36,7 +36,7 @@ const STATE = data(".write-clues-state.json");
 const MIN_WORDS = 2;
 const SYSTEM = `You write clues for American-style crossword puzzles in a family-friendly app.
 
-For each answer, write three ORIGINAL clues:
+For each answer, write six ORIGINAL clues, two at each level (easy, easy2, medium, medium2, hard, hard2), each pair taking different angles so a word that comes back feels fresh:
 - easy: a plain, friendly description most adults would get. Examples of the style: OAK "Tree that grows from an acorn", ARIA "Opera solo", EEL "Slippery swimmer".
 - medium: a crisper or less obvious angle. Examples: OAK "Sturdy hardwood", ARIA "Diva's showpiece", EEL "Sushi bar order".
 - hard: a clever angle, light misdirection, or a less familiar meaning; end with "?" when it's wordplay. Examples: OAK "Mighty one from a little nut?", ARIA "Air in an opera house", EEL "Electric swimmer".
@@ -48,7 +48,9 @@ Rules:
 - Match the answer's form: plural answers get plural clues, past tense gets past tense, and so on.
 - Answers marked [abbreviation] are abbreviations; their clues must signal it ("Abbr.", "for short", "briefly", or an abbreviated word in the clue).
 - Answers shown with a space (ICE CREAM) are phrases written without the space in the grid; clue the phrase.
-- Use a fill-in-the-blank ("___ cream") only for a common phrase or well-known title, never a made-up sentence.
+- Use a fill-in-the-blank only for a phrase or title nearly everyone knows ("Baking ___", "Rio ___", "State of the ___"), never a made-up sentence or a vague pairing like "___ area".
+- Never write "Kind of ...", "Type of ..." or "Sort of ..." clues: describe the thing instead.
+- Now and then (about one clue in six, where it fits naturally) nod to well-known, family-friendly films, books, shows or games: Harry Potter, The Lord of the Rings, Disney and Pixar films, Star Wars, Marvel, Pokemon, classic fairy tales. Use simple facts anyone who knows them would get (a character, a place, a famous object), nothing obscure. Never quote dialogue or song lyrics.
 - Family-friendly: nothing sexual, crude, drug-related or hateful; avoid divisive politics and tragedies.
 - Proper names: use well-known, neutral facts.
 - The dictionary senses given are only to tell you which meanings exist; don't copy their wording.
@@ -64,11 +66,14 @@ const SCHEMA = {
         properties: {
           answer: { type: "string" },
           easy: { type: "string" },
+          easy2: { type: "string" },
           medium: { type: "string" },
+          medium2: { type: "string" },
           hard: { type: "string" },
+          hard2: { type: "string" },
           problem: { type: "string", enum: ["none", "obscure", "offensive", "not_a_word"] },
         },
-        required: ["answer", "easy", "medium", "hard", "problem"],
+        required: ["answer", "easy", "easy2", "medium", "medium2", "hard", "hard2", "problem"],
         additionalProperties: false,
       },
     },
@@ -144,6 +149,7 @@ const letters = (s) => s.toUpperCase().replace(/[^A-Z]/g, "");
 function usable(clue, answer) {
   if (!clue || clue.length > 60 || clue.split(/\s+/).length < MIN_WORDS) return false;
   if (answer.length >= 3 && letters(clue).includes(answer)) return false;
+  if (/^(kinds?|types?|sorts?) of /i.test(clue)) return false; // describe it instead
   return true;
 }
 
@@ -178,7 +184,7 @@ async function collect(batchId) {
     for (const c of parsed.clues ?? []) {
       const answer = letters(c.answer);
       if (c.problem && c.problem !== "none") flagged.push(`${answer}\t${c.problem}`);
-      for (const [d, clue] of [[1, c.easy], [2, c.medium], [3, c.hard]]) {
+      for (const [d, clue] of [[1, c.easy], [1, c.easy2], [2, c.medium], [2, c.medium2], [3, c.hard], [3, c.hard2]]) {
         const t = (clue ?? "").trim().replace(/\s+/g, " ");
         if (usable(t, answer)) out.push(`${answer}\t${d}\t${t}`);
       }

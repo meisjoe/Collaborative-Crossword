@@ -13,6 +13,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import readline from "node:readline";
 import { Lexicon } from "../src/lexicon.js";
+import { givesAway as givesPartAway, thinBlank } from "../src/cluebank.js";
 
 const file = process.argv[2];
 if (!file) {
@@ -166,6 +167,8 @@ function blank(example, answer) {
 const bank = new Map(); // ANSWER -> [{ clue, difficulty, source, score }]
 function add(answer, clue, difficulty, source, score) {
   if (!clue || unsafe(clue)) return;
+  // No give-aways ("Kind of plate" for NAMEPLATE) or bare blanks ("___ area").
+  if (givesPartAway(answer, clue, source) || thinBlank(clue, source)) return;
   // Clues for abbreviations must say so.
   if (source !== "curated" && lex.isAbbreviation(answer) && !/abbr|for short/i.test(clue)) clue = `${clue} (Abbr.)`;
   const list = bank.get(answer) ?? [];
@@ -192,7 +195,9 @@ if (fs.existsSync(data("claude-clues.tsv"))) {
     if (!line.trim() || line.startsWith("#")) continue;
     const [answer, difficulty, clue] = line.split("\t");
     if (!answer || !clue) continue;
-    add(answer.trim().toUpperCase(), clue.trim(), Number(difficulty), "claude", 95);
+    const d = { e: 1, m: 2, h: 3 }[difficulty?.trim()] ?? Number(difficulty); // 1/2/3 (or e/m/h)
+    if (![1, 2, 3].includes(d)) continue;
+    add(answer.trim().toUpperCase(), clue.trim(), d, "claude", 95);
     byClaude++;
   }
 }

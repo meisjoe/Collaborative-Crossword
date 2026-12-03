@@ -164,7 +164,7 @@ async function makePuzzle(puzzleSeed) {
       break;
     }
     if (useBank) {
-      clues = bankClues(result.slots);
+      clues = bankClues(result.slots, rng);
       break;
     }
 
@@ -257,6 +257,7 @@ function cluePenalties() {
   const out = new Map();
   for (const w of all) {
     if (!bank.canClue(w)) out.set(w, 35);
+    else if (bank.onlyCategory(w)) out.set(w, 40); // only a "Kind of ..." clue: avoid (one a puzzle at most gets one)
     else if (!bank.hasWritten(w)) out.set(w, 18);
   }
   return out;
@@ -264,9 +265,9 @@ function cluePenalties() {
 
 // Clues from the clue bank, suited to the puzzle's level; dictionary drafts
 // for any answer the bank doesn't have yet.
-function bankClues(slots) {
+function bankClues(slots, rng = Math.random) {
   bank ??= new ClueBank();
-  const picked = bank.cluesFor(slots.map((s) => ({ answer: s.answer, id: slotId(s) })), difficulty);
+  const picked = bank.cluesFor(slots.map((s) => ({ answer: s.answer, id: slotId(s) })), difficulty, rng);
   const missing = slots.filter((s) => !picked.has(slotId(s)));
   const drafts = missing.length ? draftClues(missing) : new Map();
   const out = new Map();
