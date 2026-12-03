@@ -1,9 +1,125 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
+import {
+  AccessibilityInfo,
+  Animated,
+  Easing,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+} from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { PLAYER_COLORS, useTheme } from "../lib/theme";
 
 const useNative = Platform.OS !== "web";
+
+export type Score = {
+  user_id: string;
+  display_name: string;
+  points: number;
+  words: number;
+};
+
+/** Group puzzles: everyone who scored on this puzzle, most points first. */
+function Scoreboard({
+  rows,
+  me,
+  colors,
+}: {
+  rows: Score[];
+  me: string;
+  colors: Record<string, string>;
+}) {
+  const t = useTheme();
+  if (!rows.length) return null;
+  const medal = ["🥇", "🥈", "🥉"];
+  return (
+    <View
+      style={{
+        alignSelf: "stretch",
+        borderTopWidth: 1,
+        borderTopColor: t.line,
+        paddingTop: 10,
+        gap: 6,
+      }}
+      testID="scoreboard"
+    >
+      <Text
+        style={{
+          color: t.muted,
+          fontSize: 12,
+          fontWeight: "700",
+          letterSpacing: 0.8,
+        }}
+      >
+        THIS PUZZLE
+      </Text>
+      {rows.map((r, i) => {
+        const mine = r.user_id === me;
+        return (
+          <View
+            key={r.user_id}
+            testID={`score-${i}`}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              paddingVertical: 4,
+              paddingHorizontal: 8,
+              borderRadius: 8,
+              backgroundColor: mine ? t.selectedWord : "transparent",
+            }}
+          >
+            <Text
+              style={{
+                width: 22,
+                textAlign: "center",
+                color: t.muted,
+                fontWeight: "700",
+              }}
+            >
+              {medal[i] ?? i + 1}
+            </Text>
+            <View
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: colors[r.user_id] ?? t.muted,
+              }}
+            />
+            <Text
+              style={{
+                flex: 1,
+                color: t.text,
+                fontWeight: mine ? "700" : "500",
+              }}
+              numberOfLines={1}
+            >
+              {mine ? "You" : r.display_name}
+            </Text>
+            <Text style={{ color: t.muted, fontSize: 12 }}>
+              {r.words} word{r.words === 1 ? "" : "s"}
+            </Text>
+            <Text
+              style={{
+                color: t.text,
+                fontWeight: "800",
+                minWidth: 44,
+                textAlign: "right",
+              }}
+            >
+              {r.points}
+            </Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
 
 /** A short burst of confetti falling over its container. */
 function Confetti({ height }: { height: number }) {
@@ -25,12 +141,22 @@ function Confetti({ height }: { height: number }) {
   useEffect(() => {
     Animated.parallel(
       values.map((v, i) =>
-        Animated.timing(v, { toValue: 1, duration: pieces[i].duration, delay: pieces[i].delay, easing: Easing.in(Easing.quad), useNativeDriver: useNative }),
+        Animated.timing(v, {
+          toValue: 1,
+          duration: pieces[i].duration,
+          delay: pieces[i].delay,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: useNative,
+        }),
       ),
     ).start();
   }, [values, pieces]);
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill} testID="confetti">
+    <View
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+      testID="confetti"
+    >
       {pieces.map((p, i) => {
         const v = values[i];
         return (
@@ -44,11 +170,29 @@ function Confetti({ height }: { height: number }) {
               height: p.round ? p.w : p.w * 1.8,
               borderRadius: p.round ? p.w / 2 : 1.5,
               backgroundColor: p.color,
-              opacity: v.interpolate({ inputRange: [0, 0.8, 1], outputRange: [1, 1, 0] }),
+              opacity: v.interpolate({
+                inputRange: [0, 0.8, 1],
+                outputRange: [1, 1, 0],
+              }),
               transform: [
-                { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, height + 32] }) },
-                { translateX: v.interpolate({ inputRange: [0, 1], outputRange: [0, p.drift] }) },
-                { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ["0deg", `${p.spin}deg`] }) },
+                {
+                  translateY: v.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, height + 32],
+                  }),
+                },
+                {
+                  translateX: v.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0, p.drift],
+                  }),
+                },
+                {
+                  rotate: v.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ["0deg", `${p.spin}deg`],
+                  }),
+                },
               ],
             }}
           />
@@ -66,12 +210,19 @@ function Confetti({ height }: { height: number }) {
 export function Completion({
   time,
   points,
+  scoreboard,
+  me = "",
+  colors = {},
   celebrate,
   onHide,
   children,
 }: {
   time: string;
   points: number | null;
+  /** Group puzzles: everyone who scored (null: solo, or still loading). */
+  scoreboard?: Score[] | null;
+  me?: string;
+  colors?: Record<string, string>;
   celebrate: boolean;
   onHide: () => void;
   children?: React.ReactNode;
@@ -80,58 +231,119 @@ export function Completion({
   const [h, setH] = useState(0);
   const [calm, setCalm] = useState(false);
   useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled?.().then((r) => r && setCalm(true)).catch(() => {});
+    AccessibilityInfo.isReduceMotionEnabled?.()
+      .then((r) => r && setCalm(true))
+      .catch(() => {});
   }, []);
   const show = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(celebrate ? 0 : 1)).current;
   useEffect(() => {
-    Animated.timing(show, { toValue: 1, duration: 250, useNativeDriver: useNative }).start();
-    if (celebrate) Animated.spring(pop, { toValue: 1, friction: 5, tension: 80, delay: 150, useNativeDriver: useNative }).start();
+    Animated.timing(show, {
+      toValue: 1,
+      duration: 250,
+      useNativeDriver: useNative,
+    }).start();
+    if (celebrate)
+      Animated.spring(pop, {
+        toValue: 1,
+        friction: 5,
+        tension: 80,
+        delay: 150,
+        useNativeDriver: useNative,
+      }).start();
   }, [show, pop, celebrate]);
 
   return (
     <Animated.View
-      style={[StyleSheet.absoluteFill, { opacity: show, alignItems: "center", justifyContent: "center", padding: 16, zIndex: 10 }]}
+      style={[
+        StyleSheet.absoluteFill,
+        {
+          opacity: show,
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 16,
+          zIndex: 10,
+        },
+      ]}
       onLayout={(e: LayoutChangeEvent) => setH(e.nativeEvent.layout.height)}
       testID="completion"
     >
-      <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: t.bg, opacity: 0.55 }]} onPress={onHide} accessibilityLabel="Show the finished puzzle" />
+      <Pressable
+        style={[
+          StyleSheet.absoluteFill,
+          { backgroundColor: t.bg, opacity: 0.55 },
+        ]}
+        onPress={onHide}
+        accessibilityLabel="Show the finished puzzle"
+      />
       {celebrate && !calm && h > 0 && <Confetti height={h} />}
       <Animated.View
         style={{
           width: "100%",
           maxWidth: 360,
+          maxHeight: "100%",
           backgroundColor: t.card,
           borderColor: t.line,
           borderWidth: 1,
           borderRadius: 16,
-          padding: 20,
-          gap: 12,
-          alignItems: "center",
+          overflow: "hidden",
           shadowColor: "#000",
           shadowOpacity: 0.2,
           shadowRadius: 16,
           shadowOffset: { width: 0, height: 6 },
           elevation: 8,
-          transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }],
+          transform: [
+            {
+              scale: pop.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0.6, 1],
+              }),
+            },
+          ],
         }}
       >
-        <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: t.success, alignItems: "center", justifyContent: "center" }}>
-          <Ionicons name="checkmark" size={34} color="#fff" />
-        </View>
-        <Text style={{ color: t.text, fontSize: 22, fontWeight: "800" }}>Solved!</Text>
-        <Text style={{ color: t.muted, fontSize: 15 }} testID="solved-time">
-          in {time}
-        </Text>
-        {points !== null && (
-          <Text style={{ color: t.text, fontSize: 17, fontWeight: "700" }} testID="game-points">
-            You earned {points} point{points === 1 ? "" : "s"}
+        {/* Scrolls when a big group's scoreboard makes it taller than the screen. */}
+        <ScrollView
+          contentContainerStyle={{ padding: 20, gap: 12, alignItems: "center" }}
+        >
+          <View
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 28,
+              backgroundColor: t.success,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Ionicons name="checkmark" size={34} color="#fff" />
+          </View>
+          <Text style={{ color: t.text, fontSize: 22, fontWeight: "800" }}>
+            Solved!
           </Text>
-        )}
-        <View style={{ alignSelf: "stretch", gap: 8, alignItems: "center" }}>{children}</View>
-        <Pressable onPress={onHide} testID="hide-completion" hitSlop={8}>
-          <Text style={{ color: t.muted, textDecorationLine: "underline" }}>See the finished puzzle</Text>
-        </Pressable>
+          <Text style={{ color: t.muted, fontSize: 15 }} testID="solved-time">
+            in {time}
+          </Text>
+          {points !== null && (
+            <Text
+              style={{ color: t.text, fontSize: 17, fontWeight: "700" }}
+              testID="game-points"
+            >
+              You earned {points} point{points === 1 ? "" : "s"}
+            </Text>
+          )}
+          {scoreboard && (
+            <Scoreboard rows={scoreboard} me={me} colors={colors} />
+          )}
+          <View style={{ alignSelf: "stretch", gap: 8, alignItems: "center" }}>
+            {children}
+          </View>
+          <Pressable onPress={onHide} testID="hide-completion" hitSlop={8}>
+            <Text style={{ color: t.muted, textDecorationLine: "underline" }}>
+              See the finished puzzle
+            </Text>
+          </Pressable>
+        </ScrollView>
       </Animated.View>
     </Animated.View>
   );

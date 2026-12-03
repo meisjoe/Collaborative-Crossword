@@ -24,7 +24,9 @@ import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
 import { SettingsCog } from "../../components/SettingsCog";
-import { Completion } from "../../components/Completion";
+import { Completion, type Score } from "../../components/Completion";
+import { PotentialGauge } from "../../components/PotentialGauge";
+import { initial } from "../../lib/initial";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
 import { useAdminAccess } from "../../lib/admin";
@@ -103,6 +105,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   // Solo games don't need live updates: nobody else is typing.
   const help = useGameHelp(initialGame.id, !!initialGame.group_id);
   const [myPoints, setMyPoints] = useState<number | null>(null);
+  const [scoreboard, setScoreboard] = useState<Score[] | null>(null);
   const [pickNext, setPickNext] = useState(false);
   // The "Solved!" card: confetti only when finished while watching; can be put away.
   const finishedBefore = useRef(!!initialGame.completed_at);
@@ -240,6 +243,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   useEffect(() => {
     if (!done || local) return;
     supabase.rpc("my_game_points", { gm: game.id }).then(({ data }) => setMyPoints((data as number) ?? 0));
+    // Group puzzles: everyone who scored on it.
+    if (isGroup) supabase.rpc("game_scoreboard", { gm: game.id }).then(({ data }) => setScoreboard((data as Score[]) ?? []));
   }, [done, game.id]);
 
   // ---- group games: notice when someone starts the next puzzle
@@ -535,7 +540,10 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </Text>
   ) : null;
 
-  const status = (
+  const gauge = isGroup && !done && (
+    <PotentialGauge puzzle={puzzle} cellsOf={a.cellsOf} cells={cells} valueOf={help.valueOf} names={groupData.names} colors={colors} me={me} />
+  );
+  const statusRow = (
     <View style={styles.status}>
       <Text style={{ color: t.muted, fontVariant: ["tabular-nums"] }} testID="timer">
         {formatTime(elapsed)}
@@ -551,11 +559,27 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       {isGroup && (
         <View style={{ flexDirection: "row", gap: 4, alignItems: "center" }}>
           {groupData.members.map((m) => (
-            <View key={m.id} style={[styles.dot, { backgroundColor: colors[m.id], opacity: m.id === me || others[m.id] ? 1 : 0.25 }]} />
+            <View
+              key={m.id}
+              style={[styles.dot, { backgroundColor: colors[m.id], opacity: m.id === me || others[m.id] ? 1 : 0.3 }]}
+              accessibilityLabel={`${m.id === me ? "You" : m.display_name}${m.id === me || others[m.id] ? ", here" : ""}`}
+              testID={`dot-${m.id}`}
+            >
+              <Text style={styles.dotLetter}>{initial(m.display_name)}</Text>
+            </View>
           ))}
         </View>
       )}
     </View>
+  );
+  // The activity dots, with the potential-points gauge just below.
+  const status = gauge ? (
+    <View style={{ gap: 6 }}>
+      {statusRow}
+      {gauge}
+    </View>
+  ) : (
+    statusRow
   );
 
   const wordValue = clue ? help.valueOf(dir, clue.number) : undefined;
@@ -682,7 +706,15 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </Modal>
   );
   const completion = done && !hideCard && (
-    <Completion time={formatTime(elapsed)} points={myPoints} celebrate={celebrate} onHide={() => setHideCard(true)}>
+    <Completion
+      time={formatTime(elapsed)}
+      points={myPoints}
+      scoreboard={isGroup ? scoreboard : null}
+      me={me}
+      colors={colors}
+      celebrate={celebrate}
+      onHide={() => setHideCard(true)}
+    >
       {nextControls}
     </Completion>
   );
@@ -769,7 +801,8 @@ const styles = StyleSheet.create({
   backdrop: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "#0006" },
   sheet: { position: "absolute", left: 12, right: 12, bottom: 12, maxWidth: 520, alignSelf: "center", maxHeight: "85%", borderRadius: 14, borderWidth: 1 },
   status: { flexDirection: "row", gap: 16, alignItems: "center", justifyContent: "center" },
-  dot: { width: 10, height: 10, borderRadius: 5 },
+  dot: { width: 20, height: 20, borderRadius: 10, alignItems: "center", justifyContent: "center" },
+  dotLetter: { color: "#fff", fontSize: 11, fontWeight: "800" },
   clueBar: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: 8 },
   actions: { flexDirection: "row", gap: 8, flexWrap: "wrap", justifyContent: "center" },
   banner: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, maxWidth: 560, alignSelf: "stretch" },

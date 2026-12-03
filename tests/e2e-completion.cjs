@@ -25,9 +25,9 @@ const step = (s) => console.log('✓', s);
   const { data: game } = await me.c.rpc('start_game', { g: grp.id, want_size: 15, want_difficulty: 'easy' });
   const sol = sql(`select solution from puzzle_solutions where puzzle_id = '${game.puzzle_id}'`);
   const open = [...sol].map((ch, i) => (ch === '#' ? null : i)).filter((i) => i !== null);
-  const last = open[0];
-  // The friend fills everything but the first square.
-  const { error } = await friend.c.from('game_cells').upsert(open.slice(1).map((i) => ({ game_id: game.id, idx: i, letter: sol[i] })));
+  // The friend fills everything but the first across word, which I type.
+  const mine = JSON.parse(sql(`select to_json(cells) from puzzle_words where puzzle_id = '${game.puzzle_id}' and dir = 'across' order by number limit 1`));
+  const { error } = await friend.c.from('game_cells').upsert(open.filter((i) => !mine.includes(i)).map((i) => ({ game_id: game.id, idx: i, letter: sol[i] })));
   if (error) throw error;
 
   const b = await chromium.launch();
@@ -41,9 +41,9 @@ const step = (s) => console.log('✓', s);
     await p.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
     await p.waitForTimeout(1500);
     if (label === 'phone') {
-      // Type the last letter: the card pops in with confetti.
-      await p.getByTestId(`cell-${last}`).click();
-      await p.keyboard.type(sol[last]);
+      // Type the last word: the card pops in with confetti.
+      // (1-Across is already selected; clicking it again would switch to Down.)
+      for (const i of mine) await p.keyboard.type(sol[i]);
       await p.getByTestId('completion').waitFor({ timeout: 15000 });
       step(`phone: finishing shows the card, confetti: ${await p.getByTestId('confetti').count() > 0}`);
       await p.waitForTimeout(700);
@@ -54,6 +54,8 @@ const step = (s) => console.log('✓', s);
       step(`desktop: opening a finished puzzle shows the card, confetti: ${await p.getByTestId('confetti').count() > 0}`);
     }
     await p.getByTestId('game-points').waitFor({ timeout: 15000 });
+    await p.getByTestId('scoreboard').waitFor({ timeout: 15000 });
+    step(`${label}: scoreboard "${(await p.getByTestId('scoreboard').innerText()).replace(/\n+/g, ' | ')}"`);
     step(`${label}: "${(await p.getByTestId('completion').innerText()).replace(/\n+/g, ' | ')}"`);
     await p.screenshot({ path: `${OUT}/completion-${label}.png` });
     await p.getByTestId('hide-completion').click();
