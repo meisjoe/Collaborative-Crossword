@@ -124,7 +124,10 @@ export class ClueBank {
         if (rest.length) candidates = rest;
       }
       const best = Math.min(...candidates.map(rank));
-      const from = candidates.filter((c) => rank(c) === best);
+      let from = candidates.filter((c) => rank(c) === best);
+      // A description beats a one-word synonym ("Fib" for LIE) when there's a choice.
+      const described = from.filter((c) => /\s/.test(c.clue.trim()));
+      if (described.length) from = described;
       const pick = choose(from, order, rng);
       used.add(pick.clue.toLowerCase());
       if (isCategory(pick)) categories++;
