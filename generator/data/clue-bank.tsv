@@ -40836,6 +40836,9 @@ DEFEND	3	wordnet-synonym	Hold
 DEFEND	3	wordnet-synonym	Guard
 DEFEND	2	wordnet-definition	Act against an attack
 DEFEND	3	wordnet-synonym	Fight
+DEFENDANT	1	claude	Person on trial
+DEFENDANT	2	claude	One sitting beside a lawyer in court
+DEFENDANT	3	claude	Party hoping for a "not guilty"
 DEFENDANT	1	wordnet-synonym	Suspect
 DEFENDANT	1	wordnet-definition	Person being sued or accused
 DEFENDANT	2	wordnet-category	Kind of litigant
@@ -40858,6 +40861,9 @@ DEFENDS	3	wordnet-synonym	Fights
 DEFENDS	3	wordnet-synonym	Opposes
 DEFENESTRATION	1	wordnet-definition	Act of throwing someone or something out of a window
 DEFENESTRATION	2	wordnet-category	Kind of ejection
+DEFENSE	1	claude	The team without the ball
+DEFENSE	2	claude	Lawyer's case for the accused
+DEFENSE	3	claude	What wins championships, per a sports saying
 DEFENSE	2	wordnet-category	Kind of military action
 DEFENSE	2	wordnet-definition	Protection from harm
 DEFENSE	3	wordnet-synonym	Vindication
@@ -40974,6 +40980,9 @@ DEFINE	3	claude	Characterize clearly
 DEFINE	1	wordnet-synonym	Specify
 DEFINE	2	wordnet-synonym	Delineate
 DEFINE	1	wordnet-definition	Determine the essential quality of
+DEFINED	1	claude	Gave the meaning of
+DEFINED	2	claude	Made clear, as muscles at the gym
+DEFINED	3	claude	Like a sharp jawline
 DEFINED	3	wordnet-synonym	Outlined
 DEFINED	1	wordnet-definition	Clearly characterized or delimited
 DEFINED	2	wordnet-definition	Showing clearly the outline or profile or boundary
@@ -42179,6 +42188,9 @@ DEPARTED	2	wordnet-category	Kind of person
 DEPARTING	2	wordnet-synonym	Outward
 DEPARTING	2	wordnet-synonym	Outbound
 DEPARTING	1	wordnet-definition	That is going out or leaving
+DEPARTMENT	1	claude	Section of a big store
+DEPARTMENT	2	claude	Fire or police unit
+DEPARTMENT	3	claude	"Not my ___!"
 DEPARTMENT	1	wordnet-synonym	Section
 DEPARTMENT	1	wordnet-definition	Specialized division of a large organization
 DEPARTMENT	2	wordnet-category	Kind of division
@@ -42713,6 +42725,9 @@ DESCRIBE	3	wordnet-synonym	Line
 DESCRIBE	3	wordnet-synonym	Name
 DESCRIBE	3	wordnet-synonym	Key
 DESCRIBE	2	wordnet-definition	To give an account or representation of in words
+DESCRIBED	1	claude	Told what something looks like
+DESCRIBED	2	claude	Painted a picture with words
+DESCRIBED	3	claude	Gave a play-by-play of
 DESCRIBED	1	wordnet-definition	Represented in words especially with sharpness and detail
 DESCRIBES	2	wordnet-synonym	Draws
 DESCRIBES	2	wordnet-synonym	Depicts
@@ -42865,6 +42880,9 @@ DESIGNATIONS	2	wordnet-synonym	Denominations
 DESIGNATIONS	3	wordnet-synonym	Identifications
 DESIGNATIONS	2	wordnet-category	Kinds of names
 DESIGNCRITERIA	2	wordnet-category	Kind of criterion
+DESIGNED	1	claude	Drew up plans for
+DESIGNED	2	claude	Like a dress made by Vera Wang
+DESIGNED	3	claude	Created on purpose
 DESIGNED	2	wordnet-synonym	Intentional
 DESIGNED	2	wordnet-synonym	Unintentional
 DESIGNED	1	wordnet-definition	Done or made or performed with purpose and intent
@@ -43250,14 +43268,14 @@ DETERMINATIONS	2	wordnet-category	Kinds of discoveries
 DETERMINATIVE	1	wordnet-synonym	Deciding
 DETERMINATIVE	1	wordnet-definition	Having the power or quality of deciding
 DETERMINATIVE	1	wordnet-definition	One of a limited class of noun modifiers
+DETERMINE	1	claude	Figure out
+DETERMINE	2	claude	Settle, as a winner
+DETERMINE	3	claude	What a coin toss might do
 DETERMINE	1	wordnet-synonym	Find
 DETERMINE	1	wordnet-synonym	Find out
 DETERMINE	2	wordnet-synonym	Influence
-DETERMINE	2	wordnet-synonym	Shape
 DETERMINE	1	wordnet-definition	Establish after a calculation, investigation, experiment, survey
-DETERMINE	3	wordnet-synonym	Set
 DETERMINE	2	wordnet-definition	Shape or influence
-DETERMINE	3	wordnet-synonym	Limit
 DETERMINED	1	claude	Bent on succeeding
 DETERMINED	2	claude	Figured out
 DETERMINED	3	claude	Settled, as a verdict
@@ -43416,13 +43434,17 @@ DEVASTATION	2	wordnet-synonym	Desolation
 DEVASTATION	1	wordnet-definition	State of being decayed or destroyed
 DEVASTATION	2	wordnet-category	Kind of deterioration
 DEVASTATION	2	wordnet-definition	Feeling of being confounded or overwhelmed
+DEVELOP	1	claude	Grow over time
+DEVELOP	2	claude	Turn film into photos
+DEVELOP	3	claude	Build on an empty lot
 DEVELOP	3	wordnet-synonym	Evolve
 DEVELOP	3	wordnet-synonym	Germinate
 DEVELOP	1	wordnet-definition	Make something new, such as a product or a mental or artistic creation
 DEVELOP	3	wordnet-synonym	Acquire
-DEVELOP	3	wordnet-synonym	Get
 DEVELOP	2	wordnet-definition	Work out
-DEVELOP	3	wordnet-synonym	Produce
+DEVELOPED	1	claude	Grew up
+DEVELOPED	2	claude	Like photos back from the lab
+DEVELOPED	3	claude	Not still emerging, as a nation
 DEVELOPED	1	wordnet-definition	Being changed over time so as to be e.g. stronger or more complete
 DEVELOPER	2	wordnet-category	Kind of creator
 DEVELOPERS	2	wordnet-category	Kinds of creators
@@ -44043,18 +44065,22 @@ DIFFER	3	claude	Agree to ___
 DIFFER	3	wordnet-synonym	Disagree
 DIFFER	3	wordnet-synonym	Dissent
 DIFFERED	3	wordnet-synonym	Dissented
+DIFFERENCE	1	claude	What subtraction finds
+DIFFERENCE	2	claude	"Spot the ___" puzzle
+DIFFERENCE	3	claude	Gap between two numbers
 DIFFERENCE	3	wordnet-synonym	Deviation
 DIFFERENCE	3	wordnet-synonym	Departure
 DIFFERENCE	1	wordnet-definition	Quality of being unlike or dissimilar
 DIFFERENCE	3	wordnet-synonym	Conflict
-DIFFERENCE	3	wordnet-synonym	Dispute
-DIFFERENCE	2	wordnet-category	Kind of quality
 DIFFERENCE	2	wordnet-definition	Variation that deviates from the standard or norm
 DIFFERENCES	3	wordnet-synonym	Deviations
 DIFFERENCES	3	wordnet-synonym	Departures
 DIFFERENCES	3	wordnet-synonym	Conflicts
 DIFFERENCES	3	wordnet-synonym	Disputes
 DIFFERENCES	2	wordnet-category	Kinds of qualities
+DIFFERENT	1	claude	Not the same
+DIFFERENT	2	claude	Unusual, in a polite way
+DIFFERENT	3	claude	Marching to another drummer
 DIFFERENT	1	wordnet-definition	Unlike in nature or quality or form or degree
 DIFFERENT	2	wordnet-definition	Distinctly separate from the first
 DIFFERENTIA	1	wordnet-definition	Distinguishing characteristics
@@ -44088,6 +44114,9 @@ DIFFERENTLY	1	wordnet-synonym	Otherwise
 DIFFERING	3	wordnet-synonym	Dissenting
 DIFFERING	3	wordnet-synonym	Disagreeing
 DIFFERS	3	wordnet-synonym	Disagrees
+DIFFICULT	1	claude	Hard to do
+DIFFICULT	2	claude	Like a fussy toddler, maybe
+DIFFICULT	3	claude	Like the last level of a game
 DIFFICULT	1	wordnet-synonym	Hard
 DIFFICULT	3	wordnet-synonym	Unmanageable
 DIFFICULT	1	wordnet-definition	Not easy
@@ -44624,17 +44653,22 @@ DIRECTIVE	1	wordnet-definition	Showing the way by conducting or leading
 DIRECTIVE	1	wordnet-definition	Pronouncement encouraging or banning some activity
 DIRECTIVE	2	wordnet-category	Kind of pronouncement
 DIRECTIVES	2	wordnet-category	Kinds of pronouncements
+DIRECTLY	1	claude	In a straight line
+DIRECTLY	2	claude	Without a stopover
+DIRECTLY	3	claude	Point-blank, as a question
 DIRECTLY	1	wordnet-synonym	Straight
 DIRECTLY	1	wordnet-definition	Without deviation
 DIRECTLY	3	wordnet-synonym	Now
 DIRECTLY	3	wordnet-synonym	Immediately
 DIRECTLY	2	wordnet-definition	Without anyone or anything intervening
-DIRECTLY	3	wordnet-synonym	Flat
 DIRECTNESS	3	wordnet-synonym	Candor
 DIRECTNESS	3	wordnet-synonym	Frankness
 DIRECTNESS	1	wordnet-definition	Trueness of course toward a goal
 DIRECTNESS	2	wordnet-category	Kind of characteristic
 DIRECTNESS	2	wordnet-definition	Quality of being honest and straightforward in attitude and speech
+DIRECTOR	1	claude	Person who yells "Action!"
+DIRECTOR	2	claude	Steven Spielberg's job
+DIRECTOR	3	claude	Board member at the top
 DIRECTOR	1	wordnet-synonym	Manager
 DIRECTOR	1	wordnet-definition	Someone who controls resources and expenditures
 DIRECTOR	2	wordnet-category	Kind of administrator
@@ -45316,13 +45350,17 @@ DISCUSS	1	wordnet-definition	To consider or examine in speech or writing
 DISCUSS	2	wordnet-definition	Speak with others about
 DISCUSSANT	2	wordnet-category	Kind of participant
 DISCUSSANTS	2	wordnet-category	Kinds of participants
-DISCUSSED	1	derived	Discoursed
+DISCUSSED	1	claude	Talked over
+DISCUSSED	2	claude	Went over at a meeting
+DISCUSSED	3	claude	Kicked around, as ideas
 DISCUSSING	1	derived	Discoursing
+DISCUSSION	1	claude	Talk about a topic
+DISCUSSION	2	claude	Book club activity
+DISCUSSION	3	claude	Back-and-forth at a meeting
 DISCUSSION	1	wordnet-synonym	Treatment
 DISCUSSION	1	wordnet-synonym	Discourse
 DISCUSSION	2	wordnet-synonym	Word
 DISCUSSION	1	wordnet-definition	Extended communication dealing with some particular topic
-DISCUSSION	2	wordnet-category	Kind of communication
 DISCUSSION	2	wordnet-definition	Exchange of views on some topic
 DISCUSSIONS	1	wordnet-synonym	Treatments
 DISCUSSIONS	2	wordnet-synonym	Discourses
@@ -46546,12 +46584,14 @@ DISTRIBUTOR	1	wordnet-definition	Someone who markets merchandise
 DISTRIBUTOR	2	wordnet-category	Kind of supplier
 DISTRIBUTOR	2	wordnet-definition	Person with authority to allot or deal out or apportion
 DISTRIBUTORS	2	wordnet-category	Kinds of suppliers
+DISTRICT	1	claude	Part of a city
+DISTRICT	2	claude	Area a school board covers
+DISTRICT	3	claude	One of twelve in "The Hunger Games"
 DISTRICT	1	wordnet-synonym	Zone
 DISTRICT	1	wordnet-synonym	Territory
 DISTRICT	2	wordnet-synonym	Dominion
 DISTRICT	1	wordnet-definition	Region marked off for administrative or other purposes
 DISTRICT	1	wordnet-definition	Regulate housing in
-DISTRICT	2	wordnet-category	Kind of region
 DISTRICTMANAGER	2	wordnet-category	Kind of director
 DISTRICTS	1	wordnet-synonym	Zones
 DISTRICTS	1	wordnet-synonym	Territories
@@ -46845,6 +46885,9 @@ DIVINITY	3	wordnet-synonym	Theology
 DIVISIBILITY	1	wordnet-definition	Capacity to be divided into parts or divided among a number of persons
 DIVISIBILITY	2	wordnet-category	Kind of quality
 DIVISIBLE	1	wordnet-definition	Capable of being or liable to be divided or separated
+DIVISION	1	claude	Opposite of multiplication
+DIVISION	2	claude	Sports league grouping
+DIVISION	3	claude	Split within a team
 DIVISION	2	wordnet-synonym	Section
 DIVISION	2	wordnet-synonym	Part
 DIVISION	1	wordnet-definition	Army unit large enough to sustain combat
@@ -49700,6 +49743,9 @@ EARL	1	wordnet-definition	British peer ranking below a marquess and above a visc
 EARL	2	wordnet-category	Kind of peer
 EARLDOM	2	wordnet-category	Kind of rank
 EARLESS	1	wordnet-definition	Lacking external ears
+EARLIER	1	claude	Before now
+EARLIER	2	claude	At a previous time
+EARLIER	3	claude	Like the bird that gets the worm
 EARLIER	1	wordnet-synonym	Before
 EARLIER	3	wordnet-synonym	Sooner
 EARLIER	1	wordnet-definition	More early than
@@ -50430,6 +50476,9 @@ EDUCATES	3	wordnet-synonym	Schools
 EDUCATING	2	wordnet-synonym	Training
 EDUCATING	2	wordnet-synonym	Developing
 EDUCATING	3	wordnet-synonym	Schooling
+EDUCATION	1	claude	Learning in school
+EDUCATION	2	claude	What a diploma shows
+EDUCATION	3	claude	Hogwarts offers a magical one
 EDUCATION	1	wordnet-synonym	Teaching
 EDUCATION	1	wordnet-synonym	Instruction
 EDUCATION	1	wordnet-definition	United States federal department
@@ -50529,6 +50578,9 @@ EFFECTING	1	derived	Resulting
 EFFECTING	1	derived	Issuing
 EFFECTING	3	derived	Coring
 EFFECTING	3	derived	Burdening
+EFFECTIVE	1	claude	Gets the job done
+EFFECTIVE	2	claude	Starting as of, on a notice
+EFFECTIVE	3	claude	Like a good remedy
 EFFECTIVE	2	wordnet-synonym	Efficacious
 EFFECTIVE	2	wordnet-synonym	Efficient
 EFFECTIVE	1	wordnet-definition	Producing or capable of producing an intended result
@@ -51124,6 +51176,9 @@ ELEMENTARY	2	wordnet-synonym	Uncomplicated
 ELEMENTARY	1	wordnet-definition	Easy and not involved or complicated
 ELEMENTARY	3	wordnet-synonym	Primary
 ELEMENTARY	3	wordnet-synonym	Basal
+ELEMENTS	1	claude	Gold and silver, for two
+ELEMENTS	2	claude	Wind and rain, together
+ELEMENTS	3	claude	Entries on the periodic table
 ELEMENTS	1	wordnet-definition	Violent or severe weather
 ELEMENTS	2	wordnet-category	Kind of weather
 ELEPHANT	1	wordnet-definition	Five-toed pachyderm
@@ -51982,8 +52037,14 @@ EMPLOYED	3	wordnet-synonym	Utilized
 EMPLOYED	3	wordnet-synonym	Utilised
 EMPLOYED	1	wordnet-definition	Having your services engaged for
 EMPLOYED	2	wordnet-definition	Made useful
+EMPLOYEE	1	claude	Worker at a company
+EMPLOYEE	2	claude	One on the payroll
+EMPLOYEE	3	claude	"___ of the Month"
 EMPLOYEE	1	wordnet-definition	Worker who is hired to perform a job
 EMPLOYEE	2	wordnet-category	Kind of worker
+EMPLOYEES	1	claude	Staff members
+EMPLOYEES	2	claude	People on the payroll
+EMPLOYEES	3	claude	Workers clocking in
 EMPLOYEES	2	wordnet-category	Kinds of workers
 EMPLOYER	2	wordnet-category	Kind of leader
 EMPLOYERS	2	wordnet-category	Kinds of leaders
@@ -51991,12 +52052,14 @@ EMPLOYING	1	wordnet-synonym	Using
 EMPLOYING	1	wordnet-synonym	Applying
 EMPLOYING	3	wordnet-synonym	Engaging
 EMPLOYING	3	wordnet-synonym	Hiring
+EMPLOYMENT	1	claude	Having a job
+EMPLOYMENT	2	claude	Work, in a census
+EMPLOYMENT	3	claude	Job market figure
 EMPLOYMENT	2	wordnet-synonym	Work
 EMPLOYMENT	3	wordnet-synonym	Engagement
 EMPLOYMENT	2	wordnet-category	Kind of state
 EMPLOYMENT	3	wordnet-synonym	Use
 EMPLOYMENT	2	wordnet-definition	Occupation for which you are paid
-EMPLOYMENT	3	wordnet-synonym	Exercise
 EMPLOYMENTS	2	wordnet-synonym	Works
 EMPLOYMENTS	3	wordnet-synonym	Engagements
 EMPLOYMENTS	2	wordnet-category	Kinds of states
@@ -53995,6 +54058,9 @@ EQUIPAGE	3	wordnet-synonym	Rig
 EQUIPAGE	2	wordnet-definition	Vehicle with wheels drawn by one or more horses
 EQUIPAGES	3	wordnet-synonym	Carriages
 EQUIPAGES	3	wordnet-synonym	Rigs
+EQUIPMENT	1	claude	Gear for a sport
+EQUIPMENT	2	claude	Tools for the job
+EQUIPMENT	3	claude	Bats, balls and gloves, together
 EQUIPMENT	1	wordnet-definition	Instrumentality needed for an undertaking or to perform a service
 EQUIPMENT	2	wordnet-category	Kind of instrumentality
 EQUIPMENTS	2	wordnet-category	Kinds of instrumentalities
@@ -54480,6 +54546,9 @@ ESPAGNOLE	2	wordnet-category	Kind of sauce
 ESPALIER	1	wordnet-definition	Trellis on which ornamental shrub
 ESPECIAL	1	wordnet-synonym	Particular
 ESPECIAL	1	wordnet-definition	Surpassing what is common or usual or expected
+ESPECIALLY	1	claude	Most of all
+ESPECIALLY	2	claude	In particular
+ESPECIALLY	3	claude	Above all others
 ESPECIALLY	1	wordnet-synonym	Particularly
 ESPECIALLY	1	wordnet-definition	To a distinctly greater extent or degree than is common
 ESPIONAGE	1	wordnet-definition	Systematic use of spies to get military or political secrets
@@ -55072,6 +55141,9 @@ EVALUATES	3	wordnet-synonym	Judges
 EVALUATING	1	wordnet-synonym	Measuring
 EVALUATING	1	wordnet-synonym	Assessing
 EVALUATING	3	wordnet-synonym	Judging
+EVALUATION	1	claude	Job review
+EVALUATION	2	claude	Teacher's assessment
+EVALUATION	3	claude	Checkup on performance
 EVALUATION	1	wordnet-synonym	Rating
 EVALUATION	1	wordnet-definition	Act of ascertaining or fixing the value or worth of
 EVALUATION	2	wordnet-category	Kind of judgment
@@ -55285,6 +55357,9 @@ EVERYONE	2	curated	Each and all
 EVERYPLACE	1	wordnet-definition	To or in any or all places
 EVERYQUARTER	1	wordnet-synonym	Quarterly
 EVERYQUARTER	1	wordnet-definition	In three month intervals
+EVERYTHING	1	claude	All of it
+EVERYTHING	2	claude	The whole shebang
+EVERYTHING	3	claude	"___ Everywhere All at Once"
 EVERYTHING	1	wordnet-definition	All things that are of importance to a person
 EVERYWEEK	1	wordnet-synonym	Weekly
 EVERYWHERE	1	wordnet-definition	To or in any or all places
@@ -55304,14 +55379,14 @@ EVICTION	1	wordnet-definition	Action by a landlord that compels a tenant to leav
 EVICTION	2	wordnet-category	Kind of compulsion
 EVICTION	2	wordnet-definition	Expulsion of someone from the possession of land by process of law
 EVICTIONS	2	wordnet-category	Kinds of compulsions
+EVIDENCE	1	claude	Proof in a trial
+EVIDENCE	2	claude	Fingerprints, in a mystery
+EVIDENCE	3	claude	What Sherlock gathers
 EVIDENCE	1	wordnet-synonym	Demonstrate
 EVIDENCE	1	wordnet-synonym	Grounds
 EVIDENCE	1	wordnet-synonym	Manifest
-EVIDENCE	2	wordnet-synonym	Show
-EVIDENCE	2	wordnet-synonym	Prove
 EVIDENCE	1	wordnet-definition	Your basis for belief or disbelief
 EVIDENCE	1	wordnet-definition	Stand as proof of
-EVIDENCE	3	wordnet-synonym	Tell
 EVIDENCES	1	wordnet-synonym	Demonstrates
 EVIDENCES	2	wordnet-synonym	Manifests
 EVIDENCES	2	wordnet-synonym	Shows
@@ -55588,14 +55663,14 @@ EXAMINING	1	wordnet-synonym	Studying
 EXAMINING	1	wordnet-synonym	Analyzing
 EXAMINING	2	wordnet-synonym	Seeing
 EXAMINING	3	wordnet-synonym	Probing
+EXAMPLE	1	claude	Sample to follow
+EXAMPLE	2	claude	Model to copy
+EXAMPLE	3	claude	What a role model sets
 EXAMPLE	1	wordnet-synonym	Representative
 EXAMPLE	1	wordnet-synonym	Instance
 EXAMPLE	2	wordnet-synonym	Model
 EXAMPLE	1	wordnet-definition	Item of information that is typical of a class or group
-EXAMPLE	3	wordnet-synonym	Exemplar
-EXAMPLE	2	wordnet-category	Kind of information
 EXAMPLE	2	wordnet-definition	Representative form or pattern
-EXAMPLE	3	wordnet-synonym	Lesson
 EXAMPLES	1	wordnet-synonym	Representatives
 EXAMPLES	1	wordnet-synonym	Instances
 EXAMPLES	2	wordnet-synonym	Models
@@ -55748,6 +55823,9 @@ EXCESSIVELY	1	wordnet-synonym	Too
 EXCESSIVELY	2	wordnet-synonym	Overly
 EXCESSIVELY	1	wordnet-definition	To a degree exceeding normal or proper limits
 EXCESSIVENESS	1	wordnet-definition	Immoderation as a consequence of going beyond sufficient
+EXCHANGE	1	claude	Trade one for another
+EXCHANGE	2	claude	Store's return desk activity
+EXCHANGE	3	claude	Swap places
 EXCHANGE	3	wordnet-synonym	Convert
 EXCHANGE	1	wordnet-definition	Chemical process in which one atom or ion
 EXCHANGE	1	wordnet-definition	Give to, and receive from, one another
@@ -56012,6 +56090,9 @@ EXECUTIONER	1	wordnet-definition	Official who inflicts capital punishment in pur
 EXECUTIONER	2	wordnet-category	Kind of killer
 EXECUTIONERS	2	wordnet-category	Kinds of killers
 EXECUTIONS	3	wordnet-synonym	Performances
+EXECUTIVE	1	claude	Company boss
+EXECUTIVE	2	claude	Office with a corner view
+EXECUTIVE	3	claude	Branch with the president
 EXECUTIVE	1	wordnet-definition	Having the function of carrying out plans or orders etc.
 EXECUTIVE	1	wordnet-definition	Person responsible for the administration of a business
 EXECUTIVE	3	wordnet-synonym	Administrator
@@ -56288,6 +56369,9 @@ EXISTENTIALISM	1	wordnet-definition	20th-century philosophical movement chiefly 
 EXISTENTIALIST	1	wordnet-definition	Philosopher who emphasizes freedom of choice
 EXISTENTIALIST	2	wordnet-category	Kind of philosopher
 EXISTENTIALISTS	2	wordnet-category	Kinds of philosophers
+EXISTING	1	claude	Already there
+EXISTING	2	claude	Present, as conditions
+EXISTING	3	claude	Like current customers
 EXISTS	1	claude	Is real
 EXISTS	2	claude	Has being
 EXISTS	3	claude	Lives on
@@ -56459,6 +56543,9 @@ EXPECTATION	3	wordnet-synonym	First moment
 EXPECTATION	3	wordnet-synonym	Arithmetic mean
 EXPECTATIONS	1	wordnet-synonym	Prospects
 EXPECTATIONS	2	wordnet-category	Kinds of beliefs
+EXPECTED	1	claude	Thought would happen
+EXPECTED	2	claude	Due, as a baby
+EXPECTED	3	claude	Anticipated, as a result
 EXPECTED	1	wordnet-definition	Considered likely or probable to happen or arrive
 EXPECTEDVALUE	2	wordnet-synonym	First moment
 EXPECTEDVALUE	2	wordnet-synonym	Arithmetic mean
@@ -56554,13 +56641,13 @@ EXPENSE	2	wordnet-category	Kind of cost
 EXPENSES	2	wordnet-synonym	Disbursements
 EXPENSES	2	wordnet-category	Kinds of costs
 EXPENSIVE	1	wordnet-definition	High in price or charging high prices
+EXPERIENCE	1	claude	Know-how from doing
+EXPERIENCE	2	claude	What job ads often require
+EXPERIENCE	3	claude	Memorable event
 EXPERIENCE	1	wordnet-synonym	See
 EXPERIENCE	2	wordnet-synonym	Know
 EXPERIENCE	2	wordnet-synonym	Live
 EXPERIENCE	1	wordnet-definition	Accumulation of knowledge or skill
-EXPERIENCE	3	wordnet-synonym	Have
-EXPERIENCE	3	wordnet-synonym	Get
-EXPERIENCE	2	wordnet-category	Kind of education
 EXPERIENCE	2	wordnet-definition	Content of direct observation or participation in an event
 EXPERIENCED	1	wordnet-definition	Having knowledge or skill from observation or participation
 EXPERIENCES	1	wordnet-synonym	Sees
@@ -57521,6 +57608,9 @@ FACILITATIVE	1	wordnet-definition	Freeing from difficulty or impediment
 FACILITATOR	1	wordnet-definition	Someone who makes progress easier
 FACILITATOR	2	wordnet-category	Kind of assistant
 FACILITATORS	2	wordnet-category	Kinds of assistants
+FACILITIES	1	claude	Buildings and equipment
+FACILITIES	2	claude	Gyms and pools, at a resort
+FACILITIES	3	claude	Restrooms, politely
 FACILITIES	2	wordnet-synonym	Installations
 FACILITIES	2	wordnet-category	Kinds of artifacts
 FACILITY	1	wordnet-synonym	Installation
@@ -57586,6 +57676,9 @@ FACTORIN	1	wordnet-definition	Consider as relevant when making a decision
 FACTORING	2	wordnet-category	Kind of resolution
 FACTORIZATION	2	wordnet-category	Kind of resolution
 FACTORIZATIONS	2	wordnet-category	Kinds of resolutions
+FACTORS	1	claude	Things that play a part
+FACTORS	2	claude	2 and 3, for 6
+FACTORS	3	claude	Influences on a result
 FACTORS	2	wordnet-synonym	Elements
 FACTORS	2	wordnet-synonym	Components
 FACTORS	2	wordnet-category	Kinds of causes
@@ -58902,6 +58995,9 @@ FED	2	claude	G-man, slangily
 FED	3	claude	___ up (annoyed)
 FEDAYEEN	1	wordnet-definition	Arab guerrillas who operate mainly against Israel
 FEDAYEEN	2	wordnet-category	Kind of paramilitary
+FEDERAL	1	claude	National, in the U.S.
+FEDERAL	2	claude	Like the FBI
+FEDERAL	3	claude	"Don't make a ___ case out of it"
 FEDERAL	1	wordnet-synonym	Union
 FEDERAL	1	wordnet-definition	Being of or having to do with the northern United States
 FEDERAL	1	wordnet-definition	Member of the Union Army during the American Civil War
@@ -60133,11 +60229,13 @@ FINALIZE	1	wordnet-definition	Put the last touches on
 FINALIZED	1	wordnet-synonym	Settled
 FINALIZES	2	wordnet-synonym	Settles
 FINALIZING	2	wordnet-synonym	Settling
+FINALLY	1	claude	At last
+FINALLY	2	claude	In the end
+FINALLY	3	claude	"It's about time!"
 FINALLY	1	wordnet-synonym	Eventually
 FINALLY	2	wordnet-synonym	Ultimately
 FINALLY	1	wordnet-definition	After an unspecified period of time or an especially long delay
 FINALLY	3	wordnet-synonym	Last
-FINALLY	3	wordnet-synonym	Lastly
 FINALLY	2	wordnet-definition	As the end result of a succession or process
 FINALPAYMENT	2	wordnet-synonym	Payoff
 FINALPERIOD	2	wordnet-category	Kind of part
