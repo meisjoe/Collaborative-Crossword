@@ -123,6 +123,11 @@ export class ClueBank {
         const rest = list.filter((c) => !isCategory(c));
         if (rest.length) candidates = rest;
       }
+      // Hand-written and Claude-written clues are one tier: a description from
+      // either beats a one-word synonym from either.
+      const written = candidates.filter((c) => c.source === "curated" || c.source === "claude");
+      const describedWritten = written.filter((c) => /\s/.test(c.clue.trim()) && !isCategory(c));
+      if (describedWritten.length) candidates = describedWritten;
       const best = Math.min(...candidates.map(rank));
       let from = candidates.filter((c) => rank(c) === best);
       // A description beats a one-word synonym ("Fib" for LIE) when there's a choice.
