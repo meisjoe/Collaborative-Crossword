@@ -128,7 +128,10 @@ const familiarity = new Map(
     return [w, sc === undefined ? 50 : Number(sc)];
   }),
 );
-const obscure = (w) => (familiarity.get(w) ?? 50) < OBSCURE_SCORE;
+// A word form counts as familiar as its base word (UGLIER as UGLY, CONNED as CON):
+// plurals and tenses are rarer in text than the words themselves.
+const familiar = (w) => Math.max(familiarity.get(w) ?? 50, familiarity.get(lex.lookup(w)?.inflectionOf ?? "") ?? 0);
+const obscure = (w) => familiar(w) < OBSCURE_SCORE;
 const maxObscure = opt["max-obscure"] !== undefined ? Number(opt["max-obscure"]) : MAX_OBSCURE[difficulty];
 const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
@@ -276,7 +279,7 @@ function fillOnce(rng, banned) {
 // The filler ranks very unfamiliar words lower, so they come in only when a
 // grid needs them (and then at most a few: see fillOnce).
 function withObscurePenalty(penalties) {
-  for (const [w, sc] of familiarity) if (sc < OBSCURE_SCORE) penalties.set(w, Math.max(penalties.get(w) ?? 0, 30));
+  for (const w of familiarity.keys()) if (obscure(w)) penalties.set(w, Math.max(penalties.get(w) ?? 0, 30));
   return penalties;
 }
 
