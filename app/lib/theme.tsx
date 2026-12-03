@@ -44,21 +44,41 @@ export type Theme = typeof light;
 export type Appearance = "system" | "light" | "dark";
 
 const KEY = "appearance";
-const AppearanceContext = createContext<{ preference: Appearance; setPreference: (a: Appearance) => void; scheme: "light" | "dark" }>({
+const TEXT_KEY = "clue-text-size";
+
+/** How big clue text is (for people who find it small): a multiplier on the usual sizes. */
+export type TextSize = "normal" | "large" | "larger" | "largest";
+export const TEXT_SCALE: Record<TextSize, number> = { normal: 1, large: 1.2, larger: 1.4, largest: 1.65 };
+
+const AppearanceContext = createContext<{
+  preference: Appearance;
+  setPreference: (a: Appearance) => void;
+  scheme: "light" | "dark";
+  textSize: TextSize;
+  setTextSize: (s: TextSize) => void;
+}>({
   preference: "system",
   setPreference: () => {},
   scheme: "light",
+  textSize: "normal",
+  setTextSize: () => {},
 });
 
-/** Light, dark, or follow the device. Saved on this device. */
+/** Light, dark, or follow the device; and the clue text size. Saved on this device. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const [preference, setPref] = useState<Appearance>("system");
+  const [textSize, setSize] = useState<TextSize>("normal");
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
       .then((v) => {
         if (v === "light" || v === "dark" || v === "system") setPref(v);
+      })
+      .catch(() => {});
+    AsyncStorage.getItem(TEXT_KEY)
+      .then((v) => {
+        if (v && v in TEXT_SCALE) setSize(v as TextSize);
       })
       .catch(() => {});
   }, []);
@@ -68,11 +88,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(KEY, a).catch(() => {});
   };
 
+  const setTextSize = (v: TextSize) => {
+    setSize(v);
+    AsyncStorage.setItem(TEXT_KEY, v).catch(() => {});
+  };
+
   const scheme = preference === "system" ? (system === "dark" ? "dark" : "light") : preference;
-  return <AppearanceContext.Provider value={{ preference, setPreference, scheme }}>{children}</AppearanceContext.Provider>;
+  return <AppearanceContext.Provider value={{ preference, setPreference, scheme, textSize, setTextSize }}>{children}</AppearanceContext.Provider>;
 }
 
 export const useAppearance = () => useContext(AppearanceContext);
+/** Multiply clue text sizes by this. */
+export const useTextScale = () => TEXT_SCALE[useAppearance().textSize];
 
 export function useTheme(): Theme {
   return useAppearance().scheme === "dark" ? dark : light;

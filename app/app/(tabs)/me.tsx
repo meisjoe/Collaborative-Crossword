@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { View } from "react-native";
-import { useAppearance, type Appearance } from "../../lib/theme";
+import { Text, View } from "react-native";
+import { TEXT_SCALE, useAppearance, useTheme, type Appearance, type TextSize } from "../../lib/theme";
 import { useRegions } from "../../lib/leaderboard";
 import { useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
@@ -19,7 +19,8 @@ export default function Me() {
   const { allowance } = useAllowance();
   const isAdmin = useIsAdmin();
   const router = useRouter();
-  const { preference, setPreference } = useAppearance();
+  const { preference, setPreference, textSize, setTextSize } = useAppearance();
+  const t = useTheme();
   const regions = useRegions();
   const regionName = regions.find((r) => r.code === profile?.region)?.name;
   const [methods, setMethods] = useState<{ has_password: boolean; providers: string[] } | null>(null);
@@ -85,6 +86,25 @@ export default function Me() {
           onChange={setPreference}
         />
         <Body muted style={{ fontSize: 14 }}>System follows your device's light or dark setting.</Body>
+        <Body style={{ fontWeight: "700", marginTop: 6 }}>Clue text size</Body>
+        <Chips<TextSize>
+          options={[
+            { value: "normal", label: "Normal" },
+            { value: "large", label: "Large" },
+            { value: "larger", label: "Larger" },
+            { value: "largest", label: "Largest" },
+          ]}
+          value={textSize}
+          onChange={setTextSize}
+          testID="text-size"
+        />
+        <View style={{ backgroundColor: t.selectedWord, borderRadius: 8, padding: 10 }} testID="text-size-sample">
+          <Text style={{ color: t.text, fontSize: 16 * TEXT_SCALE[textSize] }}>
+            <Text style={{ fontWeight: "700" }}>5A </Text>Tiny flash of fire
+          </Text>
+          <Text style={{ color: t.muted, fontSize: 12 * TEXT_SCALE[textSize] }}>Worth 6 pts</Text>
+        </View>
+        <Body muted style={{ fontSize: 14 }}>Makes the clue, hints and clue list bigger in puzzles.</Body>
       </Card>
       <Card>
         <Heading>Plan</Heading>

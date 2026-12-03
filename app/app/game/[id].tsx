@@ -4,7 +4,7 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-rou
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
-import { PLAYER_COLORS, useTheme } from "../../lib/theme";
+import { PLAYER_COLORS, useTextScale, useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { confirm } from "../../lib/confirm";
 import { useGroup } from "../../lib/group";
@@ -76,6 +76,7 @@ export default function GameScreen() {
 
 function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const t = useTheme();
+  const fs = useTextScale(); // clue text size (Me → Appearance)
   const router = useRouter();
   const { session, profile } = useAuth();
   const me = session!.user.id;
@@ -606,12 +607,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         <Ionicons name="chevron-back" size={22} color={t.text} />
       </Pressable>
       <Pressable style={{ flex: 1, gap: 2 }} onPress={() => select(sel.idx)}>
-        <Text style={{ color: t.text, fontSize: 16 }} testID="clue-bar">
+        <Text style={{ color: t.text, fontSize: 16 * fs }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
           {clue.clue || "(clue coming soon)"}
         </Text>
         {help.hintsFor(dir, clue.number).map((h) => (
-          <Text key={h.id} style={{ color: t.muted, fontSize: 14 }} testID="hint-text">
+          <Text key={h.id} style={{ color: t.muted, fontSize: 14 * fs }} testID="hint-text">
             Hint: {h.clue}
           </Text>
         ))}
@@ -620,11 +621,11 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
             {/* Answers of more than one word say so, left of the points. */}
             {(clue.words ?? 1) > 1 && (
               <View style={{ borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, borderWidth: 1, borderColor: t.text }} testID="word-count">
-                <Text style={{ color: t.text, fontSize: 12, fontWeight: "700" }}>{clue.words} words</Text>
+                <Text style={{ color: t.text, fontSize: 12 * fs, fontWeight: "700" }}>{clue.words} words</Text>
               </View>
             )}
             {wordValue && (
-              <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12, flexShrink: 1 }} testID="word-value">
+              <Text style={{ color: wordValue.multiplier < 1 ? t.accent : t.muted, fontSize: 12 * fs, flexShrink: 1 }} testID="word-value">
                 {wordValue.multiplier === 0
                     ? "Revealed: no points"
                     : `Worth ${wordValue.points} pts${wordValue.multiplier < 1 ? ` (was ${wordValue.base_points}: ${penaltyNote(wordValue, help.hintsFor(dir, clue.number).length)})` : ""}`}
@@ -730,13 +731,13 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     <ScrollView style={{ width: clueColumns, maxHeight: cellSize * a.n + 120 }} contentContainerStyle={{ gap: 12 }}>
       {(["across", "down"] as Dir[]).map((d) => (
         <View key={d} style={{ gap: 2 }}>
-          <Text style={{ color: t.muted, fontWeight: "700", letterSpacing: 0.8 }}>{d.toUpperCase()}</Text>
+          <Text style={{ color: t.muted, fontWeight: "700", letterSpacing: 0.8, fontSize: 14 * fs }}>{d.toUpperCase()}</Text>
           {puzzle.clues[d].map((c) => {
             const active = clue?.number === c.number && dir === d;
             return (
               <Pressable key={c.number} onPress={() => goToClue(d, c)} style={{ flexDirection: "row", gap: 6, padding: 4, borderRadius: 4, backgroundColor: active ? t.selectedWord : "transparent" }}>
-                <Text style={{ color: t.text, fontWeight: "700", width: 22, textAlign: "right" }}>{c.number}</Text>
-                <Text style={{ color: t.text, flex: 1 }}>{clueText(c)}</Text>
+                <Text style={{ color: t.text, fontWeight: "700", width: 22 * fs, textAlign: "right", fontSize: 14 * fs }}>{c.number}</Text>
+                <Text style={{ color: t.text, flex: 1, fontSize: 14 * fs }}>{clueText(c)}</Text>
               </Pressable>
             );
           })}

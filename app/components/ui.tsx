@@ -101,11 +101,14 @@ export function Chips<T extends string | number>({
   value,
   onChange,
   label,
+  testID,
 }: {
   options: { value: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
   label?: (v: T) => string;
+  /** Each chip gets `${testID}-${value}`. */
+  testID?: string;
 }) {
   const t = useTheme();
   return (
@@ -118,6 +121,7 @@ export function Chips<T extends string | number>({
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
             onPress={() => onChange(o.value)}
+            testID={testID ? `${testID}-${o.value}` : undefined}
             style={[styles.chip, { borderColor: on ? t.accent : t.line, backgroundColor: on ? t.accent : "transparent" }]}
           >
             <Text style={{ color: on ? t.accentText : t.text, fontWeight: "600" }}>{o.label}</Text>
