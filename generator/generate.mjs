@@ -20,7 +20,7 @@ import { previewHtml } from "./src/preview.js";
 import { toPuz } from "./src/puz.js";
 import { Lexicon } from "./src/lexicon.js";
 import { ClueBank } from "./src/cluebank.js";
-import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS, TARGET_SCORE } from "./src/difficulty.js";
+import { rateVocabulary, describeRating, defaultMinScore, JITTER, LEVELS, TARGET_SCORE, OBSCURE_SCORE, MAX_OBSCURE } from "./src/difficulty.js";
 import { fileURLToPath } from "node:url";
 
 const HELP = `Usage: node generate.mjs [options]
@@ -42,6 +42,8 @@ const HELP = `Usage: node generate.mjs [options]
   --max-word N        longest word allowed (default: grid size, 10 for 13+)
   --black-ratio R     share of black squares, e.g. 0.16
   --max-abbrevs N     most abbreviations (NASA, ETC) allowed in one puzzle
+  --max-obscure N     most very unfamiliar words allowed in one puzzle
+                      (default: easy 0, medium 1, hard 3, expert 4)
                       (default: about 1 per 10 answers)
   --no-abbreviations  don't use abbreviations at all
   --bank-clues        take clues from the clue bank (data/clue-bank.tsv) instead of
@@ -74,6 +76,7 @@ const { values: opt } = parseArgs({
     "bank-clues": { type: "boolean", default: false },
     "exclude-file": { type: "string", multiple: true, default: [] },
     "max-abbrevs": { type: "string" },
+    "max-obscure": { type: "string" },
     "no-abbreviations": { type: "boolean", default: false },
     title: { type: "string" },
     author: { type: "string", default: "" },
@@ -114,9 +117,19 @@ const useBank = wantClues && (opt["bank-clues"] || !process.env.ANTHROPIC_API_KE
 let bank = null; // loaded on first use
 const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : size <= 15 ? 6000 : 15000;
 const MAX_ATTEMPTS = 60;
+const OBSCURE_TRIES = 15; // grids to try for few enough unfamiliar words before taking the best
 const MAX_REVIEW_ROUNDS = 3;
 
 const lex = new Lexicon();
+// Familiarity scores, to keep very unfamiliar words to a few a puzzle.
+const familiarity = new Map(
+  fs.readFileSync(path.join(here, "data", "wordlist.txt"), "utf8").split("\n").filter(Boolean).map((l) => {
+    const [w, sc] = l.split(";");
+    return [w, sc === undefined ? 50 : Number(sc)];
+  }),
+);
+const obscure = (w) => (familiarity.get(w) ?? 50) < OBSCURE_SCORE;
+const maxObscure = opt["max-obscure"] !== undefined ? Number(opt["max-obscure"]) : MAX_OBSCURE[difficulty];
 const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   minScore: Number(opt["min-score"] ?? defaultMinScore(difficulty, size)),
   exclude: [
@@ -129,7 +142,7 @@ const words = new WordList(path.join(here, "data", "wordlist.txt"), {
   // With bank clues, the filler prefers words with a hand-written clue, then
   // words with a common-phrase or abbreviation clue, and uses the rest only
   // when the grid needs them.
-  penalties: useBank ? cluePenalties() : new Map(),
+  penalties: withObscurePenalty(useBank ? cluePenalties() : new Map()),
 });
 
 let seed = opt.seed ? Number(opt.seed) : Math.floor(Math.random() * 2 ** 31);
@@ -230,6 +243,9 @@ function fill(rng, banned) {
 }
 
 function fillOnce(rng, banned) {
+  // The grid with the fewest very unfamiliar words, if none gets under the cap.
+  let best = null;
+  let bestObscure = Infinity;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const layout = layoutFromFile ?? randomLayout(size, rng, { blackRatio, maxWordLength: maxWord });
     const res = fillGrid(layout, words, {
@@ -246,9 +262,22 @@ function fillOnce(rng, banned) {
     // Too many abbreviations makes a puzzle feel cheap; try again.
     const abbrevs = res.slots.filter((s) => lex.isAbbreviation(s.answer)).length;
     const cap = opt["max-abbrevs"] !== undefined ? Number(opt["max-abbrevs"]) : Math.max(1, Math.round(res.slots.length / 10));
-    if (abbrevs <= cap) return res;
+    if (abbrevs > cap) continue;
+    // Likewise too many very unfamiliar words: a few is fine, more feels unfair.
+    const nObscure = res.slots.filter((s) => obscure(s.answer)).length;
+    if (nObscure <= maxObscure) return res;
+    if (nObscure < bestObscure) [best, bestObscure] = [res, nObscure];
+    if (attempt >= OBSCURE_TRIES && best) break; // good enough: settle for the best so far
   }
-  return null;
+  if (best) log(`Kept a grid with ${bestObscure} very unfamiliar words (aim: ${maxObscure} or fewer).`);
+  return best;
+}
+
+// The filler ranks very unfamiliar words lower, so they come in only when a
+// grid needs them (and then at most a few: see fillOnce).
+function withObscurePenalty(penalties) {
+  for (const [w, sc] of familiarity) if (sc < OBSCURE_SCORE) penalties.set(w, Math.max(penalties.get(w) ?? 0, 30));
+  return penalties;
 }
 
 function cluePenalties() {

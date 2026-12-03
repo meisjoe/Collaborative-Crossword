@@ -24,6 +24,14 @@ export function defaultMinScore(difficulty, size) {
   return table[difficulty][col];
 }
 
+/**
+ * Hard vocabulary: words this unfamiliar (PUBERULENT, NOOTKA, ARIOSO) are fine
+ * now and then, but a puzzle gets only a few; its difficulty should come mostly
+ * from the clues. At most this many a puzzle, by level.
+ */
+export const OBSCURE_SCORE = 20;
+export const MAX_OBSCURE = { easy: 0, medium: 1, hard: 3, expert: 4 };
+
 /** How much randomness the filler adds to word preference: more = rarer words slip in. */
 export const JITTER = { easy: 10, medium: 15, hard: 15, expert: 15 };
 
