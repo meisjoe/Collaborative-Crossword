@@ -18,7 +18,19 @@ export function serviceClient() {
   let url = process.env.SUPABASE_URL;
   let key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
-    const s = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+    let s;
+    try {
+      s = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+    } catch {
+      console.error(
+        "No database to load into.\n" +
+          "For the hosted project, set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY first, e.g. in PowerShell:\n" +
+          '  $env:SUPABASE_URL = "https://<project-ref>.supabase.co"\n' +
+          '  $env:SUPABASE_SERVICE_ROLE_KEY = "<service_role key from Supabase: Project Settings -> API Keys>"\n' +
+          "For the local stack, start it with: npx supabase start",
+      );
+      process.exit(1);
+    }
     url = s.API_URL;
     key = s.SERVICE_ROLE_KEY;
   }
