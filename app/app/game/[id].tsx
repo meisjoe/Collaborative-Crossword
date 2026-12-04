@@ -177,6 +177,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       return;
     }
     cellsLoaded.current = true;
+    // Letters someone marked wrong with Check: shown crossed out for everyone.
+    supabase
+      .from("cell_marks")
+      .select("idx")
+      .eq("game_id", game.id)
+      .then(({ data }) => data && setWrong(new Set(data.map((m) => m.idx as number))));
     supabase
       .from("game_cells")
       .select("*")
@@ -224,6 +230,16 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         } else {
           const c = p.new as Cell;
           setCells((prev) => ({ ...prev, [c.idx]: c }));
+        }
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "cell_marks", filter: `game_id=eq.${game.id}` }, (p) => {
+        // Someone checked letters (marked) or a marked square changed (cleared).
+        if (p.eventType === "INSERT") {
+          const idx = (p.new as { idx: number }).idx;
+          setWrong((w) => (w.has(idx) ? w : new Set([...w, idx])));
+        } else if (p.eventType === "DELETE") {
+          const idx = (p.old as { idx: number }).idx;
+          setWrong((w) => (w.has(idx) ? new Set([...w].filter((x) => x !== idx)) : w));
         }
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${game.id}` }, (p) => setGame(p.new as Game))
@@ -473,7 +489,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     });
     if (error) return setError(friendlyError(error));
     const bad = data as number[];
-    if (action.kind === "check") setWrong(new Set(bad));
+    // Marks add to what's already crossed out (others' checks stay visible).
+    if (action.kind === "check") setWrong((w) => new Set([...w, ...bad]));
     if (!bad.length) setError(action.scope === "puzzle" ? "Everything filled in so far is correct." : "No mistakes there.");
     else if (action.kind === "clear") setError(`Cleared ${bad.length} wrong letter${bad.length > 1 ? "s" : ""}.`);
   }
