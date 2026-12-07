@@ -117,7 +117,7 @@ function PuzzlesPanel({ groupId, names }: { groupId: string; names: Record<strin
       <Heading>Group puzzles</Heading>
       {games.length === 0 && <Body muted>No puzzles yet.</Body>}
       {games.map((g) => (
-        <Pressable key={g.id} onPress={() => router.push(`/game/${g.id}`)} accessibilityRole="button">
+        <Pressable key={g.id} onPress={() => router.push(g.completed_at ? `/game/${g.id}?review=1` : `/game/${g.id}`)} accessibilityRole="button">
           <Card style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ flex: 1 }}>
               <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>

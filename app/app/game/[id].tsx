@@ -33,7 +33,8 @@ import { useShell } from "../../lib/shell";
 import { useAdminAccess } from "../../lib/admin";
 
 export default function GameScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // review: opened from the group's list of past puzzles, to look back at it.
+  const { id, review } = useLocalSearchParams<{ id: string; review?: string }>();
   const [game, setGame] = useState<Game | null>(null);
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [error, setError] = useState("");
@@ -63,6 +64,19 @@ export default function GameScreen() {
         return saved() || setError("You're offline, and this puzzle isn't saved on this device.");
       }
       if (error || !g) return setError(error ? friendlyError(error) : "This puzzle isn't available to you.");
+      // A finished group puzzle, and the group has started another since (opened
+      // from a link, a notification, a reload): go straight to the new one.
+      if (g.group_id && g.completed_at && !review) {
+        const { data: newer } = await supabase
+          .from("games")
+          .select("id")
+          .eq("group_id", g.group_id)
+          .gt("started_at", g.started_at)
+          .order("started_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (newer) return router.replace(`/game/${newer.id}`);
+      }
       const { data: p } = await supabase.from("puzzles").select("*").eq("id", g.puzzle_id).single();
       setGame(g);
       setPuzzle(p);
