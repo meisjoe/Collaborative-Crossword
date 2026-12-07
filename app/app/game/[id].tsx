@@ -24,7 +24,7 @@ import { PuzzlePicker } from "../../components/PuzzlePicker";
 import { isLocalGame, isNetworkError, useOffline } from "../../lib/offline";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
-import { SettingsCog } from "../../components/SettingsCog";
+import { GroupButton, MainMenuButton } from "../../components/PuzzleMenus";
 import { Completion, type Score } from "../../components/Completion";
 import { PotentialGauge } from "../../components/PotentialGauge";
 import { initial } from "../../lib/initial";
@@ -144,8 +144,6 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   // No bottom menu in a puzzle, so keep the keyboard and chat clear of the phone's home bar.
   const insets = useSafeAreaInsets();
   const unreadChat = unread.counts[initialGame.group_id ?? ""] ?? 0;
-  // Things waiting elsewhere (other groups' chats, friend requests): a dot on the back arrow.
-  const unreadElsewhere = unread.total - unreadChat + unread.requests > 0;
   // Group games send each letter as it's typed so everyone sees it live. Solo
   // games keep letters on the device and back them up about once a minute
   // (and when the grid is full, on leaving, and before using help).
@@ -525,42 +523,29 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     <Stack.Screen
       options={{
         title: gameTitle(puzzle, game.started_at),
-        // Back to the group (whose page has the full menu), or to Play for a solo
-        // puzzle. Always there, even when opened from a link or a reload.
+        // Phones and narrow windows (no bottom menu in a puzzle): the main menu
+        // top left. Wide windows have the sidebar instead.
         headerBackVisible: false,
-        headerLeft: () => (
-          <Pressable
-            onPress={() => router.navigate((isGroup ? `/group/${game.group_id}` : "/") as never)}
-            accessibilityRole="button"
-            accessibilityLabel={isGroup ? `Back to ${groupData.group?.name ?? "the group"}` : "Back to Play"}
-            testID="game-back"
-            hitSlop={8}
-            style={{ flexDirection: "row", alignItems: "center", paddingRight: 8, marginLeft: Platform.OS === "web" ? 8 : -4 }}
-          >
-            <Ionicons name="chevron-back" size={26} color={t.text} />
-            {unreadElsewhere && (
-              <View testID="game-back-dot" style={{ position: "absolute", top: 0, right: 6, width: 8, height: 8, borderRadius: 4, backgroundColor: t.wrong }} />
-            )}
-          </Pressable>
-        ),
+        headerLeft: shell ? undefined : () => <MainMenuButton currentGroup={game.group_id ?? null} />,
         // Long titles end in "…" rather than running under the chat and settings icons.
         headerTitle: () => (
-          <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (isGroup && !offline ? (wide ? 190 : 230) : 160)) }}>
+          <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (offline ? 110 : isGroup && !wide ? 200 : 160)) }}>
             {gameTitle(puzzle, game.started_at)}
           </Text>
         ),
+        // Top right: chat, and the group button (this group's page and settings, other groups).
         headerRight: () =>
-          isGroup && !offline ? (
+          offline ? null : (
             <View style={{ flexDirection: "row", alignItems: "center" }}>
-              {!wide && (
+              {isGroup && !wide && (
                 <Pressable onPress={() => setChatOpen((v) => !v)} style={{ paddingHorizontal: 10 }} accessibilityLabel="Chat" testID="toggle-chat">
                   <Ionicons name={chatOpen ? "grid-outline" : "chatbubbles-outline"} size={22} color={t.text} />
                   {!chatOpen && <Badge count={unreadChat} testID="chat-unread" style={{ position: "absolute", top: -6, right: 0 }} />}
                 </Pressable>
               )}
-              {!shell && <SettingsCog groupId={game.group_id!} color={t.text} />}
+              {!shell && <GroupButton groupId={game.group_id ?? null} groupName={groupData.group?.name ?? null} />}
             </View>
-          ) : null,
+          ),
       }}
     />
   );

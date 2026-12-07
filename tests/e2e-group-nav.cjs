@@ -60,12 +60,15 @@ const vis = (p, text) => p.getByText(text, { exact: true }).filter({ visible: tr
   await p.waitForURL(/\/game\//, { timeout: 20000 });
   out.push(`phone: group with a puzzle going opens ${p.url().includes(game.id) ? 'its puzzle' : 'SOMETHING ELSE: ' + p.url()}`);
   await p.getByTestId('grid').waitFor({ timeout: 20000 });
-  out.push(`phone puzzle header: chat bubble ${await p.getByTestId('toggle-chat').count() ? 'yes' : 'NO'}, cog ${await p.getByTestId('group-settings').count() ? 'yes' : 'NO'}`);
+  out.push(`phone puzzle header: chat bubble ${await p.getByTestId('toggle-chat').count() ? 'yes' : 'NO'}, menu ${await p.getByTestId('game-menu').count() ? 'yes' : 'NO'}, group button ${await p.getByTestId('game-groups').count() ? 'yes' : 'NO'}`);
   await snap(p, 'phone-puzzle-header');
+  await p.getByTestId('game-groups').click();
+  await p.getByTestId('game-groups-panel').waitFor({ timeout: 10000 });
+  await snap(p, 'phone-group-menu');
   await p.getByTestId('group-settings').click();
   await p.waitForURL(/\/settings$/, { timeout: 20000 });
   await p.getByTestId('share-invite').waitFor({ timeout: 20000 });
-  out.push('phone: cog opens group settings (colors, members, invite)');
+  out.push('phone: group button → Group settings (colors, members, invite)');
   await snap(p, 'phone-settings');
   await p.goto(BASE + '/groups', { waitUntil: 'load' });
   await p.getByTestId(`group-${idle.id}`).click();

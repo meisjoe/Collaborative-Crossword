@@ -10,7 +10,7 @@ export const PHONE_NAV = 52;
 /** A puzzle has no bottom menu (room for the grid and keyboard); its back arrow goes to the group, which has it. */
 export const hidesNav = (path: string) => path.startsWith("/game/");
 
-const ITEMS: {
+export const ITEMS: {
   label: string;
   href: string;
   icon: keyof typeof Ionicons.glyphMap;

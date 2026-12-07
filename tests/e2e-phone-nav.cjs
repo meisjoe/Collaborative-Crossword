@@ -1,6 +1,6 @@
 // Phones: the bottom menu is on every page but puzzles (group pages too) and
 // reaches every main page; it isn't pushed off the bottom of the screen. A
-// puzzle's back arrow goes to its group.
+// puzzle has a menu button and a group button in its header instead.
 //   node tests/e2e-phone-nav.cjs <screenshot folder>
 const { chromium, devices } = require('playwright');
 const { execSync } = require('child_process');
@@ -42,21 +42,36 @@ const step = (s) => console.log('✓', s);
   };
   step(`Play: ${await navOk('Play')}`);
 
-  // In a puzzle there's no bottom menu (room for the grid); a back arrow goes
-  // to the group page, which has it.
+  // In a puzzle there's no bottom menu (room for the grid): a menu button top
+  // left has the main pages, and a group button top right has the group's
+  // page and settings and your other groups.
+  const { data: grp2 } = await me.c.rpc('create_group', { group_name: 'Second Crew', member_ids: [friend.id] });
   await p.goto(`${BASE}/game/${game.id}`, { waitUntil: 'load' });
   await p.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   await p.waitForTimeout(800);
   if (await p.getByTestId('phone-nav').count()) throw new Error('puzzle still shows the bottom menu');
-  const back = p.getByTestId('game-back');
-  await back.waitFor({ timeout: 10000 });
-  const bb = await back.boundingBox();
-  step(`in a puzzle: no bottom menu, back arrow at top left (${Math.round(bb.x)},${Math.round(bb.y)})`);
+  const mb = await p.getByTestId('game-menu').boundingBox(), gb = await p.getByTestId('game-groups').boundingBox();
+  step(`in a puzzle: no bottom menu; menu button at (${Math.round(mb.x)},${Math.round(mb.y)}), group button at (${Math.round(gb.x)},${Math.round(gb.y)})`);
   await p.screenshot({ path: `${OUT}/phone-nav-puzzle.png` });
-  await back.click();
-  await p.waitForURL(new RegExp(`/group/${grp.id}`), { timeout: 15000 });
-  step(`back arrow → group page (${await navOk('group page')})`);
-  await p.screenshot({ path: `${OUT}/phone-nav-group.png` });
+  await p.getByTestId('game-menu').click();
+  await p.getByTestId('game-menu-panel').waitFor({ timeout: 10000 });
+  await p.screenshot({ path: `${OUT}/phone-nav-menu.png` });
+  await p.getByTestId('game-menu-leaders').click();
+  await p.waitForURL(/\/leaders/, { timeout: 15000 });
+  step(`menu → Leaders (${await navOk('leaders')})`);
+  await p.goto(`${BASE}/game/${game.id}`, { waitUntil: 'load' });
+  await p.getByTestId('game-groups').click();
+  await p.getByTestId(`game-groups-${grp2.id}`).waitFor({ timeout: 10000 });
+  if (await p.getByTestId(`game-groups-${grp.id}`).count()) throw new Error('current group listed under Switch group');
+  await p.screenshot({ path: `${OUT}/phone-nav-groups.png` });
+  await p.getByTestId(`game-groups-${grp2.id}`).click();
+  await p.waitForURL(new RegExp(`/group/${grp2.id}`), { timeout: 15000 });
+  step('group button → switch to Second Crew');
+  await p.goto(`${BASE}/game/${game.id}`, { waitUntil: 'load' });
+  await p.getByTestId('game-groups').click();
+  await p.getByTestId('game-groups-page').click();
+  await p.waitForURL(new RegExp(`/group/${grp.id}$`), { timeout: 15000 });
+  step(`group button → Group page (${await navOk('group page')})`);
   for (const [id, url, check] of [
     ['nav-leaders', /\/leaders/, 'my-row'],
     ['nav-groups', /\/groups/, null],
