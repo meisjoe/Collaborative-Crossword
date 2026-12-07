@@ -1,6 +1,6 @@
 // Opening a finished group puzzle after the group has started a new one goes
 // straight to the new one, except from the group's list of past puzzles
-// (?review=1), which shows the old one.
+// or the Play tab's Solved list (?review=1), which show the old one.
 //   node tests/e2e-skip-finished.cjs
 const { chromium, devices } = require('playwright');
 const { execSync } = require('child_process');
@@ -49,6 +49,15 @@ const step = (s) => console.log('✓', s);
   await p.waitForTimeout(2500);
   if (!p.url().includes(oldGame.id)) throw new Error('past-puzzles list did not show the old puzzle: ' + p.url());
   step('from the group\'s past puzzles → shows the old one');
+
+  // From the Play tab's Solved list too: the old puzzle, with its scores card.
+  await p.goto(`${BASE}/`, { waitUntil: 'load' });
+  await p.getByTestId(`play-game-${oldGame.id}`).click();
+  await p.waitForURL(/review=1/, { timeout: 15000 });
+  await p.getByTestId('completion').waitFor({ timeout: 20000 });
+  await p.waitForTimeout(1500);
+  if (!p.url().includes(oldGame.id)) throw new Error('Play tab solved puzzle went elsewhere: ' + p.url());
+  step('from the Play tab\'s Solved list → the old puzzle, Solved card showing');
 
   // A finished puzzle with nothing newer stays put.
   await admin.from('games').update({ completed_at: new Date().toISOString() }).eq('id', newGame.id);

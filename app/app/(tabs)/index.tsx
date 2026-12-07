@@ -65,7 +65,8 @@ export default function Play() {
       ))}
       {done.length > 0 && <Heading>Solved</Heading>}
       {done.map((g) => (
-        <GameItem key={g.id} g={g} onPress={() => router.push(`/game/${g.id}`)} />
+        // review: show this finished puzzle and its scores, not the group's newer one.
+        <GameItem key={g.id} g={g} onPress={() => router.push(`/game/${g.id}?review=1`)} />
       ))}
       {games.length === 0 && <Body muted>No puzzles yet. Start one above!</Body>}
       <View style={{ height: 8, backgroundColor: t.bg }} />
@@ -76,7 +77,7 @@ export default function Play() {
 function GameItem({ g, onPress }: { g: GameRow; onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressable onPress={onPress} accessibilityRole="button">
+    <Pressable onPress={onPress} accessibilityRole="button" testID={`play-game-${g.id}`}>
       <Card style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ flex: 1, gap: 2 }}>
           <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>
