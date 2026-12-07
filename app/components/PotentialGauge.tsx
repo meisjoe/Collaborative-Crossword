@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTheme } from "../lib/theme";
-import { initial } from "../lib/initial";
 import type { Dir } from "../lib/puzzle";
 import type { Cell, Clue, Puzzle } from "../lib/types";
 import type { WordValue } from "../lib/help";
@@ -81,21 +80,12 @@ export function PotentialGauge({ puzzle, cellsOf, cells, valueOf, names, colors,
           <View key={r.id} style={{ flex: r.pts, backgroundColor: colors[r.id] ?? t.muted }} />
         ))}
       </View>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 10, rowGap: 2, alignItems: "center" }}>
+      {/* Just the standing; everyone's numbers are a tap away. */}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
         <Text style={{ color: t.text, fontSize: 12, fontWeight: "700" }} testID="potential-leader">
           {line}
         </Text>
-        {totals.map((r, i) => (
-          <View key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 3 }} testID={`potential-${i}`}>
-            <Text style={{ color: t.muted, fontSize: 11, fontWeight: "700" }}>{i + 1}.</Text>
-            <View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: colors[r.id] ?? t.muted, alignItems: "center", justifyContent: "center" }}>
-              <Text style={{ color: "#fff", fontSize: 8, fontWeight: "800" }}>{initial(names[r.id])}</Text>
-            </View>
-            <Text style={{ color: t.text, fontSize: 12, fontWeight: r.id === me ? "800" : "600", fontVariant: ["tabular-nums"] }}>{r.pts}</Text>
-          </View>
-        ))}
-        <Text style={{ color: t.muted, fontSize: 11 }}>potential pts</Text>
-        <Ionicons name="chevron-forward" size={12} color={t.muted} style={{ marginLeft: -6 }} />
+        <Ionicons name="chevron-forward" size={12} color={t.muted} />
       </View>
       {open && (
         <Modal visible transparent animationType={Platform.OS === "web" ? "none" : "fade"} onRequestClose={() => setOpen(false)}>

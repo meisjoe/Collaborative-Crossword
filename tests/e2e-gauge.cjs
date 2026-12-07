@@ -57,10 +57,8 @@ const step = (s) => console.log('✓', s);
   for (const i of across[0]) await p.keyboard.type(sol[i]);
   await p.waitForTimeout(800);
   step(`after Maya's word: "${(await p.getByTestId('potential-gauge').innerText()).replace(/\n+/g, ' ')}"`);
-  if (!/Maya|M/.test(await p.getByTestId('potential-gauge').innerText())) throw new Error("Maya's word should count");
   await p.screenshot({ path: `${OUT}/gauge-phone-2.png` });
-  const firstPlace = await p.getByTestId('potential-0').innerText();
-  if (!firstPlace.includes('R')) throw new Error(`leader should be first, got "${firstPlace}"`);
+  if (/\d+\.\s/.test(await p.getByTestId('potential-gauge').innerText())) throw new Error('gauge should show just the standing, not the ranked numbers');
 
   // Tap the gauge: everyone's points so far, all three members.
   await p.getByTestId('potential-gauge').click();
@@ -68,6 +66,7 @@ const step = (s) => console.log('✓', s);
   const rows = await p.getByTestId('potential-scores').getByTestId(/^score-\d+$/).allInnerTexts();
   step(`tap the gauge: ${rows.map((r) => r.replace(/\s+/g, ' ')).join(' | ')}`);
   if (rows.length !== 3 || !/Riddler/.test(rows[0])) throw new Error('expected all three members, The Riddler first');
+  if (!rows.some((r) => /You.*1 word/.test(r.replace(/\s+/g, ' ')))) throw new Error("Maya's word should count");
   await p.screenshot({ path: `${OUT}/gauge-scores.png` });
   await p.getByTestId('potential-close').click();
   await p.getByTestId('potential-scores').waitFor({ state: 'detached' });
