@@ -1,5 +1,6 @@
-// Phones: the bottom menu is on every page (puzzles and group pages too) and
-// reaches every main page; it isn't pushed off the bottom of the screen.
+// Phones: the bottom menu is on every page but puzzles (group pages too) and
+// reaches every main page; it isn't pushed off the bottom of the screen. A
+// puzzle's back arrow goes to its group.
 //   node tests/e2e-phone-nav.cjs <screenshot folder>
 const { chromium, devices } = require('playwright');
 const { execSync } = require('child_process');
@@ -41,22 +42,21 @@ const step = (s) => console.log('✓', s);
   };
   step(`Play: ${await navOk('Play')}`);
 
-  // In a puzzle, the menu is still there, and gets you to the leaderboard.
+  // In a puzzle there's no bottom menu (room for the grid); a back arrow goes
+  // to the group page, which has it.
   await p.goto(`${BASE}/game/${game.id}`, { waitUntil: 'load' });
   await p.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
   await p.waitForTimeout(800);
-  // In a puzzle it's tucked behind a "Menu" handle under the keyboard.
-  await p.getByTestId('phone-nav-handle').waitFor({ timeout: 10000 });
-  const hb = await p.getByTestId('phone-nav-handle').boundingBox();
-  step(`in a puzzle: menu tucked away, handle at ${Math.round(hb.y)}–${Math.round(hb.y + hb.height)} of ${vh}`);
+  if (await p.getByTestId('phone-nav').count()) throw new Error('puzzle still shows the bottom menu');
+  const back = p.getByTestId('game-back');
+  await back.waitFor({ timeout: 10000 });
+  const bb = await back.boundingBox();
+  step(`in a puzzle: no bottom menu, back arrow at top left (${Math.round(bb.x)},${Math.round(bb.y)})`);
   await p.screenshot({ path: `${OUT}/phone-nav-puzzle.png` });
-  await p.getByTestId('phone-nav-handle').click();
-  step(`tap the handle: ${await navOk('puzzle, opened')} (over the keyboard)`);
-  await p.screenshot({ path: `${OUT}/phone-nav-puzzle-open.png` });
-  await p.getByTestId('phone-nav-hide').click();
-  await p.getByTestId('phone-nav-handle').waitFor();
-  step('Hide tucks it away again');
-  await p.getByTestId('phone-nav-handle').click();
+  await back.click();
+  await p.waitForURL(new RegExp(`/group/${grp.id}`), { timeout: 15000 });
+  step(`back arrow → group page (${await navOk('group page')})`);
+  await p.screenshot({ path: `${OUT}/phone-nav-group.png` });
   for (const [id, url, check] of [
     ['nav-leaders', /\/leaders/, 'my-row'],
     ['nav-groups', /\/groups/, null],

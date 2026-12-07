@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { usePathname, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -8,9 +7,8 @@ import { useUnread } from "../lib/unread";
 
 /** Height of the bar itself, not counting the phone's home-indicator space under it. */
 export const PHONE_NAV = 52;
-/** In a puzzle the menu is tucked away behind a slim handle this tall, to leave room for the grid and keyboard. */
-export const PHONE_NAV_HANDLE = 24;
-export const isTucked = (path: string) => path.startsWith("/game/");
+/** A puzzle has no bottom menu (room for the grid and keyboard); its back arrow goes to the group, which has it. */
+export const hidesNav = (path: string) => path.startsWith("/game/");
 
 const ITEMS: {
   label: string;
@@ -59,9 +57,8 @@ const ITEMS: {
 
 /**
  * Phones and narrow windows: the bottom menu, on every page (puzzles and group
- * pages too, not only the five main ones), so any page is one tap away. In a
- * puzzle it's tucked behind a slim "Menu" handle under the keyboard, and slides
- * up over the keyboard when tapped.
+ * pages too, not only the five main ones), so any page is one tap away.
+ * Puzzles leave it out: their back arrow goes to the group page, which has it.
  */
 export function PhoneNav() {
   const t = useTheme();
@@ -70,89 +67,17 @@ export function PhoneNav() {
   const { total, requests } = useUnread();
   const badge = (label: string) => (label === "Groups" ? total : label === "Friends" ? requests : 0);
   const insets = useSafeAreaInsets();
-  const tucked = isTucked(path);
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path]);
-
-  if (tucked && !open) {
-    return (
-      <Pressable
-        onPress={() => setOpen(true)}
-        accessibilityRole="button"
-        accessibilityLabel="Show the menu"
-        testID="phone-nav-handle"
-        style={{
-          height: PHONE_NAV_HANDLE + insets.bottom,
-          paddingBottom: insets.bottom,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 4,
-          backgroundColor: t.card,
-          borderTopWidth: 1,
-          borderTopColor: t.line,
-        }}
-      >
-        <Ionicons name="chevron-up" size={14} color={t.muted} />
-        <Text style={{ color: t.muted, fontSize: 12, fontWeight: "600" }}>
-          Menu
-        </Text>
-        {total + requests > 0 && (
-          <View
-            style={{
-              width: 8,
-              height: 8,
-              borderRadius: 4,
-              backgroundColor: t.wrong,
-            }}
-          />
-        )}
-      </Pressable>
-    );
-  }
+  if (hidesNav(path)) return null;
   return (
     <View
-      style={[
-        {
-          backgroundColor: t.card,
-          borderTopWidth: 1,
-          borderTopColor: t.line,
-          paddingBottom: insets.bottom,
-        },
-        tucked && {
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: 20,
-          shadowColor: "#000",
-          shadowOpacity: 0.15,
-          shadowRadius: 10,
-          elevation: 10,
-        },
-      ]}
+      style={{
+        backgroundColor: t.card,
+        borderTopWidth: 1,
+        borderTopColor: t.line,
+        paddingBottom: insets.bottom,
+      }}
       testID="phone-nav"
     >
-      {tucked && (
-        <Pressable
-          onPress={() => setOpen(false)}
-          accessibilityRole="button"
-          accessibilityLabel="Hide the menu"
-          testID="phone-nav-hide"
-          style={{
-            height: 22,
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 4,
-          }}
-        >
-          <Ionicons name="chevron-down" size={14} color={t.muted} />
-          <Text style={{ color: t.muted, fontSize: 12, fontWeight: "600" }}>
-            Hide
-          </Text>
-        </Pressable>
-      )}
       <View style={{ flexDirection: "row" }} accessibilityRole="tablist">
         {ITEMS.map((item) => {
           const active = item.match(path);

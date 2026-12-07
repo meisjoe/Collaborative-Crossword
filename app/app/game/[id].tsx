@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
@@ -139,7 +140,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       return next;
     });
   }
-  const unreadChat = useUnread().counts[initialGame.group_id ?? ""] ?? 0;
+  const unread = useUnread();
+  // No bottom menu in a puzzle, so keep the keyboard and chat clear of the phone's home bar.
+  const insets = useSafeAreaInsets();
+  const unreadChat = unread.counts[initialGame.group_id ?? ""] ?? 0;
+  // Things waiting elsewhere (other groups' chats, friend requests): a dot on the back arrow.
+  const unreadElsewhere = unread.total - unreadChat + unread.requests > 0;
   // Group games send each letter as it's typed so everyone sees it live. Solo
   // games keep letters on the device and back them up about once a minute
   // (and when the grid is full, on leaving, and before using help).
@@ -519,9 +525,27 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     <Stack.Screen
       options={{
         title: gameTitle(puzzle, game.started_at),
+        // Back to the group (whose page has the full menu), or to Play for a solo
+        // puzzle. Always there, even when opened from a link or a reload.
+        headerBackVisible: false,
+        headerLeft: () => (
+          <Pressable
+            onPress={() => router.navigate((isGroup ? `/group/${game.group_id}` : "/") as never)}
+            accessibilityRole="button"
+            accessibilityLabel={isGroup ? `Back to ${groupData.group?.name ?? "the group"}` : "Back to Play"}
+            testID="game-back"
+            hitSlop={8}
+            style={{ flexDirection: "row", alignItems: "center", paddingRight: 8, marginLeft: Platform.OS === "web" ? 8 : -4 }}
+          >
+            <Ionicons name="chevron-back" size={26} color={t.text} />
+            {unreadElsewhere && (
+              <View testID="game-back-dot" style={{ position: "absolute", top: 0, right: 6, width: 8, height: 8, borderRadius: 4, backgroundColor: t.wrong }} />
+            )}
+          </Pressable>
+        ),
         // Long titles end in "…" rather than running under the chat and settings icons.
         headerTitle: () => (
-          <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (isGroup && !offline ? (wide ? 140 : 180) : 110)) }}>
+          <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (isGroup && !offline ? (wide ? 190 : 230) : 160)) }}>
             {gameTitle(puzzle, game.started_at)}
           </Text>
         ),
@@ -541,11 +565,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     />
   );
 
+  const homeBar = insets.bottom > 0 ? <View style={{ height: insets.bottom, backgroundColor: t.bg }} /> : null;
+
   if (chatOpen && isGroup && !wide && !offline) {
     return (
       <>
         {header}
         <Chat groupId={game.group_id!} gameId={game.id} names={groupData.names} colors={groupData.colors} />
+        {homeBar}
       </>
     );
   }
@@ -780,6 +807,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {nextPicker}
         </View>
         {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+        {homeBar}
       </>
     );
   }
@@ -811,6 +839,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         )}
       </View>
       {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+      {homeBar}
     </>
   );
 }

@@ -5,7 +5,7 @@
 import { Platform, useWindowDimensions } from "react-native";
 import { useAuth } from "./auth";
 import { usePathname } from "expo-router";
-import { PHONE_NAV, PHONE_NAV_HANDLE, isTucked } from "../components/PhoneNav";
+import { PHONE_NAV, hidesNav } from "../components/PhoneNav";
 
 export const SHELL_MIN = 1024;
 export const SIDEBAR = 272;
@@ -20,7 +20,7 @@ export function useShell() {
     shell,
     // The room a screen actually has, beside the sidebar and under the top bar.
     width: shell ? width - SIDEBAR : width,
-    // (Phones and narrow windows: less the bottom menu.)
-    height: shell ? height - TOPBAR : session && !secondStep ? height - (isTucked(path) ? PHONE_NAV_HANDLE : PHONE_NAV) : height,
+    // (Phones and narrow windows: less the bottom menu, which puzzles leave out.)
+    height: shell ? height - TOPBAR : session && !secondStep ? height - (hidesNav(path) ? 0 : PHONE_NAV) : height,
   };
 }
