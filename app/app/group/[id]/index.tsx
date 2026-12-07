@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, View } from "react-native";
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { supabase } from "../../../lib/supabase";
 import { useAuth } from "../../../lib/auth";
@@ -19,7 +19,6 @@ import { SettingsCog } from "../../../components/SettingsCog";
 import { gameTitle } from "../../../lib/title";
 import { useUnread } from "../../../lib/unread";
 import { useShell } from "../../../lib/shell";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Scoreboard, type Score } from "../../../components/Completion";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
@@ -85,9 +84,10 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
   const router = useRouter();
   const { allowance } = useAllowance();
   const [games, setGames] = useState<GameRow[]>([]);
-  // A solved puzzle tapped open: its final scores, shown right in the list.
+  // A solved puzzle tapped: its final scores, in a popup.
   const [shown, setShown] = useState<string | null>(null);
   const [scores, setScores] = useState<Record<string, Score[]>>({});
+  const shownGame = games.find((g) => g.id === shown);
   const toggle = (gameId: string) => {
     if (shown === gameId) return setShown(null);
     setShown(gameId);
@@ -128,15 +128,14 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
       <Heading>Group puzzles</Heading>
       {games.length === 0 && <Body muted>No puzzles yet.</Body>}
       {games.map((g) => (
-        <Card key={g.id} style={{ gap: 10 }}>
-          <Pressable
-            // In progress: join in. Solved: show its final scores here (the puzzle itself is a tap further).
-            onPress={() => (g.completed_at ? toggle(g.id) : router.push(`/game/${g.id}`))}
-            accessibilityRole="button"
-            accessibilityState={g.completed_at ? { expanded: shown === g.id } : undefined}
-            testID={`group-game-${g.id}`}
-            style={{ flexDirection: "row", alignItems: "center" }}
-          >
+        <Pressable
+          key={g.id}
+          // In progress: join in. Solved: a popup with its final scores (and a way into the puzzle).
+          onPress={() => (g.completed_at ? toggle(g.id) : router.push(`/game/${g.id}`))}
+          accessibilityRole="button"
+          testID={`group-game-${g.id}`}
+        >
+          <Card style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ flex: 1 }}>
               <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>
               <Body muted style={{ fontSize: 14 }}>
@@ -145,22 +144,31 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
               </Body>
             </View>
             <Body style={{ color: g.completed_at ? t.success : t.accent, fontWeight: "600" }}>{g.completed_at ? "Solved" : "Join in"}</Body>
-            {g.completed_at && <Ionicons name={shown === g.id ? "chevron-up" : "chevron-down"} size={18} color={t.muted} style={{ marginLeft: 6 }} />}
-          </Pressable>
-          {shown === g.id && (
-            <View style={{ gap: 8 }} testID={`group-game-scores-${g.id}`}>
-              {!scores[g.id] ? (
-                <Body muted style={{ fontSize: 14 }}>Loading scores…</Body>
-              ) : scores[g.id].length === 0 ? (
-                <Body muted style={{ fontSize: 14 }}>No points scored on this one.</Body>
-              ) : (
-                <Scoreboard rows={scores[g.id]} me={me} colors={colors} title="FINAL SCORES" />
-              )}
-              <Button small kind="secondary" title="Open puzzle" onPress={() => router.push(`/game/${g.id}?review=1`)} testID={`open-game-${g.id}`} />
-            </View>
-          )}
-        </Card>
+          </Card>
+        </Pressable>
       ))}
+      {shownGame && (
+        <Modal visible transparent animationType={Platform.OS === "web" ? "none" : "fade"} onRequestClose={() => setShown(null)}>
+          <Pressable style={{ flex: 1, backgroundColor: "#0006", justifyContent: "center", padding: 16 }} onPress={() => setShown(null)} accessibilityLabel="Close">
+            <Pressable onPress={() => {}} style={{ width: "100%", maxWidth: 380, maxHeight: "80%", alignSelf: "center", backgroundColor: t.card, borderColor: t.line, borderWidth: 1, borderRadius: 16 }} testID={`group-game-scores-${shownGame.id}`}>
+              <ScrollView contentContainerStyle={{ padding: 18, gap: 10 }}>
+                <Body style={{ fontSize: 18, fontWeight: "800" }}>{gameTitle(shownGame.puzzles, shownGame.started_at)}</Body>
+                {!scores[shownGame.id] ? (
+                  <Body muted style={{ fontSize: 14 }}>Loading scores…</Body>
+                ) : scores[shownGame.id].length === 0 ? (
+                  <Body muted style={{ fontSize: 14 }}>No points scored on this one.</Body>
+                ) : (
+                  <Scoreboard rows={scores[shownGame.id]} me={me} colors={colors} title="FINAL SCORES" />
+                )}
+                <Button small kind="secondary" title="Open puzzle" onPress={() => { setShown(null); router.push(`/game/${shownGame.id}?review=1`); }} testID={`open-game-${shownGame.id}`} />
+                <Pressable onPress={() => setShown(null)} accessibilityRole="button" testID="group-game-scores-close" style={{ alignSelf: "center", paddingVertical: 6, paddingHorizontal: 16 }}>
+                  <Body style={{ color: t.accent, fontWeight: "700" }}>Close</Body>
+                </Pressable>
+              </ScrollView>
+            </Pressable>
+          </Pressable>
+        </Modal>
+      )}
     </View>
   );
 }
