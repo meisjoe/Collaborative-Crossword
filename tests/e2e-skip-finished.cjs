@@ -43,7 +43,8 @@ const step = (s) => console.log('✓', s);
   step('old finished puzzle → straight to the new one');
 
   await p.goto(`${BASE}/group/${grp.id}`, { waitUntil: 'load' });
-  await p.getByText('Solved', { exact: true }).first().click();
+  await p.getByTestId(`group-game-${oldGame.id}`).click();
+  await p.getByTestId(`open-game-${oldGame.id}`).click();
   await p.waitForURL(/review=1/, { timeout: 15000 });
   await p.waitForTimeout(2500);
   if (!p.url().includes(oldGame.id)) throw new Error('past-puzzles list did not show the old puzzle: ' + p.url());

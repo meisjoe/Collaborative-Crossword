@@ -24,14 +24,16 @@ export type Score = {
 };
 
 /** Group puzzles: everyone who scored on this puzzle, most points first. */
-function Scoreboard({
+export function Scoreboard({
   rows,
   me,
   colors,
+  title = "THIS PUZZLE",
 }: {
   rows: Score[];
   me: string;
   colors: Record<string, string>;
+  title?: string;
 }) {
   const t = useTheme();
   if (!rows.length) return null;
@@ -55,7 +57,7 @@ function Scoreboard({
           letterSpacing: 0.8,
         }}
       >
-        THIS PUZZLE
+        {title}
       </Text>
       {rows.map((r, i) => {
         const mine = r.user_id === me;

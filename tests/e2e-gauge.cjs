@@ -61,6 +61,30 @@ const step = (s) => console.log('✓', s);
   await p.screenshot({ path: `${OUT}/gauge-phone-2.png` });
   const firstPlace = await p.getByTestId('potential-0').innerText();
   if (!firstPlace.includes('R')) throw new Error(`leader should be first, got "${firstPlace}"`);
+
+  // Tap the gauge: everyone's points so far, all three members.
+  await p.getByTestId('potential-gauge').click();
+  await p.getByTestId('potential-scores').waitFor({ timeout: 10000 });
+  const rows = await p.getByTestId('potential-scores').getByTestId(/^score-\d+$/).allInnerTexts();
+  step(`tap the gauge: ${rows.map((r) => r.replace(/\s+/g, ' ')).join(' | ')}`);
+  if (rows.length !== 3 || !/Riddler/.test(rows[0])) throw new Error('expected all three members, The Riddler first');
+  await p.screenshot({ path: `${OUT}/gauge-scores.png` });
+  await p.getByTestId('potential-close').click();
+  await p.getByTestId('potential-scores').waitFor({ state: 'detached' });
+
+  // Finish it, then on the group page a solved puzzle opens to its final scores.
+  await fill(rival, across);
+  await p.getByTestId('completion').waitFor({ timeout: 20000 });
+  await p.goto(`${BASE}/group/${grp.id}`, { waitUntil: 'load' });
+  await p.getByTestId(`group-game-${game.id}`).click();
+  await p.getByTestId(`group-game-scores-${game.id}`).getByTestId('scoreboard').waitFor({ timeout: 15000 });
+  const finals = await p.getByTestId(`group-game-scores-${game.id}`).getByTestId(/^score-\d+$/).allInnerTexts();
+  step(`group page, tap the solved puzzle: ${finals.map((r) => r.replace(/\s+/g, ' ')).join(' | ')}`);
+  await p.getByTestId(`group-game-scores-${game.id}`).scrollIntoViewIfNeeded();
+  await p.screenshot({ path: `${OUT}/group-final-scores.png` });
+  await p.getByTestId(`open-game-${game.id}`).click();
+  await p.waitForURL(new RegExp(`/game/${game.id}\\?review=1`), { timeout: 15000 });
+  step('Open puzzle → the finished puzzle');
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
   await b.close();
 })().catch((e) => { console.error('FAILED', e.message.split('\n')[0]); console.log(errs.join('\n')); process.exit(1); });
