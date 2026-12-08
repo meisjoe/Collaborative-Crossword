@@ -30,6 +30,7 @@ import { PotentialGauge } from "../../components/PotentialGauge";
 import { ClueSheet } from "../../components/ClueSheet";
 import { ReportClue } from "../../components/ReportClue";
 import { resultGrid, resultText, shareText } from "../../lib/shareResult";
+import { RaceStandings, useRace } from "../../components/Race";
 import { initial } from "../../lib/initial";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
@@ -172,6 +173,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       setReported(new Set(((data as { dir: string; number: number }[]) ?? []).map((f) => `${f.dir}${f.number}`))),
     );
   }, [offline, initialGame.id]);
+  // A race: everyone's progress, refreshed every few seconds.
+  const { race } = useRace(initialGame.race_id, game.completed_at);
   const unread = useUnread();
   // No bottom menu in a puzzle, so keep the keyboard and chat clear of the phone's home bar.
   const insets = useSafeAreaInsets();
@@ -672,14 +675,17 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </View>
   );
   // The activity dots, with the potential-points gauge just below.
-  const status = gauge ? (
-    <View style={{ gap: 6 }}>
-      {statusRow}
-      {gauge}
-    </View>
-  ) : (
-    statusRow
-  );
+  const raceStrip = race && <RaceStandings race={race} compact onPress={() => router.push(`/race/${race.id}`)} />;
+  const status =
+    gauge || raceStrip ? (
+      <View style={{ gap: 6 }}>
+        {statusRow}
+        {raceStrip}
+        {gauge}
+      </View>
+    ) : (
+      statusRow
+    );
 
   const wordValue = clue ? help.valueOf(dir, clue.number) : undefined;
   const helpMenu = (
@@ -875,6 +881,16 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       }
     >
       {game.daily && <Button title="Daily leaderboard" onPress={() => router.push("/daily")} testID="completion-daily" />}
+      {race && (
+        <Button
+          title={(() => {
+            const mine = race.racers.find((r) => r.is_me);
+            return mine?.place ? `Race: you came #${mine.place} · see standings` : "Race standings";
+          })()}
+          onPress={() => router.push(`/race/${race.id}`)}
+          testID="completion-race"
+        />
+      )}
       {nextControls}
     </Completion>
   );

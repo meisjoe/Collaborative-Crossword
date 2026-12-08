@@ -20,6 +20,7 @@ import { gameTitle } from "../../../lib/title";
 import { useUnread } from "../../../lib/unread";
 import { useShell } from "../../../lib/shell";
 import { Scoreboard, type Score } from "../../../components/Completion";
+import { RaceCard } from "../../../components/Race";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -125,6 +126,7 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
           Starting uses one of your puzzles; everyone else joins free. {describeAllowance(allowance)}
         </Body>
       </Card>
+      <RaceCard groupId={groupId} />
       <Heading>Group puzzles</Heading>
       {games.length === 0 && <Body muted>No puzzles yet.</Body>}
       {games.map((g) => (

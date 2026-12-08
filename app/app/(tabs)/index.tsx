@@ -18,6 +18,7 @@ type GameRow = {
   completed_at: string | null;
   group_id: string | null;
   daily: string | null;
+  race_id: string | null;
   puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null;
   groups: { name: string } | null;
 };
@@ -33,7 +34,7 @@ export default function Play() {
     useCallback(() => {
       supabase
         .from("games")
-        .select("id, started_at, completed_at, group_id, daily, puzzles(title, size, difficulty, difficulty_score), groups(name)")
+        .select("id, started_at, completed_at, group_id, daily, race_id, puzzles(title, size, difficulty, difficulty_score), groups(name)")
         .order("started_at", { ascending: false })
         .limit(20)
         .then(({ data }) => data && setGames(data as any));
@@ -85,7 +86,7 @@ function GameItem({ g, onPress }: { g: GameRow; onPress: () => void }) {
         <View style={{ flex: 1, gap: 2 }}>
           <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at, g.daily)}</Body>
           <Body muted style={{ fontSize: 14 }}>
-            {g.groups ? `With ${g.groups.name}` : "Solo"}{g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""}
+            {g.groups ? `With ${g.groups.name}` : g.race_id ? "Race" : g.daily ? "Daily puzzle" : "Solo"}{g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""}
           </Body>
         </View>
         <Body style={{ color: g.completed_at ? t.success : t.accent, fontWeight: "600" }}>{g.completed_at ? "Solved" : "Continue"}</Body>
