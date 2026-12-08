@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useTheme } from "../lib/theme";
@@ -8,6 +8,7 @@ import type { Message } from "../lib/types";
 import { NO_LINKS_MESSAGE, containsLink } from "../lib/safety";
 import { Button, ErrorText } from "./ui";
 import { useUnread } from "../lib/unread";
+import { MessageMenu } from "./MessageMenu";
 
 /**
  * A group's chat. One running conversation per group; messages sent during a
@@ -33,6 +34,12 @@ export function Chat({
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const list = useRef<FlatList<Message>>(null);
+  // Tap someone else's message to react or report it.
+  const [menuFor, setMenuFor] = useState<Message | null>(null);
+  const [reported, setReported] = useState<Set<number>>(new Set());
+  useEffect(() => {
+    supabase.rpc("my_message_reports", { g: groupId }).then(({ data }) => data && setReported(new Set(data as number[])));
+  }, [groupId]);
   const { showing } = useUnread();
   // While this chat is on screen its messages count as read.
   useEffect(() => showing(groupId), [groupId, showing]);
@@ -54,6 +61,11 @@ export function Chat({
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` }, (p) => {
         const m = p.new as Message;
         setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
+      })
+      // A moderator removed a message.
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "messages", filter: `group_id=eq.${groupId}` }, (p) => {
+        const id = (p.old as { id: number }).id;
+        setMessages((prev) => prev.filter((x) => x.id !== id));
       })
       .subscribe((st) => {
         // Back after a dropped connection: fetch what was missed.
@@ -100,13 +112,30 @@ export function Chat({
           const mine = item.user_id === me;
           const who = item.user_id ? names[item.user_id] ?? "Former member" : "Former member";
           return (
-            <View style={[styles.bubble, mine ? { alignSelf: "flex-end", backgroundColor: t.accent } : { alignSelf: "flex-start", backgroundColor: t.card, borderColor: t.line, borderWidth: 1 }]}>
+            <Pressable
+              disabled={mine}
+              onPress={() => setMenuFor(item)}
+              onLongPress={() => setMenuFor(item)}
+              accessibilityHint={mine ? undefined : "React or report"}
+              testID={`message-${item.id}`}
+              style={[styles.bubble, mine ? { alignSelf: "flex-end", backgroundColor: t.accent } : { alignSelf: "flex-start", backgroundColor: t.card, borderColor: t.line, borderWidth: 1 }]}
+            >
               {!mine && <Text style={{ color: (item.user_id && colors?.[item.user_id]) || t.muted, fontSize: 12, fontWeight: "700" }}>{who}</Text>}
               <Text style={{ color: mine ? t.accentText : t.text, fontSize: 15 }}>{item.body}</Text>
-            </View>
+              {reported.has(item.id) && <Text style={{ color: t.muted, fontSize: 11 }}>You reported this</Text>}
+            </Pressable>
           );
         }}
       />
+      {menuFor && (
+        <MessageMenu
+          message={menuFor}
+          who={menuFor.user_id ? names[menuFor.user_id] ?? "Former member" : "Former member"}
+          reported={reported.has(menuFor.id)}
+          onClose={() => setMenuFor(null)}
+          onReported={() => setReported((s) => new Set([...s, menuFor.id]))}
+        />
+      )}
       <ErrorText>{error}</ErrorText>
       <View style={[styles.row, { borderTopColor: t.line }]}>
         <TextInput

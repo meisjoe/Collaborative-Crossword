@@ -19,6 +19,7 @@ const MESSAGES: Record<string, string> = {
   not_a_player: "You're not part of this puzzle.",
   no_more_hints: "No more hints for this word.",
   color_taken: "Someone in this group already has that color.",
+  cannot_report_yourself: "You can't report your own message.",
   too_many_reports: "You've sent a lot of reports today. Thanks! Try again tomorrow.",
   links_not_allowed_in_name: "Names can't contain links or web addresses.",
   links_not_allowed: "Links aren't allowed in chat. Emojis are fine!",

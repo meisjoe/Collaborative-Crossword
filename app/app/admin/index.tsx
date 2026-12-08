@@ -33,6 +33,7 @@ export default function AdminHome() {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState<AdminUserRow[] | null>(null);
   const [error, setError] = useState("");
+  const [openReports, setOpenReports] = useState<number | null>(null);
   const [stock, setStock] = useState<{ level: string; published: number; unseen_for_busiest: number; queued: number; target: number }[]>([]);
 
   useFocusEffect(
@@ -41,6 +42,13 @@ export default function AdminHome() {
       supabase.rpc("admin_overview", { tz: adminTz() }).then(({ data, error }) => (error ? setError(friendlyError(error)) : setOverview(data as Overview)));
       supabase.rpc("admin_puzzle_stock").then(({ data }) => setStock((data as any[]) ?? []));
     }, [isAdmin]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!canModerate) return;
+      supabase.rpc("admin_open_chat_reports").then(({ data }) => setOpenReports((data as number) ?? 0));
+    }, [canModerate]),
   );
 
   useEffect(() => {
@@ -74,6 +82,15 @@ export default function AdminHome() {
         </Body>
       )}
       {clues}
+      {canModerate && (
+        <Card>
+          <Heading>Chat reports</Heading>
+          <Body testID="open-chat-reports">
+            {openReports == null ? "…" : openReports === 0 ? "Nothing waiting" : `${openReports} message${openReports === 1 ? "" : "s"} waiting for review`}
+          </Body>
+          <Button kind={openReports ? "primary" : "secondary"} title="Review chat reports" onPress={() => router.push("/admin/reports")} testID="admin-chat-reports" />
+        </Card>
+      )}
       {isAdmin && (
       <Card>
         <Heading>Support</Heading>
