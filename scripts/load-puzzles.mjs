@@ -2,6 +2,9 @@
 //
 //   node scripts/load-puzzles.mjs generator/puzzles
 //
+// Safe to run again: a puzzle whose answer grid is already in the database is
+// skipped, so loading the same folder twice adds nothing the second time.
+//
 // Uses the local Supabase stack by default. For a hosted project set
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (keep that key secret: it
 // bypasses all security rules). The puzzle worker reuses loadIpuzFile().
@@ -86,9 +89,22 @@ function convert(ipuz) {
   };
 }
 
+export const readIpuz = (file) => convert(JSON.parse(fs.readFileSync(file, "utf8")));
+
+// Answer grids already in the database (solution -> puzzle id), to skip repeats.
+export async function existingSolutions(db) {
+  const seen = new Map();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("puzzle_solutions").select("puzzle_id, solution").order("puzzle_id").range(from, from + 999);
+    if (error) throw new Error(`Couldn't read existing puzzles: ${error.message}`);
+    for (const r of data) seen.set(r.solution, r.puzzle_id);
+    if (data.length < 1000) return seen;
+  }
+}
+
 // Adds one puzzle to the library; returns its id.
-export async function loadIpuzFile(db, file) {
-  const { puzzle, solution, words } = convert(JSON.parse(fs.readFileSync(file, "utf8")));
+export async function loadIpuzFile(db, file, parsed = readIpuz(file)) {
+  const { puzzle, solution, words } = parsed;
   const { data, error } = await db.from("puzzles").insert(puzzle).select("id").single();
   if (error) throw new Error(`${file}: ${error.message}`);
   const { error: e2 } = await db.from("puzzle_solutions").insert({ puzzle_id: data.id, solution });
@@ -105,10 +121,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     process.exit(1);
   }
   const db = serviceClient();
+  const seen = await existingSolutions(db);
   let loaded = 0;
+  const skipped = [];
   for (const file of findIpuz(dir)) {
-    await loadIpuzFile(db, file);
+    const parsed = readIpuz(file);
+    if (seen.has(parsed.solution)) {
+      skipped.push(path.relative(dir, file));
+      continue;
+    }
+    seen.set(parsed.solution, await loadIpuzFile(db, file, parsed));
     loaded++;
   }
-  console.log(`Loaded ${loaded} puzzles`);
+  console.log(`Loaded ${loaded} new puzzle${loaded === 1 ? "" : "s"}.`);
+  if (skipped.length) console.log(`Skipped ${skipped.length} already in the database${skipped.length <= 10 ? `: ${skipped.join(", ")}` : ""}.`);
 }

@@ -6,7 +6,7 @@ Solve crosswords together or alone, on iPhone, Android and the web.
 app/          Expo (React Native) app: one codebase for iOS, Android and web
 supabase/     Backend: database, security rules, live updates (Supabase)
 generator/    Puzzle generator (grids, word list, clue bank or AI clues; writes .puz and .ipuz)
-scripts/      load-puzzles.mjs: puts generated puzzles into the database
+scripts/      load-puzzles.mjs: puts generated puzzles into the database (skips ones already there)
               puzzle-worker.mjs: makes new puzzles when players run out
               make-admin.mjs: gives an account admin access
 tests/        Backend tests (run against a local Supabase)
