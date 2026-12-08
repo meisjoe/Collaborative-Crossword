@@ -10,6 +10,7 @@ import { useStaffRole } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useOffline } from "../../lib/offline";
 import { SignInMethods } from "../../components/SignInMethods";
+import { MyStats } from "../../components/MyStats";
 import { useSignOutHere } from "../../lib/signout";
 import { confirm } from "../../lib/confirm";
 import { friendlyError } from "../../lib/errors";
@@ -48,6 +49,7 @@ export default function Me() {
 
   return (
     <Screen>
+      {off.online && <MyStats />}
       <Card>
         <Heading>Account</Heading>
         <Body testID="me-name">{profile?.display_name}</Body>
