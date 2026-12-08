@@ -6,7 +6,7 @@ import { useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { describeAllowance, useAllowance } from "../../lib/play";
-import { useIsAdmin } from "../../lib/admin";
+import { useStaffRole } from "../../lib/admin";
 import { Body, Button, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useOffline } from "../../lib/offline";
 import { SignInMethods } from "../../components/SignInMethods";
@@ -17,7 +17,7 @@ import { friendlyError } from "../../lib/errors";
 export default function Me() {
   const { profile, session } = useAuth();
   const { allowance } = useAllowance();
-  const isAdmin = useIsAdmin();
+  const staffRole = useStaffRole();
   const router = useRouter();
   const { preference, setPreference, textSize, setTextSize } = useAppearance();
   const t = useTheme();
@@ -116,7 +116,7 @@ export default function Me() {
         <Body muted style={{ fontSize: 14 }}>Questions, problems or ideas? Write to us and we'll reply here.</Body>
         <Button kind="secondary" title="Contact support" onPress={() => router.push("/support")} testID="contact-support" />
       </Card>
-      {isAdmin && <Button title="Admin" onPress={() => router.push("/admin")} testID="open-admin" />}
+      {staffRole && <Button title={staffRole === "admin" ? "Admin" : "Staff tools"} onPress={() => router.push("/admin")} testID="open-admin" />}
       <Button kind="secondary" title="Sign out" onPress={signOutHere} testID="sign-out" />
     </Screen>
   );

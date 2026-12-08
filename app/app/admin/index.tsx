@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { useFocusEffect, useRouter } from "expo-router";
+import { Stack, useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
-import { PERIODS, PERIOD_NOW, adminTz, useAdminAccess, type AdminUserRow, type Period } from "../../lib/admin";
+import { PERIODS, PERIOD_NOW, ROLE_NAME, adminTz, atLeast, useStaffAccess, type AdminUserRow, type Period } from "../../lib/admin";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../components/ui";
 import { adminGate, Stat } from "../../components/AdminBits";
 
@@ -17,12 +17,16 @@ type Overview = {
   periods: Record<Period, { new_accounts: number; active_players: number; puzzles_started: number; puzzles_solved: number; paid_starts: number; new_puzzles_made: number }>;
 };
 
-/** Admin home: totals, the support inbox, and every account by how much they play. */
+/**
+ * Staff home. Admins: totals, the support inbox, excluded words, clues and
+ * every account. Moderators: clues and accounts. Clue editors: clues.
+ */
 export default function AdminHome() {
   const t = useTheme();
   const router = useRouter();
-  const access = useAdminAccess();
-  const isAdmin = access === "ok";
+  const { access, role } = useStaffAccess("clue_editor");
+  const isAdmin = access === "ok" && role === "admin";
+  const canModerate = access === "ok" && atLeast(role, "moderator");
   const [overview, setOverview] = useState<Overview | null>(null);
   const [statPeriod, setStatPeriod] = useState<Period>("day");
   const [listPeriod, setListPeriod] = useState<Period | "all">("week");
@@ -40,31 +44,49 @@ export default function AdminHome() {
   );
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!canModerate) return;
     const timer = setTimeout(async () => {
       const { data, error } = await supabase.rpc("admin_users", { search: search.trim(), period: listPeriod, tz: adminTz(), lim: 100 });
       if (error) return setError(friendlyError(error));
       setUsers(data as AdminUserRow[]);
     }, 250);
     return () => clearTimeout(timer);
-  }, [isAdmin, search, listPeriod]);
+  }, [canModerate, search, listPeriod]);
 
   const gate = adminGate(access);
   if (gate) return gate;
   const p = overview?.periods[statPeriod];
 
+  const clues = (
+    <Card>
+      <Heading>Clues</Heading>
+      <Body muted style={{ fontSize: 14 }}>Clues players flagged or struggle with. You can also flag a clue from the clue bar while solving.</Body>
+      <Button kind={isAdmin ? "secondary" : "primary"} title="Clues to review" onPress={() => router.push("/admin/clues")} testID="admin-clues" />
+    </Card>
+  );
+
   return (
     <Screen>
+      <Stack.Screen options={{ title: isAdmin ? "Admin" : "Staff tools" }} />
+      {!isAdmin && (
+        <Body muted style={{ fontSize: 14 }} testID="staff-role">
+          You're a {ROLE_NAME[role!]}.{canModerate ? " You can look up accounts and give free access or credits, ban, and change names." : ""}
+        </Body>
+      )}
+      {clues}
+      {isAdmin && (
       <Card>
         <Heading>Support</Heading>
         <Body testID="open-tickets">
           {overview ? `${overview.open_tickets} open conversation${overview.open_tickets === 1 ? "" : "s"}` : "…"}
         </Body>
         <Button title="Open support inbox" onPress={() => router.push("/admin/support")} testID="admin-inbox" />
-        <Button kind="secondary" title="Clues to review" onPress={() => router.push("/admin/clues")} testID="admin-clues" />
         <Button kind="secondary" title="Excluded words" onPress={() => router.push("/admin/words")} testID="admin-words" />
       </Card>
+      )}
 
+      {isAdmin && (
+        <>
       <Card>
         <Heading>Puzzles ready</Heading>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -104,6 +126,10 @@ export default function AdminHome() {
         <Body muted style={{ fontSize: 13 }}>Days and weeks follow this device's clock ({adminTz()}). Weeks start Monday.</Body>
       </Card>
 
+        </>
+      )}
+
+      {canModerate && (
       <Card>
         <Heading>Accounts</Heading>
         <Field label="Search by name, email or friend code" value={search} onChangeText={setSearch} autoCapitalize="none" testID="admin-search" />
@@ -130,7 +156,7 @@ export default function AdminHome() {
               <View style={{ flex: 1 }}>
                 <Text style={{ color: t.text, fontSize: 16, fontWeight: "600" }}>
                   {u.display_name}
-                  {u.is_admin ? <Text style={{ color: t.accent }}> · admin</Text> : null}
+                  {u.staff_role ? <Text style={{ color: t.accent }}> · {ROLE_NAME[u.staff_role]}</Text> : null}
                   {u.banned ? <Text style={{ color: t.wrong }}> · banned</Text> : null}
                 </Text>
                 <Text style={{ color: t.muted, fontSize: 13 }} numberOfLines={1}>
@@ -145,6 +171,7 @@ export default function AdminHome() {
           ))
         )}
       </Card>
+      )}
     </Screen>
   );
 }

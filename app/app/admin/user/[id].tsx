@@ -8,28 +8,35 @@ import { confirm } from "../../../lib/confirm";
 import { timeAgo } from "../../../lib/play";
 import {
   PERIODS,
+  RANK,
+  ROLE_NAME,
   adminTz,
   bucketLabel,
   describeAction,
   shortDate,
-  useAdminAccess,
+  useStaffAccess,
   type AdminUserDetail,
+  type StaffRole,
   type Period,
   type Ticket,
   type UsageRow,
 } from "../../../lib/admin";
 import { Body, Button, Card, Chips, ErrorText, Field, Heading, Loading, Screen } from "../../../components/ui";
 import { adminGate, Stat } from "../../../components/AdminBits";
+import { useAuth } from "../../../lib/auth";
 
 type Length = "7" | "30" | "365" | "custom" | "forever";
 
-/** One account, for support: plan, usage, and admin actions. */
+/** One account, for support: plan, usage, and staff actions (moderators and admins). */
 export default function AdminUser() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const t = useTheme();
   const router = useRouter();
-  const access = useAdminAccess();
-  const isAdmin = access === "ok";
+  const { access, role: myRole } = useStaffAccess("moderator");
+  const ok = access === "ok";
+  const isAdmin = ok && myRole === "admin";
+  const { session } = useAuth();
+  const [staffPick, setStaffPick] = useState<StaffRole | "none">("none");
   const [user, setUser] = useState<AdminUserDetail | null>(null);
   const [period, setPeriod] = useState<Period>("day");
   const [usage, setUsage] = useState<UsageRow[] | null>(null);
@@ -47,22 +54,24 @@ export default function AdminUser() {
   const load = useCallback(async () => {
     const [{ data, error }, { data: tk }] = await Promise.all([
       supabase.rpc("admin_user_detail", { u: id }),
-      supabase.rpc("admin_tickets", { want_status: "all", for_user: id }),
+      // The support inbox is for admins.
+      isAdmin ? supabase.rpc("admin_tickets", { want_status: "all", for_user: id }) : Promise.resolve({ data: [] }),
     ]);
     if (error) return setError(friendlyError(error));
     setUser(data as AdminUserDetail);
+    setStaffPick((data as AdminUserDetail).staff_role ?? "none");
     setTickets((tk as Ticket[]) ?? []);
-  }, [id]);
+  }, [id, isAdmin]);
 
   useEffect(() => {
-    if (isAdmin) load();
-  }, [isAdmin, load]);
+    if (ok) load();
+  }, [ok, load]);
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!ok) return;
     setUsage(null);
     supabase.rpc("admin_user_usage", { u: id, period, tz: adminTz() }).then(({ data }) => setUsage((data as UsageRow[]) ?? []));
-  }, [isAdmin, id, period]);
+  }, [ok, id, period]);
 
   async function act(key: string, fn: string, args: Record<string, unknown>, message: string) {
     setError("");
@@ -79,6 +88,8 @@ export default function AdminUser() {
   if (gate) return gate;
   if (!user) return error ? <Screen><ErrorText>{error}</ErrorText></Screen> : <Loading />;
 
+  // Moderators act on players: not on themselves, and not on staff at their level or above.
+  const canAct = isAdmin || (user.id !== session?.user.id && (!user.staff_role || RANK[user.staff_role] < RANK[myRole!]));
   const days = length === "forever" ? null : length === "custom" ? parseInt(customDays, 10) : parseInt(length, 10);
   const daysValid = days === null || (Number.isInteger(days) && days > 0);
   const maxUsage = Math.max(1, ...(usage ?? []).map((r) => r.started + r.joined));
@@ -115,7 +126,7 @@ export default function AdminUser() {
           <Text style={{ color: t.wrong, fontWeight: "700", fontSize: 16 }} testID="banned-banner">
             Banned {shortDate(user.banned_at)}: {user.ban_reason}
           </Text>
-          <Button kind="secondary" title="Unban" busy={busy === "unban"} onPress={() => act("unban", "admin_unban", {}, "Account unbanned. They can sign in again and rejoin groups by invite.")} testID="unban" />
+          {canAct && <Button kind="secondary" title="Unban" busy={busy === "unban"} onPress={() => act("unban", "admin_unban", {}, "Account unbanned. They can sign in again and rejoin groups by invite.")} testID="unban" />}
         </Card>
       )}
       <ErrorText>{error}</ErrorText>
@@ -125,7 +136,7 @@ export default function AdminUser() {
         <Heading>Account</Heading>
         <Body style={{ fontWeight: "700" }}>
           {user.display_name}
-          {user.is_admin ? <Text style={{ color: t.accent }}> · admin</Text> : null}
+          {user.staff_role ? <Text style={{ color: t.accent }} testID="admin-user-role"> · {ROLE_NAME[user.staff_role]}</Text> : null}
         </Body>
         <Body muted style={{ fontSize: 14 }}>
           {user.email}
@@ -134,13 +145,20 @@ export default function AdminUser() {
           {"\n"}In {user.groups} group{user.groups === 1 ? "" : "s"} · {user.friends} friend{user.friends === 1 ? "" : "s"}
           {"\n"}Two-factor: <Text testID="admin-two-factor">{user.two_factor ? "on" : "off"}</Text>
         </Body>
+        {canAct && (
         <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-end" }}>
           <View style={{ flex: 1 }}>
             <Field label="Change name" value={newName} onChangeText={setNewName} placeholder={user.display_name} maxLength={40} testID="admin-new-name" />
           </View>
           <Button title="Change" busy={busy === "rename"} disabled={!newName.trim() || newName.trim() === user.display_name} onPress={rename} testID="admin-rename" />
         </View>
-        {user.two_factor && !user.is_admin && (
+        )}
+        {!canAct && (
+          <Body muted style={{ fontSize: 14 }} testID="cannot-act">
+            {user.id === session?.user.id ? "This is your own account: moderators can't change it here." : "Moderators can't change other staff at their level or above."}
+          </Body>
+        )}
+        {isAdmin && user.two_factor && !user.is_admin && (
           <Button
             small
             kind="danger"
@@ -163,6 +181,8 @@ export default function AdminUser() {
         </Body>
       </Card>
 
+      {canAct && (
+        <>
       <Card>
         <Heading>Give free unlimited puzzles</Heading>
         <Chips<Length>
@@ -177,7 +197,7 @@ export default function AdminUser() {
           onChange={setLength}
         />
         {length === "custom" && <Field label="Days" value={customDays} onChangeText={(v) => setCustomDays(v.replace(/\D/g, ""))} keyboardType="number-pad" testID="custom-days" />}
-        <Field label="Note (optional, only admins see it)" value={note} onChangeText={setNote} maxLength={200} testID="access-note" />
+        <Field label="Note (optional, only staff see it)" value={note} onChangeText={setNote} maxLength={200} testID="access-note" />
         <Button title="Give free access" onPress={giveAccess} busy={busy === "access"} disabled={!daysValid || user.gift_until === "forever"} testID="give-access" />
         {user.gift_until === "forever" && <Body muted style={{ fontSize: 14 }}>They already have free access with no end date.</Body>}
         {user.gift_until && user.gift_until !== "forever" && <Body muted style={{ fontSize: 14 }}>More days are added after their current free access ends.</Body>}
@@ -203,6 +223,9 @@ export default function AdminUser() {
           />
         </View>
       </Card>
+
+        </>
+      )}
 
       <Card>
         <Heading>Puzzles</Heading>
@@ -241,6 +264,7 @@ export default function AdminUser() {
         </Body>
       </Card>
 
+      {isAdmin && (
       <Card>
         <Heading>Support</Heading>
         {tickets.length === 0 ? (
@@ -255,24 +279,54 @@ export default function AdminUser() {
           ))
         )}
       </Card>
+      )}
 
-      {!user.banned_at && !user.is_admin && (
+      {/* Staff role: admins choose who's a clue editor or moderator (admins themselves are made from the command line). */}
+      {isAdmin && !user.is_admin && (
+        <Card>
+          <Heading>Staff role</Heading>
+          <Body muted style={{ fontSize: 14 }}>
+            Clue editors can flag and rewrite clues. Moderators can also give free access and credits, ban, and change names. Both need two-factor on to use their tools.
+          </Body>
+          <Chips<StaffRole | "none">
+            options={[
+              { value: "none", label: "None" },
+              { value: "clue_editor", label: "Clue editor" },
+              { value: "moderator", label: "Moderator" },
+            ]}
+            value={staffPick}
+            onChange={setStaffPick}
+          />
+          <Button
+            kind="secondary"
+            title="Save role"
+            busy={busy === "role"}
+            disabled={staffPick === (user.staff_role ?? "none")}
+            onPress={() =>
+              act("role", "admin_set_staff_role", { new_role: staffPick === "none" ? null : staffPick }, staffPick === "none" ? "No longer staff." : `Now a ${ROLE_NAME[staffPick]}.`)
+            }
+            testID="save-staff-role"
+          />
+        </Card>
+      )}
+
+      {canAct && !user.banned_at && !user.is_admin && (
         <Card>
           <Heading>Ban account</Heading>
           <Body muted style={{ fontSize: 14 }}>
             Signs them out everywhere and stops them signing in. They leave their groups (ownership passes to the most active member) and drop off the leaderboards. You can unban later.
           </Body>
-          <Field label="Reason (only admins see it)" value={reason} onChangeText={setReason} maxLength={300} testID="ban-reason" />
+          <Field label="Reason (only staff see it)" value={reason} onChangeText={setReason} maxLength={300} testID="ban-reason" />
           <Button kind="danger" title="Ban account" busy={busy === "ban"} disabled={!reason.trim()} onPress={ban} testID="ban" />
         </Card>
       )}
 
       {user.actions.length > 0 && (
         <Card>
-          <Heading>Admin history</Heading>
+          <Heading>Staff history</Heading>
           {user.actions.map((a, i) => (
             <Body key={i} style={{ fontSize: 14 }}>
-              {describeAction(a)} <Text style={{ color: t.muted }}>· {a.by ?? "admin"} · {timeAgo(a.at)}</Text>
+              {describeAction(a)} <Text style={{ color: t.muted }}>· {a.by ?? "staff"} · {timeAgo(a.at)}</Text>
             </Body>
           ))}
         </Card>

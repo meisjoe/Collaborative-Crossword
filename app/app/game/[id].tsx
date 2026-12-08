@@ -133,8 +133,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   offRef.current = off;
   const local = isLocalGame(initialGame.id);
   const offline = local || !off.online;
-  // Admins (with two-factor on, like every admin tool) can flag a clue for a rewrite right from the clue bar.
-  const isAdmin = useAdminAccess() === "ok" && !local;
+  // Staff who edit clues (with two-factor on, like every staff tool) can flag a clue for a rewrite right from the clue bar.
+  const isAdmin = useAdminAccess("clue_editor") === "ok" && !local;
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   useEffect(() => {
     if (!isAdmin) return;

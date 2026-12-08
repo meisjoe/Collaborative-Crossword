@@ -3,28 +3,54 @@ import { getCalendars } from "expo-localization";
 import { supabase } from "./supabase";
 import { useAuth } from "./auth";
 
-/** Whether the signed-in account is an admin. (The server checks every admin action too.) */
-export function useIsAdmin() {
+/**
+ * Staff roles, lowest first. Clue editors flag and rewrite clues; moderators
+ * can also give free access and credits, ban, and change names; admins can do
+ * everything. (The server checks every action too.)
+ */
+export type StaffRole = "clue_editor" | "moderator" | "admin";
+export const RANK: Record<StaffRole, number> = { clue_editor: 1, moderator: 2, admin: 3 };
+export const ROLE_NAME: Record<StaffRole, string> = { clue_editor: "clue editor", moderator: "moderator", admin: "admin" };
+export const atLeast = (role: StaffRole | null | undefined, min: StaffRole) => !!role && RANK[role] >= RANK[min];
+
+/** The signed-in account's staff role, if any (null: none; undefined: still checking). */
+export function useStaffRole() {
   const { session } = useAuth();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [role, setRole] = useState<StaffRole | null | undefined>(undefined);
   useEffect(() => {
-    if (!session) return setIsAdmin(null);
-    supabase.rpc("am_i_admin").then(({ data }) => setIsAdmin(!!data));
+    if (!session) return setRole(null);
+    supabase.rpc("am_i_staff").then(({ data }) => setRole((data as StaffRole) ?? null));
   }, [session]);
-  return isAdmin;
+  return role;
 }
 
-/** Can this account use admin tools right now? Admins need two-factor on. */
-export function useAdminAccess() {
+/** Whether the account has any staff role (the "Admin" menu entry). */
+export function useIsAdmin() {
+  const role = useStaffRole();
+  return role === undefined ? null : !!role;
+}
+
+/**
+ * Can this account use a staff tool that needs at least `min` right now?
+ * Staff need two-factor on. `role` is the account's own role, for pages that
+ * show more to higher roles.
+ */
+export function useStaffAccess(min: StaffRole = "admin") {
   const { session } = useAuth();
-  const [access, setAccess] = useState<"loading" | "no" | "needs-two-factor" | "ok">("loading");
+  const [state, setState] = useState<{ access: "loading" | "no" | "needs-two-factor" | "ok"; role: StaffRole | null }>({ access: "loading", role: null });
   useEffect(() => {
     if (!session) return;
-    supabase.rpc("my_security_status").then(({ data }) =>
-      setAccess(!data?.is_admin ? "no" : !data.two_factor ? "needs-two-factor" : "ok"),
-    );
-  }, [session]);
-  return access;
+    supabase.rpc("my_security_status").then(({ data }) => {
+      const role = (data?.staff_role as StaffRole) ?? null;
+      setState({ role, access: !atLeast(role, min) ? "no" : !data.two_factor ? "needs-two-factor" : "ok" });
+    });
+  }, [session, min]);
+  return state;
+}
+
+/** Can this account use admin tools right now? (Full admins; see useStaffAccess for lower roles.) */
+export function useAdminAccess(min: StaffRole = "admin") {
+  return useStaffAccess(min).access;
 }
 
 /** Days and weeks in admin stats follow this device's clock. */
@@ -50,6 +76,7 @@ export type AdminUserRow = {
   plan: string;
   banned: boolean;
   is_admin: boolean;
+  staff_role: StaffRole | null;
 };
 
 export type UsageRow = { bucket: string; started: number; joined: number; solved: number; free: number; paid: number };
@@ -76,6 +103,7 @@ export type AdminUserDetail = {
   free_per_day: number;
   groups: number;
   friends: number;
+  staff_role: StaffRole | null;
   totals: { started: number; joined: number; solved: number };
   actions: { action: string; details: Record<string, unknown>; at: string; by: string | null }[];
 };
@@ -114,6 +142,7 @@ const ACTION_WORDS: Record<string, (d: any) => string> = {
   unban: () => "Unbanned",
   support_reply: () => "Replied to support",
   reset_two_factor: () => "Reset two-factor",
+  staff_role: (d) => (d.to ? `Made ${ROLE_NAME[d.to as StaffRole]}` : `Removed as ${ROLE_NAME[d.from as StaffRole] ?? "staff"}`),
   rename: (d) => `Changed name from “${d.from}” to “${d.to}”`,
 };
 export const describeAction = (a: AdminUserDetail["actions"][number]) => (ACTION_WORDS[a.action]?.(a.details) ?? a.action);

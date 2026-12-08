@@ -24,7 +24,7 @@ export async function redeemRecoveryCode(code: string) {
   await supabase.auth.refreshSession(); // the token no longer asks for an app code
 }
 
-export type SecurityStatus = { two_factor: boolean; recovery_codes_left: number; is_admin: boolean };
+export type SecurityStatus = { two_factor: boolean; recovery_codes_left: number; is_admin: boolean; staff_role: string | null };
 export async function securityStatus() {
   const { data, error } = await supabase.rpc("my_security_status");
   if (error) throw error;

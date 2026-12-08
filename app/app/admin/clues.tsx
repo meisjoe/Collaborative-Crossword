@@ -83,7 +83,7 @@ function ReviewRow({ r, onDone }: { r: Review; onDone: () => void }) {
 /** Clues players struggle with, and how ratings have changed from play data. */
 export default function AdminClues() {
   const t = useTheme();
-  const access = useAdminAccess();
+  const access = useAdminAccess("clue_editor");
   const [review, setReview] = useState<Review[] | null>(null);
   const [changes, setChanges] = useState<Change[]>([]);
   const [error, setError] = useState("");

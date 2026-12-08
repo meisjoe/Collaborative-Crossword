@@ -176,8 +176,8 @@ export default function TwoFactor() {
             </View>
           )}
           <Button kind="secondary" title="Make new recovery codes" onPress={newCodes} busy={busy} testID="new-recovery-codes" />
-          {status.is_admin ? (
-            <Body muted style={{ fontSize: 14 }}>Admin accounts must keep two-factor on.</Body>
+          {status.is_admin || status.staff_role ? (
+            <Body muted style={{ fontSize: 14 }}>Staff accounts must keep two-factor on.</Body>
           ) : (
             <Button kind="danger" title="Turn off two-factor" onPress={turnOff} busy={busy} testID="turn-off-two-factor" />
           )}
@@ -188,7 +188,7 @@ export default function TwoFactor() {
           <Body>
             Adds a second step when you sign in: a 6-digit code from an authenticator app on your phone. Someone who learns your password still can't get in.
           </Body>
-          {status.is_admin && <Body style={{ color: t.wrong }}>Admin accounts need two-factor to use admin tools.</Body>}
+          {(status.is_admin || status.staff_role) && <Body style={{ color: t.wrong }}>Staff accounts need two-factor to use staff tools.</Body>}
           <Button title="Set up two-factor" onPress={start} busy={busy} testID="setup-two-factor" />
         </Card>
       )}

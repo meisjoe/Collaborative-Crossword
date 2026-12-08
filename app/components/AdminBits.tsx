@@ -16,7 +16,7 @@ export function Stat({ label, value, testID }: { label: string; value: number | 
 export function NotAdmin() {
   return (
     <Screen>
-      <Body>This page is for admins only.</Body>
+      <Body>This page isn't open to your account.</Body>
     </Screen>
   );
 }
@@ -27,7 +27,7 @@ export function AdminNeedsTwoFactor() {
     <Screen>
       <Card>
         <Heading>Turn on two-factor first</Heading>
-        <Body>Admin tools can ban accounts and give away free access, so admin accounts need two-factor authentication.</Body>
+        <Body>Staff tools can change clues, ban accounts and give away free access, so staff accounts need two-factor authentication.</Body>
         <Button title="Set up two-factor" onPress={() => router.push("/two-factor")} testID="admin-setup-two-factor" />
       </Card>
     </Screen>

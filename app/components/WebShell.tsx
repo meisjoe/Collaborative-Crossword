@@ -8,7 +8,7 @@ import { supabase } from "../lib/supabase";
 import { useAuth } from "../lib/auth";
 import { useAppearance, useTheme, type Appearance } from "../lib/theme";
 import { useUnread } from "../lib/unread";
-import { useIsAdmin } from "../lib/admin";
+import { useStaffRole } from "../lib/admin";
 import { useSignOutHere } from "../lib/signout";
 import { SIDEBAR, TOPBAR } from "../lib/shell";
 import { gameTitle } from "../lib/title";
@@ -82,7 +82,7 @@ function AccountMenu() {
   const router = useRouter();
   const path = usePathname();
   const { profile, session } = useAuth();
-  const isAdmin = useIsAdmin();
+  const staffRole = useStaffRole();
   const { preference, setPreference } = useAppearance();
   const signOut = useSignOutHere();
   const [open, setOpen] = useState(false);
@@ -131,7 +131,7 @@ function AccountMenu() {
             {item("person-circle-outline", "Account & settings", () => go("/me"), "menu-account")}
             {item("notifications-outline", "Notifications", () => go("/notifications"), "menu-notifications")}
             {item("help-circle-outline", "Help & support", () => go("/support"), "menu-support")}
-            {isAdmin && item("shield-checkmark-outline", "Admin", () => go("/admin"), "menu-admin")}
+            {staffRole && item("shield-checkmark-outline", staffRole === "admin" ? "Admin" : "Staff tools", () => go("/admin"), "menu-admin")}
             <View style={{ paddingHorizontal: 14, paddingVertical: 8, gap: 6 }}>
               <Text style={{ color: t.muted, fontSize: 13 }}>Appearance</Text>
               <Chips<Appearance>
