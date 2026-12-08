@@ -217,6 +217,7 @@ export function Completion({
   colors = {},
   celebrate,
   onHide,
+  onShare,
   children,
 }: {
   time: string;
@@ -227,11 +228,14 @@ export function Completion({
   colors?: Record<string, string>;
   celebrate: boolean;
   onHide: () => void;
+  /** Share a spoiler-free result; says whether it was shared or copied. */
+  onShare?: () => Promise<"shared" | "copied">;
   children?: React.ReactNode;
 }) {
   const t = useTheme();
   const [h, setH] = useState(0);
   const [calm, setCalm] = useState(false);
+  const [shareNote, setShareNote] = useState("");
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled?.()
       .then((r) => r && setCalm(true))
@@ -338,6 +342,25 @@ export function Completion({
             <Scoreboard rows={scoreboard} me={me} colors={colors} />
           )}
           <View style={{ alignSelf: "stretch", gap: 8, alignItems: "center" }}>
+            {onShare && (
+              <Pressable
+                onPress={async () => {
+                  const how = await onShare().catch(() => null);
+                  setShareNote(how === "copied" ? "Copied! Paste it anywhere." : "");
+                }}
+                accessibilityRole="button"
+                testID="share-result"
+                style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1, borderColor: t.line, backgroundColor: pressed ? t.selectedWord : t.card })}
+              >
+                <Ionicons name="share-outline" size={18} color={t.text} />
+                <Text style={{ color: t.text, fontWeight: "600" }}>Share result</Text>
+              </Pressable>
+            )}
+            {shareNote ? (
+              <Text style={{ color: t.muted, fontSize: 13 }} testID="share-note">
+                {shareNote}
+              </Text>
+            ) : null}
             {children}
           </View>
           <Pressable onPress={onHide} testID="hide-completion" hitSlop={8}>

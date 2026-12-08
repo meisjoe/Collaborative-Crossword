@@ -29,6 +29,7 @@ import { Completion, type Score } from "../../components/Completion";
 import { PotentialGauge } from "../../components/PotentialGauge";
 import { ClueSheet } from "../../components/ClueSheet";
 import { ReportClue } from "../../components/ReportClue";
+import { resultGrid, resultText, shareText } from "../../lib/shareResult";
 import { initial } from "../../lib/initial";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
@@ -861,6 +862,17 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       colors={colors}
       celebrate={celebrate}
       onHide={() => setHideCard(true)}
+      onShare={() =>
+        shareText(
+          resultText({
+            puzzle,
+            time: formatTime(elapsed),
+            points: myPoints,
+            teammates: isGroup ? (scoreboard ?? []).filter((s) => s.user_id !== me).map((s) => s.display_name) : [],
+            grid: resultGrid(puzzle, cells, a.cellsOf, help.valueOf),
+          }),
+        )
+      }
     >
       {nextControls}
     </Completion>
