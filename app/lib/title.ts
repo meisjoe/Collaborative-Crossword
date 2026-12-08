@@ -35,8 +35,16 @@ export function puzzleName(p: PuzzleLike) {
   return GENERATED.test(p.title.trim()) ? `${levelName(p)} ${p.size}×${p.size}` : p.title;
 }
 
-/** A game's name: the puzzle's name and when it was started. */
-export function gameTitle(p: PuzzleLike | null | undefined, startedAt?: string | null) {
+/** "Daily · Mon, Dec 8" (a date with no time zone: YYYY-MM-DD). */
+export function dailyTitle(day: string) {
+  const [y, m, d] = day.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  return `Daily · ${date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", ...(y !== new Date().getFullYear() ? { year: "numeric" } : {}) })}`;
+}
+
+/** A game's name: the puzzle's name and when it was started (or the daily's date). */
+export function gameTitle(p: PuzzleLike | null | undefined, startedAt?: string | null, daily?: string | null) {
+  if (daily) return dailyTitle(daily);
   if (!p) return "Puzzle";
   const name = puzzleName(p);
   return startedAt ? `${name} · ${startedLabel(startedAt)}` : name;

@@ -10,12 +10,14 @@ import { useOffline } from "../../lib/offline";
 import type { Difficulty } from "../../lib/types";
 import { Body, Button, Card, ErrorText, Heading, Screen } from "../../components/ui";
 import { gameTitle } from "../../lib/title";
+import { DailyCard } from "../../components/Daily";
 
 type GameRow = {
   id: string;
   started_at: string;
   completed_at: string | null;
   group_id: string | null;
+  daily: string | null;
   puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null;
   groups: { name: string } | null;
 };
@@ -31,7 +33,7 @@ export default function Play() {
     useCallback(() => {
       supabase
         .from("games")
-        .select("id, started_at, completed_at, group_id, puzzles(title, size, difficulty, difficulty_score), groups(name)")
+        .select("id, started_at, completed_at, group_id, daily, puzzles(title, size, difficulty, difficulty_score), groups(name)")
         .order("started_at", { ascending: false })
         .limit(20)
         .then(({ data }) => data && setGames(data as any));
@@ -52,6 +54,7 @@ export default function Play() {
   return (
     <Screen>
       <OfflineStatus />
+      <DailyCard />
       <Card>
         <Heading>New puzzle</Heading>
         <PuzzlePicker size={PUZZLE_SIZE} />
@@ -80,7 +83,7 @@ function GameItem({ g, onPress }: { g: GameRow; onPress: () => void }) {
     <Pressable onPress={onPress} accessibilityRole="button" testID={`play-game-${g.id}`}>
       <Card style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at)}</Body>
+          <Body style={{ fontWeight: "600" }}>{gameTitle(g.puzzles, g.started_at, g.daily)}</Body>
           <Body muted style={{ fontSize: 14 }}>
             {g.groups ? `With ${g.groups.name}` : "Solo"}{g.puzzles?.difficulty_score ? ` · difficulty ${g.puzzles.difficulty_score}/10` : ""}
           </Body>

@@ -591,7 +591,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const header = (
     <Stack.Screen
       options={{
-        title: gameTitle(puzzle, game.started_at),
+        title: gameTitle(puzzle, game.started_at, game.daily),
         // Phones and narrow windows (no bottom menu in a puzzle): the main menu
         // top left. Wide windows have the sidebar instead.
         headerBackVisible: false,
@@ -599,7 +599,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         // Long titles end in "…" rather than running under the chat and settings icons.
         headerTitle: () => (
           <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (offline ? 110 : isGroup && !wide ? 200 : 160)) }}>
-            {gameTitle(puzzle, game.started_at)}
+            {gameTitle(puzzle, game.started_at, game.daily)}
           </Text>
         ),
         // Top right: chat, and the group button (this group's page and settings, other groups).
@@ -874,6 +874,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         )
       }
     >
+      {game.daily && <Button title="Daily leaderboard" onPress={() => router.push("/daily")} testID="completion-daily" />}
       {nextControls}
     </Completion>
   );

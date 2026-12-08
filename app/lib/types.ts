@@ -20,7 +20,9 @@ export type Game = {
   started_by: string;
   started_at: string;
   completed_at: string | null;
-  paid_with: "free" | "subscription" | "prize" | "credit";
+  paid_with: "free" | "subscription" | "prize" | "credit" | "daily";
+  /** The day, if this is that day's daily puzzle (YYYY-MM-DD). */
+  daily?: string | null;
 };
 export type Cell = { game_id: string; idx: number; letter: string; filled_by: string | null; revealed: boolean };
 export type Message = { id: number; group_id: string; game_id: string | null; user_id: string | null; body: string; created_at: string };
