@@ -21,6 +21,7 @@ export function MessageMenu({
   message,
   who,
   reported,
+  mine,
   top,
   onClose,
   onReported,
@@ -28,6 +29,8 @@ export function MessageMenu({
   message: Message;
   who: string;
   reported: boolean;
+  /** Your own message: react only. */
+  mine?: boolean;
   top?: React.ReactNode;
   onClose: () => void;
   onReported: () => void;
@@ -56,13 +59,14 @@ export function MessageMenu({
         testID="message-menu"
         style={{ position: "absolute", left: 12, right: 12, bottom: 12, maxWidth: 480, alignSelf: "center", marginHorizontal: "auto", borderRadius: 14, borderWidth: 1, borderColor: t.line, backgroundColor: t.card, padding: 16, gap: 10 }}
       >
-        <Text style={{ color: t.muted, fontSize: 13 }}>{who} said:</Text>
+        <Text style={{ color: t.muted, fontSize: 13 }}>{mine ? "You said:" : `${who} said:`}</Text>
         <Text style={{ color: t.text, fontSize: 15 }} numberOfLines={4}>
           {message.body}
         </Text>
         {step === "menu" && (
           <>
             {top}
+            {!mine && (
             <Pressable
               onPress={() => setStep("report")}
               accessibilityRole="button"
@@ -71,6 +75,7 @@ export function MessageMenu({
             >
               <Text style={{ color: t.accent, fontSize: 15, fontWeight: "600" }}>{reported ? "Reported · change your report" : "Report this message"}</Text>
             </Pressable>
+            )}
           </>
         )}
         {step === "report" && (

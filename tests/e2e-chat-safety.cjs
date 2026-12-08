@@ -32,7 +32,7 @@ async function newUser(browser, name, viewport) {
   const invite = await vis(alice.getByText(/\/join\/[A-Z0-9]{10}/)).textContent();
   await bob.goto(invite, { waitUntil: 'networkidle' });
   await alice.goto(alice.url().replace(/\/settings$/, ''), { waitUntil: 'networkidle' }); // back to the group (and its chat)
-  await vis(bob.getByText('Chat', { exact: true })).click();
+  await vis(bob.getByText(/^Chat( \(\d+\))?$/)).click();
 
   const input = vis(bob.getByTestId('chat-input'));
   await input.fill('come play at crosswordz.com');

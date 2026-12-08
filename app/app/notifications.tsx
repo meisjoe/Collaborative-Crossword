@@ -7,10 +7,11 @@ import { pushState, turnOnPush, type PushState } from "../lib/push";
 import { Body, Button, Card, ErrorText, Heading, Loading, Screen } from "../components/ui";
 
 type Prefs = Record<Kind, boolean>;
-type Kind = "chat" | "friend_solving" | "new_puzzle" | "puzzle_done" | "friends" | "added_to_group" | "prize" | "puzzle_ready";
+type Kind = "chat" | "mention" | "friend_solving" | "new_puzzle" | "puzzle_done" | "friends" | "added_to_group" | "prize" | "puzzle_ready";
 
 const KINDS: { kind: Kind; title: string; detail: string }[] = [
   { kind: "chat", title: "Group chat", detail: "New messages, bundled: at most one every few minutes per group, and none if you've already read them." },
+  { kind: "mention", title: "Mentions", detail: "When someone @mentions you in a group chat. Sent straight away." },
   { kind: "friend_solving", title: "Friends solving", detail: "When someone starts working on your group's puzzle. At most once per friend every 3 hours." },
   { kind: "new_puzzle", title: "New group puzzles", detail: "When someone starts a puzzle in one of your groups." },
   { kind: "puzzle_done", title: "Puzzle finished", detail: "When your group solves a puzzle, with the points you earned." },
