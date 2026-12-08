@@ -113,6 +113,11 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     return { idx: first.cells[0][0] * a.n + first.cells[0][1], dir: puzzle.clues.across.length ? "across" : "down" };
   });
   const [wrong, setWrong] = useState<Set<number>>(new Set());
+  // Pencil mode: letters typed as guesses, shown lighter to everyone in the game.
+  const [pencilMode, setPencilMode] = useState(false);
+  const [pencil, setPencil] = useState<Set<number>>(new Set());
+  const pencilRef = useRef(pencil);
+  pencilRef.current = pencil;
   const [others, setOthers] = useState<Record<string, { idx: number; name: string }>>({});
   const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
@@ -195,6 +200,11 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       return;
     }
     cellsLoaded.current = true;
+    supabase
+      .from("pencil_marks")
+      .select("idx")
+      .eq("game_id", game.id)
+      .then(({ data }) => data && setPencil(new Set(data.map((m) => m.idx as number))));
     // Letters someone marked wrong with Check: shown crossed out for everyone.
     supabase
       .from("cell_marks")
@@ -258,6 +268,16 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         } else if (p.eventType === "DELETE") {
           const idx = (p.old as { idx: number }).idx;
           setWrong((w) => (w.has(idx) ? new Set([...w].filter((x) => x !== idx)) : w));
+        }
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "pencil_marks", filter: `game_id=eq.${game.id}` }, (p) => {
+        // Someone typed a guess (mark) or inked over, erased or revealed one (unmark).
+        if (p.eventType === "INSERT") {
+          const idx = (p.new as { idx: number }).idx;
+          setPencil((s) => (s.has(idx) ? s : new Set([...s, idx])));
+        } else if (p.eventType === "DELETE") {
+          const idx = (p.old as { idx: number }).idx;
+          setPencil((s) => (s.has(idx) ? new Set([...s].filter((x) => x !== idx)) : s));
         }
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "games", filter: `id=eq.${game.id}` }, (p) => setGame(p.new as Game))
@@ -362,11 +382,33 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   );
 
   // ---- typing
+  // Mark or unmark a square as a guess: on screen now, and for everyone in the
+  // game when online (a puzzle started offline keeps its marks on this screen).
+  const markPencil = useCallback(
+    (idx: number, on: boolean) => {
+      if (pencilRef.current.has(idx) === on) return;
+      setPencil((s) => {
+        const next = new Set(s);
+        if (on) next.add(idx);
+        else next.delete(idx);
+        return next;
+      });
+      if (local || !offRef.current.online) return;
+      const req = on
+        ? supabase.from("pencil_marks").upsert({ game_id: game.id, idx }, { ignoreDuplicates: true })
+        : supabase.from("pencil_marks").delete().eq("game_id", game.id).eq("idx", idx);
+      req.then(() => {});
+    },
+    [game.id, local],
+  );
+
   const setLetter = useCallback(
     async (idx: number, letter: string | null) => {
       const current = cells[idx];
       if (done || current?.revealed) return;
       setWrong((w) => (w.has(idx) ? new Set([...w].filter((x) => x !== idx)) : w));
+      // Typed in pencil: a guess. Typed in ink, or erased: not a guess any more.
+      markPencil(idx, !!letter && pencilMode);
       setCells((prev) => {
         const next = { ...prev };
         if (letter) next[idx] = { game_id: game.id, idx, letter, filled_by: me, revealed: false };
@@ -383,7 +425,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         offRef.current.type(game.id, idx, letter);
       } else if (error) setError(friendlyError(error));
     },
-    [cells, done, game.id, me, queued],
+    [cells, done, game.id, me, queued, markPencil, pencilMode],
   );
 
   const typeLetter = useCallback(
@@ -644,6 +686,21 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
     </Pressable>
   );
 
+  // Pencil: type guesses (lighter letters), and back to ink.
+  const pencilTrigger = (
+    <Pressable
+      onPress={() => setPencilMode((v) => !v)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: pencilMode }}
+      accessibilityLabel="Pencil: type guesses"
+      testID="pencil-toggle"
+      style={({ pressed }) => ({ alignItems: "center", justifyContent: "center", gap: 2, paddingHorizontal: 10, borderRadius: 8, alignSelf: "stretch", borderWidth: 1, borderColor: pencilMode ? t.accent : t.line, backgroundColor: pencilMode ? t.selectedWord : pressed ? t.selectedWord : t.card })}
+    >
+      <Ionicons name={pencilMode ? "pencil" : "pencil-outline"} size={20} color={pencilMode ? t.accent : t.text} />
+      <Text style={{ color: pencilMode ? t.accent : t.text, fontSize: 12, fontWeight: "600" }}>{pencilMode ? "Pencil on" : "Pencil"}</Text>
+    </Pressable>
+  );
+
   const clueBar = clue && (
     <View style={[styles.clueBar, { backgroundColor: t.selectedWord }]}>
       <Pressable onPress={() => { const p = stepClue(puzzle, dir, clue.number, -1); goToClue(p.dir, p.clue); }} hitSlop={10} accessibilityLabel="Previous clue">
@@ -700,6 +757,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const clueRow = clue && (
     <View style={{ flexDirection: "row", gap: 8, alignItems: "stretch" }} testID="clue-row">
       <View style={{ flex: 1 }}>{clueBar}</View>
+      {!done && pencilTrigger}
       {!done && helpTrigger}
     </View>
   );
@@ -798,14 +856,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         <View style={{ flex: 1, backgroundColor: t.bg, paddingHorizontal: 8, paddingTop: 6, gap: 6 }}>
           {status}
           {offlineNote}
-          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} onPress={select} below={clueRow} />
+          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} onPress={select} below={clueRow} />
           {actions}
           {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
           {completion}
           {nextPicker}
         </View>
-        {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+        {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} dir={dir} onToggleDir={() => select(sel.idx)} pencil={pencilMode} />}
         {homeBar}
       </>
     );
@@ -820,7 +878,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {offlineNote}
           <View style={{ flexDirection: "row", gap: 20, alignItems: "flex-start" }}>
             <View style={{ gap: 10, width: gridWidth }}>
-              <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
+              <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
               {clueRow}
               {completion}
             </View>
@@ -837,7 +895,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           </View>
         )}
       </View>
-      {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} />}
+      {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} dir={dir} onToggleDir={() => select(sel.idx)} pencil={pencilMode} />}
       {homeBar}
     </>
   );

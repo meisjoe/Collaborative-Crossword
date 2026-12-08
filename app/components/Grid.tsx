@@ -12,13 +12,17 @@ type Props = {
   selected: number;
   word: Set<number>;
   wrong: Set<number>;
+  /** Squares typed in pencil (a guess): shown lighter and slanted. */
+  pencil?: Set<number>;
   cursors: Cursor[];
   colors: Record<string, string>;
   cellSize: number;
   onPress: (idx: number) => void;
 };
 
-export const Grid = memo(function Grid({ a, cells, selected, word, wrong, cursors, colors, cellSize, onPress }: Props) {
+const NO_PENCIL = new Set<number>();
+
+export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil = NO_PENCIL, cursors, colors, cellSize, onPress }: Props) {
   const t = useTheme();
   const size = cellSize * a.n;
   const others = new Map(cursors.map((c) => [c.idx, c]));
@@ -34,12 +38,13 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, cursor
         const cell = cells[idx];
         const other = others.get(idx);
         const bg = idx === selected ? t.selectedCell : word.has(idx) ? t.selectedWord : t.card;
+        const guess = !!cell && !cell.revealed && pencil.has(idx);
         const letterColor = cell?.revealed ? t.revealed : wrong.has(idx) ? t.wrong : (cell?.filled_by && colors[cell.filled_by]) || t.text;
         return (
           <Pressable
             key={idx}
             testID={`cell-${idx}`}
-            accessibilityLabel={`Square ${idx}${cell ? `, ${cell.letter}` : ", empty"}`}
+            accessibilityLabel={`Square ${idx}${cell ? `, ${cell.letter}${guess ? ", pencil" : ""}` : ", empty"}`}
             onPress={() => onPress(idx)}
             style={{
               width: cellSize,
@@ -57,7 +62,14 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, cursor
             {a.numbers[idx] ? (
               <Text style={[styles.num, { fontSize: Math.max(8, cellSize * 0.26), color: t.muted }]}>{a.numbers[idx]}</Text>
             ) : null}
-            <Text style={{ fontSize: cellSize * 0.56, fontWeight: "600", color: letterColor }}>{cell?.letter ?? ""}</Text>
+            <Text
+              style={[
+                { fontSize: cellSize * 0.56, fontWeight: "600", color: letterColor },
+                guess && { fontWeight: "400", fontStyle: "italic", opacity: 0.5 },
+              ]}
+            >
+              {cell?.letter ?? ""}
+            </Text>
             {wrong.has(idx) && <View pointerEvents="none" testID={`wrong-${idx}`} style={[styles.slash, { backgroundColor: t.wrong }]} />}
           </Pressable>
         );
