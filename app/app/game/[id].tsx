@@ -27,6 +27,7 @@ import { Badge } from "../../components/Badge";
 import { GroupButton, MainMenuButton } from "../../components/PuzzleMenus";
 import { Completion, type Score } from "../../components/Completion";
 import { PotentialGauge } from "../../components/PotentialGauge";
+import { ClueSheet } from "../../components/ClueSheet";
 import { initial } from "../../lib/initial";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
@@ -115,6 +116,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const [wrong, setWrong] = useState<Set<number>>(new Set());
   // Pencil mode: letters typed as guesses, shown lighter to everyone in the game.
   const [pencilMode, setPencilMode] = useState(false);
+  const [clueSheet, setClueSheet] = useState(false);
   const [pencil, setPencil] = useState<Set<number>>(new Set());
   const pencilRef = useRef(pencil);
   pencilRef.current = pencil;
@@ -706,7 +708,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       <Pressable onPress={() => { const p = stepClue(puzzle, dir, clue.number, -1); goToClue(p.dir, p.clue); }} hitSlop={10} accessibilityLabel="Previous clue">
         <Ionicons name="chevron-back" size={22} color={t.text} />
       </Pressable>
-      <Pressable style={{ flex: 1, gap: 2 }} onPress={() => select(sel.idx)}>
+      {/* Phones: tap the clue for the list of all clues (the keyboard's arrow
+          key switches direction). Wide screens show the lists beside the grid. */}
+      <Pressable
+        style={{ flex: 1, gap: 2 }}
+        onPress={() => (wide ? select(sel.idx) : setClueSheet(true))}
+        accessibilityHint={wide ? undefined : "Shows all the clues"}
+        testID="clue-bar-button"
+      >
         <Text style={{ color: t.text, fontSize: 16 * fs }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
           {clue.clue || "(clue coming soon)"}
@@ -716,8 +725,14 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
             Hint: {h.clue}
           </Text>
         ))}
-        {(wordValue || (clue.words ?? 1) > 1) && (
+        {(wordValue || (clue.words ?? 1) > 1 || !wide) && (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            {!wide && (
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }} testID="all-clues-hint">
+                <Ionicons name="list" size={13 * fs} color={t.muted} />
+                <Text style={{ color: t.muted, fontSize: 12 * fs }}>All clues</Text>
+              </View>
+            )}
             {/* Answers of more than one word say so, left of the points. */}
             {(clue.words ?? 1) > 1 && (
               <View style={{ borderRadius: 999, paddingHorizontal: 7, paddingVertical: 1, borderWidth: 1, borderColor: t.text }} testID="word-count">
@@ -863,6 +878,20 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {completion}
           {nextPicker}
         </View>
+        {clueSheet && (
+          <ClueSheet
+            puzzle={puzzle}
+            dir={dir}
+            current={clue?.number}
+            cells={cells}
+            cellsOf={a.cellsOf}
+            onPick={(d, c) => {
+              setClueSheet(false);
+              goToClue(d, c);
+            }}
+            onClose={() => setClueSheet(false)}
+          />
+        )}
         {showKeyboard && !done && <Keyboard onKey={typeLetter} onBackspace={backspace} dir={dir} onToggleDir={() => select(sel.idx)} pencil={pencilMode} />}
         {homeBar}
       </>
