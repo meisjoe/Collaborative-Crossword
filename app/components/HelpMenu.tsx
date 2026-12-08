@@ -18,12 +18,17 @@ export function HelpMenu({
   onAction,
   hintsLeft,
   isGroup,
+  onReport,
+  reported,
 }: {
   visible: boolean;
   onClose: () => void;
   onAction: (a: HelpAction) => void;
   hintsLeft: number;
   isGroup: boolean;
+  /** Report the current clue to the clue editors (online only). */
+  onReport?: () => void;
+  reported?: boolean;
 }) {
   const t = useTheme();
   const act = (a: HelpAction) => {
@@ -73,6 +78,20 @@ export function HelpMenu({
             <Button small kind="secondary" title="Word" onPress={() => act({ kind: "reveal", scope: "word" })} testID="help-reveal-word" />
             <Button small kind="secondary" title="Puzzle" onPress={() => act({ kind: "reveal", scope: "puzzle" })} testID="help-reveal-puzzle" />
           </Row>
+          {onReport && (
+            <Row title="Something wrong with this clue?" cost="">
+              <Button
+                small
+                kind="secondary"
+                title={reported ? "Reported · change it" : "Report this clue"}
+                onPress={() => {
+                  onClose();
+                  onReport();
+                }}
+                testID="help-report-clue"
+              />
+            </Row>
+          )}
           <View style={{ marginTop: 8 }}>
             <Button kind="secondary" title="Close" onPress={onClose} />
           </View>

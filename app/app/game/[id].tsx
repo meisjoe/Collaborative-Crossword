@@ -28,6 +28,7 @@ import { GroupButton, MainMenuButton } from "../../components/PuzzleMenus";
 import { Completion, type Score } from "../../components/Completion";
 import { PotentialGauge } from "../../components/PotentialGauge";
 import { ClueSheet } from "../../components/ClueSheet";
+import { ReportClue } from "../../components/ReportClue";
 import { initial } from "../../lib/initial";
 import { gameTitle } from "../../lib/title";
 import { useShell } from "../../lib/shell";
@@ -161,6 +162,15 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       return next;
     });
   }
+  // Clues I've reported in this game ("across12"), and the report form.
+  const [reported, setReported] = useState<Set<string>>(new Set());
+  const [reporting, setReporting] = useState(false);
+  useEffect(() => {
+    if (offline) return;
+    supabase.rpc("my_clue_reports", { g: initialGame.id }).then(({ data }) =>
+      setReported(new Set(((data as { dir: string; number: number }[]) ?? []).map((f) => `${f.dir}${f.number}`))),
+    );
+  }, [offline, initialGame.id]);
   const unread = useUnread();
   // No bottom menu in a puzzle, so keep the keyboard and chat clear of the phone's home bar.
   const insets = useSafeAreaInsets();
@@ -672,7 +682,27 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
 
   const wordValue = clue ? help.valueOf(dir, clue.number) : undefined;
   const helpMenu = (
-    <HelpMenu visible={helpOpen} onClose={() => setHelpOpen(false)} onAction={runHelp} hintsLeft={wordValue?.hints_left ?? 0} isGroup={isGroup} />
+    <>
+      <HelpMenu
+        visible={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        onAction={runHelp}
+        hintsLeft={wordValue?.hints_left ?? 0}
+        isGroup={isGroup}
+        onReport={offline || !clue ? undefined : () => setReporting(true)}
+        reported={!!clue && reported.has(`${dir}${clue.number}`)}
+      />
+      {reporting && clue && (
+        <ReportClue
+          gameId={game.id}
+          dir={dir}
+          number={clue.number}
+          clue={clue.clue}
+          onClose={() => setReporting(false)}
+          onSent={() => setReported((s) => new Set([...s, `${dir}${clue.number}`]))}
+        />
+      )}
+    </>
   );
   // Help sits right beside the clue it's about.
   const helpTrigger = (

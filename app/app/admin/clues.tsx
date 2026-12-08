@@ -21,7 +21,11 @@ type Review = {
   revealed: number;
   puzzles: number;
   flagged: boolean;
+  reports: number;
+  report_reasons: string[];
+  report_notes: string[];
 };
+const REASON: Record<string, string> = { wrong: "doesn't fit", unclear: "unclear", typo: "typo", unkind: "unkind", other: "other" };
 type Change = { id: number; answer: string; clue: string; from_difficulty: number | null; to_difficulty: number | null; plays: number | null; help_rate: number | null; reason: string; new_clue: string | null; created_at: string };
 
 const LEVEL = ["", "easy", "medium", "hard"];
@@ -49,10 +53,20 @@ function ReviewRow({ r, onDone }: { r: Review; onDone: () => void }) {
         <Text style={{ fontWeight: "800", letterSpacing: 1 }}>{r.answer}</Text>  “{r.clue}”
       </Text>
       <Text style={{ color: t.muted, fontSize: 13 }}>
-        {r.flagged && <Text style={{ color: t.accent, fontWeight: "700" }}>Flagged by an admin · </Text>}
+        {r.flagged && <Text style={{ color: t.accent, fontWeight: "700" }}>Flagged by staff · </Text>}
+        {r.reports > 0 && (
+          <Text style={{ color: t.accent, fontWeight: "700" }} testID={`reports-${r.answer}`}>
+            Reported by {r.reports} player{r.reports === 1 ? "" : "s"} ({r.report_reasons.map((x) => REASON[x] ?? x).join(", ")}) ·{" "}
+          </Text>
+        )}
         {r.plays === 0 ? "No finished plays yet" : `${pct(r.help_rate)} of ${r.plays} plays needed help (${r.hinted} hints, ${r.checked} checks, ${r.revealed} reveals)`} · written as {LEVEL[r.rated_difficulty]},
         now {LEVEL[r.current_difficulty]} · in {r.puzzles} puzzle{r.puzzles === 1 ? "" : "s"}
       </Text>
+      {r.report_notes.map((n, i) => (
+        <Text key={i} style={{ color: t.text, fontSize: 13, fontStyle: "italic" }}>
+          “{n}”
+        </Text>
+      ))}
       <Field label="Rewrite it" value={text} onChangeText={setText} placeholder="A fairer clue" maxLength={80} testID={`rewrite-${r.answer}`} />
       <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
         {[1, 2, 3].map((d) => (
@@ -117,7 +131,7 @@ export default function AdminClues() {
         <Body muted style={{ fontSize: 14 }}>
           Every finished puzzle records whether players needed a hint, check or reveal on each clue. Once a clue has 20 plays, it's rated by that each
           night: up to 15% needing help is easy, up to 35% medium, more is hard. Harder clues are worth more points from then on. Clues that more than 60% of
-          players need help with show here, along with any clue an admin flagged from a puzzle (the flag in the clue bar): rewrite them, or keep them.
+          players need help with show here, along with any clue players reported (from Help) or staff flagged from a puzzle (the flag in the clue bar): rewrite them, or keep them.
         </Body>
       </Card>
       <Card>
