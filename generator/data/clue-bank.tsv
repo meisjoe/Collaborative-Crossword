@@ -4184,6 +4184,9 @@ AGRA	1	wordnet-definition	City in northern India
 AGRA	2	wordnet-category	Kind of city
 AGRANULOCYTOSIS	1	wordnet-definition	Acute blood disorder characterized by severe reduction in granulocytes
 AGRAPHIA	1	wordnet-definition	Loss of the ability to write
+AGRARIAN	1	claude	Of farming
+AGRARIAN	2	claude	Rural and agricultural
+AGRARIAN	3	claude	Farm-based, as an economy
 AGRARIAN	1	wordnet-synonym	Agricultural
 AGRARIAN	1	wordnet-synonym	Farming
 AGRARIAN	1	wordnet-definition	Relating to farming or agriculture
@@ -12141,6 +12144,9 @@ ATROPHIED	2	wordnet-synonym	Diminished
 ATROPHIED	2	wordnet-synonym	Wasted
 ATROPHIED	1	wordnet-definition	Diminished in size or strength as a result of disease or injury
 ATROPHIES	2	wordnet-category	Kinds of symptoms
+ATROPHY	1	claude	Waste away
+ATROPHY	2	claude	Muscle shrinkage
+ATROPHY	3	claude	Weaken from disuse
 ATROPHY	2	wordnet-synonym	Wasting
 ATROPHY	3	wordnet-synonym	Withering
 ATROPHY	1	wordnet-definition	Decrease in size of an organ caused by disease or disuse
@@ -44703,6 +44709,9 @@ DEFEATED	2	wordnet-definition	Disappointingly unsuccessful
 DEFEATING	2	wordnet-synonym	Overcoming
 DEFEATING	3	wordnet-synonym	Killing
 DEFEATISM	2	wordnet-category	Kind of resignation
+DEFEATS	1	claude	Lost games
+DEFEATS	2	claude	Beats soundly
+DEFEATS	3	claude	Wins against
 DEFEATS	2	wordnet-synonym	Overcomes
 DEFEATS	3	wordnet-synonym	Kills
 DEFEATS	3	wordnet-synonym	Frustrations
@@ -47994,6 +48003,9 @@ DIATHERMY	2	wordnet-category	Kind of modality
 DIATHESIS	1	wordnet-definition	Constitutional predisposition to a particular disease or abnormality
 DIATHESIS	2	wordnet-category	Kind of sensitivity
 DIATOM	1	wordnet-definition	Microscopic unicellular marine
+DIATOMIC	1	claude	Made of two atoms
+DIATOMIC	2	claude	Like an oxygen molecule
+DIATOMIC	3	claude	Two-atom, chemically
 DIATOMIC	1	wordnet-definition	Of or relating to a molecule made up of two atoms
 DIATOMITE	2	wordnet-category	Kind of earth
 DIATONIC	1	wordnet-definition	Based on the standard major or minor scales consisting of 5 tones
@@ -59150,7 +59162,9 @@ EPIGLOTTIS	1	claude	Throat flap
 EPIGLOTTIS	2	claude	Flap that covers the windpipe
 EPIGLOTTIS	3	claude	Guard over the larynx
 EPIGLOTTIS	1	wordnet-definition	Flap of cartilage that covers the windpipe while swallowing
-EPIGRAM	1	wordnet-definition	Witty saying
+EPIGRAM	1	claude	Witty saying
+EPIGRAM	2	claude	Short clever poem
+EPIGRAM	3	claude	Oscar Wilde specialty
 EPIGRAM	2	wordnet-category	Kind of saying
 EPIGRAMMATIC	1	wordnet-definition	Terse and witty and like a maxim
 EPIGRAMS	2	wordnet-category	Kinds of sayings
@@ -65987,6 +66001,9 @@ FILET	1	wordnet-definition	Boneless steak cut from the tenderloin of beef
 FILET	1	wordnet-definition	Decorate with a lace of geometric designs
 FILETMIGNON	1	wordnet-definition	Small steak cut from the thick end of a beef tenderloin
 FILETMIGNON	2	wordnet-category	Kind of fillet
+FILIAL	1	claude	Of a son or daughter
+FILIAL	2	claude	___ piety
+FILIAL	3	claude	Befitting a child
 FILIAL	1	wordnet-definition	Designating the generation
 FILIAL	2	wordnet-definition	Relating to or characteristic of or befitting an offspring
 FILIATION	2	wordnet-synonym	Descent
@@ -66993,6 +67010,9 @@ FLAG	3	wordnet-synonym	Sag
 FLAG	3	wordnet-synonym	Droop
 FLAG	2	wordnet-definition	Listing printed in all issues of a newspaper or magazine
 FLAGDAY	1	wordnet-synonym	June 14
+FLAGELLA	1	claude	Whip-like cell tails
+FLAGELLA	2	claude	Bacterial propellers
+FLAGELLA	3	claude	Microbe swimming tails
 FLAGELLATE	2	wordnet-synonym	Scourge
 FLAGELLATE	1	wordnet-definition	Having or resembling a lash or whip
 FLAGELLATE	1	wordnet-definition	Some are pathogens of humans and other animals
@@ -74352,6 +74372,9 @@ GLASSED	2	wordnet-synonym	Glazed
 GLASSES	2	wordnet-synonym	Spectacles
 GLASSES	2	wordnet-synonym	Specs
 GLASSES	1	wordnet-definition	Optical instrument consisting of a frame
+GLASSFIBER	1	claude	Fiberglass material
+GLASSFIBER	2	claude	Insulation strand
+GLASSFIBER	3	claude	Thin strand in boat hulls
 GLASSFIBER	1	wordnet-definition	Used in bundles to transmit images
 GLASSHOUSE	2	wordnet-synonym	Greenhouse
 GLASSHOUSE	2	wordnet-category	Kind of building
@@ -78371,6 +78394,9 @@ HADITH	1	wordnet-definition	Tradition based on reports of the sayings and activi
 HADITH	2	wordnet-category	Kind of custom
 HADITH	2	wordnet-category	Kind of way
 HADRIAN	1	wordnet-definition	Roman Emperor who was the adoptive son of Trajan
+HADRON	1	claude	Proton or neutron
+HADRON	2	claude	Large ___ Collider
+HADRON	3	claude	Quark-made particle
 HADRON	1	wordnet-definition	Any elementary particle that interacts strongly with other particles
 HAECKEL	1	wordnet-definition	German biologist and philosopher
 HAECKEL	2	wordnet-category	Kind of biologist
@@ -89128,6 +89154,9 @@ INHUMAN	2	claude	Robotic, in a way
 INHUMAN	3	claude	Brutal beyond belief
 INHUMAN	1	wordnet-synonym	Cold
 INHUMAN	2	wordnet-definition	Belonging to or resembling something nonhuman
+INHUMANE	1	claude	Cruel and heartless
+INHUMANE	2	claude	Without compassion
+INHUMANE	3	claude	Brutal treatment
 INHUMANE	1	wordnet-definition	Lacking and reflecting lack of pity or compassion
 INHUMANITIES	3	wordnet-synonym	Atrocities
 INHUMANITIES	2	wordnet-category	Kinds of qualities
@@ -94632,6 +94661,9 @@ KAIL	2	wordnet-synonym	Cole
 KAIL	2	wordnet-synonym	Kale
 KAIL	1	wordnet-definition	Hardy cabbage with coarse curly leaves that do not form a head
 KAIL	2	wordnet-definition	Coarse curly-leafed cabbage
+KAISER	1	claude	German emperor
+KAISER	2	claude	___ roll
+KAISER	3	claude	Wilhelm II's title
 KAISER	1	wordnet-definition	Title of the Holy Roman Emperors or the emperors of Austria
 KAISER	2	wordnet-category	Kind of emperor
 KAISERWILHELM	1	wordnet-definition	He was vilified as causing World War I
@@ -103824,6 +103856,9 @@ MAGNATES	2	claude	Powerful industry leaders
 MAGNATES	3	claude	Oil and steel barons
 MAGNATES	1	wordnet-synonym	Powers
 MAGNATES	1	wordnet-synonym	Kings
+MAGNESIA	1	claude	Milk of ___
+MAGNESIA	2	claude	Antacid ingredient
+MAGNESIA	3	claude	Magnesium oxide
 MAGNESIA	1	wordnet-definition	White solid mineral that occurs naturally as periclase
 MAGNESIA	2	wordnet-category	Kind of mineral
 MAGNESITE	2	wordnet-category	Kind of mineral
@@ -146495,6 +146530,9 @@ RINGTAIL	1	wordnet-definition	Raccoon-like omnivorous mammal of Mexico
 RINGTAIL	2	wordnet-definition	North American raccoon
 RINGWORM	2	wordnet-synonym	Tinea
 RINGWORM	1	wordnet-definition	Infections of the skin or nails caused by fungi
+RINK	1	claude	Skating surface
+RINK	2	claude	Hockey venue
+RINK	3	claude	Roller ___
 RINK	1	wordnet-definition	Building that contains a surface for ice skating or roller skating
 RINK	2	wordnet-category	Kind of building
 RINKS	2	wordnet-category	Kinds of buildings
@@ -155660,6 +155698,9 @@ SHED	1	wordnet-definition	To remove
 SHEDBLOOD	3	wordnet-synonym	Hemorrhage
 SHEDBLOOD	3	wordnet-synonym	Bleed
 SHEDBLOOD	1	wordnet-definition	Kill violently
+SHEDDING	1	claude	Losing fur
+SHEDDING	2	claude	Molting, as a snake
+SHEDDING	3	claude	Dropping leaves
 SHEDDING	3	wordnet-synonym	Peeling
 SHEDS	1	claude	Backyard storage huts
 SHEDS	2	claude	Drops, as fur
@@ -157580,6 +157621,9 @@ SIMIANS	2	wordnet-category	Kinds of primates
 SIMILAR	2	wordnet-synonym	Like
 SIMILAR	3	wordnet-synonym	Alike
 SIMILAR	1	wordnet-definition	Marked by correspondence or resemblance
+SIMILARITY	1	claude	Close likeness
+SIMILARITY	2	claude	Resemblance between two things
+SIMILARITY	3	claude	Point in common
 SIMILARITY	2	wordnet-definition	Gestalt principle of organization holding
 SIMILARLY	1	wordnet-synonym	Likewise
 SIMILE	1	claude	"Like a rock," for one
@@ -170029,6 +170073,9 @@ SURMOUNTS	3	wordnet-synonym	Surpasses
 SURNAME	1	claude	Last name
 SURNAME	2	claude	Family name
 SURNAME	3	claude	Name after the first
+SURNAMES	1	claude	Last names
+SURNAMES	2	claude	Family names
+SURNAMES	3	claude	Smith and Jones, for two
 SURPASS	2	wordnet-synonym	Excel
 SURPASS	2	wordnet-synonym	Exceed
 SURPASS	3	wordnet-synonym	Outperform
@@ -183504,6 +183551,9 @@ UNHARMED	2	wordnet-synonym	Unscathed
 UNHATCHED	1	wordnet-definition	Not yet emerged from an egg
 UNHEALTHFUL	2	wordnet-synonym	Unsanitary
 UNHEALTHINESS	1	wordnet-definition	State in which you are unable to function normally and without pain
+UNHEEDED	1	claude	Paid no mind
+UNHEEDED	2	claude	Not listened to
+UNHEEDED	3	claude	Like a warning nobody took
 UNHEEDED	1	wordnet-synonym	Ignored
 UNHEEDED	2	wordnet-synonym	Neglected
 UNHEEDED	1	wordnet-definition	Disregarded
