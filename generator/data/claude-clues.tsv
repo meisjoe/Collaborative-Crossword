@@ -63350,7 +63350,7 @@ BULGED	2	Swelled outward
 DISAPPEAR	2	Go missing
 PERVADE	2	Fill throughout
 ASSURES	2	Makes certain
-ASSURES	4	Gives a promise to
+ASSURES	1	Gives a promise to
 PAYOUTS	2	Prize money
 REPHRASE	2	Put another way
 SUBTLETIES	2	Fine distinctions
@@ -63371,7 +63371,7 @@ PROMPTS	2	Writing cues
 PLEASURE	2	Great delight
 PIONEERS	2	First settlers
 POKED	2	Jabbed with a finger
-POKED	4	Stuck out, as a head
+POKED	1	Stuck out, as a head
 SPENDERS	2	Free-spending shoppers
 HEFTED	2	Raised up
 PLAYTIME	2	Time to play
@@ -63838,16 +63838,16 @@ YEASTS	1	Bread risers
 YEASTS	3	Fermenting fungi
 IMPULSES	1	Sudden urges
 IMPULSES	3	Nerve signals
-LAYPERSON	4	Ordinary churchgoer
-SOPORIFIC	4	Making one drowsy
-REEXAMINED	4	Took a second look at
-SNEERING	4	Curling one's lip
-HOLDERS	4	Ticket owners
-WEAL	4	General well-being
-SODDEN	4	Thoroughly soaked
-CEDING	4	Handing over
-UNATTACHED	4	Not in a relationship
-ANTISEPTIC	4	Wound cleanser
+LAYPERSON	1	Ordinary churchgoer
+SOPORIFIC	1	Making one drowsy
+REEXAMINED	1	Took a second look at
+SNEERING	1	Curling one's lip
+HOLDERS	1	Ticket owners
+WEAL	1	General well-being
+SODDEN	1	Thoroughly soaked
+CEDING	1	Handing over
+UNATTACHED	1	Not in a relationship
+ANTISEPTIC	1	Wound cleanser
 EMIGRATE	3	Move to another country
 REAFFIRMED	1	Stated again
 REAFFIRMED	3	Confirmed anew
@@ -64239,41 +64239,321 @@ CRUSTS	2	Pie shells
 CONN	1	Steer a ship
 CONN	2	Helm control
 BLACKER	2	More inky
-LAYPERSON	5	One outside the profession
-LAYPERSON	6	Church member who isn't clergy
-REMOTENESS	4	Being far away
-AUTOMATED	4	Done by robots
-COMPARES	4	Sets side by side
-OUTINGS	4	Family field trips
-TREETOPS	4	Where birds perch high
-DETOX	4	Rid of toxins
+LAYPERSON	2	One outside the profession
+LAYPERSON	3	Church member who isn't clergy
+REMOTENESS	1	Being far away
+AUTOMATED	1	Done by robots
+COMPARES	1	Sets side by side
+OUTINGS	1	Family field trips
+TREETOPS	1	Where birds perch high
+DETOX	1	Rid of toxins
 SHOWOFF	3	Attention seeker
-SHOWOFF	4	Display proudly
+SHOWOFF	1	Display proudly
 STORING	3	Putting away
-STORING	4	Keeping for later
+STORING	1	Keeping for later
 VISUALIZED	3	Pictured in the mind
-VISUALIZED	4	Shown as a chart
+VISUALIZED	1	Shown as a chart
 ABLATED	3	Worn away by heat
 REUNION	3	Family gathering
 BYLAW	3	Club rule
 PRISONS	3	Jails for convicts
-PRISONS	4	Cells and bars places
+PRISONS	1	Cells and bars places
 BARBERS	3	Hair trimmers
 CREEPERS	3	Climbing vines
-CREEPERS	4	Crawling plants
+CREEPERS	1	Crawling plants
 FELLERS	3	Tree choppers
 ANTHESIS	3	Flower opening time
 BRUNO	3	Singer ___ Mars
-BRUNO	4	"We Don't Talk About ___"
+BRUNO	1	"We Don't Talk About ___"
 THRUSH	3	Singing bird
 BAGASSE	3	Sugarcane pulp
 PEDALED	3	Rode a bike
-PEDALED	4	Worked the pedals
+PEDALED	1	Worked the pedals
 SPROUTS	3	Brussels ___
 WHIMS	3	Sudden fancies
-WHIMS	4	Passing urges
+WHIMS	1	Passing urges
 ESCAPEE	3	Runaway from a zoo
-ESCAPEE	4	One who got away
+ESCAPEE	1	One who got away
 BLACKER	3	Even darker
 TUNICS	3	Loose garments
-TUNICS	4	Roman robes
+TUNICS	1	Roman robes
+CAVEAT	1	Word of warning
+CAVEAT	2	___ emptor
+UNSAID	1	Left unspoken
+UNSAID	2	Not put into words
+TIREDNESS	1	Feeling of fatigue
+TIREDNESS	2	Need for a nap
+BURG	1	Small town
+BURG	2	Little city, informally
+ENORMOUSLY	1	To a huge degree
+ENORMOUSLY	2	Very greatly
+UNEDUCATED	1	Lacking schooling
+UNEDUCATED	2	Not taught
+FOREGO	1	Go without
+FOREGO	2	Give up willingly
+UNWORTHY	1	Not deserving
+UNWORTHY	2	Beneath one's dignity
+FAMILIAL	1	Of the family
+FAMILIAL	2	Running in families
+WRITEABOUT	1	Cover in an article
+WRITEABOUT	2	Pen a piece on
+UNOFFICIAL	1	Not authorized
+UNOFFICIAL	2	Off the record
+LANCES	1	Knights' weapons
+LANCES	2	Jousting poles
+TRIFLE	1	Layered English dessert
+TRIFLE	2	Small matter
+WAKEISLAND	1	Pacific atoll
+WAKEISLAND	2	U.S. territory in Micronesia
+KINE	1	Old word for cows
+KINE	2	Cattle, poetically
+LICENTIATE	1	Licensed practitioner
+LICENTIATE	2	European academic degree
+TETRAD	1	Group of four
+EGBERT	1	Early English king
+EGBERT	2	King of Wessex
+HOMINIDS	1	Human family members
+HOMINIDS	2	Great apes and humans
+COALING	1	Loading fuel on a ship
+COALING	2	___ station
+FLESHING	1	___ out (adding detail)
+FLESHING	2	Filling in details
+GAINER	1	Backward dive
+GAINER	2	Stock that rose
+MINISTERED	1	Tended to
+MINISTERED	2	Gave aid
+GYROSCOPES	1	Spinning stabilizers
+GYROSCOPES	2	Navigation spinners
+NAGGED	2	Kept after
+GUR	1	Indian cane sugar
+PAPPUS	1	Dandelion fluff
+PAPPUS	2	Seed's tuft
+SLOPPILY	1	Without care
+GOOSEBERRY	1	Tart berry
+GOOSEBERRY	2	Pie fruit
+NOTICEABLE	1	Easy to see
+WALLEYES	1	Freshwater fish
+WALLEYES	2	Lake fish
+WAHOO	2	Game fish
+DEFACTO	1	In fact
+DEFACTO	2	In practice
+NATALITY	1	Birth rate
+SANHEDRIN	1	Ancient court
+CUD	1	Chewed food
+CUD	2	Cow's chew
+ARMREST	1	Chair part
+CUPOLAS	2	Rooftop towers
+BANJO	2	Bluegrass strummer
+SPECIAL	2	Today's ___
+INTRANET	2	Company web
+WWW	1	Web prefix
+WWW	2	URL start
+KINEMATICS	1	Motion study
+KINEMATICS	2	Physics branch
+LINEUPS	2	Batting orders
+CORONAL	1	Of the crown
+DERMAL	1	Of the skin
+TETRAD	3	Set of four things
+NAGGED	3	Complained constantly
+GUR	3	Unrefined cane sugar
+SLOPPILY	3	In a messy way
+NOTICEABLE	3	Hard to miss
+ENDORSES	1	Gives backing to
+ENDORSES	3	Signs a check's back
+WAHOO	3	Cry of delight
+ENTREATY	1	Earnest plea
+ENTREATY	3	Heartfelt appeal
+NATALITY	3	Rate of births
+SANHEDRIN	3	Ancient Jewish council
+ARMREST	3	Seat's side support
+SHACKLE	1	Iron restraint
+SHACKLE	3	Hold back
+CUPOLAS	3	Small rooftop domes
+NERITIC	1	Of shallow coastal seas
+NERITIC	3	Near-shore ocean zone
+PRESERVED	1	Kept from decay
+PRESERVED	3	Made into jam
+BANJO	3	Five-string instrument
+SPECIAL	3	Out of the ordinary
+INTRANET	3	Private company network
+IRKSOME	1	Quite annoying
+PRETTIEST	1	Most lovely
+PRETTIEST	3	Most attractive
+CPROGRAM	1	Code in a classic language
+CPROGRAM	3	Software in K&R's language
+SATIRIZED	1	Made fun of
+SATIRIZED	3	Lampooned in print
+RECKLESS	1	Without caution
+RECKLESS	3	Rash and careless
+FLUTTER	1	Flap the wings
+FLUTTER	3	Heart's quick beat
+CORNY	1	Painfully hokey
+CORNY	3	Like dad jokes
+CREWCUT	1	Short flat haircut
+CREWCUT	3	Military-style trim
+PHONY	1	Not genuine
+PHONY	3	Fake person
+PANSIES	1	Velvety garden flowers
+PANSIES	3	Viola relatives
+TANKA	1	Japanese short poem
+TANKA	3	Five-line verse form
+SPRY	1	Lively for one's age
+SPRY	3	Nimble and active
+FINIS	1	The end
+FINIS	3	Last word of a book
+TRINE	3	In groups of three
+DRYLY	1	With wry wit
+DRYLY	3	In a deadpan way
+YAWNS	1	Sleepy mouth openings
+YAWNS	3	Big bores
+LINEUPS	3	Team rosters
+REVISED	1	Edited again
+REVISED	3	Updated, as a draft
+NARD	1	Fragrant ointment
+NARD	3	Biblical perfume
+CORONAL	3	Of the sun's corona
+GALLERY	1	Art exhibit space
+GALLERY	3	Theater balcony
+LUSTROUS	1	Glossy and shining
+LUSTROUS	3	Silky smooth, as hair
+KEEPERS	1	Zoo workers
+KEEPERS	3	Things worth saving
+SMYRNA	1	Old name of Izmir
+SMYRNA	3	Ancient Aegean port
+DERMAL	3	Of the skin
+SALLOW	1	Sickly pale
+SALLOW	3	Yellowish in color
+YEARN	1	Long for
+YEARN	3	Deeply wish
+PROCURATOR	1	Roman official
+PROCURATOR	2	Pilate's title
+LANCEOLATE	1	Shaped like a spearhead
+BODYPART	1	Elbow or knee
+BODYPART	2	Hand, foot or head
+MEDITATIVE	1	Thoughtful and calm
+PREDICATES	1	Verbs and their objects
+PREDICATES	2	Bases for actions
+PATERNAL	2	On Dad's side
+HEATINGOIL	1	Furnace fuel
+HEATINGOIL	2	Winter fuel delivery
+MEMOIRS	1	Personal histories
+MEMOIRS	2	Life stories in print
+BARCODE	1	Scanner stripes
+BARCODE	2	UPC symbol
+AVIDLY	1	With enthusiasm
+CLEANED	1	Tidied up
+CLEANED	2	Washed off
+MEREDITH	1	Novelist George
+MEREDITH	2	Girl's name
+TRIBUTARY	1	Feeder stream
+TRIBUTARY	2	River branch
+RACETRACK	1	Oval course
+RACETRACK	2	Derby venue
+GLUTAMINE	1	Amino acid
+GLUTAMINE	2	Protein building block
+REMEDIATE	1	Fix a problem
+PERSUADE	1	Talk into
+GRADER	1	Teacher marking tests
+GRADER	2	Road leveling machine
+LACING	1	Shoe tying
+LACING	2	Adding a dash of flavor
+RIGHTLY	2	With good reason
+SUBUNIT	1	Smaller part
+GALLS	1	Plant swellings
+PITTING	1	Removing seeds
+PITTING	2	Setting against
+HEMMED	1	Sewed an edge
+HEMMED	2	___ and hawed
+FISSION	1	Splitting atoms
+FISSION	2	Nuclear reaction
+PANNED	1	Criticized harshly
+PANNED	2	Sifted for gold
+ANIMATING	1	Bringing to life
+ANIMATING	2	Making cartoons
+RESTRICTS	2	Holds back
+SECANT	1	Trig function
+SECANT	2	Line through a circle
+GLYCINE	1	Simplest amino acid
+GLYCINE	2	Sweet amino acid
+LACTOSE	1	Milk sugar
+LACTOSE	2	___ intolerant
+CONSIGNOR	2	Seller via a shop
+WESTERNER	1	Westerly person
+WESTERNER	2	Cowboy type
+CONSONANT	2	In harmony
+DENGUE	1	Tropical fever
+DENGUE	2	Mosquito-borne illness
+IRKSOME	2	Getting on one's nerves
+TRINE	2	Astrological 120-degree aspect
+LANCEOLATE	3	Like a willow leaf
+MEDITATIVE	3	Deep in thought
+PATERNAL	3	Like a father
+AVIDLY	3	With great eagerness
+HARMED	1	Did damage to
+HARMED	3	Caused injury
+REMEDIATE	3	Clean up a site
+PERSUADE	3	Win over
+RIGHTLY	3	And ___ so
+SUBUNIT	3	Smaller division
+GALLS	3	Gets under the skin of
+RESTRICTS	3	Puts limits on
+CONSIGNOR	3	One who sends goods
+CONSONANT	3	B or C, but not A
+FORESEES	1	Sees coming
+FORESEES	3	Predicts ahead
+STINKY	3	Like old socks
+BESIEGED	1	Under siege
+BESIEGED	3	Swamped with requests
+TIEDUP	1	Too busy to talk
+TIEDUP	3	Bound with rope
+AUTOMOTIVE	1	Of cars
+AUTOMOTIVE	3	Car industry adjective
+TRANSDUCER	1	Signal converter
+TRANSDUCER	3	Microphone, for one
+LOGGED	1	Wrote in a record
+LOGGED	3	Cut down trees
+TIMETABLE	1	Train schedule
+TIMETABLE	3	Plan with dates
+COSPONSOR	1	Joint backer of a bill
+COSPONSOR	3	Fellow supporter
+ADAMSMITH	1	"Wealth of Nations" author
+ADAMSMITH	3	Scottish economist
+PRAISING	1	Speaking highly of
+PRAISING	3	Giving kudos
+HOVERS	1	Floats in place
+HOVERS	3	Lingers nearby
+SCHOLARLY	1	Academic in tone
+SCHOLARLY	3	Learned and studious
+ABSOLUTES	1	Fixed truths
+ABSOLUTES	3	Unconditional values
+HORSEMAN	1	Skilled rider
+HORSEMAN	3	Headless ___ of Sleepy Hollow
+HAZMAT	1	Dangerous goods, briefly
+HAZMAT	3	___ suit
+GAUSSIAN	1	Bell-curve shaped
+GAUSSIAN	3	Like a normal distribution
+DIVERGING	1	Going separate ways
+DIVERGING	3	Branching apart
+MANEUVERS	1	Military exercises
+MANEUVERS	3	Clever moves
+LILACS	1	Fragrant purple shrubs
+LILACS	3	Spring flower clusters
+SEDIMENT	1	Settled silt
+SEDIMENT	3	Matter at the bottom
+BLVD	1	Wide street (Abbr.)
+BLVD	3	Sunset ___ (Abbr.)
+SCAFFOLD	1	Builder's platform
+SCAFFOLD	3	Temporary framework
+BARRICADE	1	Street blockade
+BARRICADE	3	Block with barriers
+TOLSTOY	1	"War and Peace" author
+TOLSTOY	3	Russian novelist Leo
+EPISTLE	1	Long letter
+EPISTLE	3	New Testament letter
+MODERATE	1	Not extreme
+MODERATE	3	Chair a debate
+FACTIONS	1	Rival groups
+FACTIONS	3	Party splinters
+INDICATE	1	Point out
+INDICATE	3	Signal a turn
+STINKY	2	Smelling foul
