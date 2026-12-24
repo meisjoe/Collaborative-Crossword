@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { supabase } from "../lib/supabase";
 import {
   AccessibilityInfo,
   Animated,
@@ -205,6 +206,60 @@ function Confetti({ height }: { height: number }) {
 }
 
 /**
+ * Opt-in for the daily puzzle email, at the bottom of the "Solved!" card.
+ * Shown until someone has opted in (then it stays for this card so they can
+ * untick it); hidden offline or signed out.
+ */
+function DailyEmailOptIn() {
+  const t = useTheme();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [offered, setOffered] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    supabase.rpc("my_notification_prefs").then(({ data, error }) => {
+      if (error || !data) return;
+      setOn(!!(data as { daily_email: boolean }).daily_email);
+      setOffered(!(data as { daily_email: boolean }).daily_email);
+    });
+  }, []);
+  if (on === null || !offered) return null;
+  async function toggle() {
+    const next = !on;
+    setOn(next);
+    setBusy(true);
+    const { error } = await supabase.rpc("set_daily_email", { enabled: next });
+    setBusy(false);
+    if (error) setOn(!next);
+  }
+  return (
+    <Pressable
+      onPress={toggle}
+      disabled={busy}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: on }}
+      testID="daily-email-optin"
+      style={{ flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "stretch", borderTopWidth: 1, borderTopColor: t.line, paddingTop: 12, marginTop: 4 }}
+    >
+      <View
+        style={{
+          width: 22,
+          height: 22,
+          borderRadius: 5,
+          borderWidth: 2,
+          borderColor: on ? t.accent : t.muted,
+          backgroundColor: on ? t.accent : "transparent",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        {on && <Ionicons name="checkmark" size={16} color={t.accentText} />}
+      </View>
+      <Text style={{ color: t.text, fontSize: 14, flex: 1 }}>Email me each morning when the daily puzzle is ready</Text>
+    </Pressable>
+  );
+}
+
+/**
  * The "Solved!" card, laid over the finished puzzle (which shows dimmed
  * behind it). `celebrate`: the puzzle was just finished while watching, so the
  * card pops in with confetti; opening an already-finished puzzle just fades it in.
@@ -368,6 +423,7 @@ export function Completion({
               See the finished puzzle
             </Text>
           </Pressable>
+          <DailyEmailOptIn />
         </ScrollView>
       </Animated.View>
     </Animated.View>

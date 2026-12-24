@@ -53,7 +53,8 @@ function Gate() {
     const onSignIn = segments[0] === "sign-in";
     const onReset = segments[0] === "forgot-password"; // works signed out; the code then signs you in
     const onCallback = segments[0] === "auth-callback"; // back from Apple/Google, finishing sign-in
-    if (!session && !onSignIn && !onReset && !onCallback) {
+    const onUnsubscribe = segments[0] === "unsubscribe"; // the link in the daily email works signed out
+    if (!session && !onSignIn && !onReset && !onCallback && !onUnsubscribe) {
       if (pathname && pathname !== "/") pendingPath = pathname;
       router.replace("/sign-in");
     } else if (session && onSignIn) {
@@ -115,6 +116,7 @@ function Gate() {
       <Stack.Screen name="admin/reports" options={{ title: "Chat reports" }} />
       <Stack.Screen name="admin/features" options={{ title: "Feature requests" }} />
       <Stack.Screen name="features" options={{ title: "Feature requests" }} />
+      <Stack.Screen name="unsubscribe" options={{ title: "Daily puzzle email" }} />
       <Stack.Screen name="daily" options={{ title: "Daily puzzle" }} />
       <Stack.Screen name="race/[id]" options={{ title: "Race" }} />
       <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />

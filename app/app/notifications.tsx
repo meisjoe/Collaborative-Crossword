@@ -6,7 +6,7 @@ import { friendlyError } from "../lib/errors";
 import { pushState, turnOnPush, type PushState } from "../lib/push";
 import { Body, Button, Card, ErrorText, Heading, Loading, Screen } from "../components/ui";
 
-type Prefs = Record<Kind, boolean>;
+type Prefs = Record<Kind, boolean> & { daily_email: boolean };
 type Kind = "chat" | "mention" | "friend_solving" | "new_puzzle" | "puzzle_done" | "friends" | "added_to_group" | "prize" | "puzzle_ready";
 
 const KINDS: { kind: Kind; title: string; detail: string }[] = [
@@ -81,6 +81,31 @@ export default function Notifications() {
           </View>
         ))}
         <ErrorText>{error}</ErrorText>
+      </Card>
+      <Card>
+        <Heading>Email</Heading>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 6 }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Body style={{ fontWeight: "600" }}>Daily puzzle email</Body>
+            <Body muted style={{ fontSize: 13 }}>Each morning at 8, a link to today's daily puzzle and your streak. Not sent if you've already started it.</Body>
+          </View>
+          <Switch
+            value={prefs.daily_email}
+            onValueChange={async (on) => {
+              setPrefs((p) => (p ? { ...p, daily_email: on } : p));
+              const { error } = await supabase.rpc("set_daily_email", { enabled: on });
+              if (error) {
+                setError(friendlyError(error));
+                setPrefs((p) => (p ? { ...p, daily_email: !on } : p));
+              }
+            }}
+            trackColor={{ true: t.accent, false: t.line }}
+            thumbColor="#fff"
+            {...({ activeThumbColor: "#fff" } as object)}
+            testID="pref-daily_email"
+            accessibilityLabel="Daily puzzle email"
+          />
+        </View>
       </Card>
     </Screen>
   );

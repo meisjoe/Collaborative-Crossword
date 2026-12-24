@@ -123,6 +123,8 @@ const prefixed = (label, child) => {
 };
 say("Starting the puzzle worker (keeps a supply of puzzles at every level)…");
 prefixed("puzzles", spawn(process.execPath, [path.join(root, "scripts", "puzzle-worker.mjs")], { cwd: root }));
+// Daily puzzle emails (for players who opted in) land in the test mailbox above.
+prefixed("email", spawn(process.execPath, [path.join(root, "scripts", "email-worker.mjs")], { cwd: root }));
 
 // ---------------------------------------------------------------- web app
 
