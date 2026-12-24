@@ -55,6 +55,12 @@ ABA	3	claude	Loose robe in the Middle East
 ABA	1	claude	Group for attorneys: Abbr.
 ABA	2	claude	Sleeveless Arab cloak
 ABA	3	claude	Old basketball league with a red, white and blue ball
+ABA	1	claude	Bar group: Abbr.
+ABA	2	claude	Attorneys' org.
+ABA	3	claude	Bedouin's robe
+ABA	2	claude	Legal org.
+ABA	1	claude	Lawyers' group
+ABA	3	claude	Camel-hair fabric
 ABA	1	wordnet-definition	Worn by Arabs
 ABA	2	wordnet-definition	Fabric woven from goat hair and camel hair
 ABACA	2	wordnet-category	Kind of hemp
@@ -2385,6 +2391,12 @@ ADD	3	claude	Mention as well
 ADD	1	claude	Find the total
 ADD	2	claude	Mix in, as sugar
 ADD	3	claude	Throw in a comment
+ADD	1	claude	Put together numbers
+ADD	2	claude	Include as well
+ADD	3	claude	Plus, in math
+ADD	2	claude	Toss into the mix
+ADD	1	claude	Sum up
+ADD	3	claude	Supplement, as a remark
 ADD	1	wordnet-definition	Join or combine or unite with others
 ADD	2	wordnet-definition	Condition characterized by behavioral and learning disorders (Abbr.)
 ADDAX	2	wordnet-category	Kind of antelope
@@ -5801,6 +5813,10 @@ ALL	3	claude	"___ for one"
 ALL	1	claude	Total amount
 ALL	2	claude	"That's ___!"
 ALL	3	claude	Every bit
+ALL	3	claude	"___ in good time"
+ALL	3	claude	"___ the best!"
+ALL	1	claude	"___ aboard!"
+ALL	2	claude	"___ systems go"
 ALL	1	wordnet-definition	Used with either mass or count nouns to indicate the whole number
 ALL	1	wordnet-definition	To a complete degree or to the full or entire extent
 ALLAH	1	wordnet-definition	Muslim name for the one and only God
@@ -6653,6 +6669,11 @@ AMA	2	claude	Physicians' org. founded in 1847 (Abbr.)
 AMA	3	claude	Reddit Q&A, briefly (Abbr.)
 AMA	1	claude	Medical association: Abbr.
 AMA	2	claude	Online "ask me anything" session (Abbr.)
+AMA	1	claude	Physicians' group, for short
+AMA	2	claude	Online Q&A, briefly (Abbr.)
+AMA	2	claude	Medical lobby: Abbr.
+AMA	1	claude	Doctors' group letters (Abbr.)
+AMA	2	claude	Online question session, briefly (Abbr.)
 AMAH	3	wordnet-synonym	Maid
 AMAH	1	wordnet-definition	Woman hired to suckle a child of someone else
 AMAH	2	wordnet-category	Kind of nanny
@@ -8696,6 +8717,12 @@ ANT	3	claude	Fire ___ (stinging bug)
 ANT	1	claude	Bug that marches in a line
 ANT	2	claude	Worker in a colony with a queen
 ANT	3	claude	Aesop's hardworking insect
+ANT	1	claude	Colony insect
+ANT	2	claude	Carpenter ___
+ANT	3	claude	Queen's subject
+ANT	2	claude	Tiny picnic crasher
+ANT	1	claude	Hill builder
+ANT	3	claude	"The ___ and the Grasshopper"
 ANT	1	wordnet-definition	Social insect living in organized colonies
 ANTABUSE	2	wordnet-synonym	Disulfiram
 ANTABUSE	1	wordnet-definition	Drug used in the treatment of alcoholism
@@ -9239,6 +9266,11 @@ ANY	3	claude	"___ questions?"
 ANY	1	claude	"Do you have ___ gum?"
 ANY	2	claude	Whichever you like
 ANY	3	claude	At all, as in "not ___ better"
+ANY	3	claude	In the least
+ANY	1	claude	"___ takers?"
+ANY	2	claude	"In ___ case..."
+ANY	3	claude	"___ way you slice it"
+ANY	2	claude	"Got ___ ideas?"
 ANY	1	wordnet-definition	One or some or every or all without specification
 ANYBODY	1	claude	Any person at all
 ANYBODY	2	claude	"Is ___ home?"
@@ -9430,6 +9462,10 @@ API	3	claude	Code protocol (Abbr.)
 API	1	claude	Software interface (Abbr.)
 API	1	claude	Programming interface (Abbr.)
 API	2	claude	App connection (Abbr.)
+API	3	claude	Program connection (Abbr.)
+API	2	claude	Code interface (Abbr.)
+API	1	claude	App link (Abbr.)
+API	3	claude	Web service gateway (Abbr.)
 APIA	1	wordnet-definition	Capital of Western Samoa
 APIAN	1	wordnet-definition	Relating to or having the characteristics of bees
 APIARIES	2	wordnet-category	Kinds of sheds
@@ -10232,6 +10268,10 @@ APR	2	claude	Fourth month: Abbr.
 APR	3	claude	Loan rate letters (Abbr.)
 APR	2	claude	Month before May: Abbr.
 APR	3	claude	Interest rate on a credit card: Abbr.
+APR	3	claude	Interest rate (Abbr.)
+APR	3	claude	Fourth month (Abbr.)
+APR	2	claude	Credit card rate, briefly (Abbr.)
+APR	3	claude	Car loan figure: Abbr.
 APR	2	wordnet-definition	Month following March and preceding May (Abbr.)
 APRAXIA	1	claude	Trouble with planned movements
 APRAXIA	2	claude	Motor-planning disorder
@@ -10751,6 +10791,10 @@ AREA	2	claude	Part of town
 AREA	3	claude	Length times width, in math
 AREA	2	claude	Rest ___ on a highway
 AREA	3	claude	Bay ___ (San Francisco region)
+AREA	3	claude	Field of study
+AREA	3	claude	Rest stop
+AREA	2	claude	___ code
+AREA	3	claude	Square units measure
 AREA	1	wordnet-definition	Particular geographical region of indefinite boundary
 AREA	2	wordnet-definition	Subject of study
 AREACODE	1	claude	Phone number prefix
@@ -12222,6 +12266,11 @@ ASP	3	claude	Small venomous snake
 ASP	1	claude	Venomous snake
 ASP	2	claude	Egyptian serpent
 ASP	3	claude	Cobra relative
+ASP	1	claude	Cleopatra's killer
+ASP	1	claude	Small snake
+ASP	1	claude	Snake of the Nile
+ASP	2	claude	Snake in "Antony and Cleopatra"
+ASP	3	claude	Horned viper's cousin
 ASP	1	wordnet-definition	Of southern Europe
 ASP	2	wordnet-definition	Cobra used by the Pharaohs as a symbol of their power over life
 ASPARAGINE	1	claude	Amino acid in asparagus
@@ -47288,7 +47337,10 @@ DAS	3	claude	Neuter article in Berlin
 DAS	1	claude	German article
 DAS	2	claude	"___ ist gut!"
 DAS	3	claude	Neuter German "the"
-DAS	2	wordnet-synonym	Coney
+DAS	2	claude	"___ Boot"
+DAS	2	claude	Neuter "the"
+DAS	1	claude	"The," in Berlin
+DAS	3	claude	Neuter article
 DAS	1	wordnet-definition	Any of several small ungulate mammals of Africa
 DASH	1	claude	Short sprint
 DASH	2	claude	Pinch of salt
@@ -57018,6 +57070,11 @@ DOS	3	claude	Haircuts, slangily
 DOS	1	claude	Spanish "two"
 DOS	2	claude	Old Microsoft operating system
 DOS	3	claude	Hairstyles, informally
+DOS	1	claude	Two in Spanish
+DOS	1	claude	"Uno, ___, tres"
+DOS	2	claude	Party hairstyles, informally
+DOS	3	claude	Command-line OS of the 1980s
+DOS	2	claude	Number of eyes, in Madrid
 DOS	2	wordnet-definition	Operating system that is on a disk (Abbr.)
 DOS	2	wordnet-definition	Federal department in the United States that sets (Abbr.)
 DOSAGE	1	claude	Medicine amount
@@ -59469,6 +59526,10 @@ EAR	3	claude	Good musical sense
 EAR	1	claude	Body part with a lobe
 EAR	2	claude	Part of a corn plant
 EAR	3	claude	Musician's gift
+EAR	3	claude	Lend an ___
+EAR	3	claude	Musical talent
+EAR	2	claude	"All ___" (listening closely)
+EAR	3	claude	Turn a deaf ___
 EARACHE	1	claude	Otitis symptom
 EARACHE	2	claude	Pain in the ear
 EARACHE	3	claude	Swimmer's complaint
@@ -60304,6 +60365,11 @@ EDEN	3	claude	Paradise on earth
 EDEN	1	claude	Garden of Adam and Eve
 EDEN	2	claude	Blissful place
 EDEN	3	claude	"East of ___"
+EDEN	3	claude	Idyllic spot
+EDEN	3	claude	British PM Anthony
+EDEN	1	claude	Garden in Genesis
+EDEN	2	claude	"Garden of ___"
+EDEN	3	claude	Earthly paradise
 EDEN	1	wordnet-definition	Any place of complete bliss and delight and peace
 EDEN	2	wordnet-definition	Beautiful garden where Adam and Eve were placed at the Creation
 EDENS	2	wordnet-synonym	Heavens
@@ -61220,6 +61286,10 @@ ELD	3	claude	Advanced years, archaically
 ELD	1	claude	Times of yore
 ELD	2	claude	Bygone days, to a poet
 ELD	3	claude	Old age, in old English
+ELD	1	claude	Old age
+ELD	3	claude	Ancient times
+ELD	1	claude	Bygone days
+ELD	3	claude	Olden days
 ELD	1	wordnet-definition	Late time of life
 ELD	2	wordnet-definition	Time of life at which some particular qualification or power arises
 ELDER	1	claude	Older of two
@@ -61687,6 +61757,10 @@ ELL	2	claude	Building extension
 ELL	1	claude	Wing on a house
 ELL	2	claude	Pipe bend
 ELL	3	claude	Old cloth measure
+ELL	2	claude	L-shaped extension
+ELL	3	claude	Plumbing elbow
+ELL	2	claude	Letter L
+ELL	3	claude	Bygone length measure
 ELL	1	wordnet-definition	Extension at the end and at right angles to the main building
 ELLAFITZGERALD	1	wordnet-definition	United States scat singer
 ELLAFITZGERALD	2	wordnet-category	Kind of singer
@@ -62696,6 +62770,12 @@ EMU	3	claude	Running bird from Down Under
 EMU	1	claude	Bird that can't fly
 EMU	2	claude	Ostrich relative
 EMU	3	claude	Long-necked bird of the outback
+EMU	1	claude	Australian bird
+EMU	2	claude	Big bird with shaggy feathers
+EMU	3	claude	Kangaroo's coat-of-arms companion
+EMU	2	claude	Flightless runner
+EMU	1	claude	Outback bird
+EMU	3	claude	Bird with green eggs
 EMU	1	wordnet-definition	Any of various systems of units for measuring electricity
 EMU	1	wordnet-definition	Large Australian flightless bird similar to the ostrich but smaller
 EMULATE	1	claude	Try to equal
@@ -63524,6 +63604,12 @@ ENG	3	claude	Lit department: Abbr.
 ENG	1	claude	Language arts: Abbr.
 ENG	2	claude	Literature class: Abbr.
 ENG	3	claude	Major for writers: Abbr.
+ENG	1	claude	Lit major: Abbr.
+ENG	2	claude	Grammar class: Abbr.
+ENG	3	claude	U.K. country: Abbr.
+ENG	2	claude	High school class: Abbr.
+ENG	1	claude	Writing class: Abbr.
+ENG	3	claude	Brit. part (Abbr.)
 ENGAGE	1	claude	Get involved
 ENGAGE	2	claude	"Make it so" captain's command
 ENGAGE	3	claude	Hire for a job
@@ -64722,6 +64808,11 @@ EON	3	claude	Geologic period
 EON	1	claude	Endless stretch
 EON	2	claude	Long, long time
 EON	3	claude	Billion years, in geology
+EON	3	claude	Geologic age
+EON	3	claude	Billion-year span
+EON	1	claude	Seemingly forever
+EON	2	claude	Huge stretch of time
+EON	3	claude	Unit bigger than an era
 EON	1	wordnet-definition	Longest division of geological time
 EON	2	wordnet-definition	Immeasurably long period of time
 EONS	1	claude	Ages and ages
@@ -64749,6 +64840,11 @@ EPA	3	claude	Superfund overseer: Abbr.
 EPA	1	claude	Gov't group fighting pollution (Abbr.)
 EPA	2	claude	Org. that sets smog limits (Abbr.)
 EPA	3	claude	Federal agency born in 1970: Abbr.
+EPA	1	claude	Environmental agency: Abbr.
+EPA	2	claude	Mileage rating org. (Abbr.)
+EPA	3	claude	Earth Day org. (Abbr.)
+EPA	2	claude	Emissions regulator: Abbr.
+EPA	3	claude	Recycling rules setter: Abbr.
 EPARCHY	1	wordnet-definition	Province in ancient Greece
 EPARCHY	2	wordnet-category	Kind of state
 EPARCHY	2	wordnet-definition	Diocese of the Eastern Orthodox Church
@@ -65347,6 +65443,10 @@ ERG	3	claude	Rowing machine, to athletes
 ERG	3	claude	Indoor rowing machine
 ERG	1	claude	Tiny bit of work, in physics
 ERG	3	claude	Rowing team's training machine
+ERG	3	claude	Rowing simulator
+ERG	3	claude	Sahara dune field
+ERG	2	claude	Crew team's indoor trainer
+ERG	3	claude	Unit equal to one dyne-centimeter
 ERGO	1	claude	Therefore, in Latin
 ERGO	2	claude	Logician's "so"
 ERGO	3	claude	"I think, ___ I am"
@@ -65389,6 +65489,12 @@ ERIE	3	claude	Canal that opened in 1825
 ERIE	1	claude	Lake near Cleveland
 ERIE	2	claude	Pennsylvania city on a lake
 ERIE	3	claude	Smallest Great Lake by volume
+ERIE	1	claude	Shallowest Great Lake
+ERIE	2	claude	Lake between Ohio and Ontario
+ERIE	3	claude	___ Canal (Hudson link)
+ERIE	2	claude	Lake fed by the Detroit River
+ERIE	1	claude	Lake Ohio borders
+ERIE	3	claude	Iroquoian people of the lake
 ERIE	2	wordnet-definition	4th largest of the Great Lakes
 ERIECANAL	1	claude	Waterway linking Albany and Buffalo
 ERIECANAL	2	claude	"Fifteen miles on the ___"
@@ -65676,6 +65782,12 @@ ESAU	3	claude	Man who traded his birthright
 ESAU	1	claude	Hairy twin in the Bible
 ESAU	2	claude	Rebekah's son
 ESAU	3	claude	Seller of a birthright for stew
+ESAU	1	claude	Jacob's twin
+ESAU	2	claude	Isaac's son
+ESAU	3	claude	Birthright seller
+ESAU	2	claude	Edom's founder
+ESAU	1	claude	Hairy twin
+ESAU	3	claude	Genesis hunter
 ESAU	1	wordnet-definition	Eldest son of Isaac who would have inherited the covenant
 ESCADRILLE	1	wordnet-definition	Small squadron
 ESCADRILLE	2	wordnet-category	Kind of squadron
@@ -66261,6 +66373,11 @@ ETAL	3	claude	Author list end
 ETAL	1	claude	Bibliography phrase
 ETAL	2	claude	"And others," in Latin
 ETAL	3	claude	Academic shorthand
+ETAL	2	claude	Citation phrase
+ETAL	3	claude	Footnote abbreviation
+ETAL	2	claude	After the first author
+ETAL	1	claude	Latin list ender
+ETAL	3	claude	Research paper shorthand
 ETAL	2	wordnet-definition	And elsewhere
 ETC	1	claude	And so on: Abbr.
 ETC	2	claude	List ender (Abbr.)
@@ -66271,6 +66388,10 @@ ETC	2	claude	Abbreviation ending a list
 ETC	3	claude	"Yada yada," formally (Abbr.)
 ETC	1	claude	"And the like": Abbr.
 ETC	2	claude	List-closing letters (Abbr.)
+ETC	1	claude	And so on (Abbr.)
+ETC	3	claude	And others (Abbr.)
+ETC	1	claude	So forth (Abbr.)
+ETC	3	claude	Yada yada (Abbr.)
 ETC	2	wordnet-definition	Continuing in the same way (Abbr.)
 ETCH	1	claude	Engrave on glass
 ETCH	2	claude	Carve with acid
@@ -67150,6 +67271,10 @@ EWE	2	claude	Wool provider
 EWE	3	claude	Flock female
 EWE	2	claude	Lamb's mom
 EWE	3	claude	Ram's mate
+EWE	3	claude	Farm mom
+EWE	2	claude	Fleece source
+EWE	1	claude	Woolly mother
+EWE	3	claude	One in a flock
 EWE	1	wordnet-definition	Member of a people living in southern Benin and Togo
 EWER	1	claude	Water pitcher
 EWER	2	claude	Wide-mouthed jug
@@ -69167,6 +69292,10 @@ EYE	3	claude	Keep watch on
 EYE	1	claude	What winks
 EYE	2	claude	Part of a potato
 EYE	3	claude	Calm center of a storm
+EYE	1	claude	Body part with a pupil
+EYE	2	claude	Private ___ (detective)
+EYE	2	claude	Look over carefully
+EYE	1	claude	Iris holder
 EYE	1	wordnet-definition	Organ of sight
 EYE	2	wordnet-definition	Good discernment
 EYEBALL	2	wordnet-synonym	Orb
@@ -93228,6 +93357,10 @@ ICE	3	claude	Put frosting on
 ICE	1	claude	Cubes in a cold drink
 ICE	2	claude	Hockey surface
 ICE	3	claude	Clinch, as a win
+ICE	3	claude	Put on ___ (postpone)
+ICE	2	claude	Chill a drink
+ICE	1	claude	Cubes in a glass
+ICE	3	claude	Break the ___
 ICE	1	wordnet-definition	Water frozen in the solid state
 ICE	1	wordnet-definition	Decorate with frosting
 ICEAGE	1	claude	Glacial period
@@ -100981,6 +101114,12 @@ IRS	3	claude	Refund sender: Abbr.
 IRS	1	claude	Who gets your tax return: Abbr.
 IRS	2	claude	W-2 org. (Abbr.)
 IRS	3	claude	Agency with auditors: Abbr.
+IRS	1	claude	Tax org. (Abbr.)
+IRS	2	claude	Audit agency: Abbr.
+IRS	3	claude	Treasury branch: Abbr.
+IRS	2	claude	1099 issuer's recipient: Abbr.
+IRS	1	claude	Taxpayers' agency: Abbr.
+IRS	3	claude	Org. with an e-file system (Abbr.)
 IRS	2	wordnet-definition	Bureau of the Treasury Department responsible for tax collections (Abbr.)
 IRTYSH	1	wordnet-definition	Asian river that rises in the Altai Mountains in northern China
 IRTYSH	2	wordnet-category	Kind of river
@@ -101518,6 +101657,11 @@ IVA	3	claude	Withers of westerns
 IVA	1	claude	Old Hollywood's Withers
 IVA	2	claude	Character actress Withers
 IVA	3	claude	___ Withers, of 1930s films
+IVA	1	claude	Actress Withers
+IVA	2	claude	Withers of film
+IVA	2	claude	Hollywood's Withers
+IVA	1	claude	Western actress Withers
+IVA	2	claude	Withers of "The Grapes of Wrath"
 IVA	1	wordnet-definition	Common in moist areas of eastern and central North America
 IVES	1	claude	Burl the folk singer
 IVES	2	claude	Currier and ___
@@ -107802,6 +107946,11 @@ LED	3	claude	Tiny light in electronics
 LED	1	claude	Was ahead in a race
 LED	2	claude	Guided by the hand
 LED	3	claude	Conducted, as a band
+LED	3	claude	Was ahead
+LED	3	claude	Light-emitting diode
+LED	1	claude	Went first in line
+LED	2	claude	Took the lead
+LED	3	claude	Kind of TV screen
 LEDERHOSEN	1	wordnet-definition	Leather shorts often worn with suspenders
 LEDGE	1	claude	Window shelf
 LEDGE	2	claude	Narrow cliff shelf
@@ -107835,6 +107984,12 @@ LEE	2	claude	Shelter from the wind
 LEE	1	claude	Spike who directs films
 LEE	2	claude	Side away from the wind
 LEE	3	claude	Jeans brand
+LEE	1	claude	General Robert E.
+LEE	2	claude	Shelter from wind
+LEE	3	claude	Harper of letters
+LEE	2	claude	Spike of film
+LEE	1	claude	Martial artist Bruce
+LEE	3	claude	Stan of comics
 LEE	1	wordnet-definition	Towards the side away from the wind
 LEE	1	wordnet-definition	Side of something that is sheltered from the wind
 LEECH	1	claude	Bloodsucking worm
@@ -131888,6 +132043,12 @@ ORR	3	claude	Famous number 4 in hockey
 ORR	1	claude	Bobby of hockey fame
 ORR	2	claude	Bruins star
 ORR	3	claude	Flying defenseman in a famous 1970 photo
+ORR	1	claude	Bobby of hockey
+ORR	2	claude	Bruins legend
+ORR	3	claude	Hockey great Bobby
+ORR	2	claude	Number 4 in Boston
+ORR	1	claude	Hall of Fame defenseman
+ORR	3	claude	Famous flying Bruin
 ORR	1	wordnet-definition	Canadian hockey player
 ORRERY	1	wordnet-definition	Planetarium consisting of an apparatus
 ORRIS	1	claude	Iris root used in perfume
@@ -138960,6 +139121,11 @@ PES	3	claude	Plural of pe, Hebrew letter
 PES	1	claude	Anatomical foot
 PES	2	claude	Lower limb part, to a doctor
 PES	3	claude	Hebrew letters
+PES	2	claude	Anatomical feet
+PES	3	claude	Feet, in Latin
+PES	1	claude	Foot, in medical Latin
+PES	2	claude	Hebrew letters after ayins
+PES	3	claude	___ planus (flat foot)
 PES	1	wordnet-definition	Part of the leg of a human being below the ankle joint
 PESACH	2	wordnet-synonym	Passover
 PESACH	1	wordnet-definition	Jewish festival celebrating the exodus of the Israelites from Egypt
@@ -148521,6 +148687,11 @@ PSI	3	claude	Trident-shaped Greek letter
 PSI	1	claude	Pressure measure for a bike tire
 PSI	2	claude	Letter after chi
 PSI	3	claude	Unit on an air compressor dial
+PSI	1	claude	Tire pressure abbr.
+PSI	3	claude	Psychic power, in sci-fi
+PSI	2	claude	Pressure unit
+PSI	1	claude	Gauge reading
+PSI	3	claude	Letter before omega
 PSI	1	wordnet-definition	Unit of pressure
 PSI	2	wordnet-definition	23rd letter of the Greek alphabet
 PSITTACOSIS	1	wordnet-definition	Infectious disease of birds
@@ -160948,6 +161119,12 @@ RNA	2	claude	DNA's cousin (Abbr.)
 RNA	3	claude	Messenger ___ (Abbr.)
 RNA	1	claude	Cell's copy of DNA (Abbr.)
 RNA	2	claude	Biology acronym (Abbr.)
+RNA	1	claude	DNA relative (Abbr.)
+RNA	2	claude	Ribosome material (Abbr.)
+RNA	3	claude	Uracil-containing molecule (Abbr.)
+RNA	2	claude	Transfer ___ (Abbr.)
+RNA	1	claude	Genetic acid, briefly (Abbr.)
+RNA	3	claude	Vaccine type: Abbr.
 ROACH	1	claude	Kitchen pest
 ROACH	2	claude	Freshwater fish
 ROACH	3	claude	Hardy nocturnal insect
@@ -161327,6 +161504,10 @@ ROE	2	claude	Sushi topping
 ROE	3	claude	Small Eurasian deer
 ROE	2	claude	Salmon eggs
 ROE	3	claude	Shad ___
+ROE	2	claude	Caviar source
+ROE	2	claude	Shad eggs
+ROE	1	claude	Sushi eggs
+ROE	3	claude	Herring eggs
 ROE	1	wordnet-definition	Fish eggs or egg-filled ovary
 ROE	2	wordnet-definition	Eggs of female fish
 ROEBUCK	1	claude	Male roe deer
@@ -162437,6 +162618,11 @@ RTE	2	claude	Interstate, e.g.: Abbr.
 RTE	1	claude	Mail carrier's path: Abbr.
 RTE	2	claude	Highway number: Abbr.
 RTE	3	claude	Course: Abbr.
+RTE	1	claude	Map line: Abbr.
+RTE	2	claude	Road trip path: Abbr.
+RTE	3	claude	Rural delivery path: Abbr.
+RTE	2	claude	Way to go: Abbr.
+RTE	3	claude	U.S. 66, e.g.: Abbr.
 RUB	1	claude	Give a massage
 RUB	2	claude	Dry seasoning for meat
 RUB	3	claude	"There's the ___"
@@ -163413,6 +163599,11 @@ SAC	3	claude	Cocoon-like pouch
 SAC	1	claude	Small pouch
 SAC	2	claude	Air ___ (lung part)
 SAC	3	claude	Yolk ___
+SAC	3	claude	Air ___
+SAC	1	claude	Bag-shaped body part
+SAC	2	claude	Spider's egg holder
+SAC	3	claude	Fluid-filled pouch
+SAC	2	claude	Pouch in a plant or animal
 SAC	1	wordnet-definition	Enclosed space
 SACAGAWEA	1	wordnet-definition	Shoshone guide and interpreter who guided the Lewis
 SACAJAWEA	1	wordnet-definition	Shoshone guide and interpreter who guided the Lewis
@@ -169925,6 +170116,11 @@ SGT	2	claude	Police rank: Abbr.
 SGT	1	claude	Marine rank: Abbr.
 SGT	2	claude	Rank with three stripes: Abbr.
 SGT	3	claude	"___ Pepper's Lonely Hearts Club Band" (Abbr.)
+SGT	2	claude	Staff ___ (Abbr.)
+SGT	3	claude	Platoon leader, often: Abbr.
+SGT	2	claude	NCO rank: Abbr.
+SGT	1	claude	Officer rank: Abbr.
+SGT	3	claude	Bilko's rank: Abbr.
 SHABBILY	1	wordnet-definition	So as to appear worn and threadbare or dilapidated
 SHABBILY	2	wordnet-definition	In a mean and ungenerous manner
 SHABBINESS	3	wordnet-synonym	Injustice
@@ -170530,6 +170726,9 @@ SHE	2	curated	That woman
 SHE	3	curated	Pronoun for a ship
 SHE	1	claude	Female pronoun
 SHE	3	claude	Ship pronoun
+SHE	3	claude	"___ Loves You" (Beatles)
+SHE	1	claude	Her, as a subject
+SHE	3	claude	Pronoun for a hurricane, once
 SHEAF	1	claude	Bundle of wheat
 SHEAF	2	claude	Stack of papers
 SHEAF	3	claude	Harvest bundle
@@ -175007,8 +175206,11 @@ SLY	1	claude	Crafty like a fox
 SLY	2	claude	Sneaky and clever
 SLY	3	claude	On the ___ (secretly)
 SLY	1	claude	Sneaky like a fox
-SLY	2	wordnet-synonym	Slick
-SLY	2	wordnet-synonym	Tricky
+SLY	3	claude	Sneakily clever
+SLY	3	claude	Artful and shrewd
+SLY	3	claude	Knowing, as a wink
+SLY	1	claude	Full of tricks
+SLY	2	claude	Sneakily smart
 SLY	1	wordnet-definition	Marked by skill in deception
 SLYLY	1	claude	In a sneaky way
 SLYLY	2	claude	With a wink and a grin
@@ -188179,6 +188381,10 @@ TAI	3	claude	Thai, alternately
 TAI	1	claude	Martial art "___ chi"
 TAI	2	claude	Tropical drink "Mai ___"
 TAI	3	claude	Language of Thailand
+TAI	2	claude	Mai ___
+TAI	3	claude	Thai language
+TAI	2	claude	Chi preceder
+TAI	1	claude	Martial art start
 TAI	1	wordnet-definition	Of or relating to or characteristic of Thailand or its people
 TAI	1	wordnet-definition	Native or inhabitant of Thailand
 TAICHI	1	claude	Martial art
@@ -189782,6 +189988,10 @@ TEA	2	claude	Earl Grey, for one
 TEA	1	claude	Hot drink with a bag
 TEA	2	claude	Iced ___
 TEA	3	claude	Boston Harbor dumping in 1773
+TEA	2	claude	Green or black drink
+TEA	3	claude	High ___ (afternoon meal)
+TEA	2	claude	Kettle drink
+TEA	3	claude	Herbal brew
 TEABAGS	2	wordnet-category	Kinds of teas
 TEACH	1	claude	Give lessons
 TEACH	2	claude	Instruct a class
@@ -190065,6 +190275,10 @@ TED	2	claude	"___ Lasso" (TV coach)
 TED	1	claude	Lasso of TV soccer
 TED	2	claude	Short for Edward or Theodore
 TED	3	claude	Talk platform
+TED	1	claude	Talk series
+TED	3	claude	Lasso of TV
+TED	1	claude	Edward, for short
+TED	3	claude	Short for Theodore
 TED	1	wordnet-definition	Tough youth of 1950's and 1960's wearing Edwardian style clothes
 TEDDIES	3	wordnet-synonym	Shifts
 TEDDIES	3	wordnet-synonym	Slips
@@ -190562,6 +190776,12 @@ TEN	3	claude	Count in a top list
 TEN	1	claude	Fingers on two hands
 TEN	2	claude	Number after nine
 TEN	3	claude	A ___-gallon hat
+TEN	1	claude	Number of digits on your hands
+TEN	2	claude	Hang ___ (surf move)
+TEN	3	claude	Decade's year count
+TEN	2	claude	Bowling pin count
+TEN	1	claude	Two times five
+TEN	3	claude	Count on a spaceship countdown start
 TEN	1	wordnet-definition	Being one more than nine
 TEN	1	wordnet-definition	Cardinal number that is the sum of nine and one
 TENABILITY	2	wordnet-synonym	Reasonableness
@@ -198112,6 +198332,10 @@ TRY	3	claude	Put on trial
 TRY	1	claude	Give it a shot
 TRY	3	claude	Taste, as food
 TRY	3	claude	Rugby touchdown
+TRY	3	claude	Rugby score
+TRY	3	claude	Hear in court
+TRY	1	claude	Make an attempt
+TRY	3	claude	Five-point rugby play
 TRY	1	wordnet-definition	Earnest and conscientious activity intended to do
 TRY	1	wordnet-definition	Make an effort or attempt
 TRYING	1	claude	Utterly exasperating
@@ -198164,6 +198388,11 @@ TSP	3	claude	Smaller than a tbsp. (Abbr.)
 TSP	1	claude	Measure of vanilla: Abbr.
 TSP	2	claude	Baking spoon: Abbr.
 TSP	3	claude	One of three in a tbsp. (Abbr.)
+TSP	1	claude	Measuring spoon size: Abbr.
+TSP	2	claude	Pinch's bigger cousin: Abbr.
+TSP	3	claude	Cough syrup dose: Abbr.
+TSP	2	claude	Baking soda amount: Abbr.
+TSP	3	claude	Little cooking measure: Abbr.
 TSUNAMI	1	claude	Giant ocean wave
 TSUNAMI	2	claude	Wave set off by an earthquake
 TSUNAMI	3	claude	Flood of something, figuratively
@@ -203306,6 +203535,11 @@ USA	3	claude	Uncle Sam's land (Abbr.)
 USA	1	claude	America, briefly (Abbr.)
 USA	2	claude	Team on Olympic jerseys (Abbr.)
 USA	3	claude	Country with 50 states (Abbr.)
+USA	3	claude	Olympic team (Abbr.)
+USA	2	claude	The States (Abbr.)
+USA	3	claude	Fifty states (Abbr.)
+USA	1	claude	Uncle Sam's country, briefly (Abbr.)
+USA	2	claude	Land with 50 states, for short
 USABILITY	1	claude	Ease of use
 USABILITY	2	claude	How user-friendly a thing is
 USABILITY	2	wordnet-synonym	Serviceability
@@ -213002,6 +213236,10 @@ YES	2	claude	"Sure thing!"
 YES	3	claude	Thumbs-up word
 YES	1	claude	Answer to "Want dessert?"
 YES	3	claude	Ballot box "aye"
+YES	1	claude	Positive reply
+YES	3	claude	Word after "Oh," in delight
+YES	1	claude	Agreeing word
+YES	3	claude	Nay's opposite
 YESHIVA	1	claude	Jewish school
 YESHIVA	2	claude	Talmud academy
 YESHIVA	3	claude	Religious seminary
