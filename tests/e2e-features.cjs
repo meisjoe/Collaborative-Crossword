@@ -110,6 +110,8 @@ const shot = (p, name) => p.screenshot({ path: `${OUT}/${name}.png`, fullPage: t
   await vis(bp.getByTestId(`feature-${idea.id}`)).scrollIntoViewIfNeeded();
   await bp.screenshot({ path: `${OUT}/features-list.png` });
   console.log('✓ Ben sees it as Planned with the note "From us: Coming in January!"');
+  if ((await bp.getByText(/\$\d/).count()) > 0) throw new Error('players should not see donation amounts');
+  console.log('✓ No donation amounts on the players\' list');
 
   await b.close();
   if (errs.length) { console.log('Page errors:\n' + errs.join('\n')); process.exit(1); }

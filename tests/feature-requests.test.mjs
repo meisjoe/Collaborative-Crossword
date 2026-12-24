@@ -87,8 +87,11 @@ test("approved requests collect votes and rank by donations, then votes", async 
   const { error } = await service.from("feature_donations").insert({ request_id: ids.hints, user_id: u.cal.id, amount_cents: 300, provider: "manual", provider_ref: `t-${run}` });
   assert.equal(error, null);
   const hints = await find("cal", ids.hints);
-  assert.equal(Number(hints.donated_cents), 300);
-  assert.equal(Number(hints.donors), 1);
+  assert.equal(hints.donated_cents, undefined, "players don't see donation amounts");
+  assert.equal(hints.donors, undefined);
+  const staffRow = (await call(u.mod, "admin_feature_requests")).data.find((r) => r.id === ids.hints);
+  assert.equal(Number(staffRow.donated_cents), 300, "moderators and admins do");
+  assert.equal(Number(staffRow.donors), 1);
   order = (await list("cal")).map((r) => r.id).filter((id) => id === ids.dark || id === ids.hints);
   assert.deepEqual(order, [ids.hints, ids.dark]);
 });

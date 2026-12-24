@@ -11,13 +11,14 @@ export type FeatureRequest = {
   staff_note: string | null;
   created_at: string;
   votes: number;
-  donated_cents: number;
-  donors: number;
   i_voted: boolean;
   mine: boolean;
 };
 
+/** Staff only (moderators and admins): includes donation amounts. */
 export type AdminFeatureRequest = Omit<FeatureRequest, "i_voted" | "mine"> & {
+  donated_cents: number;
+  donors: number;
   hidden: boolean;
   merged_into: number | null;
   created_by: string | null;
@@ -45,10 +46,10 @@ export function formatMoney(cents: number) {
   return n % 1 === 0 ? `$${n.toFixed(0)}` : `$${n.toFixed(2)}`;
 }
 
-/** "12 votes · $15 from 3 supporters" */
-export function supportLine(r: { votes: number; donated_cents: number; donors: number }) {
+/** "12 votes", plus "· $15 from 3 supporters" on the staff page. */
+export function supportLine(r: { votes: number; donated_cents?: number; donors?: number }) {
   const v = Number(r.votes);
   const parts = [`${v} vote${v === 1 ? "" : "s"}`];
-  if (Number(r.donated_cents) > 0) parts.push(`${formatMoney(r.donated_cents)} from ${r.donors} supporter${Number(r.donors) === 1 ? "" : "s"}`);
+  if (r.donated_cents && Number(r.donated_cents) > 0) parts.push(`${formatMoney(r.donated_cents)} from ${r.donors} supporter${Number(r.donors) === 1 ? "" : "s"}`);
   return parts.join(" · ");
 }
