@@ -127,6 +127,7 @@ export default function Archive() {
             </View>
             <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
               <Button small kind="secondary" title="See it" onPress={() => router.push(`/game/${r.game_id}`)} testID={`archive-open-${r.game_id}`} />
+              <Button small kind="secondary" title="Watch" onPress={() => router.push(`/watch/${r.game_id}`)} testID={`archive-watch-${r.game_id}`} />
               <Button small title="Play again" busy={busy === r.game_id} onPress={() => playAgain(r)} testID={`archive-replay-${r.game_id}`} />
             </View>
           </Card>

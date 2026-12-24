@@ -885,6 +885,9 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         <FavoriteStar puzzleId={game.puzzle_id} size={22} testID="completion-favorite" />
         <Text style={{ color: t.muted, fontSize: 13 }}>Favorite</Text>
       </View>
+      {!isLocalGame(game.id) && (
+        <Button kind="secondary" title="Watch the solve" onPress={() => router.push(`/watch/${game.id}`)} testID="completion-watch" />
+      )}
       {game.paid_with === "replay" && (
         <Text style={{ color: t.muted, fontSize: 13, textAlign: "center" }} testID="replay-note">
           A replay: just for fun, no points.

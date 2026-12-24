@@ -62,6 +62,7 @@ const MESSAGES: Record<string, string> = {
   bad_clue: "Clues can be 1 to 80 characters.",
   bad_word: "Enter a word of 2 to 30 letters.",
   not_excluded: "That word isn't on the list.",
+  not_finished: "You can watch the solve once the puzzle is finished.",
   title_too_short: "Give your idea a title of at least 4 characters.",
   title_too_long: "Keep the title to 80 characters. Put the rest in the details.",
   details_too_long: "Keep the details to 500 characters.",
@@ -70,6 +71,8 @@ const MESSAGES: Record<string, string> = {
   same_request: "Pick a different request to merge into.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
+  // Last, so the more specific "..._not_found" codes above match first.
+  not_found: "We couldn't find that. It may be gone, or it belongs to someone else.",
 };
 
 export function friendlyError(e: unknown): string {
