@@ -65487,6 +65487,7 @@ ESL	1	claude	Class for new English speakers, for short
 ESL	1	claude	English learner's class, briefly (Abbr.)
 ESL	2	claude	Language program: Abbr.
 ESL	3	claude	Night school course, often (Abbr.)
+ESL	1	claude	English class for newcomers (Abbr.)
 ESOPHAGEAL	1	claude	Of the food pipe
 ESOPHAGEAL	2	claude	Like some reflux symptoms
 ESOPHAGEAL	3	claude	Throat-to-stomach, anatomically
@@ -66408,7 +66409,7 @@ EVE	2	claude	New Year's ___
 EVE	3	claude	WALL-E's robot love
 EVE	2	claude	Christmas ___
 EVE	1	wordnet-definition	Adam's wife in Judeo-Christian mythology: the first woman
-EVE	1	wordnet-definition	Day before
+EVE	2	wordnet-definition	Period immediately before something
 EVELYNWAUGH	2	wordnet-definition	English author of satirical novels (Abbr.)
 EVEN	1	claude	Divisible by two
 EVEN	2	claude	Tied, as a score
@@ -129349,6 +129350,8 @@ OLA	3	claude	Wave in Spanish
 OLA	1	claude	Coca-___
 OLA	1	claude	Soda name ending
 OLA	2	claude	Pian___ (player piano brand)
+OLA	1	claude	Pay___ (radio bribe)
+OLA	1	claude	Crayon brand ending
 OLD	1	curated	Not new
 OLD	2	curated	Aged
 OLD	3	curated	Former
@@ -179465,7 +179468,7 @@ SSA	1	claude	Office that sends retirement checks: Abbr.
 SSA	1	claude	Agency for retirees: Abbr.
 SSA	2	claude	Disability benefits org. (Abbr.)
 SSA	3	claude	Washington agency with a Baltimore HQ: Abbr.
-SSA	1	wordnet-abbreviation	Social Security Administration, for short
+SSA	1	claude	Federal benefits agency: Abbr.
 SST	1	claude	Supersonic jet: Abbr.
 SST	2	claude	Concorde, for one (Abbr.)
 SST	3	claude	Fast flier of the past: Abbr.
@@ -212479,6 +212482,8 @@ YRS	3	claude	Decades contain ten: Abbr.
 YRS	2	claude	Time spans: Abbr.
 YRS	1	claude	Birthday count: Abbr.
 YRS	2	claude	Service time: Abbr.
+YRS	2	claude	Age units: Abbr.
+YRS	3	claude	Decade parts: Abbr.
 YTTERBIUM	1	wordnet-definition	Soft silvery metallic element
 YTTRIUM	1	claude	Element named for a Swedish village
 YTTRIUM	2	claude	Element number 39
