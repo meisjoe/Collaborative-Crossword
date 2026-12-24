@@ -2,7 +2,7 @@ export type Profile = { id: string; display_name: string; friend_code: string; t
 export type Group = { id: string; name: string; owner_id: string; invite_code: string | null; created_at: string };
 export type Member = { group_id: string; user_id: string; joined_at: string };
 export type Difficulty = "easy" | "medium" | "hard" | "expert";
-export type Clue = { number: number; clue: string; cells: [number, number][]; words?: number };
+export type Clue = { number: number; clue: string; cells: [number, number][]; words?: number; /** A theme answer (starred). */ theme?: boolean };
 export type Puzzle = {
   id: string;
   title: string;
@@ -12,6 +12,11 @@ export type Puzzle = {
   difficulty_score: number | null;
   grid: (number | "#")[][];
   clues: { across: Clue[]; down: Clue[] };
+  /** Themed puzzles: the theme's name, and a reveal shown once it's solved. */
+  theme?: string | null;
+  theme_note?: string | null;
+  /** The Sunday it's the weekly puzzle for (YYYY-MM-DD). */
+  weekly_on?: string | null;
 };
 export type Game = {
   id: string;
@@ -20,11 +25,13 @@ export type Game = {
   started_by: string;
   started_at: string;
   completed_at: string | null;
-  paid_with: "free" | "subscription" | "gift" | "prize" | "credit" | "daily" | "race" | "replay";
+  paid_with: "free" | "subscription" | "gift" | "prize" | "credit" | "daily" | "race" | "replay" | "weekly";
   /** A free practice copy of a puzzle you'd already finished (no points). */
   replay_of?: string | null;
   /** The day, if this is that day's daily puzzle (YYYY-MM-DD). */
   daily?: string | null;
+  /** The Sunday, if this is that week's Sunday puzzle (YYYY-MM-DD). */
+  weekly?: string | null;
   /** The group race this board is in. */
   race_id?: string | null;
 };

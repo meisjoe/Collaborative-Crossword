@@ -758,6 +758,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
       >
         <Text style={{ color: t.text, fontSize: 16 * fs }} testID="clue-bar">
           <Text style={{ fontWeight: "700" }}>{clue.number}{dir === "across" ? "A" : "D"} </Text>
+          {clue.theme ? "★ " : ""}
           {clue.clue || "(clue coming soon)"}
         </Text>
         {help.hintsFor(dir, clue.number).map((h) => (
@@ -883,6 +884,12 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         )
       }
     >
+      {puzzle.theme && (
+        <View style={{ backgroundColor: t.selectedWord, borderRadius: 10, padding: 12, gap: 4 }} testID="theme-reveal">
+          <Text style={{ color: t.text, fontWeight: "800" }}>Theme: {puzzle.theme}</Text>
+          {puzzle.theme_note ? <Text style={{ color: t.text, fontSize: 14 }}>{puzzle.theme_note}</Text> : null}
+        </View>
+      )}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <FavoriteStar puzzleId={game.puzzle_id} size={22} testID="completion-favorite" />
         <Text style={{ color: t.muted, fontSize: 13 }}>Favorite</Text>

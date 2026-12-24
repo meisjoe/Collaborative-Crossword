@@ -120,6 +120,7 @@ function Gate() {
       <Stack.Screen name="archive" options={{ title: "Puzzle archive" }} />
       <Stack.Screen name="watch/[id]" options={{ title: "Watch the solve" }} />
       <Stack.Screen name="daily" options={{ title: "Daily puzzle" }} />
+      <Stack.Screen name="weekly" options={{ title: "Sunday puzzles" }} />
       <Stack.Screen name="race/[id]" options={{ title: "Race" }} />
       <Stack.Screen name="admin/user/[id]" options={{ title: "Account" }} />
     </Stack>

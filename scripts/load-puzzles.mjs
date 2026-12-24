@@ -54,7 +54,9 @@ function convert(ipuz) {
       number: c.number,
       clue: c.clue,
       cells: c.cells.map(([col, row]) => [row - 1, col - 1]), // ipuz is [col,row] 1-based
-      words: wordLengths(c.answer)?.length ?? 1, // shown as "(2 words)" for phrases
+      // Shown as "(2 words)" for phrases; theme answers carry their own word lengths.
+      words: c.enumeration ? c.enumeration.split(",").length : (wordLengths(c.answer)?.length ?? 1),
+      ...(c.theme ? { theme: true } : {}), // starred in the app
     }));
   // What makes each word hard, for leaderboard points.
   const editor = ipuz["org.crossword-generator:editor"] ?? {};
@@ -75,9 +77,16 @@ function convert(ipuz) {
       };
     }),
   );
+  // Themed puzzles: the theme, its reveal, and when it runs (a Sunday, or a daily date).
+  const schedule = editor.schedule ?? {};
   return {
     words,
+    daily: schedule.daily ?? null,
     puzzle: {
+      ...(editor.theme ? { theme: editor.theme, theme_note: editor.themeNote ?? null } : {}),
+      // Weekly puzzles stay out of regular play (unpublished) and open on their Sunday.
+      ...(schedule.weekly ? { weekly_on: schedule.weekly, published: false } : {}),
+      ...(schedule.daily ? { daily_on: schedule.daily } : {}),
       title: ipuz.title,
       author: ipuz.author ?? "",
       size: n,
@@ -104,9 +113,14 @@ export async function existingSolutions(db) {
 
 // Adds one puzzle to the library; returns its id.
 export async function loadIpuzFile(db, file, parsed = readIpuz(file)) {
-  const { puzzle, solution, words } = parsed;
+  const { puzzle, solution, words, daily } = parsed;
   const { data, error } = await db.from("puzzles").insert(puzzle).select("id").single();
   if (error) throw new Error(`${file}: ${error.message}`);
+  if (daily) {
+    // Scheduled as that day's daily (daily_puzzle_for picks it up).
+    const { error: e4 } = await db.from("daily_puzzles").insert({ day: daily, puzzle_id: data.id });
+    if (e4) throw new Error(`${file}: ${e4.message}`);
+  }
   const { error: e2 } = await db.from("puzzle_solutions").insert({ puzzle_id: data.id, solution });
   if (e2) throw new Error(`${file}: ${e2.message}`);
   const { error: e3 } = await db.from("puzzle_words").insert(words.map((w) => ({ ...w, puzzle_id: data.id })));

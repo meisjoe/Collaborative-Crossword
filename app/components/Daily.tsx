@@ -13,6 +13,8 @@ export type MyDaily = {
   day: string;
   puzzle_id: string;
   level: string;
+  /** Set on themed dailies (holidays). */
+  theme?: string | null;
   game_id: string | null;
   started_at: string | null;
   completed_at: string | null;
@@ -69,7 +71,7 @@ export function DailyCard() {
           <Text style={{ color: t.muted, fontSize: 14 }} testID="daily-status">
             {done
               ? `Solved in ${formatTime(daily.secs ?? 0)}${daily.rank ? ` · #${daily.rank} of ${daily.finished}` : ""}`
-              : `${LEVEL[daily.level] ?? "Medium"} 15×15 · the same puzzle for everyone today · free${daily.finished ? ` · ${daily.finished} finished` : ""}`}
+              : `${daily.theme ? `Theme: ${daily.theme} · ` : ""}${LEVEL[daily.level] ?? "Medium"} 15×15 · the same puzzle for everyone today · free${daily.finished ? ` · ${daily.finished} finished` : ""}`}
           </Text>
         </View>
       </View>

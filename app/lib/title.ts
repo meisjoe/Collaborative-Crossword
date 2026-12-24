@@ -4,7 +4,7 @@
 // player's own time: "Medium 15×15 · Today 3:42 PM". Puzzles with a real
 // title (a theme, say) keep it, with the start time after it.
 
-type PuzzleLike = { title: string; size: number; difficulty_score?: number | null };
+type PuzzleLike = { title: string; size: number; difficulty_score?: number | null; weekly_on?: string | null };
 
 const GENERATED = /^\d+x\d+ (easy|medium|hard|expert) #\d+$/i;
 
@@ -46,6 +46,7 @@ export function dailyTitle(day: string) {
 export function gameTitle(p: PuzzleLike | null | undefined, startedAt?: string | null, daily?: string | null) {
   if (daily) return dailyTitle(daily);
   if (!p) return "Puzzle";
+  if (p.weekly_on) return `Sunday · ${p.title}`;
   const name = puzzleName(p);
   return startedAt ? `${name} · ${startedLabel(startedAt)}` : name;
 }

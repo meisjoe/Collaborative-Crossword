@@ -114,7 +114,7 @@ if (!(size >= 3 && size <= 21)) fail("--size must be between 3 and 21");
 const difficulty = opt.difficulty;
 if (!["easy", "medium", "hard", "expert"].includes(difficulty)) fail("--difficulty must be easy, medium, hard or expert");
 // 21x21: words up to 9 letters fill in seconds; longer ones make the search stall.
-const maxWord = Number(opt["max-word"] ?? (size > 15 ? 9 : size >= 13 ? 10 : size));
+let maxWord = Number(opt["max-word"] ?? (size > 15 ? 9 : size >= 13 ? 10 : size));
 const blackRatio = opt["black-ratio"] ? Number(opt["black-ratio"]) : defaultBlackRatio(size);
 // Themed puzzles: theme answers fixed in symmetric rows, and required in the fill.
 const themeEntries = opt["theme-entry"].map((phrase) => ({ phrase: phrase.trim(), answer: phrase.toUpperCase().replace(/[^A-Z]/g, "") }));
@@ -126,7 +126,12 @@ if (themeEntries.length) {
     fail(e.message);
   }
   opt.include.push(...themeEntries.map((e) => e.answer));
+  // Other answers stay shorter than the theme answers, so only the theme rows can hold them.
+  // (A short middle answer like GUMBO doesn't drag everything else down to 4 letters.)
+  maxWord = Math.min(maxWord, Math.max(7, Math.min(...themeEntries.map((e) => e.answer.length)) - 1));
 }
+// Theme answers are phrases picked for the theme; they don't count toward the vocabulary rating.
+const notTheme = (answer) => !themeEntries.some((e) => e.answer === answer);
 function themedGrid(rng) {
   // Only layouts where every slot crossing a theme answer still has words that fit.
   return themedGridFor(size, rng, themeEntries.map((e) => e.answer), words, { blackRatio, maxWordLength: maxWord, minChoices: 10 });
@@ -178,6 +183,8 @@ for (let i = 0; i < Number(opt.count); i++) {
 async function makePuzzle(puzzleSeed) {
   const rng = mulberry32(puzzleSeed);
   const banned = new Set(); // answers rejected in review, this puzzle only
+  // Themed: the theme phrases' own words (SKI in SKI LIFT) don't also appear as answers.
+  for (const e of themeEntries) for (const w of e.phrase.toUpperCase().split(/[^A-Z]+/)) if (w.length >= 3) banned.add(w);
   let result = null;
   let clues = new Map();
 
@@ -194,7 +201,7 @@ async function makePuzzle(puzzleSeed) {
     }
     const answers = result.slots.map((s) => s.answer);
     log(`Filled ${size}x${size} grid (seed ${puzzleSeed}): ${answers.join(" ")}`);
-    log(describeRating(rateVocabulary(answers, lex)));
+    log(describeRating(rateVocabulary(answers.filter(notTheme), lex)));
     if (!wantClues) {
       if (opt["draft-clues"]) clues = draftClues(result.slots);
       break;
@@ -227,7 +234,7 @@ async function makePuzzle(puzzleSeed) {
   }
 
   const title = opt.title ?? (opt.theme ? titleCase(opt.theme) : `${size}x${size} ${titleCase(difficulty)} #${puzzleSeed}`);
-  const vocab = rateVocabulary(result.slots.map((s) => s.answer), lex);
+  const vocab = rateVocabulary(result.slots.map((s) => s.answer).filter(notTheme), lex);
   const ipuz = toIpuz(result.grid, clues, {
     vocabulary: vocab,
     title,
@@ -259,7 +266,7 @@ function fill(rng, banned) {
   for (let t = 0; t < tries; t++) {
     const res = fillOnce(rng, banned);
     if (!res) break;
-    const gap = Math.abs(LEVELS.indexOf(rateVocabulary(res.slots.map((s) => s.answer), lex).rating) - want);
+    const gap = Math.abs(LEVELS.indexOf(rateVocabulary(res.slots.map((s) => s.answer).filter(notTheme), lex).rating) - want);
     if (gap < bestGap) [best, bestGap] = [res, gap];
     if (gap === 0) break;
   }
@@ -273,16 +280,23 @@ function fillOnce(rng, banned) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const layout = layoutFromFile ?? (themeEntries.length ? themedGrid(rng) : randomLayout(size, rng, { blackRatio, maxWordLength: maxWord }));
     if (!layout) continue;
-    const res = fillGrid(layout, words, {
-      rng,
-      include: opt.include,
-      banned,
-      timeLimitMs: fillTime,
-      jitter: JITTER[difficulty],
-      target: opt["target-score"] !== undefined ? Number(opt["target-score"]) : TARGET_SCORE[difficulty],
-      lookahead: size > 15, // big grids need both to finish in time
-      backjump: size > 15,
-    });
+    // Themed grids: many short tries on the same layout (each in a different
+    // random order) beat one long one, which can sink its time into one bad
+    // early choice. Plain grids get a new layout instead.
+    const restarts = themeEntries.length ? 20 : 1;
+    let res = null;
+    for (let k = 0; k < restarts && !res; k++) {
+      res = fillGrid(layout.map((row) => [...row]), words, {
+        rng,
+        include: opt.include,
+        banned,
+        timeLimitMs: fillTime / restarts,
+        jitter: JITTER[difficulty],
+        target: opt["target-score"] !== undefined ? Number(opt["target-score"]) : TARGET_SCORE[difficulty],
+        lookahead: size > 15, // big grids need both to finish in time
+        backjump: size > 15,
+      });
+    }
     if (!res) continue;
     // Too many abbreviations makes a puzzle feel cheap; try again.
     const abbrevs = res.slots.filter((s) => lex.isAbbreviation(s.answer)).length;
