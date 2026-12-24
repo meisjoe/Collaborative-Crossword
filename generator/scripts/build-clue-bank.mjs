@@ -366,6 +366,9 @@ for (const answer of [...bank.keys()].sort()) {
     const best = main.find((c) => c.difficulty === d);
     if (best) keep.push(best);
   }
+  // Every written clue (hand-written or Claude's) is kept, so common answers get
+  // variety; generated filler only tops the list up to MAX_PER_ANSWER.
+  for (const c of main) if (!keep.includes(c) && (c.source === "curated" || c.source === "claude")) keep.push(c);
   for (const c of main) if (keep.length < MAX_PER_ANSWER - defs.length && !keep.includes(c)) keep.push(c);
   keep.push(...defs);
   for (const c of keep.sort((a, b) => b.score - a.score)) {
