@@ -62,6 +62,12 @@ const MESSAGES: Record<string, string> = {
   bad_clue: "Clues can be 1 to 80 characters.",
   bad_word: "Enter a word of 2 to 30 letters.",
   not_excluded: "That word isn't on the list.",
+  title_too_short: "Give your idea a title of at least 4 characters.",
+  title_too_long: "Keep the title to 80 characters. Put the rest in the details.",
+  details_too_long: "Keep the details to 500 characters.",
+  too_many_requests: "You've suggested 5 ideas today. Thanks! Try again tomorrow.",
+  voting_closed: "That idea is finished, so it's not taking votes anymore.",
+  same_request: "Pick a different request to merge into.",
   "Invalid login credentials": "Wrong email or password.",
   "User already registered": "There's already an account with that email. Try signing in.",
 };

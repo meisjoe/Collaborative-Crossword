@@ -34,6 +34,7 @@ export default function AdminHome() {
   const [users, setUsers] = useState<AdminUserRow[] | null>(null);
   const [error, setError] = useState("");
   const [openReports, setOpenReports] = useState<number | null>(null);
+  const [openIdeas, setOpenIdeas] = useState<number | null>(null);
   const [stock, setStock] = useState<{ level: string; published: number; unseen_for_busiest: number; queued: number; target: number }[]>([]);
 
   useFocusEffect(
@@ -48,6 +49,7 @@ export default function AdminHome() {
     useCallback(() => {
       if (!canModerate) return;
       supabase.rpc("admin_open_chat_reports").then(({ data }) => setOpenReports((data as number) ?? 0));
+      supabase.rpc("admin_open_feature_reviews").then(({ data }) => setOpenIdeas(Number(data ?? 0)));
     }, [canModerate]),
   );
 
@@ -89,6 +91,16 @@ export default function AdminHome() {
             {openReports == null ? "…" : openReports === 0 ? "Nothing waiting" : `${openReports} message${openReports === 1 ? "" : "s"} waiting for review`}
           </Body>
           <Button kind={openReports ? "primary" : "secondary"} title="Review chat reports" onPress={() => router.push("/admin/reports")} testID="admin-chat-reports" />
+        </Card>
+      )}
+      {canModerate && (
+        <Card>
+          <Heading>Feature requests</Heading>
+          <Body testID="open-feature-reviews">
+            {openIdeas == null ? "…" : openIdeas === 0 ? "No new ideas to review" : `${openIdeas} new idea${openIdeas === 1 ? "" : "s"} to review`}
+          </Body>
+          <Body muted style={{ fontSize: 13 }}>Approve ideas for the public list, merge duplicates, and mark what's planned or done.</Body>
+          <Button kind={openIdeas ? "primary" : "secondary"} title="Feature requests" onPress={() => router.push("/admin/features")} testID="admin-features" />
         </Card>
       )}
       {isAdmin && (

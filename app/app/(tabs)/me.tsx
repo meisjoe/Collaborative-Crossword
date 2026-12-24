@@ -114,6 +114,11 @@ export default function Me() {
         {!allowance?.subscribed && !allowance?.prize_until && <Button title="See options" onPress={() => router.push("/paywall")} />}
       </Card>
       <Card>
+        <Heading>Ideas for the app</Heading>
+        <Body muted style={{ fontSize: 14 }}>Suggest a feature, or back the ideas other players want most.</Body>
+        <Button kind="secondary" title="Feature requests" onPress={() => router.push("/features")} testID="open-features" />
+      </Card>
+      <Card>
         <Heading>Help</Heading>
         <Body muted style={{ fontSize: 14 }}>Questions, problems or ideas? Write to us and we'll reply here.</Body>
         <Button kind="secondary" title="Contact support" onPress={() => router.push("/support")} testID="contact-support" />
