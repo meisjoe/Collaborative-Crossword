@@ -50,6 +50,13 @@ export default function Me() {
   return (
     <Screen>
       {off.online && <MyStats />}
+      {off.online && (
+        <Card>
+          <Heading>Puzzle archive</Heading>
+          <Body muted style={{ fontSize: 14 }}>Puzzles you've finished and your favorites. Play any of them again for fun.</Body>
+          <Button small kind="secondary" title="Open the archive" onPress={() => router.push("/archive")} testID="open-archive" />
+        </Card>
+      )}
       <Card>
         <Heading>Account</Heading>
         <Body testID="me-name">{profile?.display_name}</Body>

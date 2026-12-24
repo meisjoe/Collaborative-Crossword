@@ -20,7 +20,9 @@ export type Game = {
   started_by: string;
   started_at: string;
   completed_at: string | null;
-  paid_with: "free" | "subscription" | "prize" | "credit" | "daily";
+  paid_with: "free" | "subscription" | "gift" | "prize" | "credit" | "daily" | "race" | "replay";
+  /** A free practice copy of a puzzle you'd already finished (no points). */
+  replay_of?: string | null;
   /** The day, if this is that day's daily puzzle (YYYY-MM-DD). */
   daily?: string | null;
   /** The group race this board is in. */

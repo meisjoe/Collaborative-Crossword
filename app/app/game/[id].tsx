@@ -26,6 +26,7 @@ import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
 import { GroupButton, MainMenuButton } from "../../components/PuzzleMenus";
 import { Completion, type Score } from "../../components/Completion";
+import { FavoriteStar } from "../../components/Favorite";
 import { PotentialGauge } from "../../components/PotentialGauge";
 import { ClueSheet } from "../../components/ClueSheet";
 import { ReportClue } from "../../components/ReportClue";
@@ -594,7 +595,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const header = (
     <Stack.Screen
       options={{
-        title: gameTitle(puzzle, game.started_at, game.daily),
+        title: (game.paid_with === "replay" ? "Replay · " : "") + gameTitle(puzzle, game.started_at, game.daily),
         // Phones and narrow windows (no bottom menu in a puzzle): the main menu
         // top left. Wide windows have the sidebar instead.
         headerBackVisible: false,
@@ -602,7 +603,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         // Long titles end in "…" rather than running under the chat and settings icons.
         headerTitle: () => (
           <Text numberOfLines={1} style={{ color: t.text, fontSize: 17, fontWeight: "600", maxWidth: Math.max(120, width - (offline ? 110 : isGroup && !wide ? 200 : 160)) }}>
-            {gameTitle(puzzle, game.started_at, game.daily)}
+            {(game.paid_with === "replay" ? "Replay · " : "") + gameTitle(puzzle, game.started_at, game.daily)}
           </Text>
         ),
         // Top right: chat, and the group button (this group's page and settings, other groups).
@@ -862,7 +863,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const completion = done && !hideCard && (
     <Completion
       time={formatTime(elapsed)}
-      points={myPoints}
+      points={game.paid_with === "replay" ? null : myPoints}
       scoreboard={isGroup ? scoreboard : null}
       me={me}
       colors={colors}
@@ -873,13 +874,22 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           resultText({
             puzzle,
             time: formatTime(elapsed),
-            points: myPoints,
+            points: game.paid_with === "replay" ? null : myPoints,
             teammates: isGroup ? (scoreboard ?? []).filter((s) => s.user_id !== me).map((s) => s.display_name) : [],
             grid: resultGrid(puzzle, cells, a.cellsOf, help.valueOf),
           }),
         )
       }
     >
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <FavoriteStar puzzleId={game.puzzle_id} size={22} testID="completion-favorite" />
+        <Text style={{ color: t.muted, fontSize: 13 }}>Favorite</Text>
+      </View>
+      {game.paid_with === "replay" && (
+        <Text style={{ color: t.muted, fontSize: 13, textAlign: "center" }} testID="replay-note">
+          A replay: just for fun, no points.
+        </Text>
+      )}
       {game.daily && <Button title="Daily leaderboard" onPress={() => router.push("/daily")} testID="completion-daily" />}
       {race && (
         <Button
