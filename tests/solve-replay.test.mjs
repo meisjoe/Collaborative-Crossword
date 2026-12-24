@@ -15,7 +15,7 @@ let group, game, sol;
 
 // The app's timeline code, compiled on the fly.
 const src = ts.transpileModule(readFileSync(new URL("../app/lib/replay.ts", import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
-const { timeline, lettersBy } = await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}`);
+const { timeline, lettersBy, hadBreaks } = await import(`data:text/javascript;base64,${Buffer.from(src).toString("base64")}`);
 
 async function signUp(name) {
   const client = createClient(status.API_URL, status.ANON_KEY, { auth: { persistSession: false } });
@@ -76,7 +76,13 @@ test("timeline: long pauses squeezed, fitted into 20 seconds, order kept", () =>
   // 3 letters a second apart, then a 10-minute break, then one more.
   const s = timeline([e(0), e(1000, 1), e(2000, 2), e(602000, 3)], 20000, 12, 0);
   assert.deepEqual(s.map((x) => x.at), [0, 1000, 2000, 3500], "the break becomes 1.5 s");
-  assert.equal(s[3].realMs, 602000, "the real clock is kept for the time shown");
+  assert.equal(s[3].realMs, 602000, "the real time is kept");
+  assert.equal(s[3].activeMs, 2000 + 120000, "the solve clock counts the break as 2 minutes at most");
+  assert.ok(hadBreaks(s), "the break is noticed");
+  // Three days away between sessions doesn't show up on the clock.
+  const days = timeline([e(0), e(5000, 1), e(3 * 86400000, 2), e(3 * 86400000 + 4000, 3)]);
+  assert.equal(days[3].activeMs, 5000 + 120000 + 4000);
+  assert.ok(!hadBreaks(timeline([e(0), e(60000, 1), e(119000, 2)])), "a minute of thinking isn't a break");
   const many = Array.from({ length: 2000 }, (_, i) => e(i * 3000, i));
   const long = timeline(many);
   assert.ok(long[long.length - 1].at <= 20000 + 1, "fits in 20 s");

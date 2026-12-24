@@ -8,7 +8,7 @@ import { PLAYER_COLORS, useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { analyze, formatTime } from "../../lib/puzzle";
 import { gameTitle } from "../../lib/title";
-import { lettersBy, timeline, type ReplayEntry } from "../../lib/replay";
+import { hadBreaks, lettersBy, timeline, type ReplayEntry } from "../../lib/replay";
 import type { Cell, Puzzle } from "../../lib/types";
 import { Grid } from "../../components/Grid";
 import { Chips, ErrorText, Loading } from "../../components/ui";
@@ -105,8 +105,10 @@ export default function Watch() {
   const cellSize = Math.max(16, Math.min(48, Math.floor(Math.min(width - 32, height - 330) / a.n)));
   const current = pos > 0 ? steps[pos - 1] : null;
   const done = pos >= steps.length;
-  const totalSecs = (new Date(data.completed_at).getTime() - new Date(data.started_at).getTime()) / 1000;
-  const shownSecs = done ? totalSecs : current ? current.realMs / 1000 : 0;
+  // The clock counts time spent solving: breaks longer than 2 minutes are left out.
+  const totalSecs = steps.length ? steps[steps.length - 1].activeMs / 1000 : 0;
+  const shownSecs = done ? totalSecs : current ? current.activeMs / 1000 : 0;
+  const breaks = hadBreaks(steps);
   const title = `${data.replay ? "Replay · " : ""}${gameTitle(data.puzzle, data.started_at, data.daily)}`;
 
   return (
@@ -123,6 +125,11 @@ export default function Watch() {
           {pos} / {steps.length} changes
         </Text>
       </View>
+      {breaks ? (
+        <Text style={{ color: t.muted, fontSize: 13 }} testID="watch-breaks">
+          Breaks are skipped. The clock counts solving time only.
+        </Text>
+      ) : null}
       <View pointerEvents="none" accessible accessibilityLabel={`Replay of the puzzle, ${pos} of ${steps.length} changes shown`} testID="watch-grid">
         <Grid a={a} cells={cells} selected={current?.idx ?? -1} word={NO_SET} wrong={NO_SET} cursors={[]} colors={colors} cellSize={cellSize} onPress={noop} />
       </View>
