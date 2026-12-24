@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
-import { TEXT_SCALE, useAppearance, useTheme, type Appearance, type TextSize } from "../../lib/theme";
+import { Switch, Text, View } from "react-native";
+import { SAFE_COLORS, TEXT_SCALE, useAppearance, useTheme, type Appearance, type TextSize } from "../../lib/theme";
 import { useRegions } from "../../lib/leaderboard";
 import { useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
@@ -20,7 +20,7 @@ export default function Me() {
   const { allowance } = useAllowance();
   const staffRole = useStaffRole();
   const router = useRouter();
-  const { preference, setPreference, textSize, setTextSize } = useAppearance();
+  const { preference, setPreference, textSize, setTextSize, highContrast, setHighContrast, colorSafe, setColorSafe, scheme } = useAppearance();
   const t = useTheme();
   const regions = useRegions();
   const regionName = regions.find((r) => r.code === profile?.region)?.name;
@@ -114,6 +114,29 @@ export default function Me() {
           <Text style={{ color: t.muted, fontSize: 12 * TEXT_SCALE[textSize] }}>Worth 6 pts</Text>
         </View>
         <Body muted style={{ fontSize: 14 }}>Makes the clue, hints and clue list bigger in puzzles.</Body>
+        <SettingSwitch
+          title="High contrast"
+          detail="Black and white backgrounds, stronger lines and bolder colors."
+          value={highContrast}
+          onChange={setHighContrast}
+          testID="high-contrast"
+        />
+        <SettingSwitch
+          title="Color-blind-safe letter colors"
+          detail="Players' letters use colors that stay easy to tell apart with color blindness. Only changes what you see."
+          value={colorSafe}
+          onChange={setColorSafe}
+          testID="color-safe"
+        />
+        {colorSafe && (
+          <View style={{ flexDirection: "row", gap: 6 }} testID="color-safe-sample" accessible accessibilityLabel="Sample of the color-blind-safe letter colors">
+            {SAFE_COLORS[scheme].slice(0, 6).map((c, i) => (
+              <Text key={c} style={{ color: c, fontSize: 22, fontWeight: "700" }}>
+                {"COLORS"[i]}
+              </Text>
+            ))}
+          </View>
+        )}
       </Card>
       <Card>
         <Heading>Plan</Heading>
@@ -133,5 +156,26 @@ export default function Me() {
       {staffRole && <Button title={staffRole === "admin" ? "Admin" : "Staff tools"} onPress={() => router.push("/admin")} testID="open-admin" />}
       <Button kind="secondary" title="Sign out" onPress={signOutHere} testID="sign-out" />
     </Screen>
+  );
+}
+
+function SettingSwitch({ title, detail, value, onChange, testID }: { title: string; detail: string; value: boolean; onChange: (v: boolean) => void; testID: string }) {
+  const t = useTheme();
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 10, marginTop: 4, borderTopWidth: 1, borderColor: t.line }}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Body style={{ fontWeight: "700" }}>{title}</Body>
+        <Body muted style={{ fontSize: 14 }}>{detail}</Body>
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ true: t.accent, false: t.line }}
+        thumbColor="#fff"
+        {...({ activeThumbColor: "#fff" } as object)}
+        testID={testID}
+        accessibilityLabel={title}
+      />
+    </View>
   );
 }

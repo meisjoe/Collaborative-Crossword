@@ -16,13 +16,41 @@ type Props = {
   pencil?: Set<number>;
   cursors: Cursor[];
   colors: Record<string, string>;
+  /** Player names, so screen readers can say who typed a letter. */
+  names?: Record<string, string>;
+  /** The clue being typed, read out with the selected square. */
+  selectedClue?: string;
   cellSize: number;
   onPress: (idx: number) => void;
 };
 
 const NO_PENCIL = new Set<number>();
 
-export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil = NO_PENCIL, cursors, colors, cellSize, onPress }: Props) {
+/** What a screen reader says for one square, e.g. "Row 1, column 3. 3 Down, 1 Across. Letter A, by Sam. Selected." */
+export function squareLabel(
+  a: Analysis,
+  idx: number,
+  cell: Cell | undefined,
+  o: { selected?: boolean; wrong?: boolean; pencil?: boolean; by?: string; clue?: string } = {},
+) {
+  const parts = [`Row ${Math.floor(idx / a.n) + 1}, column ${(idx % a.n) + 1}`];
+  const across = a.clueAt.across[idx];
+  const down = a.clueAt.down[idx];
+  const clues = [across && `${across.number} Across`, down && `${down.number} Down`].filter(Boolean);
+  if (clues.length) parts.push(clues.join(", "));
+  if (cell?.letter) {
+    let l = `Letter ${cell.letter}`;
+    if (o.by) l += `, by ${o.by}`;
+    if (cell.revealed) l += ", revealed";
+    else if (o.pencil) l += ", pencil guess";
+    if (o.wrong) l += ", marked wrong";
+    parts.push(l);
+  } else parts.push("Empty");
+  if (o.selected) parts.push(o.clue ? `Selected. ${o.clue}` : "Selected");
+  return parts.join(". ");
+}
+
+export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil = NO_PENCIL, cursors, colors, names, selectedClue, cellSize, onPress }: Props) {
   const t = useTheme();
   const size = cellSize * a.n;
   const others = new Map(cursors.map((c) => [c.idx, c]));
@@ -33,7 +61,7 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil
     >
       {Array.from({ length: a.n * a.n }, (_, idx) => {
         if (a.black.has(idx)) {
-          return <View key={idx} style={{ width: cellSize, height: cellSize, backgroundColor: t.black }} />;
+          return <View key={idx} aria-hidden importantForAccessibility="no" accessibilityElementsHidden style={{ width: cellSize, height: cellSize, backgroundColor: t.black }} />;
         }
         const cell = cells[idx];
         const other = others.get(idx);
@@ -44,7 +72,15 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil
           <Pressable
             key={idx}
             testID={`cell-${idx}`}
-            accessibilityLabel={`Square ${idx}${cell ? `, ${cell.letter}${guess ? ", pencil" : ""}` : ", empty"}`}
+            accessibilityRole="button"
+            accessibilityState={{ selected: idx === selected }}
+            accessibilityLabel={squareLabel(a, idx, cell, {
+              selected: idx === selected,
+              wrong: wrong.has(idx),
+              pencil: guess,
+              by: cell?.filled_by ? (names?.[cell.filled_by] ?? undefined) : undefined,
+              clue: idx === selected ? selectedClue : undefined,
+            })}
             onPress={() => onPress(idx)}
             style={{
               width: cellSize,
@@ -70,6 +106,10 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil
             >
               {cell?.letter ?? ""}
             </Text>
+            {cell?.revealed && (
+              // A corner mark, so revealed squares don't rely on color alone.
+              <View pointerEvents="none" testID={`revealed-${idx}`} style={[styles.corner, { borderTopColor: t.revealed, borderLeftWidth: Math.max(6, cellSize * 0.28), borderTopWidth: Math.max(6, cellSize * 0.28) }]} />
+            )}
             {wrong.has(idx) && <View pointerEvents="none" testID={`wrong-${idx}`} style={[styles.slash, { backgroundColor: t.wrong }]} />}
           </Pressable>
         );
@@ -81,5 +121,6 @@ export const Grid = memo(function Grid({ a, cells, selected, word, wrong, pencil
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", borderWidth: 1, alignSelf: "center" },
   num: { position: "absolute", top: 1, left: 2 },
+  corner: { position: "absolute", top: 0, right: 0, width: 0, height: 0, borderLeftColor: "transparent", borderStyle: "solid" },
   slash: { position: "absolute", width: "120%", height: 2, transform: [{ rotate: "-45deg" }], opacity: 0.7 },
 });

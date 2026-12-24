@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "./supabase";
-import { PLAYER_COLORS } from "./theme";
+import { PLAYER_COLORS, useDisplayColors } from "./theme";
 import type { Group, Profile } from "./types";
 
 export type GroupData = {
@@ -54,5 +54,7 @@ export function useGroup(groupId: string | null | undefined): GroupData {
     // Each member's chosen color (fallback only if a very large group runs out).
     colors[m.id] = m.color ?? PLAYER_COLORS[i % PLAYER_COLORS.length];
   });
-  return { group, members, names, colors, missing, reload };
+  // Swapped for color-blind-safe colors if that setting is on.
+  const shown = useDisplayColors(colors);
+  return { group, members, names, colors: shown, missing, reload };
 }

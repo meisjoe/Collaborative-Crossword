@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
-import { PLAYER_COLORS, useTheme } from "../../lib/theme";
+import { PLAYER_COLORS, useDisplayColors, useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { analyze, formatTime } from "../../lib/puzzle";
 import { gameTitle } from "../../lib/title";
@@ -50,11 +50,15 @@ export default function Watch() {
 
   const steps = useMemo(() => (data ? timeline(data.entries) : []), [data]);
   const a = useMemo(() => (data ? analyze(data.puzzle) : null), [data]);
-  const colors = useMemo(() => {
+  const chosen = useMemo(() => {
     const c: Record<string, string> = {};
     data?.players.forEach((p, i) => (c[p.id] = p.color ?? (data.group_id ? PLAYER_COLORS[i % PLAYER_COLORS.length] : t.text)));
     return c;
   }, [data, t.text]);
+  const safe = useDisplayColors(chosen);
+  // Solo games keep plain text color; groups can swap to color-blind-safe colors.
+  const colors = data?.group_id ? safe : chosen;
+  const names = useMemo(() => Object.fromEntries((data?.players ?? []).map((p) => [p.id, p.name])), [data]);
 
   // The playhead: advance on a timer, apply every step that's due.
   useEffect(() => {
@@ -131,7 +135,7 @@ export default function Watch() {
         </Text>
       ) : null}
       <View pointerEvents="none" accessible accessibilityLabel={`Replay of the puzzle, ${pos} of ${steps.length} changes shown`} testID="watch-grid">
-        <Grid a={a} cells={cells} selected={current?.idx ?? -1} word={NO_SET} wrong={NO_SET} cursors={[]} colors={colors} cellSize={cellSize} onPress={noop} />
+        <Grid a={a} cells={cells} selected={current?.idx ?? -1} word={NO_SET} wrong={NO_SET} cursors={[]} colors={colors} names={names} cellSize={cellSize} onPress={noop} />
       </View>
 
       {/* Progress bar */}

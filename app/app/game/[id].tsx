@@ -374,6 +374,8 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
   const clue: Clue | undefined = a.clueAt[sel.dir][sel.idx] ?? a.clueAt[sel.dir === "across" ? "down" : "across"][sel.idx];
   const dir: Dir = a.clueAt[sel.dir][sel.idx] ? sel.dir : sel.dir === "across" ? "down" : "across";
   const word = useMemo(() => new Set(clue ? a.cellsOf(clue) : []), [clue, a]);
+  // Read out with the selected square by screen readers.
+  const selectedClue = clue ? `${clue.number} ${dir === "across" ? "Across" : "Down"}, ${clue.cells.length} letters: ${clueText(clue)}` : undefined;
 
   const select = useCallback(
     (idx: number) => {
@@ -943,7 +945,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
         <View style={{ flex: 1, backgroundColor: t.bg, paddingHorizontal: 8, paddingTop: 6, gap: 6 }}>
           {status}
           {offlineNote}
-          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} onPress={select} below={clueRow} />
+          <ZoomGrid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} names={isGroup ? groupData.names : undefined} selectedClue={selectedClue} onPress={select} below={clueRow} />
           {actions}
           {helpMenu}
           {error ? <Body muted>{error}</Body> : null}
@@ -979,7 +981,7 @@ function Board({ initialGame, puzzle }: { initialGame: Game; puzzle: Puzzle }) {
           {offlineNote}
           <View style={{ flexDirection: "row", gap: 20, alignItems: "flex-start" }}>
             <View style={{ gap: 10, width: gridWidth }}>
-              <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} cellSize={cellSize} onPress={select} />
+              <Grid a={a} cells={cells} selected={sel.idx} word={word} wrong={wrong} pencil={done ? undefined : pencil} cursors={cursors} colors={colors} names={isGroup ? groupData.names : undefined} selectedClue={selectedClue} cellSize={cellSize} onPress={select} />
               {clueRow}
               {completion}
             </View>
