@@ -65,7 +65,7 @@ function runLengths(grid) {
   return runs;
 }
 
-function whiteConnected(grid) {
+export function whiteConnected(grid) {
   const n = grid.length;
   let start = null;
   let whites = 0;
@@ -155,7 +155,7 @@ export function randomLayout(size, rng, { blackRatio = defaultBlackRatio(size), 
 }
 
 /** Length of the across and down runs through a white square. */
-function runsThrough(grid, r, c) {
+export function runsThrough(grid, r, c) {
   const n = grid.length;
   let a = 1, d = 1;
   for (let cc = c - 1; cc >= 0 && grid[r][cc] !== "#"; cc--) a++;

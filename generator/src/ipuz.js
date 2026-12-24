@@ -12,16 +12,21 @@ import { slotId } from "./clues.js";
 export function toIpuz(grid, clues, meta = {}) {
   const n = grid.length;
   const { slots, numbers } = findSlots(grid);
+  const themeEntries = meta.themeEntries ?? [];
   const clueList = (dir) =>
     slots
       .filter((s) => s.dir === dir)
       .map((s) => {
         const c = clues.get(slotId(s));
+        const answer = s.cells.map(([r, c2]) => grid[r][c2]).join("");
+        const theme = dir === "across" ? themeEntries.find((e) => e.answer === answer) : null;
         return {
           number: s.number,
           clue: c?.clue ?? "",
-          answer: s.cells.map(([r, c2]) => grid[r][c2]).join(""),
+          answer,
           cells: s.cells.map(([r, c2]) => [c2 + 1, r + 1]), // ipuz cells are [column, row], 1-based
+          // Theme answers: starred in the app, with their word lengths, e.g. "4,5".
+          ...(theme ? { theme: true, enumeration: theme.phrase.split(/[\s-]+/).map((w) => w.replace(/[^A-Za-z]/g, "").length).filter(Boolean).join(",") } : {}),
         };
       });
   const editorNotes = {};
@@ -54,6 +59,7 @@ export function toIpuz(grid, clues, meta = {}) {
     // Extension data for the editor (not shown to solvers).
     "org.crossword-generator:editor": {
       theme: meta.theme ?? null,
+      themeEntries: themeEntries.length ? themeEntries.map((e) => e.phrase) : undefined,
       vocabulary: meta.vocabulary
         ? {
             rating: meta.vocabulary.rating,

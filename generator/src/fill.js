@@ -55,7 +55,9 @@ export function fillGrid(layout, words, { rng, include = [], banned = new Set(),
       (s) => s.cells.length === w.length && pattern(s).every((ch, i) => !ch || ch === w[i]),
     );
     if (!options.length) return null;
-    const s = options[Math.floor(rng() * options.length)];
+    // A slot already spelling the word (a themed puzzle's theme rows) wins.
+    const exact = options.find((o) => pattern(o).every((ch, i) => ch === w[i]));
+    const s = exact ?? options[Math.floor(rng() * options.length)];
     s.cells.forEach(([r, c], i) => (grid[r][c] = w[i]));
     used.add(w);
   }

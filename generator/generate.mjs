@@ -13,6 +13,7 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 import { WordList } from "./src/wordlist.js";
 import { randomLayout, parseLayout, defaultBlackRatio } from "./src/grid.js";
+import { arrangeTheme, themedGridFor } from "./src/theme.js";
 import { fillGrid } from "./src/fill.js";
 import { writeClues, slotId } from "./src/clues.js";
 import { toIpuz } from "./src/ipuz.js";
@@ -31,6 +32,9 @@ const HELP = `Usage: node generate.mjs [options]
                       words that fit; also how tricky the clues are
   --theme TEXT        a theme for the clue writer to nod to
   --include WORD      a word that must be in the grid (repeatable)
+  --theme-entry TEXT  a theme answer, e.g. "SNOW ANGEL" (repeatable, 1-5): they go in
+                      symmetric across rows. Pairs must match in length; a lone
+                      middle one needs an odd length. Marked as theme clues (starred).
   --layout FILE       use your own layout: one row per line, "#" black, "." white,
                       letters to pre-fill
   --count N           how many puzzles to make (default 1)
@@ -65,6 +69,7 @@ const { values: opt } = parseArgs({
     difficulty: { type: "string", default: "medium" },
     theme: { type: "string" },
     include: { type: "string", multiple: true, default: [] },
+    "theme-entry": { type: "string", multiple: true, default: [] },
     layout: { type: "string" },
     count: { type: "string", default: "1" },
     "min-score": { type: "string" },
@@ -111,12 +116,27 @@ if (!["easy", "medium", "hard", "expert"].includes(difficulty)) fail("--difficul
 // 21x21: words up to 9 letters fill in seconds; longer ones make the search stall.
 const maxWord = Number(opt["max-word"] ?? (size > 15 ? 9 : size >= 13 ? 10 : size));
 const blackRatio = opt["black-ratio"] ? Number(opt["black-ratio"]) : defaultBlackRatio(size);
+// Themed puzzles: theme answers fixed in symmetric rows, and required in the fill.
+const themeEntries = opt["theme-entry"].map((phrase) => ({ phrase: phrase.trim(), answer: phrase.toUpperCase().replace(/[^A-Z]/g, "") }));
+if (themeEntries.length) {
+  if (layoutFromFile) fail("--theme-entry makes its own layout; leave out --layout");
+  try {
+    arrangeTheme(size, themeEntries.map((e) => e.answer));
+  } catch (e) {
+    fail(e.message);
+  }
+  opt.include.push(...themeEntries.map((e) => e.answer));
+}
+function themedGrid(rng) {
+  // Only layouts where every slot crossing a theme answer still has words that fit.
+  return themedGridFor(size, rng, themeEntries.map((e) => e.answer), words, { blackRatio, maxWordLength: maxWord, minChoices: 10 });
+}
 const wantClues = !opt["no-clues"];
 // Clues from the bank unless asked otherwise and Claude is available.
 const useBank = wantClues && (opt["bank-clues"] || !process.env.ANTHROPIC_API_KEY);
 let bank = null; // loaded on first use
 const fillTime = size <= 7 ? 2000 : size <= 11 ? 4000 : size <= 15 ? 6000 : 15000;
-const MAX_ATTEMPTS = 60;
+const MAX_ATTEMPTS = opt["theme-entry"].length ? 200 : 60; // themed grids are tighter, so take more tries
 const OBSCURE_TRIES = 15; // grids to try for few enough unfamiliar words before taking the best
 const MAX_REVIEW_ROUNDS = 3;
 
@@ -215,6 +235,7 @@ async function makePuzzle(puzzleSeed) {
     copyright: opt.author ? `© ${new Date().getFullYear()} ${opt.author}` : "",
     difficulty,
     theme: opt.theme,
+    themeEntries,
     seed: puzzleSeed,
   });
   const dir = path.resolve(opt.out, `${new Date().toISOString().slice(0, 10)}-${size}x${size}-${difficulty}-${puzzleSeed}`);
@@ -250,7 +271,8 @@ function fillOnce(rng, banned) {
   let best = null;
   let bestObscure = Infinity;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    const layout = layoutFromFile ?? randomLayout(size, rng, { blackRatio, maxWordLength: maxWord });
+    const layout = layoutFromFile ?? (themeEntries.length ? themedGrid(rng) : randomLayout(size, rng, { blackRatio, maxWordLength: maxWord }));
+    if (!layout) continue;
     const res = fillGrid(layout, words, {
       rng,
       include: opt.include,
