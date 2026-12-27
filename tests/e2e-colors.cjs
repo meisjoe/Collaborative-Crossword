@@ -32,14 +32,19 @@ async function user(name) {
   await p.getByTestId('email').fill(ana.email); await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
   await p.waitForTimeout(2500);
   await p.goto(`${BASE}/group/${g.id}/settings`, { waitUntil: 'load' });
-  await vis(p.getByTestId('more-colors')).waitFor({ timeout: 20000 });
+  await vis(p.getByTestId('more-colors-toggle')).waitFor({ timeout: 20000 });
+  if (await p.getByTestId('more-colors').count()) throw new Error('more colors should start closed');
+  await vis(p.getByTestId('more-colors-toggle')).locator('xpath=..').screenshot({ path: `${OUT}/colors-closed.png` });
+  await vis(p.getByTestId('more-colors-toggle')).click();
+  await vis(p.getByTestId('more-colors')).waitFor({ timeout: 5000 });
+  console.log('✓ "More colors" opens as a dropdown');
   const bubbles = await p.locator('[data-testid="more-colors"] > *').count();
-  console.log(`✓ ${bubbles} more color bubbles`);
 
-  // Sam's teal and colors near it are crossed out and can't be picked.
-  const crossed = await p.locator(`[aria-label="Too close to Sam's color"], [aria-label="Color taken by Sam"]`).count();
-  if (crossed < 2) throw new Error(`expected colors near Sam crossed out, got ${crossed}`);
-  console.log(`✓ ${crossed} bubbles crossed out as too close to Sam`);
+  // Sam's teal and colors near it aren't offered at all.
+  const near = await p.locator(`[aria-label="Too close to Sam's color"], [aria-label="Color taken by Sam"], [data-testid="color-#00695c"]`).count();
+  if (near !== 0) throw new Error(`${near} colors near Sam are still shown`);
+  const { CUSTOM_SWATCHES } = await import('../app/lib/colors.ts');
+  console.log(`✓ colors near Sam's teal are hidden (${bubbles} of ${CUSTOM_SWATCHES.length} more colors shown)`);
 
   // Tap two bubbles from the bigger set: each is saved and lands in Recent, newest first.
   const pickable = p.locator('[data-testid="more-colors"] [aria-label="Choose this color"]');

@@ -11,7 +11,7 @@ type Member = { id: string; display_name: string; color: string | null };
 
 /**
  * Pick your letter and cursor color in a group: tap any bubble. Colors too
- * close to another member's are crossed out. Your recent picks from the
+ * close to another member's are hidden. Your recent picks from the
  * bigger set come first, so they're easy to find again.
  */
 export function ColorPicker({ groupId, me, members, onChanged }: { groupId: string; me: string; members: Member[]; onChanged: () => void }) {
@@ -21,6 +21,7 @@ export function ColorPicker({ groupId, me, members, onChanged }: { groupId: stri
   const [recent, setRecent] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showMore, setShowMore] = useState(false);
 
   const loadRecent = () => supabase.rpc("my_recent_colors").then(({ data }) => setRecent((data as string[]) ?? []));
   useEffect(() => {
@@ -51,6 +52,9 @@ export function ColorPicker({ groupId, me, members, onChanged }: { groupId: stri
     loadRecent();
     onChanged();
   }
+
+  // Colors too close to someone else's are left out (except my own).
+  const usable = (c: string, fromPalette: boolean) => c === mine || checkColor(c, others, rules, fromPalette).ok;
 
   const bubble = (c: string, prefix: string, fromPalette: boolean, size = 40) => {
     const owner = exactOwner(c);
@@ -97,17 +101,27 @@ export function ColorPicker({ groupId, me, members, onChanged }: { groupId: stri
     <View style={{ gap: 8 }}>
       <Heading>Your color</Heading>
       <Body muted style={{ fontSize: 14 }}>
-        Your letters and cursor show in this color in this group's puzzles. Colors too close to someone else's are crossed out.
+        Your letters and cursor show in this color in this group's puzzles. Colors too close to someone else's aren't shown.
       </Body>
-      {row(palette.map((c) => bubble(c, "color", true)))}
-      {recentRow.length > 0 && (
+      {row(palette.filter((c) => usable(c, true)).map((c) => bubble(c, "color", true)))}
+      {recentRow.some((c) => usable(c, false)) && (
         <>
           {label("Recent")}
-          {row(recentRow.map((c) => bubble(c, "recent", false)), "recent-colors")}
+          {row(recentRow.filter((c) => usable(c, false)).map((c) => bubble(c, "recent", false)), "recent-colors")}
         </>
       )}
-      {label("More colors")}
-      {row(more.map((c) => bubble(c, "swatch", false, 34)), "more-colors", 8)}
+      <Pressable
+        onPress={() => setShowMore((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showMore }}
+        testID="more-colors-toggle"
+        style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingVertical: 8, marginTop: 4 }}
+      >
+        <Ionicons name="color-palette-outline" size={18} color={t.accent} />
+        <Text style={{ color: t.accent, fontWeight: "600", fontSize: 15 }}>More colors</Text>
+        <Ionicons name={showMore ? "chevron-up" : "chevron-down"} size={18} color={t.accent} />
+      </Pressable>
+      {showMore && row(more.filter((c) => usable(c, false)).map((c) => bubble(c, "swatch", false, 34)), "more-colors", 8)}
       <ErrorText>{error}</ErrorText>
     </View>
   );
