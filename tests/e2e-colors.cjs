@@ -1,99 +1,67 @@
-// Browser test: members pick their own color per group, and others see it live.
-//   node tests/e2e-colors.cjs <screenshot folder>     (app on http://localhost:8081)
-const { chromium } = require('playwright');
-const BASE = 'http://localhost:8081', OUT = process.argv[2] || '.';
-const run = Date.now().toString(36).slice(-4);
+// Custom letter colors: the group settings picker crosses out colors too close
+// to another member's, lets you type your own, previews it, and remembers it.
+//   node tests/e2e-colors.cjs <screenshot folder>
+const { chromium, devices } = require('playwright');
+const { execSync } = require('child_process');
+const { createClient } = require('@supabase/supabase-js');
+const BASE = process.env.BASE || 'http://localhost:8081', OUT = process.argv[2] || '.';
+const run = Date.now().toString(36);
+const status = JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+const sql = (q) => execSync(`psql "${status.DB_URL}" -tA -v ON_ERROR_STOP=1`, { input: q, encoding: 'utf8' }).trim();
 const errs = [];
-const step = (s) => console.log('✓', s);
-const vis = (loc) => loc.filter({ visible: true }).first();
-const PURPLE = '#9333ea', PINK = '#db2777';
-const rgb = (hex) => `rgb(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)})`;
+const vis = (l) => l.filter({ visible: true }).first();
 
-async function newUser(browser, name, viewport) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2 });
-  const p = await ctx.newPage();
-  p.on('pageerror', (e) => errs.push(`${name} ${e.message}`));
-  await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-  await p.getByTestId('switch-mode').click(); await p.getByTestId('name').fill(`${name} ${run}`);
-  await p.getByTestId('email').fill(`${name.toLowerCase()}-colors-${run}-${Date.now()}@example.com`);
-  await p.getByTestId('password').fill('correct-horse-battery');
-  await p.getByTestId('submit').click();
-  await p.getByText('New puzzle').waitFor({ timeout: 20000 });
-  return p;
+async function user(name) {
+  const c = createClient(status.API_URL, status.ANON_KEY, { auth: { persistSession: false } });
+  const email = `colors-${name}-${run}@example.com`;
+  const { data } = await c.auth.signUp({ email, password: 'correct-horse-battery', options: { data: { display_name: name } } });
+  return { c, id: data.user.id, email };
 }
-// Color of the letter Bob typed, as Alice sees it.
-const letterColor = (page, idx) =>
-  page.evaluate((i) => {
-    const cells = [...document.querySelectorAll(`[data-testid="cell-${i}"]`)].filter((c) => c.offsetParent !== null);
-    const letter = [...cells[0].querySelectorAll('div')].reverse().find((d) => /^[A-Z]$/.test(d.textContent.trim()));
-    return letter ? getComputedStyle(letter).color : null;
-  }, idx);
 
 (async () => {
-  const browser = await chromium.launch();
-  const alice = await newUser(browser, 'Alice', { width: 1280, height: 860 });
-  const bob = await newUser(browser, 'Bob', { width: 390, height: 844 });
+  const ana = await user('Ana'), sam = await user('Sam');
+  const { data: g } = await ana.c.rpc('create_group', { group_name: `Color crew ${run}` });
+  sql(`insert into group_members (group_id, user_id) values ('${g.id}', '${sam.id}')`);
+  await sam.c.rpc('set_my_color', { g: g.id, new_color: '#00695c' }); // Sam: teal
 
-  await alice.getByText('Friends', { exact: true }).filter({ visible: true }).first().click();
-  const link = await alice.getByText(/\/f\/[A-Z0-9]{8}/).textContent();
-  await bob.goto(link, { waitUntil: 'networkidle' });
-  await bob.getByText(/are friends/).waitFor();
-  await bob.goto(BASE + '/new-group', { waitUntil: 'networkidle' });
-  await bob.getByTestId('group-name').fill('Color Testers');
-  await bob.getByText(`Alice ${run}`, { exact: true }).click();
-  await bob.getByTestId('create-group').click();
-  await vis(bob.getByTestId('choice-easy')).waitFor();
-  const groupUrl = bob.url();
+  const b = await chromium.launch();
+  const { defaultBrowserType, ...iphone } = devices['iPhone 13'];
+  const p = await (await b.newContext(iphone)).newPage();
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(BASE + '/', { waitUntil: 'load' });
+  await p.getByTestId('email').fill(ana.email); await p.getByTestId('password').fill('correct-horse-battery'); await p.getByTestId('submit').click();
+  await p.waitForTimeout(2500);
+  await p.goto(`${BASE}/group/${g.id}/settings`, { waitUntil: 'load' });
+  await vis(p.getByTestId('more-colors')).waitFor({ timeout: 20000 });
+  const bubbles = await p.locator('[data-testid="more-colors"] > *').count();
+  console.log(`✓ ${bubbles} more color bubbles`);
 
-  // Bob picks purple in the group's settings.
-  await vis(bob.getByTestId('group-settings')).click(); // colors live in group settings now
-  await vis(bob.getByTestId(`color-${PURPLE}`)).click();
-  await vis(bob.getByLabel('Your color')).waitFor({ timeout: 10000 });
-  step('Bob picked purple');
-  await bob.screenshot({ path: `${OUT}/colors-bob-picker.png` });
+  // Sam's teal and colors near it are crossed out and can't be picked.
+  const crossed = await p.locator(`[aria-label="Too close to Sam's color"], [aria-label="Color taken by Sam"]`).count();
+  if (crossed < 2) throw new Error(`expected colors near Sam crossed out, got ${crossed}`);
+  console.log(`✓ ${crossed} bubbles crossed out as too close to Sam`);
 
-  // Alice sees purple as taken.
-  await alice.goto(groupUrl + '/settings', { waitUntil: 'networkidle' });
-  await vis(alice.getByLabel(`Color taken by Bob ${run}`)).waitFor({ timeout: 10000 });
-  step('Alice sees purple marked as taken by Bob');
-
-  // Group puzzle: Bob types; Alice sees his letter in purple, then pink after he switches.
-  await bob.goto(groupUrl, { waitUntil: 'networkidle' }); // back from settings to the group's puzzles
-  await vis(bob.getByTestId('choice-easy')).click();
-  await bob.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
-  const gameUrl = bob.url();
-  await alice.goto(gameUrl, { waitUntil: 'networkidle' });
-  await alice.getByTestId('grid').filter({ visible: true }).first().waitFor({ timeout: 20000 });
-  const firstCell = await bob.evaluate(() => {
-    const c = [...document.querySelectorAll('[data-testid^="cell-"]')].find((e) => e.offsetParent !== null);
-    return Number(c.dataset.testid.slice(5));
-  });
-  await vis(bob.getByTestId(`cell-${firstCell}`)).click();
-  await vis(bob.getByTestId('key-Q')).click();
-  await alice.waitForFunction((i) => [...document.querySelectorAll(`[data-testid="cell-${i}"]`)].some((c) => c.textContent.includes('Q')), firstCell, { timeout: 10000 });
-  const c1 = await letterColor(alice, firstCell);
-  if (c1 !== rgb(PURPLE)) throw new Error(`expected Bob's letter in purple ${rgb(PURPLE)}, got ${c1}`);
-  step('Alice sees Bob\'s letter in purple');
-
-  await bob.goto(groupUrl, { waitUntil: 'networkidle' });
-  await vis(bob.getByTestId('group-settings')).click(); // colors live in group settings now
-  await vis(bob.getByTestId(`color-${PINK}`)).click();
-  await alice.waitForFunction(
-    ([i, want]) => {
-      const cells = [...document.querySelectorAll(`[data-testid="cell-${i}"]`)].filter((c) => c.offsetParent !== null);
-      const letter = [...cells[0].querySelectorAll('div')].reverse().find((d) => /^[A-Z]$/.test(d.textContent.trim()));
-      return letter && getComputedStyle(letter).color === want;
-    },
-    [firstCell, rgb(PINK)],
-    { timeout: 10000 },
-  );
-  step('Bob switched to pink and Alice\'s view updated live');
-  await alice.screenshot({ path: `${OUT}/colors-alice-game.png` });
+  // Tap two bubbles from the bigger set: each is saved and lands in Recent, newest first.
+  const pickable = p.locator('[data-testid="more-colors"] [aria-label="Choose this color"]');
+  const first = (await pickable.nth(30).getAttribute('data-testid')).slice(7);
+  await pickable.nth(30).click();
+  await vis(p.getByTestId('recent-colors')).waitFor({ timeout: 10000 });
+  await p.waitForTimeout(800);
+  const second = (await pickable.nth(5).getAttribute('data-testid')).slice(7);
+  await pickable.nth(5).click();
+  await p.waitForFunction((c) => !!document.querySelector(`[data-testid="recent-${c}"]`), second, { timeout: 10000 });
+  await p.waitForTimeout(800);
+  const stored = sql(`select color from group_members where group_id = '${g.id}' and user_id = '${ana.id}'`);
+  if (stored !== second) throw new Error(`stored ${stored}, expected ${second}`);
+  const recent = await p.locator('[data-testid="recent-colors"] [data-testid^="recent-#"]').evaluateAll((els) => els.map((e) => e.dataset.testid.slice(7)));
+  if (recent.join() !== [second, first].join()) throw new Error(`recent: ${recent}`);
+  console.log(`✓ picked ${first} then ${second}; Recent shows ${recent.join(', ')}`);
+  const dupes = await p.locator(`[data-testid$="${second}"]`).count();
+  if (dupes !== 1) throw new Error(`current color shown ${dupes} times`);
+  await vis(p.getByTestId('more-colors')).locator('xpath=..').screenshot({ path: `${OUT}/colors-picker.png` });
 
   console.log(errs.length ? 'ERRORS:\n' + errs.join('\n') : 'No page errors');
-  await browser.close();
-})().catch((e) => {
-  console.error('FAILED:', e.message.split('\n')[0]);
-  console.log(errs.join('\n'));
-  process.exit(1);
-});
+  await b.close();
+  if (errs.length) throw new Error('page errors');
+})().catch((e) => { console.error('FAILED', e.message.split('\n')[0]); process.exitCode = 1; })
+  .finally(() => process.exit(process.exitCode ?? 0));

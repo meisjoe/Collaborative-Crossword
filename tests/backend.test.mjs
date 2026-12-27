@@ -268,7 +268,7 @@ test("each member picks their own color; no two in a group share one", async () 
   assert.equal((await colorsOf())[bob.id], pick);
 
   await assert.rejects(rpc(alice, "set_my_color", { g: g.id, new_color: pick }), /color_taken/);
-  await assert.rejects(rpc(alice, "set_my_color", { g: g.id, new_color: "#3a6fd9" }), /not_a_color/, "blue is reserved for revealed letters");
+  await assert.rejects(rpc(alice, "set_my_color", { g: g.id, new_color: "#3a6fd9" }), /color_reserved/, "blue is reserved for revealed letters");
   await assert.rejects(rpc(dave, "set_my_color", { g: g.id, new_color: palette[5] }), /not_a_member/);
   const direct = await bob.client.from("group_members").update({ color: palette[6] }).eq("group_id", g.id).eq("user_id", bob.id).select();
   assert.equal(direct.data?.length ?? 0, 0, "colors only change through set_my_color");
