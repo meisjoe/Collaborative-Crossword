@@ -8,15 +8,13 @@ import { useAuth } from "../../lib/auth";
 import type { Group } from "../../lib/types";
 import { Body, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useTheme } from "../../lib/theme";
-import { levelColor } from "../../components/PuzzlePicker";
+import { ActivePuzzle, type Progress } from "../../components/ActivePuzzle";
 import { useUnread } from "../../lib/unread";
 import { Badge } from "../../components/Badge";
 
 type Row = Group & { group_members: { count: number }[] };
-type Progress = { group_id: string; game_id: string; title: string; size: number; level: string; filled: number; squares: number };
 type Sort = "recent" | "az";
 const SORT_KEY = "groups-sort";
-const LEVEL_NAME: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard", expert: "Expert" };
 
 export default function Groups() {
   const router = useRouter();
@@ -138,7 +136,7 @@ export default function Groups() {
               {g.group_members[0]?.count ?? 0} member{g.group_members[0]?.count === 1 ? "" : "s"}
               {activity[g.id] ? ` · active ${timeAgo(activity[g.id])}` : ""}
             </Body>
-            {progress[g.id] && <ActivePuzzle p={progress[g.id]} color={levelColor(progress[g.id].level, t)} />}
+            {progress[g.id] && <ActivePuzzle p={progress[g.id]} />}
           </Pressable>
         </Card>
       ))}
@@ -154,20 +152,4 @@ function timeAgo(iso: string) {
   if (mins < 60 * 24) return `${Math.round(mins / 60)}h ago`;
   if (mins < 60 * 24 * 14) return `${Math.round(mins / 1440)}d ago`;
   return `on ${new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
-}
-
-/** The group's puzzle in progress: how much is filled in (not how much is right). */
-function ActivePuzzle({ p, color }: { p: Progress; color: string }) {
-  const t = useTheme();
-  const pct = p.squares ? Math.round((100 * p.filled) / p.squares) : 0;
-  return (
-    <View style={{ gap: 4, marginTop: 4 }} testID={`progress-${p.group_id}`}>
-      <Text style={{ color: t.text, fontSize: 14 }}>
-        <Text style={{ color, fontWeight: "700" }}>{LEVEL_NAME[p.level] ?? p.level}</Text> {p.size}×{p.size} in progress · {pct}% filled
-      </Text>
-      <View style={{ height: 6, borderRadius: 3, backgroundColor: t.line, overflow: "hidden" }}>
-        <View style={{ width: `${pct}%`, height: 6, backgroundColor: color }} />
-      </View>
-    </View>
-  );
 }

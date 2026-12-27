@@ -21,6 +21,7 @@ import { useUnread } from "../../../lib/unread";
 import { useShell } from "../../../lib/shell";
 import { Scoreboard, type Score } from "../../../components/Completion";
 import { RaceCard } from "../../../components/Race";
+import { ActivePuzzle, type Progress } from "../../../components/ActivePuzzle";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -85,6 +86,7 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
   const router = useRouter();
   const { allowance } = useAllowance();
   const [games, setGames] = useState<GameRow[]>([]);
+  const [active, setActive] = useState<Progress | null>(null);
   // A solved puzzle tapped: its final scores, in a popup.
   const [shown, setShown] = useState<string | null>(null);
   const [scores, setScores] = useState<Record<string, Score[]>>({});
@@ -98,7 +100,7 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
 
   useFocusEffect(
     useCallback(() => {
-      const load = () =>
+      const load = () => {
         supabase
           .from("games")
           .select("id, started_at, completed_at, started_by, puzzles(title, size, difficulty, difficulty_score)")
@@ -106,6 +108,9 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
           .order("started_at", { ascending: false })
           .limit(30)
           .then(({ data }) => setGames((data as any) ?? []));
+        // The group's puzzle in progress, with how full it is.
+        supabase.rpc("my_group_progress").then(({ data }) => setActive(((data as Progress[]) ?? []).find((r) => r.group_id === groupId) ?? null));
+      };
       load();
       const ch = supabase
         .channel(`group-games-${groupId}-${Math.random().toString(36).slice(2)}`)
@@ -117,19 +122,38 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
     }, [groupId]),
   );
 
+  const activeGame = active && games.find((g) => g.id === active.game_id);
+  const others = games.filter((g) => g.id !== active?.game_id);
+
   return (
     <View style={{ gap: 12 }}>
+      {active && (
+        <Pressable onPress={() => router.push(`/game/${active.game_id}`)} accessibilityRole="button" accessibilityLabel={`Continue the puzzle in progress, ${Math.round((100 * active.filled) / (active.squares || 1))}% filled`} testID="active-puzzle">
+          <Card style={{ borderColor: t.accent, borderWidth: 2, gap: 6 }}>
+            <Heading>Puzzle in progress</Heading>
+            {activeGame && (
+              <Body muted style={{ fontSize: 14 }}>
+                Started by {names[activeGame.started_by] ?? "a former member"}
+              </Body>
+            )}
+            <ActivePuzzle p={active} />
+            <View style={{ alignSelf: "flex-start", marginTop: 6, backgroundColor: t.accent, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 18 }}>
+              <Body style={{ color: t.accentText, fontWeight: "700" }}>Continue</Body>
+            </View>
+          </Card>
+        </Pressable>
+      )}
       <Card>
-        <Heading>Start a group puzzle</Heading>
+        <Heading>{active ? "Start another puzzle" : "Start a group puzzle"}</Heading>
         <PuzzlePicker groupId={groupId} size={PUZZLE_SIZE} />
         <Body muted style={{ fontSize: 14 }}>
           Starting uses one of your puzzles; everyone else joins free. {describeAllowance(allowance)}
         </Body>
       </Card>
       <RaceCard groupId={groupId} />
-      <Heading>Group puzzles</Heading>
+      {(others.length > 0 || !active) && <Heading>{active ? "Earlier puzzles" : "Group puzzles"}</Heading>}
       {games.length === 0 && <Body muted>No puzzles yet.</Body>}
-      {games.map((g) => (
+      {others.map((g) => (
         <Pressable
           key={g.id}
           // In progress: join in. Solved: a popup with its final scores (and a way into the puzzle).
