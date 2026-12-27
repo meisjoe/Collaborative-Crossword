@@ -23,7 +23,11 @@ const rpc = async (who, fn, args) => {
 };
 // Finish a game in `secs` seconds, optionally with a revealed square.
 const finish = (gameId, secs, revealed = false) => {
-  if (revealed) sql(`insert into game_cells (game_id, idx, letter, revealed) values ('${gameId}', 0, 'A', true) on conflict (game_id, idx) do update set revealed = true`);
+  // Reveal the first white square (square 0 may be black).
+  if (revealed) sql(`insert into game_cells (game_id, idx, letter, revealed)
+    select '${gameId}', strpos(s.solution, regexp_replace(s.solution, '^#*(.).*$', '\\1')) - 1, 'A', true
+    from games g join puzzle_solutions s on s.puzzle_id = g.puzzle_id where g.id = '${gameId}'
+    on conflict (game_id, idx) do update set revealed = true`);
   sql(`update games set started_at = now() - interval '${secs} seconds', completed_at = now() where id = '${gameId}'`);
 };
 

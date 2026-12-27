@@ -74,7 +74,14 @@ async function handle(req) {
   for (let i = 1; i <= TRIES && !made; i++) {
     const { file, out } = await generate(req.size, req.level);
     try {
-      const id = await loadIpuzFile(db, file);
+      let id;
+      try {
+        id = await loadIpuzFile(db, file);
+      } catch (e) {
+        // e.g. a word with only a draft clue: make another puzzle instead.
+        log(`  try ${i}: not loaded (${e.message}); trying again`);
+        continue;
+      }
       const { data } = await db.from("puzzles").select("size, difficulty_score").eq("id", id).single();
       const score = data?.difficulty_score ?? 5;
       // Every 21x21 is expert; other sizes take their level from the score.

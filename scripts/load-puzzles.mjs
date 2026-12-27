@@ -47,12 +47,46 @@ export function findIpuz(d) {
   });
 }
 
+// Generator drafts that must never reach players: "(clue needed)", or a
+// dictionary definition marked "(form of ___)" / "(usually plural)".
+export const DRAFT_CLUE = /\(clue needed\)|form of _+|\(usually plural\)/i;
+export const isDraftClue = (clue) => !clue || !clue.trim() || DRAFT_CLUE.test(clue);
+
+// Written clues (by Claude or by hand) for swapping out a draft: ANSWER -> [[difficulty, clue]].
+let written = null;
+function writtenClues() {
+  if (written) return written;
+  written = new Map();
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "generator", "data");
+  for (const f of ["claude-clues.tsv", "curated-clues.tsv"]) {
+    const file = path.join(dir, f);
+    if (!fs.existsSync(file)) continue;
+    for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+      if (!line.trim() || line.startsWith("#")) continue;
+      const [answer, level, clue] = line.split("\t");
+      if (!clue || isDraftClue(clue)) continue;
+      if (!written.has(answer)) written.set(answer, []);
+      written.get(answer).push([Number(level) || 2, clue]);
+    }
+  }
+  return written;
+}
+// The written clue nearest the puzzle's level, or an error naming the word.
+export function writtenClueFor(answer, level) {
+  const options = writtenClues().get(answer);
+  if (!options?.length) throw new Error(`${answer} has no written clue yet (the puzzle has a draft clue for it)`);
+  const best = Math.min(...options.map(([d]) => Math.abs(d - level)));
+  const near = options.filter(([d]) => Math.abs(d - level) === best);
+  return near[Math.floor(Math.random() * near.length)][1];
+}
+
 function convert(ipuz) {
   const n = ipuz.dimensions.width;
+  const level = { easy: 1, medium: 2, hard: 3, expert: 3 }[ipuz.difficulty] ?? 2;
   const clueList = (list) =>
     list.map((c) => ({
       number: c.number,
-      clue: c.clue,
+      clue: isDraftClue(c.clue) ? writtenClueFor(c.answer, level) : c.clue,
       cells: c.cells.map(([col, row]) => [row - 1, col - 1]), // ipuz is [col,row] 1-based
       // Shown as "(2 words)" for phrases; theme answers carry their own word lengths.
       words: c.enumeration ? c.enumeration.split(",").length : (wordLengths(c.answer)?.length ?? 1),
@@ -73,7 +107,7 @@ function convert(ipuz) {
         abbreviation: !!v.abbreviation,
         clue_difficulty: editor.clueDifficulty?.[`${c.number}${dir[0]}`] ?? levels[ipuz.difficulty] ?? 2,
         // Extra clues, handed out one at a time as hints (each costs points).
-        alt_clues: (editor.notes?.[`${c.number}${dir[0]}`]?.alternates ?? []).filter((alt) => alt && alt !== c.clue),
+        alt_clues: (editor.notes?.[`${c.number}${dir[0]}`]?.alternates ?? []).filter((alt) => alt && alt !== c.clue && !isDraftClue(alt)),
       };
     }),
   );
