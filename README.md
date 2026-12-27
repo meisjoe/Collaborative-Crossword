@@ -180,6 +180,8 @@ Not available this way: Google/Apple sign-in, push notifications and payments (t
 
 Push notifications need the app linked to an Expo project (`npx eas init` in `app/`, which adds the project ID to `app.json`), Apple push credentials (EAS sets these up on the first `eas build`) and a Firebase project for Android (its `google-services.json`). Expo's push service is free. If you turn on "enhanced push security" in Expo, give the notify worker `EXPO_ACCESS_TOKEN`.
 
+Web version: every push to `main` that touches `app/` builds the web app and publishes it to GitHub Pages at https://meisjoe.github.io/Collaborative-Crossword/ (`.github/workflows/pages.yml`; also runnable by hand from the Actions tab). One-time setup: in the repository's Settings → Pages, set Source to "GitHub Actions". The build uses the live database's URL and publishable key (public by design) and `EXPO_PUBLIC_BASE_URL=/Collaborative-Crossword`, because Pages serves the site under the repository name; links, sign-in return addresses and the offline cache all follow that base. The Supabase auth settings allow `https://meisjoe.github.io/Collaborative-Crossword/**` as a return address. To serve it from your own domain instead, add the domain in Settings → Pages, drop `EXPO_PUBLIC_BASE_URL` from the workflow and add the domain to the auth allow list.
+
 To deploy the backend: `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 
 ## Turning on Apple and Google sign-in

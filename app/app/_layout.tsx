@@ -30,7 +30,9 @@ if (Platform.OS === "web" && typeof document !== "undefined") {
 // connection (the puzzles are kept by the offline store). Not in development,
 // where the bundle changes on every save.
 if (Platform.OS === "web" && !__DEV__ && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
-  const register = () => navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // Under the site's base path (e.g. /Collaborative-Crossword on GitHub Pages).
+  const base = (process.env.EXPO_PUBLIC_BASE_URL ?? "").replace(/\/$/, "");
+  const register = () => navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {});
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register);
 }

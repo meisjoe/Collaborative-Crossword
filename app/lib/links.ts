@@ -7,7 +7,7 @@ import * as Clipboard from "expo-clipboard";
 // these should become https links on your domain ("universal links") so they
 // open the app if installed and the website otherwise.
 export function shareableLink(path: string) {
-  if (Platform.OS === "web" && typeof window !== "undefined") return `${window.location.origin}${path}`;
+  if (Platform.OS === "web" && typeof window !== "undefined") return `${window.location.origin}${webBase}${path}`;
   return Linking.createURL(path);
 }
 
@@ -28,3 +28,6 @@ export async function shareLink(message: string, url: string) {
   await Share.share({ message: `${message} ${url}` });
   return "shared";
 }
+
+/** The path the web app is served under (e.g. "/Collaborative-Crossword" on GitHub Pages); "" at the site root. */
+export const webBase = (process.env.EXPO_PUBLIC_BASE_URL ?? "").replace(/\/$/, "");

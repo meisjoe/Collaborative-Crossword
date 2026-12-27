@@ -1,0 +1,55 @@
+# Builds the web version of the app and publishes it to GitHub Pages on every
+# push to main: https://meisjoe.github.io/Collaborative-Crossword/
+name: Publish web app
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      # The live database. Both values are public by design: they ship inside
+      # every copy of the app; the database's own rules decide who can do what.
+      EXPO_PUBLIC_SUPABASE_URL: https://tsybzdlxjzuieqruveec.supabase.co
+      EXPO_PUBLIC_SUPABASE_KEY: sb_publishable_aCWHJXR8d3C88jU7iTJ2Bw_6fSF9hVM
+      # GitHub Pages serves the site under /<repository name>.
+      EXPO_PUBLIC_BASE_URL: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx expo export -p web --output-dir dist && node scripts/precache.mjs dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

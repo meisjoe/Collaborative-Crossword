@@ -7,10 +7,12 @@
 const VERSION = "dev";
 const PRECACHE = [/*PRECACHE*/];
 const CACHE = `crossword-app-${VERSION}`;
+// The app's home page: the site root, or the base path it's served under.
+const HOME = new URL(self.registration.scope).pathname;
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", ...PRECACHE])));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll([HOME, ...PRECACHE])));
 });
 
 self.addEventListener("activate", (event) => {
@@ -23,7 +25,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   // Every page is the same single-page app.
-  const key = req.mode === "navigate" ? "/" : req;
+  const key = req.mode === "navigate" ? HOME : req;
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -33,6 +35,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(key).then((hit) => hit || (req.mode === "navigate" ? caches.match("/") : Response.error()))),
+      .catch(() => caches.match(key).then((hit) => hit || (req.mode === "navigate" ? caches.match(HOME) : Response.error()))),
   );
 });

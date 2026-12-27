@@ -1,3 +1,4 @@
+import { webBase } from "./links";
 import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import * as Linking from "expo-linking";
@@ -22,7 +23,7 @@ export function useSocialProviders() {
 
 /** Where Apple/Google send people back to after signing in. */
 export const callbackUrl = () =>
-  Platform.OS === "web" ? `${window.location.origin}/auth-callback` : Linking.createURL("auth-callback");
+  Platform.OS === "web" ? `${window.location.origin}${webBase}/auth-callback` : Linking.createURL("auth-callback");
 
 export async function signInWith(provider: Provider) {
   // iPhone: Apple's own sign-in sheet (Face ID), as Apple prefers.
