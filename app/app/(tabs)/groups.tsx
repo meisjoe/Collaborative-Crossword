@@ -1,10 +1,12 @@
-import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Pressable, Text, TextInput, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import type { Group } from "../../lib/types";
-import { Body, Button, Card, Heading, Screen } from "../../components/ui";
+import { Body, Card, Chips, Heading, Screen } from "../../components/ui";
 import { useTheme } from "../../lib/theme";
 import { levelColor } from "../../components/PuzzlePicker";
 import { useUnread } from "../../lib/unread";
@@ -12,6 +14,8 @@ import { Badge } from "../../components/Badge";
 
 type Row = Group & { group_members: { count: number }[] };
 type Progress = { group_id: string; game_id: string; title: string; size: number; level: string; filled: number; squares: number };
+type Sort = "recent" | "az";
+const SORT_KEY = "groups-sort";
 const LEVEL_NAME: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard", expert: "Expert" };
 
 export default function Groups() {
@@ -21,6 +25,18 @@ export default function Groups() {
   const [groups, setGroups] = useState<Row[]>([]);
   const [progress, setProgress] = useState<Record<string, Progress>>({});
   const unread = useUnread();
+  const [activity, setActivity] = useState<Record<string, string>>({});
+  const [sort, setSort] = useState<Sort>("recent");
+  const [query, setQuery] = useState("");
+
+  // Remember the chosen order on this device.
+  useEffect(() => {
+    AsyncStorage.getItem(SORT_KEY).then((v) => v === "az" && setSort("az"));
+  }, []);
+  const chooseSort = (v: Sort) => {
+    setSort(v);
+    AsyncStorage.setItem(SORT_KEY, v);
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -31,6 +47,11 @@ export default function Groups() {
         .then(({ data }) => setGroups((data as any) ?? []));
       // Each group's puzzle in progress and how full it is.
       unread.refresh();
+      supabase.rpc("my_group_activity").then(({ data }) => {
+        const map: Record<string, string> = {};
+        for (const r of (data as { group_id: string; last_activity: string }[]) ?? []) map[r.group_id] = r.last_activity;
+        setActivity(map);
+      });
       supabase.rpc("my_group_progress").then(({ data }) => {
         const map: Record<string, Progress> = {};
         for (const r of (data as Progress[]) ?? []) map[r.group_id] = r;
@@ -39,12 +60,64 @@ export default function Groups() {
     }, []),
   );
 
+  // Most recent activity first (default), or A to Z; then narrowed by the search.
+  const shown = useMemo(() => {
+    const last = (g: Row) => activity[g.id] ?? g.created_at;
+    const sorted = [...groups].sort((a, b) =>
+      sort === "az" ? a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) : last(b).localeCompare(last(a)),
+    );
+    const q = query.trim().toLowerCase();
+    return q ? sorted.filter((g) => g.name.toLowerCase().includes(q)) : sorted;
+  }, [groups, activity, sort, query]);
+
   return (
     <Screen>
-      <Button title="New group" onPress={() => router.push("/new-group")} testID="new-group" />
-      <Heading>Your groups</Heading>
-      {groups.length === 0 && <Body muted>You're not in any groups yet. Make one with your friends.</Body>}
-      {groups.map((g) => (
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <Heading>Your groups</Heading>
+        <Pressable
+          onPress={() => router.push("/new-group")}
+          accessibilityRole="button"
+          accessibilityLabel="New group"
+          testID="new-group"
+          hitSlop={8}
+          style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: t.accent, alignItems: "center", justifyContent: "center" }}
+        >
+          <Ionicons name="add" size={28} color={t.accentText} />
+        </Pressable>
+      </View>
+      {groups.length === 0 && <Body muted>You're not in any groups yet. Tap + to make one with your friends.</Body>}
+      {groups.length > 1 && (
+        <View style={{ gap: 10 }}>
+          <View
+            style={{ flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderColor: t.line, backgroundColor: t.card, borderRadius: 10, paddingHorizontal: 12 }}
+          >
+            <Ionicons name="search" size={18} color={t.muted} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder="Search groups"
+              placeholderTextColor={t.muted}
+              accessibilityLabel="Search groups"
+              autoCorrect={false}
+              testID="group-search"
+              style={{ flex: 1, color: t.text, fontSize: 16, paddingVertical: 10 }}
+            />
+            {query !== "" && (
+              <Pressable onPress={() => setQuery("")} accessibilityLabel="Clear search" hitSlop={8} testID="group-search-clear">
+                <Ionicons name="close-circle" size={18} color={t.muted} />
+              </Pressable>
+            )}
+          </View>
+          <Chips<Sort>
+            options={[{ value: "recent", label: "Recent activity" }, { value: "az", label: "A–Z" }]}
+            value={sort}
+            onChange={chooseSort}
+            testID="group-sort"
+          />
+        </View>
+      )}
+      {groups.length > 0 && shown.length === 0 && <Body muted>No groups match "{query.trim()}".</Body>}
+      {shown.map((g) => (
         // The name opens the group; "Join" (a separate button, not inside it) opens its puzzle.
         <Card key={g.id}>
           <Pressable
@@ -63,6 +136,7 @@ export default function Groups() {
             </View>
             <Body muted style={{ fontSize: 14 }}>
               {g.group_members[0]?.count ?? 0} member{g.group_members[0]?.count === 1 ? "" : "s"}
+              {activity[g.id] ? ` · active ${timeAgo(activity[g.id])}` : ""}
             </Body>
             {progress[g.id] && <ActivePuzzle p={progress[g.id]} color={levelColor(progress[g.id].level, t)} />}
           </Pressable>
@@ -70,6 +144,16 @@ export default function Groups() {
       ))}
     </Screen>
   );
+}
+
+/** "just now", "5m ago", "3h ago", "2d ago", or a date. */
+function timeAgo(iso: string) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60 * 24) return `${Math.round(mins / 60)}h ago`;
+  if (mins < 60 * 24 * 14) return `${Math.round(mins / 1440)}d ago`;
+  return `on ${new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
 }
 
 /** The group's puzzle in progress: how much is filled in (not how much is right). */

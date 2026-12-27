@@ -1,5 +1,5 @@
-// Custom letter colors: the group settings picker crosses out colors too close
-// to another member's, lets you type your own, previews it, and remembers it.
+// Custom letter colors: the group settings picker hides colors too close to
+// another member's, keeps extras in a "More colors" dropdown, and remembers picks.
 //   node tests/e2e-colors.cjs <screenshot folder>
 const { chromium, devices } = require('playwright');
 const { execSync } = require('child_process');

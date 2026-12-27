@@ -173,7 +173,7 @@ function Sidebar() {
   const load = useCallback(async () => {
     if (!session) return;
     last.current = Date.now();
-    const [{ data: g }, { data: p }, { data: s }] = await Promise.all([
+    const [{ data: g }, { data: p }, { data: s }, { data: a }] = await Promise.all([
       supabase.from("groups").select("id, name").order("name"),
       supabase.rpc("my_group_progress"),
       supabase
@@ -184,8 +184,12 @@ function Sidebar() {
         .eq("started_by", session.user.id)
         .order("started_at", { ascending: false })
         .limit(1),
+      supabase.rpc("my_group_activity"),
     ]);
-    if (g) setGroups(g);
+    // Same order as the Groups tab's default: most recent activity first.
+    const lastAt: Record<string, string> = {};
+    for (const r of (a as { group_id: string; last_activity: string }[]) ?? []) lastAt[r.group_id] = r.last_activity;
+    if (g) setGroups([...g].sort((x, y) => (lastAt[y.id] ?? "").localeCompare(lastAt[x.id] ?? "")));
     const map: Record<string, Progress> = {};
     for (const r of (p as Progress[]) ?? []) map[r.group_id] = r;
     setProgress(map);
