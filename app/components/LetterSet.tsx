@@ -86,7 +86,9 @@ export function LetterTodayCard({ groupId, groupGame }: { groupId?: string; grou
       <Heading>{groupId ? "Today's letters, together" : "Today's letters"}</Heading>
       <LetterStreak today={today} />
       <Body muted style={{ fontSize: 14 }}>
-        Find every common word of 4 to 7 letters you can make from 7 letters, using each letter once. Free every day: it doesn't use one of your puzzles.
+        {groupId
+          ? "A bigger set of letters for the group to share: find every common word of 4 to 7 letters, using each letter once. Free every day: it doesn't use one of your puzzles."
+          : "Find every common word of 4 to 7 letters you can make from 7 letters, using each letter once. Free every day: it doesn't use one of your puzzles."}
       </Body>
       {started && total > 0 && (
         <View style={{ gap: 4 }}>

@@ -54,7 +54,9 @@ test("today's Letter Set is free, and the same game comes back", async () => {
   // A group's daily is its own shared game, with the same letters.
   const gg = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
   assert.notEqual(gg.id, g1.id);
-  assert.equal(gg.puzzle_id, g1.puzzle_id);
+  // Groups get the day's group puzzle (the solo one on days without one).
+  const groupPz = sql(`select coalesce((select id from letter_puzzles where group_daily_on = '${gg.daily}'), (select id from letter_puzzles where daily_on = '${gg.daily}'))`);
+  assert.equal(gg.puzzle_id, groupPz);
   assert.equal((await rpc("ann", "start_letter_game", { g: group.id, daily: true })).id, gg.id, "one per group per day");
 });
 
@@ -240,4 +242,18 @@ test("words with an apostrophe count, typed without it; odd forms are only bonus
   assert.equal(sql(`select count(*) from letter_answers where 'MENS' = any (words)`) !== "0", true, "MENS counts");
   for (const junk of ["OLDS", "METS", "LEDS"]) assert.equal(sql(`select count(*) from letter_answers where '${junk}' = any (words)`), "0", `${junk} isn't required`);
   assert.equal(sql(`select count(*) from letter_puzzles p join letter_answers a on a.puzzle_id = p.id where p.total_words <> cardinality(a.words)`), "0", "totals match");
+});
+
+test("solo dailies are the smaller puzzles, group dailies the bigger ones", async () => {
+  const sizes = sql(`select max(p.total_words) filter (where p.daily_on >= '2027-01-03'), min(p.total_words) filter (where p.group_daily_on is not null),
+                            count(*) filter (where p.daily_on >= '2027-01-03'), count(*) filter (where p.group_daily_on is not null)
+                     from letter_puzzles p`).split("|").map(Number);
+  assert.ok(sizes[0] < sizes[1], `largest solo daily (${sizes[0]}) is smaller than the smallest group daily (${sizes[1]})`);
+  assert.ok(sizes[2] >= 300 && sizes[3] >= 300, "most of a year of each");
+  // On a day with both, a group gets a different, bigger puzzle than a solo player.
+  const [solo, grp] = sql(`select (select total_words from letter_puzzles where daily_on = '2027-03-01'), (select total_words from letter_puzzles where group_daily_on = '2027-03-01')`).split("|").map(Number);
+  assert.ok(grp > solo);
+  // An extra Letter Set is never an upcoming group daily.
+  const g = await rpc("ann", "start_letter_game", { g: group.id, daily: false });
+  assert.equal(sql(`select count(*) from letter_puzzles where id = '${g.puzzle_id}' and (group_daily_on >= current_date or daily_on >= current_date)`), "0");
 });
