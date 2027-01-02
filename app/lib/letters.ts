@@ -22,7 +22,7 @@ export type LetterState = {
   finds: LetterFind[];
   /** Each length's required words A to Z: the word if found, null if not. */
   slots: Record<string, (string | null)[]>;
-  /** The first letter of each hinted, unfound word (same places as slots). */
+  /** The letters shown so far of each hinted, unfound word (same places as slots). */
   firsts?: Record<string, (string | null)[]>;
   players: LetterPlayer[];
 };

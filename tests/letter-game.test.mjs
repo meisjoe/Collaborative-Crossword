@@ -211,7 +211,7 @@ test("plurals and other forms are answers (CENTS, -ED, -ING), and names aren't",
   assert.equal(sql(`select max(length(w)) from letter_answers a, unnest(a.words) w`), "7", "7 letters at most");
 });
 
-test("hints: tap a blank to see its first letter, shared with the group, never the word", async () => {
+test("hints: each tap shows one more letter, shared with the group, never the whole word", async () => {
   const g = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
   const before = await rpc("bo", "letter_game_state", { gm: g.id });
   // The first unfound 5-letter slot (or 4-letter if no 5s).
@@ -219,12 +219,19 @@ test("hints: tap a blank to see its first letter, shared with the group, never t
   const idx = before.slots[len].findIndex((w) => w === null);
   const word = answers(g.id).words.filter((w) => w.length === len).sort()[idx];
   const r = await rpc("bo", "letter_hint", { gm: g.id, len, idx });
-  assert.deepEqual(r, { result: "shown", first: word[0] });
+  assert.equal(r.result, "shown");
+  assert.equal(r.letters, word[0], "first tap: first letter");
   const after = await rpc("ann", "letter_game_state", { gm: g.id });
   assert.equal(after.firsts[len][idx], word[0], "ann sees bo's hint");
   assert.equal(after.slots[len][idx], null, "the word stays hidden");
   assert.equal(after.firsts[len].filter(Boolean).length, 1);
+  assert.equal(after.firsts[len][idx].length, 1);
   assert.match(await rpcError("cy", "letter_hint", { gm: g.id, len, idx }), /not_allowed/);
+  // More taps, more letters (anyone in the group), stopping one short of the word.
+  assert.equal((await rpc("ann", "letter_hint", { gm: g.id, len, idx })).letters, word.slice(0, 2));
+  for (let k = 0; k < len + 2; k++) await rpc("bo", "letter_hint", { gm: g.id, len, idx });
+  const capped = await rpc("bo", "letter_game_state", { gm: g.id });
+  assert.equal(capped.firsts[len][idx], word.slice(0, len - 1), "never the whole word");
   // Found words can't be hinted, and a found hinted word shows as found.
   await rpc("ann", "letter_submit", { gm: g.id, w: word });
   assert.equal((await rpc("bo", "letter_hint", { gm: g.id, len, idx })).result, "already_found");

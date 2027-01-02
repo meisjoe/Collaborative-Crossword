@@ -140,6 +140,11 @@ async function user(name) {
   const expect = gw.filter((w) => w.length === Number(bl)).sort()[Number(bi)][0];
   if (shown !== expect) throw new Error(`hint showed ${shown}, expected ${expect}`);
   console.log(`✓ tapping a blank shows its first letter (${shown})`);
+  // Tap again: the second letter.
+  await vis(p.getByTestId(blankId)).click();
+  const want2 = gw.filter((w) => w.length === Number(bl)).sort()[Number(bi)].slice(0, 2);
+  await p.waitForFunction(([id, w]) => document.querySelector(`[data-testid="${id}"]`)?.innerText.replace(/[^a-z]/gi, '').toUpperCase() === w, [blankId, want2], { timeout: 8000 });
+  console.log(`✓ tapping again shows the next letter (${want2})`);
   await sam.c.rpc('letter_submit', { gm: gg.id, w: gw[6] });
   await vis(p.getByTestId(`letters-found-${gw[6]}`)).waitFor({ timeout: 15000 });
   console.log(`✓ Sam's new find (${gw[6]}) appeared live`);

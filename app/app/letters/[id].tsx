@@ -85,7 +85,7 @@ export default function LetterGame() {
   const clear = () => setWord("");
   const shuffle = () => setOrder((o) => [...o].sort(() => Math.random() - 0.5));
 
-  // Stuck: show the first letter of a missing word (shared with the group).
+  // Stuck: show one more letter of a missing word each tap (shared with the group).
   const hint = async (len: number, idx: number) => {
     if (!state) return;
     const { data, error } = await supabase.rpc("letter_hint", { gm: state.id, len, idx });
@@ -175,7 +175,7 @@ export default function LetterGame() {
           </View>
         )}
         {!finished && required.length > 0 && (
-          <Text style={{ color: t.muted, fontSize: 13, marginTop: 2 }}>Stuck? Tap a blank to see its first letter.</Text>
+          <Text style={{ color: t.muted, fontSize: 13, marginTop: 2 }}>Stuck? Tap a blank for a letter; tap again for the next.</Text>
         )}
         {state.daily && today && today.day === state.daily && (
           <View style={{ marginTop: 4 }}>
@@ -210,16 +210,20 @@ export default function LetterGame() {
                   <Pressable
                     key={`blank-${i}`}
                     onPress={() => hint(n, i)}
-                    disabled={finished || !!state.firsts?.[n]?.[i]}
+                    disabled={finished || (state.firsts?.[n]?.[i]?.length ?? 0) >= n - 1}
                     accessibilityRole="button"
-                    accessibilityLabel={state.firsts?.[n]?.[i] ? `A ${n}-letter word starting with ${state.firsts[n][i]}` : `A ${n}-letter word not found yet. Tap to see its first letter.`}
+                    accessibilityLabel={
+                      state.firsts?.[n]?.[i]
+                        ? `A ${n}-letter word starting with ${state.firsts[n][i]}${state.firsts[n][i]!.length < n - 1 ? ". Tap for another letter." : ""}`
+                        : `A ${n}-letter word not found yet. Tap to see its first letter.`
+                    }
                     testID={`letters-blank-${n}-${i}`}
                     style={{ flexDirection: "row", alignItems: "flex-end", gap: 2, height: 38, paddingHorizontal: 9, paddingBottom: 13, borderRadius: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: state.firsts?.[n]?.[i] ? t.accent : t.line }}
                   >
                     {Array.from({ length: n }, (_, j) =>
-                      j === 0 && state.firsts?.[n]?.[i] ? (
-                        <Text key={j} style={{ width: 9, marginBottom: -5, color: t.accent, fontWeight: "800", fontSize: 15, textAlign: "center" }} testID={`letters-first-${n}-${i}`}>
-                          {state.firsts[n][i]!.toLowerCase()}
+                      j < (state.firsts?.[n]?.[i]?.length ?? 0) ? (
+                        <Text key={j} style={{ width: 9, marginBottom: -5, color: t.accent, fontWeight: "800", fontSize: 15, textAlign: "center" }} testID={j === 0 ? `letters-first-${n}-${i}` : undefined}>
+                          {state.firsts![n][i]![j].toLowerCase()}
                         </Text>
                       ) : (
                         <View key={j} style={{ width: 7, height: 2, backgroundColor: t.line }} />
