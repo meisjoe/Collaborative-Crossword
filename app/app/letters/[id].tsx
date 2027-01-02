@@ -43,9 +43,10 @@ export default function LetterGame() {
     load();
     const ch = supabase
       .channel(`letters-${id}-${Math.random().toString(36).slice(2)}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "letter_finds", filter: `game_id=eq.${id}` }, ({ new: f }) =>
-        setState((s) => (s && !s.finds.some((x) => x.word === (f as LetterFind).word) ? { ...s, finds: [...s.finds, f as LetterFind] } : s)),
-      )
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "letter_finds", filter: `game_id=eq.${id}` }, ({ new: f }) => {
+        setState((s) => (s && !s.finds.some((x) => x.word === (f as LetterFind).word) ? { ...s, finds: [...s.finds, f as LetterFind] } : s));
+        load(); // puts the new word in its alphabetical slot
+      })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "letter_games", filter: `id=eq.${id}` }, ({ new: g }) =>
         setState((s) => (s ? { ...s, completed_at: (g as { completed_at: string | null }).completed_at } : s)),
       )
@@ -167,25 +168,28 @@ export default function LetterGame() {
         )}
 
         {byLength.map((n) => {
-          const found = required.filter((f) => f.word.length === n).sort((a, b) => a.word.localeCompare(b.word));
-          const left = Math.max(0, state.counts[n] - found.length);
+          // Words A to Z with blanks where they're still missing: a hint at what's left.
+          const slots = state.slots?.[n] ?? [];
+          const found = slots.filter(Boolean).length;
+          const finder = (w: string) => state.finds.find((f) => f.word === w)?.user_id ?? null;
           return (
             <View key={n} style={{ marginTop: 12, gap: 7 }} testID={`letters-len-${n}`}>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
                 <Text style={{ color: t.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.7 }}>{n} LETTERS</Text>
-                <Text style={{ color: t.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.7 }}>{found.length} OF {state.counts[n]}</Text>
+                <Text style={{ color: t.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.7 }}>{found} OF {state.counts[n]}</Text>
               </View>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-                {found.map((f) => (
-                  <WordChip key={f.word} word={f.word} color={colorOf(f.user_id)} label={`${f.word}, found by ${nameOf(f.user_id)}`} />
-                ))}
-                {Array.from({ length: left }, (_, i) => (
+                {slots.map((w, i) =>
+                  w ? (
+                    <WordChip key={w} word={w} color={colorOf(finder(w))} label={`${w}, found by ${nameOf(finder(w))}`} />
+                  ) : (
                   <View key={`blank-${i}`} style={{ flexDirection: "row", gap: 2, paddingVertical: 11, paddingHorizontal: 9, borderRadius: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.line }} accessibilityLabel={`A ${n}-letter word not found yet`}>
                     {Array.from({ length: n }, (_, j) => (
                       <View key={j} style={{ width: 7, height: 2, backgroundColor: t.line }} />
                     ))}
                   </View>
-                ))}
+                  ),
+                )}
               </View>
             </View>
           );

@@ -140,3 +140,15 @@ test("my_letter_games lists my solo and group games", async () => {
   const inGroup = await rpc("ann", "my_letter_games", { g: group.id, max_rows: 20 });
   assert.ok(inGroup.every((r) => r.group_id === group.id));
 });
+
+test("slots list each length's words A to Z: found ones filled in, the rest blank", async () => {
+  const g = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
+  const { words } = answers(g.id);
+  const state = await rpc("bo", "letter_game_state", { gm: g.id });
+  const found = new Set(state.finds.filter((f) => !f.bonus).map((f) => f.word));
+  for (const [len, slots] of Object.entries(state.slots)) {
+    const expected = words.filter((w) => w.length === Number(len)).sort();
+    assert.equal(slots.length, state.counts[len], `${len}-letter slot count`);
+    assert.deepEqual(slots, expected.map((w) => (found.has(w) ? w : null)), "in A-to-Z order, only found words shown");
+  }
+});

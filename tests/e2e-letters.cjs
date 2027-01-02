@@ -99,6 +99,18 @@ async function user(name) {
   console.log(`✓ group game shows Sam's finds outlined in his color`);
   // Ana finds some; Sam finds one more while Ana watches.
   for (const w of gw.slice(2, 6)) { await p.keyboard.type(w.toLowerCase()); await p.keyboard.press('Enter'); await vis(p.getByTestId(`letters-found-${w}`)).waitFor({ timeout: 8000 }); }
+  // The last 4-letter word (A to Z) goes in the last slot, with blanks before it.
+  const fours = gw.filter((w) => w.length === 4).sort();
+  const last = fours.at(-1);
+  if (!gw.slice(0, 6).includes(last)) {
+    await p.keyboard.type(last.toLowerCase()); await p.keyboard.press('Enter');
+    await vis(p.getByTestId(`letters-found-${last}`)).waitFor({ timeout: 8000 });
+  }
+  const row = await vis(p.getByTestId('letters-len-4')).evaluate((el) =>
+    [...el.lastElementChild.children].map((c) => c.getAttribute('data-testid')?.replace('letters-found-', '') || '_'));
+  const want = fours.map((w) => (row.includes(w) ? w : '_'));
+  if (row.join() !== want.join()) throw new Error(`4-letter row ${row} != ${want}`);
+  console.log(`✓ 4-letter words in A-to-Z slots: ${row.join(' ')}`);
   await sam.c.rpc('letter_submit', { gm: gg.id, w: gw[6] });
   await vis(p.getByTestId(`letters-found-${gw[6]}`)).waitFor({ timeout: 15000 });
   console.log(`✓ Sam's new find (${gw[6]}) appeared live`);

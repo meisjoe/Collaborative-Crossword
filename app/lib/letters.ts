@@ -20,6 +20,8 @@ export type LetterState = {
   total_words: number;
   total_points: number;
   finds: LetterFind[];
+  /** Each length's required words A to Z: the word if found, null if not. */
+  slots: Record<string, (string | null)[]>;
   players: LetterPlayer[];
 };
 export type LetterGameRow = {
