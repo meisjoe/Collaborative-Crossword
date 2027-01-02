@@ -160,3 +160,41 @@ test("slots list each length's words A to Z: found ones filled in, the rest blan
     assert.deepEqual(slots, expected.map((w) => (found.has(w) ? w : null)), "in A-to-Z order, only found words shown");
   }
 });
+
+test("streak: a day counts at 10 words of your own, solo or in a group; gaps reset it", async () => {
+  const dee = await signUp("dee");
+  u.dee = dee;
+  const g2 = await rpc("ann", "create_group", { group_name: `Streaks ${run}` });
+  sql(`insert into group_members (group_id, user_id) values ('${g2.id}', '${dee.id}')`);
+  let t = await rpc("dee", "my_letter_today");
+  assert.equal(t.streak, 0);
+  assert.equal(t.goal, 10);
+  // 6 words solo + 3 in a group: 9, not enough.
+  const solo = await rpc("dee", "start_letter_game", { g: null, daily: true });
+  const grp = await rpc("dee", "start_letter_game", { g: g2.id, daily: true });
+  const words = answers(solo.id).words;
+  for (const w of words.slice(0, 6)) await rpc("dee", "letter_submit", { gm: solo.id, w });
+  for (const w of words.slice(6, 9)) await rpc("dee", "letter_submit", { gm: grp.id, w });
+  // Someone else's finds don't count for dee.
+  for (const w of words.slice(9, 12)) await rpc("ann", "letter_submit", { gm: grp.id, w });
+  t = await rpc("dee", "my_letter_today");
+  assert.equal(t.my_words_today, 9);
+  assert.equal(t.streak, 0);
+  await rpc("dee", "letter_submit", { gm: grp.id, w: words[12] });
+  t = await rpc("dee", "my_letter_today");
+  assert.equal(t.my_words_today, 10);
+  assert.equal(t.streak, 1, "today counts");
+  // Yesterday and the day before counted too: 3 in a row. A gap before that doesn't add.
+  const fake = (daysAgo) => {
+    const gid = sql(`insert into letter_games (puzzle_id, started_by, paid_with, daily)
+      values ((select id from letter_puzzles where daily_on is null order by id offset ${daysAgo} limit 1), '${dee.id}', 'daily', my_today_for('${dee.id}') - ${daysAgo}) returning id`).split("\n")[0];
+    sql(`insert into letter_finds (game_id, word, user_id, points)
+      select '${gid}', w, '${dee.id}', 1 from unnest((select words[1:10] from letter_answers a join letter_games g on g.puzzle_id = a.puzzle_id where g.id = '${gid}')) w`);
+  };
+  sql(`create or replace function my_today_for(u uuid) returns date language sql as $$ select (now() at time zone coalesce((select time_zone from profiles where id = u), 'UTC'))::date $$`);
+  fake(1); fake(2); fake(4);
+  t = await rpc("dee", "my_letter_today");
+  assert.equal(t.streak, 3);
+  assert.equal(t.best_streak, 3);
+  sql(`drop function my_today_for(uuid)`);
+});

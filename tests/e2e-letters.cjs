@@ -93,6 +93,13 @@ async function user(name) {
   await vis(p.getByTestId('letters-done')).waitFor({ timeout: 8000 });
   console.log(`✓ finishing: "${(await vis(p.getByTestId('letters-done')).innerText()).replace(/\s+/g, ' ')}"`);
   await p.screenshot({ path: `${OUT}/letters-solved.png` });
+  // Finding 10+ words today starts the streak.
+  await p.goto(BASE + '/', { waitUntil: 'load' });
+  await vis(p.getByTestId('letters-streak')).waitFor({ timeout: 15000 });
+  const streak = await vis(p.getByTestId('letters-streak')).innerText();
+  if (!/1-day streak/.test(streak)) throw new Error(`streak: ${streak}`);
+  console.log(`✓ streak on the Play tab: "${streak.replace(/\s+/g, ' ')}"`);
+  await p.screenshot({ path: `${OUT}/letters-play-streak.png` });
 
   // A group game: Sam has found two words already.
   const { data: gg } = await sam.c.rpc('start_letter_game', { g: g.id, daily: true });

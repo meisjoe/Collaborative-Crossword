@@ -9,6 +9,7 @@ import { useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
 import { FALLBACK_COLORS, LETTER_GAME, type LetterFind, type LetterState, type SubmitResult } from "../../lib/letters";
 import { Body, ErrorText, Loading } from "../../components/ui";
+import { LetterStreak, type LetterToday } from "../../components/LetterSet";
 
 type Toast = { text: string; good: boolean; key: number };
 
@@ -29,14 +30,18 @@ export default function LetterGame() {
   const [order, setOrder] = useState<string[]>([]);
   const [toast, setToast] = useState<Toast | null>(null);
   const [busy, setBusy] = useState(false);
+  // Today's letters: the streak and today's progress toward keeping it.
+  const [today, setToday] = useState<LetterToday | null>(null);
+  const loadToday = useCallback(() => supabase.rpc("my_letter_today").then(({ data }) => data && setToday(data as LetterToday)), []);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.rpc("letter_game_state", { gm: id });
     if (error) return setError(friendlyError(error));
     const s = data as LetterState;
     setState(s);
+    if (s.daily) loadToday();
     setOrder((o) => (o.length ? o : s.letters.split("")));
-  }, [id]);
+  }, [id, loadToday]);
 
   // Live: finds from other players, and the game finishing.
   useEffect(() => {
@@ -157,6 +162,11 @@ export default function LetterGame() {
                 <Text style={{ color: t.muted, fontSize: 13 }}>{p.id === me ? "You" : p.name} {p.n}</Text>
               </View>
             ))}
+          </View>
+        )}
+        {state.daily && today && today.day === state.daily && (
+          <View style={{ marginTop: 4 }}>
+            <LetterStreak today={today} compact />
           </View>
         )}
         {finished && (

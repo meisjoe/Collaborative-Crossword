@@ -8,7 +8,19 @@ import { describeAllowance, useAllowance } from "../lib/play";
 import { LETTER_GAME, useStartLetters, type LetterGameRow } from "../lib/letters";
 import { Body, Button, Card, ErrorText, Heading } from "./ui";
 
-export type LetterToday = { day: string; total_words: number; game_id: string | null; completed_at: string | null; found: number };
+export type LetterToday = {
+  day: string;
+  total_words: number;
+  game_id: string | null;
+  completed_at: string | null;
+  found: number;
+  /** Words to find yourself in a day's letters for the day to count toward the streak. */
+  goal: number;
+  /** Words I've found today (solo and group games). */
+  my_words_today: number;
+  streak: number;
+  best_streak: number;
+};
 
 export function useLetterToday() {
   const [today, setToday] = useState<LetterToday | null>(null);
@@ -34,9 +46,30 @@ export function useLetterGames(groupId?: string) {
 /** A short status line for today's Letter Set. */
 export function letterTodayStatus(t: LetterToday | null) {
   if (!t) return "";
+  if (t.streak > 0) return `${t.streak}-day streak`;
   if (t.completed_at) return "Solved today";
   if (t.game_id) return `${t.found} of ${t.total_words} words`;
   return "New letters today";
+}
+
+/** The streak: how long it is, and today's progress toward keeping it. */
+export function LetterStreak({ today, compact = false }: { today: LetterToday | null; compact?: boolean }) {
+  const t = useTheme();
+  if (!today) return null;
+  const kept = today.my_words_today >= today.goal;
+  const text =
+    today.streak > 0
+      ? `${today.streak}-day streak${kept ? " · kept today" : ` · find ${today.goal - today.my_words_today} more word${today.goal - today.my_words_today === 1 ? "" : "s"} today to keep it`}`
+      : kept
+        ? "Streak started! Come back tomorrow."
+        : `Find ${today.goal} words today to start a streak (${today.my_words_today} so far)`;
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }} testID="letters-streak" accessibilityLabel={text}>
+      <Ionicons name={today.streak > 0 || kept ? "flame" : "flame-outline"} size={compact ? 16 : 22} color={today.streak > 0 || kept ? "#ea580c" : t.muted} />
+      <Text style={{ color: today.streak > 0 || kept ? t.text : t.muted, fontSize: compact ? 13 : 14, flexShrink: 1 }}>{text}</Text>
+      {!compact && today.best_streak > today.streak && <Text style={{ color: t.muted, fontSize: 13 }}>Best {today.best_streak}</Text>}
+    </View>
+  );
 }
 
 /** Today's letters: free every day, solo (or with a group when groupId is given). */
@@ -51,6 +84,7 @@ export function LetterTodayCard({ groupId, groupGame }: { groupId?: string; grou
   return (
     <Card style={{ gap: 8 }}>
       <Heading>{groupId ? "Today's letters, together" : "Today's letters"}</Heading>
+      <LetterStreak today={today} />
       <Body muted style={{ fontSize: 14 }}>
         Find every common word of 4 to 8 letters you can make from 8 letters, using each letter once. Free every day: it doesn't use one of your puzzles.
       </Body>
