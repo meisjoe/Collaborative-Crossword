@@ -1,10 +1,10 @@
-// Letter game puzzles: TILES (8) different letters; find every common word of
-// 4 to 8 letters made from them, each letter used at most once per word.
+// Letter game puzzles: TILES (7) different letters; find every common word of
+// 4 to 7 letters made from them, each letter used at most once per word.
 // Plurals and other regular forms (-s, -es, -ed, -ing, -er, -est) count.
-// Every puzzle is built from an 8-letter word, so one word uses every tile.
+// Every puzzle is built from a 7-letter word, so one word uses every tile.
 // No required letter. Less common real words count as bonus words.
 //
-//   node generator/letter-game.mjs [--count 6] [--seed 42] [--min 25] [--max 90] [--json out.json]
+//   node generator/letter-game.mjs [--count 6] [--seed 42] [--min 20] [--max 70] [--json out.json]
 //
 // "Common": a real (non-proper) dictionary word with a Zipf frequency of at
 // least COMMON (about once per 300,000 words in books); bonus words: at least
@@ -22,11 +22,15 @@ const opt = (name, def) => {
   return i >= 0 ? args[i + 1] : def;
 };
 // Short words need to be more common: the odd ones are mostly short.
-export const TILES = 8;
+export const TILES = 7;
 export const COMMON = { 4: 3.25, 5: 3.15, 6: 3.05, 7: 3.0, 8: 2.95, 9: 2.9 };
 export const BONUS = 2.6;
-// A word whose every meaning is one of these is a name, not an everyday word.
-const NAME_SENSE = /\b(republic|city|town|river|estuary|state in|country|capital|island|region|province|writer|poet|novelist|composer|actor|actress|comedian|comedienne|singer|painter|philosopher|statesman|born|unit of money|monetary unit|coin|currency|search engine|trademark|brand|goddess|god of|king of|queen of|language)\b/i;
+// A word whose every stored meaning describes one specific person, place,
+// currency or brand ("a republic in...", "a city in Ohio", "(born in 1920)",
+// "the basic unit of money in Peru") is a name, not an everyday word. Words
+// like cent, urban or mayor mention such things without being names, so
+// plain words like city, coin or poet don't count on their own.
+const NAME_SENSE = /\b(republic|state in|province|novelist|composer|comedian|comedienne|philosopher|statesman|born|search engine|trademark|goddess|god of|king of|queen of)\b|^(an?|the) (\w+ ){0,2}(city|town|port|river|island|estuary|region|county|lake|mountain) (in|of|on|near) (\w+ )?[A-Z]|^(the )?(basic |fractional )?(unit of money|monetary unit) (in|of) [A-Z]/;
 const lines = (f) => readFileSync(join(DATA, f), "utf8").split("\n").filter((l) => l && !l.startsWith("#"));
 
 // Regular English forms of a dictionary word: plurals and -s forms, -ed and
@@ -152,7 +156,7 @@ function rng(seed) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 }
 
-export function makePuzzles({ count = 6, seed = 42, min = 25, max = 90 } = {}) {
+export function makePuzzles({ count = 6, seed = 42, min = 20, max = 70 } = {}) {
   const zipf = loadWords();
   const rand = rng(seed);
   // Seeds: everyday words of TILES letters, all different.
@@ -177,7 +181,7 @@ export function makePuzzles({ count = 6, seed = 42, min = 25, max = 90 } = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const puzzles = makePuzzles({ count: Number(opt("count", 6)), seed: Number(opt("seed", 42)), min: Number(opt("min", 25)), max: Number(opt("max", 90)) });
+  const puzzles = makePuzzles({ count: Number(opt("count", 6)), seed: Number(opt("seed", 42)), min: Number(opt("min", 20)), max: Number(opt("max", 70)) });
   for (const [i, p] of puzzles.entries()) {
     console.log(`\n#${i + 1}  ${p.letters.join(" ")}  — ${p.common.length} words, ${p.total} points${p.bonus.length ? `, ${p.bonus.length} bonus` : ""}`);
     console.log("  " + p.common.map((w) => w.toLowerCase()).join(", "));

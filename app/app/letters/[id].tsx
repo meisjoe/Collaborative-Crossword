@@ -14,8 +14,8 @@ import { LetterStreak, type LetterToday } from "../../components/LetterSet";
 type Toast = { text: string; good: boolean; key: number };
 
 /**
- * A Letter Set game: eight letter tiles; find every common word of 4 to 8
- * letters made from them, each tile used once per word. Words are checked on the server.
+ * A Letter Set game: seven letter tiles; find every common word of 4 to 7
+ * letters made from them (plurals and other forms count), each tile used once per word. Words are checked on the server.
  * In a group, everyone shares one list and finds show up live.
  */
 export default function LetterGame() {
@@ -264,9 +264,9 @@ export default function LetterGame() {
                   accessibilityLabel={used ? `Letter ${c}, used` : `Letter ${c}`}
                   testID={`letters-tile-${c}`}
                   // A used tile greys out until its letter is deleted.
-                  style={{ flex: 1, maxWidth: 52, height: 56, borderRadius: 11, borderWidth: 1.5, alignItems: "center", justifyContent: "center", borderColor: t.line, backgroundColor: used ? t.line : t.bg, opacity: used ? 0.45 : 1 }}
+                  style={{ flex: 1, maxWidth: 52, height: 58, borderRadius: 12, borderWidth: 1.5, alignItems: "center", justifyContent: "center", borderColor: t.line, backgroundColor: used ? t.line : t.bg, opacity: used ? 0.45 : 1 }}
                 >
-                  <Text style={{ fontSize: 24, fontWeight: "800", color: used ? t.muted : t.text }}>{c}</Text>
+                  <Text style={{ fontSize: 26, fontWeight: "800", color: used ? t.muted : t.text }}>{c}</Text>
                 </Pressable>
               );
             })}
