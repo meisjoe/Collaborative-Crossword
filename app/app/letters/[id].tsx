@@ -13,8 +13,8 @@ import { Body, ErrorText, Loading } from "../../components/ui";
 type Toast = { text: string; good: boolean; key: number };
 
 /**
- * A Letter Set game: seven letters; find every common word of 4 to 7 letters
- * made only from them (letters may repeat). Words are checked on the server.
+ * A Letter Set game: eight letter tiles; find every common word of 4 to 8
+ * letters made from them, each tile used once per word. Words are checked on the server.
  * In a group, everyone shares one list and finds show up live.
  */
 export default function LetterGame() {
@@ -73,7 +73,8 @@ export default function LetterGame() {
   }, [toast]);
 
   const finished = !!state?.completed_at;
-  const add = (c: string) => !finished && setWord((w) => (w.length < 7 ? w + c : w));
+  // Each tile can be used once per word: a used letter can't be added again.
+  const add = (c: string) => !finished && setWord((w) => (w.includes(c) || w.length >= (state?.letters.length ?? 8) ? w : w + c));
   const back = () => setWord((w) => w.slice(0, -1));
   const clear = () => setWord("");
   const shuffle = () => setOrder((o) => [...o].sort(() => Math.random() - 0.5));
@@ -95,7 +96,7 @@ export default function LetterGame() {
     } else if (r.result === "already") {
       say(r.by === me ? `You already found ${r.word}` : `${nameOf(r.by ?? null)} already found ${r.word}`, false);
       setWord("");
-    } else if (r.result === "bad_letters") say("Only use these letters", false);
+    } else if (r.result === "bad_letters") say("Use each letter once", false);
     else if (r.result === "not_a_word") {
       say(`${r.word} isn't in the word list`, false);
       setWord("");
@@ -224,7 +225,7 @@ export default function LetterGame() {
           style={{ backgroundColor: t.card, borderTopWidth: 1, borderColor: t.line, borderTopLeftRadius: 18, borderTopRightRadius: 18, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 + insets.bottom, gap: 12 }}
         >
           <View style={{ height: 46, justifyContent: "center", alignItems: "center" }}>
-            <Text style={{ color: myColor, fontSize: 32, fontWeight: "800", letterSpacing: 3 }} testID="letters-word" accessibilityLabel={word ? `Your word: ${word}` : "No letters yet"}>
+            <Text style={{ color: myColor, fontSize: 30, fontWeight: "800", letterSpacing: 2 }} testID="letters-word" accessibilityLabel={word ? `Your word: ${word}` : "No letters yet"}>
               {word || " "}
             </Text>
             <Pressable
@@ -247,12 +248,15 @@ export default function LetterGame() {
                 <Pressable
                   key={c}
                   onPress={() => add(c)}
+                  disabled={used}
                   accessibilityRole="button"
-                  accessibilityLabel={`Letter ${c}`}
+                  accessibilityState={{ disabled: used }}
+                  accessibilityLabel={used ? `Letter ${c}, used` : `Letter ${c}`}
                   testID={`letters-tile-${c}`}
-                  style={{ flex: 1, maxWidth: 52, height: 58, borderRadius: 12, borderWidth: 1.5, alignItems: "center", justifyContent: "center", borderColor: used ? myColor : t.line, backgroundColor: used ? `${myColor}1f` : t.bg }}
+                  // A used tile greys out until its letter is deleted.
+                  style={{ flex: 1, maxWidth: 52, height: 56, borderRadius: 11, borderWidth: 1.5, alignItems: "center", justifyContent: "center", borderColor: t.line, backgroundColor: used ? t.line : t.bg, opacity: used ? 0.45 : 1 }}
                 >
-                  <Text style={{ fontSize: 26, fontWeight: "800", color: used ? myColor : t.text }}>{c}</Text>
+                  <Text style={{ fontSize: 24, fontWeight: "800", color: used ? t.muted : t.text }}>{c}</Text>
                 </Pressable>
               );
             })}

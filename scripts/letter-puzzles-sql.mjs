@@ -1,22 +1,26 @@
 // Writes Letter Set puzzles into a migration: the letters, required-word
 // counts by length, totals, the hidden answer lists, and a daily schedule.
 //
-//   node scripts/letter-puzzles-sql.mjs <count> <seed> <first daily YYYY-MM-DD> <days> <out.sql>
+//   node scripts/letter-puzzles-sql.mjs <count> <seed> <first daily YYYY-MM-DD> <days> <out.sql> [--replace]
 //
-// The first <days> puzzles get one daily date each from <first daily>; the
-// rest are for extra games.
+// Puzzles with 28 or more words go first, so the first <days> (one daily date
+// each from <first daily>) are the fuller ones; the rest are for extra games.
+// --replace: clear the existing Letter Set puzzles and games first.
 import { writeFileSync } from "node:fs";
 import { makePuzzles, points } from "../generator/letter-game.mjs";
 
 const [count = "1200", seed = "7", first = "2027-01-01", days = "365", out] = process.argv.slice(2);
 if (!out) throw new Error("usage: node scripts/letter-puzzles-sql.mjs <count> <seed> <first daily> <days> <out.sql>");
-const puzzles = makePuzzles({ count: Number(count), seed: Number(seed) });
+const made = makePuzzles({ count: Number(count), seed: Number(seed) });
+const puzzles = [...made.filter((p) => p.common.length >= 28), ...made.filter((p) => p.common.length < 28)];
 const q = (s) => `'${s.replace(/'/g, "''")}'`;
 const arr = (a) => `array[${a.map(q).join(",")}]::text[]`;
 const day = (i) => new Date(Date.parse(first + "T00:00:00Z") + i * 86400000).toISOString().slice(0, 10);
 
 let sql = `-- ${puzzles.length} Letter Set puzzles (generator/letter-game.mjs, seed ${seed}); dailies from ${first} for ${days} days.\n`;
 sql += "-- Made by scripts/letter-puzzles-sql.mjs.\n\n";
+if (process.argv.includes("--replace"))
+  sql += "-- Replaces the earlier puzzles (and any games of them).\ndelete from letter_finds;\ndelete from letter_games;\ndelete from letter_answers;\ndelete from letter_puzzles;\n\n";
 for (const [i, p] of puzzles.entries()) {
   const letters = p.letters.join("");
   const counts = {};

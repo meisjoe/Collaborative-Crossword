@@ -1,5 +1,6 @@
 // Letter Set: today's game is free and shared per player or group; extra games
-// use the daily allowance; words are checked on the server; the answers stay hidden.
+// use the daily allowance; words are checked on the server (each tile once);
+// the answers stay hidden.
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { createClient } from "@supabase/supabase-js";
@@ -32,6 +33,8 @@ const answers = (gameId) => {
   return { words: words.split(","), bonus: bonus ? bonus.split(",") : [] };
 };
 
+const permutations = (s) => (s.length <= 1 ? [s] : [...s].flatMap((c, i) => permutations(s.slice(0, i) + s.slice(i + 1)).map((r) => c + r)));
+
 before(async () => {
   for (const n of ["ann", "bo", "cy"]) u[n] = await signUp(n);
   group = await rpc("ann", "create_group", { group_name: `Letters ${run}` });
@@ -62,7 +65,7 @@ test("the answers can't be read, only the letters and counts", async () => {
   assert.equal(puzzles.length, 1);
   const g = await rpc("ann", "start_letter_game", { g: null, daily: true });
   const state = await rpc("ann", "letter_game_state", { gm: g.id });
-  assert.equal(state.letters.length, 7);
+  assert.equal(state.letters.length, 8);
   assert.equal(Object.values(state.counts).reduce((a, b) => a + b, 0), state.total_words);
   assert.equal(state.words, undefined);
 });
@@ -75,14 +78,19 @@ test("words are checked: found, already found (by whom), too short, wrong letter
   const first = await rpc("bo", "letter_submit", { gm: g.id, w: words[0].toLowerCase() });
   assert.equal(first.result, "found");
   assert.equal(first.word, words[0]);
-  assert.equal(first.points, words[0].length - 3 + (new Set(words[0]).size === 7 ? 3 : 0));
+  assert.equal(first.points, words[0].length - 3 + (new Set(words[0]).size === 8 ? 3 : 0));
   const again = await rpc("ann", "letter_submit", { gm: g.id, w: words[0] });
   assert.equal(again.result, "already");
   assert.equal(again.by, u.bo.id, "says who found it");
   assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters.slice(0, 3) })).result, "too_short");
   const outside = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find((c) => !letters.includes(c));
   assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters.slice(0, 3) + outside })).result, "bad_letters");
-  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters[0].repeat(5) })).result, "not_a_word");
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters[0].repeat(4) })).result, "bad_letters", "each tile once");
+  // A real answer with a letter doubled is refused too.
+  const doubled = words[0] + words[0][0];
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: doubled.slice(0, 8) })).result, "bad_letters");
+  const junk = permutations(letters.slice(0, 5)).find((w) => !words.includes(w) && !bonus.includes(w));
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: junk })).result, "not_a_word");
   if (bonus.length) {
     const b = await rpc("ann", "letter_submit", { gm: g.id, w: bonus[0] });
     assert.equal(b.result, "bonus");

@@ -52,7 +52,7 @@ export function LetterTodayCard({ groupId, groupGame }: { groupId?: string; grou
     <Card style={{ gap: 8 }}>
       <Heading>{groupId ? "Today's letters, together" : "Today's letters"}</Heading>
       <Body muted style={{ fontSize: 14 }}>
-        Find every common word of 4 to 7 letters made from 7 letters. Free every day: it doesn't use one of your puzzles.
+        Find every common word of 4 to 8 letters you can make from 8 letters, using each letter once. Free every day: it doesn't use one of your puzzles.
       </Body>
       {started && total > 0 && (
         <View style={{ gap: 4 }}>

@@ -66,7 +66,7 @@ export function useStartLetters() {
   return { start, busy, error };
 }
 
-/** Points for a word: 1 for 4 letters, one more per extra letter, +3 for using all 7 (same as the server). */
+/** Points for a word: 1 for 4 letters, one more per extra letter, +3 for using every tile (same as the server). */
 export const wordPoints = (w: string, letters: string) => w.length - 3 + (new Set(w).size === letters.length ? 3 : 0);
 
 /** Colors for players who haven't picked one (solo games, or before a color is set). */
