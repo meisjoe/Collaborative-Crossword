@@ -7,7 +7,7 @@ import { supabase } from "../../lib/supabase";
 import { useAuth } from "../../lib/auth";
 import { useTheme } from "../../lib/theme";
 import { friendlyError } from "../../lib/errors";
-import { FALLBACK_COLORS, LETTER_GAME, type LetterFind, type LetterState, type SubmitResult } from "../../lib/letters";
+import { FALLBACK_COLORS, LETTER_GAME, showWord, type LetterFind, type LetterState, type SubmitResult } from "../../lib/letters";
 import { Body, ErrorText, Loading } from "../../components/ui";
 import { LetterStreak, type LetterToday } from "../../components/LetterSet";
 
@@ -52,6 +52,7 @@ export default function LetterGame() {
         setState((s) => (s && !s.finds.some((x) => x.word === (f as LetterFind).word) ? { ...s, finds: [...s.finds, f as LetterFind] } : s));
         load(); // puts the new word in its alphabetical slot
       })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "letter_hints", filter: `game_id=eq.${id}` }, () => load())
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "letter_games", filter: `id=eq.${id}` }, ({ new: g }) =>
         setState((s) => (s ? { ...s, completed_at: (g as { completed_at: string | null }).completed_at } : s)),
       )
@@ -84,6 +85,15 @@ export default function LetterGame() {
   const clear = () => setWord("");
   const shuffle = () => setOrder((o) => [...o].sort(() => Math.random() - 0.5));
 
+  // Stuck: show the first letter of a missing word (shared with the group).
+  const hint = async (len: number, idx: number) => {
+    if (!state) return;
+    const { data, error } = await supabase.rpc("letter_hint", { gm: state.id, len, idx });
+    if (error) return say(friendlyError(error), false);
+    if ((data as { result: string }).result === "already_found") say("Someone just found that one", true);
+    load();
+  };
+
   const submit = useCallback(async () => {
     if (!state || busy || !word) return;
     if (word.length < 4) return say("Words need at least 4 letters", false);
@@ -95,7 +105,7 @@ export default function LetterGame() {
     if (r.result === "found" || r.result === "bonus") {
       const f: LetterFind = { word: r.word, user_id: me ?? null, points: r.points ?? 0, bonus: r.result === "bonus", found_at: new Date().toISOString() };
       setState((s) => (s && !s.finds.some((x) => x.word === f.word) ? { ...s, finds: [...s.finds, f] } : s));
-      say(`${r.result === "bonus" ? "Bonus word! " : ""}+${r.points} ${r.word}`, true);
+      say(`${r.result === "bonus" ? "Bonus word! " : ""}+${r.points} ${showWord(r.word).toUpperCase()}`, true);
       setWord("");
       load(); // picks up the game finishing
     } else if (r.result === "already") {
@@ -164,6 +174,9 @@ export default function LetterGame() {
             ))}
           </View>
         )}
+        {!finished && required.length > 0 && (
+          <Text style={{ color: t.muted, fontSize: 13, marginTop: 2 }}>Stuck? Tap a blank to see its first letter.</Text>
+        )}
         {state.daily && today && today.day === state.daily && (
           <View style={{ marginTop: 4 }}>
             <LetterStreak today={today} compact />
@@ -194,11 +207,25 @@ export default function LetterGame() {
                   w ? (
                     <WordChip key={w} word={w} color={colorOf(finder(w))} label={`${w}, found by ${nameOf(finder(w))}`} />
                   ) : (
-                  <View key={`blank-${i}`} style={{ flexDirection: "row", gap: 2, paddingVertical: 11, paddingHorizontal: 9, borderRadius: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: t.line }} accessibilityLabel={`A ${n}-letter word not found yet`}>
-                    {Array.from({ length: n }, (_, j) => (
-                      <View key={j} style={{ width: 7, height: 2, backgroundColor: t.line }} />
-                    ))}
-                  </View>
+                  <Pressable
+                    key={`blank-${i}`}
+                    onPress={() => hint(n, i)}
+                    disabled={finished || !!state.firsts?.[n]?.[i]}
+                    accessibilityRole="button"
+                    accessibilityLabel={state.firsts?.[n]?.[i] ? `A ${n}-letter word starting with ${state.firsts[n][i]}` : `A ${n}-letter word not found yet. Tap to see its first letter.`}
+                    testID={`letters-blank-${n}-${i}`}
+                    style={{ flexDirection: "row", alignItems: "flex-end", gap: 2, height: 38, paddingHorizontal: 9, paddingBottom: 13, borderRadius: 14, borderWidth: 1.5, borderStyle: "dashed", borderColor: state.firsts?.[n]?.[i] ? t.accent : t.line }}
+                  >
+                    {Array.from({ length: n }, (_, j) =>
+                      j === 0 && state.firsts?.[n]?.[i] ? (
+                        <Text key={j} style={{ width: 9, marginBottom: -5, color: t.accent, fontWeight: "800", fontSize: 15, textAlign: "center" }} testID={`letters-first-${n}-${i}`}>
+                          {state.firsts[n][i]!.toLowerCase()}
+                        </Text>
+                      ) : (
+                        <View key={j} style={{ width: 7, height: 2, backgroundColor: t.line }} />
+                      ),
+                    )}
+                  </Pressable>
                   ),
                 )}
               </View>
@@ -225,7 +252,7 @@ export default function LetterGame() {
           </Text>
         ) : group && latestOther ? (
           <Text style={{ color: t.muted, fontSize: 13 }}>
-            <Text style={{ color: colorOf(latestOther.user_id), fontWeight: "700" }}>{nameOf(latestOther.user_id)}</Text> found {latestOther.word}
+            <Text style={{ color: colorOf(latestOther.user_id), fontWeight: "700" }}>{nameOf(latestOther.user_id)}</Text> found {showWord(latestOther.word).toUpperCase()}
           </Text>
         ) : null}
       </View>
@@ -291,7 +318,7 @@ function WordChip({ word, color, label }: { word: string; color: string; label: 
   const t = useTheme();
   return (
     <View style={{ borderWidth: 2, borderColor: color, borderRadius: 14, paddingVertical: 4, paddingHorizontal: 12, backgroundColor: t.card }} accessibilityLabel={label} testID={`letters-found-${word}`}>
-      <Text style={{ color: t.text, fontSize: 15, fontWeight: "600" }}>{word.toLowerCase()}</Text>
+      <Text style={{ color: t.text, fontSize: 15, fontWeight: "600" }}>{showWord(word)}</Text>
     </View>
   );
 }

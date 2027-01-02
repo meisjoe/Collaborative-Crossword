@@ -1,6 +1,7 @@
 // Letter game puzzles: TILES (7) different letters; find every common word of
 // 4 to 7 letters made from them, each letter used at most once per word.
-// Plurals and other regular forms (-s, -es, -ed, -ing, -er, -est) count.
+// Plurals and other regular forms (-s, -es, -ed, -ing, -er, -est) count, and
+// so do words with an apostrophe, typed without it (YOURE for you're).
 // Every puzzle is built from a 7-letter word, so one word uses every tile.
 // No required letter. Less common real words count as bonus words.
 //
@@ -120,6 +121,11 @@ export function loadWords() {
     const base = baseOf.get(word);
     const commonBase = !!base && (freq.get(base) ?? 0) >= (COMMON[base.length] ?? COMMON[4]);
     zipf.set(word, { z, everyday: everyday.has(word) && !banned.has(word), commonBase });
+  }
+  // Words with an apostrophe (YOURE for you're): always everyday and required.
+  for (const l of lines("letter-game-contractions.txt")) {
+    const w = l.split("\t")[0].trim().toUpperCase();
+    if (/^[A-Z]{4,9}$/.test(w)) zipf.set(w, { z: Math.max(zipf.get(w)?.z ?? 0, 9), everyday: true, commonBase: true });
   }
   return zipf;
 }

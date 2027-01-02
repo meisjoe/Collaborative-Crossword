@@ -22,6 +22,8 @@ export type LetterState = {
   finds: LetterFind[];
   /** Each length's required words A to Z: the word if found, null if not. */
   slots: Record<string, (string | null)[]>;
+  /** The first letter of each hinted, unfound word (same places as slots). */
+  firsts?: Record<string, (string | null)[]>;
   players: LetterPlayer[];
 };
 export type LetterGameRow = {
@@ -71,3 +73,6 @@ export const wordPoints = (w: string, letters: string) => w.length - 3 + (new Se
 
 /** Colors for players who haven't picked one (solo games, or before a color is set). */
 export const FALLBACK_COLORS = ["#2e9e6b", "#8e3fbf", "#d4540f", "#1f6fb2", "#c2185b", "#6d7a12"];
+
+/** A word as players see it: lower case. Words with an apostrophe show without it (dont, youre), as typed. */
+export const showWord = (w: string) => w.toLowerCase();

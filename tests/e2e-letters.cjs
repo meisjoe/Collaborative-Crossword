@@ -126,10 +126,20 @@ async function user(name) {
     await vis(p.getByTestId(`letters-found-${last}`)).waitFor({ timeout: 8000 });
   }
   const row = await vis(p.getByTestId('letters-len-4')).evaluate((el) =>
-    [...el.lastElementChild.children].map((c) => c.getAttribute('data-testid')?.replace('letters-found-', '') || '_'));
+    [...el.lastElementChild.children].map((c) => { const id = c.getAttribute('data-testid') || ''; return id.startsWith('letters-found-') ? id.slice(14) : '_'; }));
   const want = fours.map((w) => (row.includes(w) ? w : '_'));
   if (row.join() !== want.join()) throw new Error(`4-letter row ${row} != ${want}`);
   console.log(`✓ 4-letter words in A-to-Z slots: ${row.join(' ')}`);
+  // Stuck: tap a blank for its first letter.
+  const blank = vis(p.locator('[data-testid^="letters-blank-"]'));
+  const blankId = await blank.getAttribute('data-testid');
+  const [, bl, bi] = blankId.match(/letters-blank-(\d+)-(\d+)/);
+  await blank.click();
+  await vis(p.getByTestId(`letters-first-${bl}-${bi}`)).waitFor({ timeout: 8000 });
+  const shown = (await vis(p.getByTestId(`letters-first-${bl}-${bi}`)).innerText()).trim().toUpperCase();
+  const expect = gw.filter((w) => w.length === Number(bl)).sort()[Number(bi)][0];
+  if (shown !== expect) throw new Error(`hint showed ${shown}, expected ${expect}`);
+  console.log(`✓ tapping a blank shows its first letter (${shown})`);
   await sam.c.rpc('letter_submit', { gm: gg.id, w: gw[6] });
   await vis(p.getByTestId(`letters-found-${gw[6]}`)).waitFor({ timeout: 15000 });
   console.log(`✓ Sam's new find (${gw[6]}) appeared live`);

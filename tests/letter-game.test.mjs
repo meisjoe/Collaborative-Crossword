@@ -208,3 +208,36 @@ test("plurals and other forms are answers (CENTS, -ED, -ING), and names aren't",
   for (const name of ["ANNA", "RAND", "OLIVER", "CONGO"]) assert.ok(!has(name), `${name} isn't an answer`);
   assert.equal(sql(`select max(length(w)) from letter_answers a, unnest(a.words) w`), "7", "7 letters at most");
 });
+
+test("hints: tap a blank to see its first letter, shared with the group, never the word", async () => {
+  const g = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
+  const before = await rpc("bo", "letter_game_state", { gm: g.id });
+  // The first unfound 5-letter slot (or 4-letter if no 5s).
+  const len = before.slots["5"] ? 5 : 4;
+  const idx = before.slots[len].findIndex((w) => w === null);
+  const word = answers(g.id).words.filter((w) => w.length === len).sort()[idx];
+  const r = await rpc("bo", "letter_hint", { gm: g.id, len, idx });
+  assert.deepEqual(r, { result: "shown", first: word[0] });
+  const after = await rpc("ann", "letter_game_state", { gm: g.id });
+  assert.equal(after.firsts[len][idx], word[0], "ann sees bo's hint");
+  assert.equal(after.slots[len][idx], null, "the word stays hidden");
+  assert.equal(after.firsts[len].filter(Boolean).length, 1);
+  assert.match(await rpcError("cy", "letter_hint", { gm: g.id, len, idx }), /not_allowed/);
+  // Found words can't be hinted, and a found hinted word shows as found.
+  await rpc("ann", "letter_submit", { gm: g.id, w: word });
+  assert.equal((await rpc("bo", "letter_hint", { gm: g.id, len, idx })).result, "already_found");
+  const done = await rpc("bo", "letter_game_state", { gm: g.id });
+  assert.equal(done.slots[len][idx], word);
+  assert.equal(done.firsts[len][idx], null);
+});
+
+test("words with an apostrophe count, typed without it; odd forms are only bonus", async () => {
+  // A puzzle whose tiles spell DONT: DONT is a required answer there, and it can be found.
+  const pz = sql(`select p.id from letter_puzzles p join letter_answers a on a.puzzle_id = p.id where 'DONT' = any (a.words) limit 1`);
+  assert.ok(pz, "some puzzle has DONT");
+  const gid = sql(`insert into letter_games (puzzle_id, started_by, paid_with) values ('${pz}', '${u.cy.id}', 'free') returning id`).split("\n")[0];
+  assert.equal((await rpc("cy", "letter_submit", { gm: gid, w: "dont" })).result, "found");
+  assert.equal(sql(`select count(*) from letter_answers where 'MENS' = any (words)`) !== "0", true, "MENS counts");
+  for (const junk of ["OLDS", "METS", "LEDS"]) assert.equal(sql(`select count(*) from letter_answers where '${junk}' = any (words)`), "0", `${junk} isn't required`);
+  assert.equal(sql(`select count(*) from letter_puzzles p join letter_answers a on a.puzzle_id = p.id where p.total_words <> cardinality(a.words)`), "0", "totals match");
+});
