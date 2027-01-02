@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Pressable, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { supabase } from "../../lib/supabase";
@@ -10,7 +11,8 @@ import { useOffline } from "../../lib/offline";
 import type { Difficulty } from "../../lib/types";
 import { Body, Button, Card, ErrorText, Heading, Screen } from "../../components/ui";
 import { gameTitle } from "../../lib/title";
-import { DailyCard } from "../../components/Daily";
+import { DailyCard, useMyDaily } from "../../components/Daily";
+import { GameTiles, LetterExtraCard, LetterGameItem, LetterTodayCard, letterTodayStatus, useLetterGames, useLetterToday, type GameKind } from "../../components/LetterSet";
 import { WeeklyCard } from "../../components/Weekly";
 
 type GameRow = {
@@ -31,6 +33,19 @@ export default function Play() {
   const { allowance } = useAllowance();
   const [games, setGames] = useState<GameRow[]>([]);
   const { online, syncedAt } = useOffline();
+  // Which game's page is showing, remembered on this device.
+  const [kind, setKind] = useState<GameKind>("crossword");
+  useEffect(() => {
+    AsyncStorage.getItem("play-game").then((v) => v === "letters" && setKind("letters"));
+  }, []);
+  const choose = (k: GameKind) => {
+    setKind(k);
+    AsyncStorage.setItem("play-game", k);
+  };
+  const { daily } = useMyDaily();
+  const letterToday = useLetterToday();
+  const letterGames = useLetterGames();
+  const crosswordStatus = !daily ? "" : daily.completed_at ? "Daily solved" : daily.game_id ? "Daily in progress" : "Daily ready";
 
   useFocusEffect(
     useCallback(() => {
@@ -54,8 +69,26 @@ export default function Play() {
     );
   }
 
+  if (kind === "letters") {
+    const going = letterGames.filter((g) => !g.completed_at);
+    const solved = letterGames.filter((g) => g.completed_at);
+    return (
+      <Screen>
+        <GameTiles value={kind} onChange={choose} crosswordStatus={crosswordStatus} lettersStatus={letterTodayStatus(letterToday)} />
+        <LetterTodayCard />
+        <LetterExtraCard />
+        {going.length > 0 && <Heading>In progress</Heading>}
+        {going.map((g) => <LetterGameItem key={g.id} g={g} />)}
+        {solved.length > 0 && <Heading>Solved</Heading>}
+        {solved.map((g) => <LetterGameItem key={g.id} g={g} />)}
+        <Body muted style={{ fontSize: 14 }}>To play with friends, open a group and pick Letter Set there.</Body>
+      </Screen>
+    );
+  }
+
   return (
     <Screen>
+      <GameTiles value={kind} onChange={choose} crosswordStatus={crosswordStatus} lettersStatus={letterTodayStatus(letterToday)} />
       <OfflineStatus />
       <DailyCard />
       <WeeklyCard />

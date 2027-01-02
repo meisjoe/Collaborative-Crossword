@@ -22,6 +22,8 @@ import { useShell } from "../../../lib/shell";
 import { Scoreboard, type Score } from "../../../components/Completion";
 import { RaceCard } from "../../../components/Race";
 import { ActivePuzzle, type Progress } from "../../../components/ActivePuzzle";
+import { LetterExtraCard, LetterGameItem, LetterTodayCard, useLetterGames, useLetterToday } from "../../../components/LetterSet";
+import { LETTER_GAME } from "../../../lib/letters";
 
 type GameRow = { id: string; started_at: string; completed_at: string | null; started_by: string; puzzles: { title: string; size: number; difficulty: string; difficulty_score: number | null } | null };
 
@@ -87,6 +89,10 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
   const { allowance } = useAllowance();
   const [games, setGames] = useState<GameRow[]>([]);
   const [active, setActive] = useState<Progress | null>(null);
+  const [kind, setKind] = useState<"crossword" | "letters">("crossword");
+  const letterGames = useLetterGames(groupId);
+  const letterToday = useLetterToday();
+  const groupToday = letterGames.find((g) => g.daily && g.daily === letterToday?.day) ?? null;
   // A solved puzzle tapped: its final scores, in a popup.
   const [shown, setShown] = useState<string | null>(null);
   const [scores, setScores] = useState<Record<string, Score[]>>({});
@@ -143,6 +149,20 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
           </Card>
         </Pressable>
       )}
+      <Chips
+        options={[{ value: "crossword", label: "Crossword" }, { value: "letters", label: LETTER_GAME }]}
+        value={kind}
+        onChange={setKind}
+        testID="group-game"
+      />
+      {kind === "letters" ? (
+        <>
+          <LetterTodayCard groupId={groupId} groupGame={groupToday} />
+          <LetterExtraCard groupId={groupId} />
+          {letterGames.length > 0 && <Heading>Group Letter Sets</Heading>}
+          {letterGames.map((g) => <LetterGameItem key={g.id} g={g} showGroup={false} />)}
+        </>
+      ) : (
       <Card>
         <Heading>{active ? "Start another puzzle" : "Start a group puzzle"}</Heading>
         <PuzzlePicker groupId={groupId} size={PUZZLE_SIZE} />
@@ -150,6 +170,9 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
           Starting uses one of your puzzles; everyone else joins free. {describeAllowance(allowance)}
         </Body>
       </Card>
+      )}
+      {kind === "crossword" && (
+        <>
       <RaceCard groupId={groupId} />
       {(others.length > 0 || !active) && <Heading>{active ? "Earlier puzzles" : "Group puzzles"}</Heading>}
       {games.length === 0 && <Body muted>No puzzles yet.</Body>}
@@ -173,6 +196,8 @@ function PuzzlesPanel({ groupId, names, colors, me }: { groupId: string; names: 
           </Card>
         </Pressable>
       ))}
+        </>
+      )}
       {shownGame && (
         <Modal visible transparent animationType={Platform.OS === "web" ? "none" : "fade"} onRequestClose={() => setShown(null)}>
           <Pressable style={{ flex: 1, backgroundColor: "#0006", justifyContent: "center", padding: 16 }} onPress={() => setShown(null)} accessibilityLabel="Close">

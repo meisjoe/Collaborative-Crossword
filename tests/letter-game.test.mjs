@@ -1,0 +1,142 @@
+// Letter Set: today's game is free and shared per player or group; extra games
+// use the daily allowance; words are checked on the server; the answers stay hidden.
+import { test, before } from "node:test";
+import assert from "node:assert/strict";
+import { createClient } from "@supabase/supabase-js";
+import { execSync } from "node:child_process";
+
+const status = JSON.parse(execSync("npx supabase status -o json", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+const sql = (q) => execSync(`psql "${status.DB_URL}" -tA -v ON_ERROR_STOP=1`, { input: q, encoding: "utf8" }).trim();
+const run = Date.now().toString(36);
+const u = {};
+let group;
+
+async function signUp(name) {
+  const client = createClient(status.API_URL, status.ANON_KEY, { auth: { persistSession: false } });
+  const { data, error } = await client.auth.signUp({ email: `letters-${name}-${run}@example.com`, password: "correct-horse-battery", options: { data: { display_name: `${name}-${run}` } } });
+  if (error) throw error;
+  return { client, id: data.user.id };
+}
+const rpc = async (who, fn, args) => {
+  const { data, error } = await u[who].client.rpc(fn, args);
+  if (error) throw new Error(`${fn}: ${error.message}`);
+  return data;
+};
+const rpcError = async (who, fn, args) => {
+  const { error } = await u[who].client.rpc(fn, args);
+  return error?.message ?? "";
+};
+const answers = (gameId) => {
+  const [words, bonus] = sql(`select array_to_string(a.words, ','), array_to_string(a.bonus, ',')
+    from letter_games g join letter_answers a on a.puzzle_id = g.puzzle_id where g.id = '${gameId}'`).split("|");
+  return { words: words.split(","), bonus: bonus ? bonus.split(",") : [] };
+};
+
+before(async () => {
+  for (const n of ["ann", "bo", "cy"]) u[n] = await signUp(n);
+  group = await rpc("ann", "create_group", { group_name: `Letters ${run}` });
+  sql(`insert into group_members (group_id, user_id) values ('${group.id}', '${u.bo.id}')`);
+});
+
+test("today's Letter Set is free, and the same game comes back", async () => {
+  const before = (await rpc("ann", "my_allowance")).free_used_today;
+  const g1 = await rpc("ann", "start_letter_game", { g: null, daily: true });
+  const g2 = await rpc("ann", "start_letter_game", { g: null, daily: true });
+  assert.equal(g1.id, g2.id);
+  assert.equal(g1.paid_with, "daily");
+  assert.equal((await rpc("ann", "my_allowance")).free_used_today, before, "didn't use a free start");
+  const today = await rpc("ann", "my_letter_today");
+  assert.equal(today.game_id, g1.id);
+  assert.equal(today.found, 0);
+  // A group's daily is its own shared game, with the same letters.
+  const gg = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
+  assert.notEqual(gg.id, g1.id);
+  assert.equal(gg.puzzle_id, g1.puzzle_id);
+  assert.equal((await rpc("ann", "start_letter_game", { g: group.id, daily: true })).id, gg.id, "one per group per day");
+});
+
+test("the answers can't be read, only the letters and counts", async () => {
+  const { data } = await u.ann.client.from("letter_answers").select("*").limit(5);
+  assert.deepEqual(data, []);
+  const { data: puzzles } = await u.ann.client.from("letter_puzzles").select("letters, counts").limit(1);
+  assert.equal(puzzles.length, 1);
+  const g = await rpc("ann", "start_letter_game", { g: null, daily: true });
+  const state = await rpc("ann", "letter_game_state", { gm: g.id });
+  assert.equal(state.letters.length, 7);
+  assert.equal(Object.values(state.counts).reduce((a, b) => a + b, 0), state.total_words);
+  assert.equal(state.words, undefined);
+});
+
+test("words are checked: found, already found (by whom), too short, wrong letters, not a word, bonus", async () => {
+  const g = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
+  const { words, bonus } = answers(g.id);
+  const state = await rpc("bo", "letter_game_state", { gm: g.id });
+  const letters = state.letters;
+  const first = await rpc("bo", "letter_submit", { gm: g.id, w: words[0].toLowerCase() });
+  assert.equal(first.result, "found");
+  assert.equal(first.word, words[0]);
+  assert.equal(first.points, words[0].length - 3 + (new Set(words[0]).size === 7 ? 3 : 0));
+  const again = await rpc("ann", "letter_submit", { gm: g.id, w: words[0] });
+  assert.equal(again.result, "already");
+  assert.equal(again.by, u.bo.id, "says who found it");
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters.slice(0, 3) })).result, "too_short");
+  const outside = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").find((c) => !letters.includes(c));
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters.slice(0, 3) + outside })).result, "bad_letters");
+  assert.equal((await rpc("ann", "letter_submit", { gm: g.id, w: letters[0].repeat(5) })).result, "not_a_word");
+  if (bonus.length) {
+    const b = await rpc("ann", "letter_submit", { gm: g.id, w: bonus[0] });
+    assert.equal(b.result, "bonus");
+  }
+  const after = await rpc("ann", "letter_game_state", { gm: g.id });
+  const mine = after.finds.find((f) => f.word === words[0]);
+  assert.equal(mine.user_id, u.bo.id);
+  assert.ok(after.players.some((p) => p.id === u.ann.id) && after.players.some((p) => p.id === u.bo.id));
+});
+
+test("someone outside the group can't see or play it", async () => {
+  const g = await rpc("bo", "start_letter_game", { g: group.id, daily: true });
+  assert.match(await rpcError("cy", "letter_game_state", { gm: g.id }), /not_allowed/);
+  assert.match(await rpcError("cy", "letter_submit", { gm: g.id, w: "ABCD" }), /not_allowed/);
+  assert.match(await rpcError("cy", "start_letter_game", { g: group.id, daily: true }), /not_a_member/);
+  const { data } = await u.cy.client.from("letter_finds").select("*").eq("game_id", g.id);
+  assert.deepEqual(data, []);
+});
+
+test("finding every required word finishes the game", async () => {
+  const g = await rpc("cy", "start_letter_game", { g: null, daily: true });
+  const { words } = answers(g.id);
+  for (const w of words.slice(0, -1)) assert.equal((await rpc("cy", "letter_submit", { gm: g.id, w })).result, "found");
+  assert.equal((await rpc("cy", "letter_game_state", { gm: g.id })).completed_at, null);
+  await rpc("cy", "letter_submit", { gm: g.id, w: words.at(-1) });
+  const state = await rpc("cy", "letter_game_state", { gm: g.id });
+  assert.ok(state.completed_at, "finished");
+  assert.equal((await rpc("cy", "letter_submit", { gm: g.id, w: words[0] })).result, "finished");
+  assert.ok((await rpc("cy", "my_letter_today")).completed_at);
+});
+
+test("extra Letter Sets use the daily allowance, shared with crosswords", async () => {
+  const free = (await rpc("cy", "my_allowance")).free_per_day;
+  const seen = new Set([(await rpc("cy", "start_letter_game", { g: null, daily: true })).puzzle_id]);
+  for (let i = 0; i < free; i++) {
+    const g = await rpc("cy", "start_letter_game", { g: null, daily: false });
+    assert.equal(g.paid_with, "free");
+    assert.ok(!seen.has(g.puzzle_id), "a puzzle not played before");
+    seen.add(g.puzzle_id);
+    assert.ok(!sql(`select daily_on >= current_date from letter_puzzles where id = '${g.puzzle_id}'`).startsWith("t"), "not a coming daily");
+  }
+  assert.equal((await rpc("cy", "my_allowance")).free_used_today, free);
+  assert.match(await rpcError("cy", "start_letter_game", { g: null, daily: false }), /daily_limit_reached/);
+  assert.match(await rpcError("cy", "start_game", { g: null }), /daily_limit_reached/, "crosswords share the limit");
+  // A credit pays for one more.
+  sql(`insert into puzzle_credits (user_id, balance) values ('${u.cy.id}', 1) on conflict (user_id) do update set balance = 1`);
+  assert.equal((await rpc("cy", "start_letter_game", { g: null, daily: false })).paid_with, "credit");
+  assert.equal(sql(`select balance from puzzle_credits where user_id = '${u.cy.id}'`), "0");
+});
+
+test("my_letter_games lists my solo and group games", async () => {
+  const mine = await rpc("ann", "my_letter_games", { g: null, max_rows: 20 });
+  assert.ok(mine.some((r) => r.group_id === null));
+  assert.ok(mine.some((r) => r.group_id === group.id && r.group_name === group.name));
+  const inGroup = await rpc("ann", "my_letter_games", { g: group.id, max_rows: 20 });
+  assert.ok(inGroup.every((r) => r.group_id === group.id));
+});
